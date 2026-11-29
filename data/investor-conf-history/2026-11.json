@@ -69199,17 +69199,76 @@
   "videoUrl": "https://youtu.be/zR5SQbMvo1A",
   "note": "無",
   "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 42,
+   "chars": 10491
+  },
+  "videoStatus": "ok",
   "deckStatus": "尚未上傳",
   "context": {
    "revenue": "2026-10 月營收 50 百萬元，YoY -22%，MoM +27%，累計 YoY -1%",
    "move": null
   },
-  "analysis": null,
+  "analysis": {
+   "industry": "網通",
+   "subIndustry": "關鍵任務通訊（MCC）",
+   "direction": "利多",
+   "headline": "星通確認美國航管急單已到，出貨仍待排程",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "美國航管急單已到，已公告的台電大案預估執行約兩年，增加後續營收機會，屬利多，但公司未揭露訂單金額或認列節奏。",
+   "keyNumbers": [
+    {
+     "label": "2026 年前三季營收",
+     "value": "3.60 億元，年增 1,100 萬元"
+    },
+    {
+     "label": "2026 年前三季毛利率",
+     "value": "66%"
+    },
+    {
+     "label": "2026 年前三季營業利益率",
+     "value": "15%"
+    },
+    {
+     "label": "2026 年前三季 EPS",
+     "value": "1.49 元"
+    },
+    {
+     "label": "2026 年第三季 EPS",
+     "value": "0.23 元，第二季為 0.66 元"
+    },
+    {
+     "label": "2026 年第三季底存貨",
+     "value": "4.96 億元"
+    }
+   ],
+   "guidance": "公司目標於 2027 年底前完成第一代 D1600 配電網路設備，並推出 ACD 主動式資安技術。未提供明確財務展望。",
+   "drivers": [
+    "美國航管通訊設備汰換已有在手訂單，管理層確認另有緊急訂單進來。",
+    "台電已公告標案預計自 2027 年起執行約兩年。",
+    "管理層表示 G780 骨幹網產品接受度高，工控防火牆也逐漸納入更多專案。"
+   ],
+   "risks": [
+    "美國航管訂單出貨須配合客戶排程，急單可能受零件與交期限制。",
+    "電網擴建專案估需兩至三年以上，需求反映到營收的速度可能偏慢。",
+    "第三季 EPS 由 0.66 元降至 0.23 元，10 月營收年減 22%，短期營運動能仍弱。",
+    "存貨因交付需求與策略備料增加，後續消化取決於專案交付。"
+   ],
+   "qaHighlights": [
+    "美國航管已有在手訂單與新到急單，常規出貨等待客戶通知，急單則在規劃備料。",
+    "台電已公告的大案估需約兩年執行，其他潛在案仍在評估客戶需求與產品調整。",
+    "管理層估電網擴建專案多需兩至三年以上，預算充足仍須視實際執行進度。"
+   ],
+   "tone": "持平",
+   "evidence": "僅影音"
+  },
+  "analyzedAt": "2026-11-28T00:10:14+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 2,
   "firstSeen": "2026-11-27T23:51:27+08:00",
-  "state": "pending",
-  "pendingNote": "尚未判讀；簡報還沒上傳；影音轉文字中"
+  "state": "partial",
+  "pendingNote": "簡報還沒上傳"
  },
  "3189-2026-11-27": {
   "key": "3189-2026-11-27",
@@ -69698,8 +69757,13 @@
    "chars": 2409,
    "imageHeavy": false
   },
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 1953,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-4154-2026-11-27"
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": null,
@@ -69708,56 +69772,56 @@
   "analysis": {
    "industry": "金融",
    "subIndustry": "私募股權與創業投資",
-   "direction": "中性",
-   "headline": "第三季毛利轉正，2027年布局未量化",
-   "score": 3,
-   "verdict": "一般",
-   "reason": "獲利預期中性，第三季營收大增、毛利轉正均為已公布財報，簡報未交代轉折原因與持續性，2027 年布局也缺少量化目標與時程。",
+   "direction": "利多",
+   "headline": "樂威科第三季營收年增141%，毛利轉正",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "軍工營收成長與泰國租金收入支撐第三季毛利轉正、營業虧損收斂，屬營運利多，但公司尚未量化2027年的獲利貢獻。",
    "keyNumbers": [
     {
-     "label": "2026 年第三季合併營收",
-     "value": "新台幣 1,637.6 萬元，年增 141.0%"
+     "label": "第三季合併營收",
+     "value": "新台幣1,637.6萬元，年增141.0%"
     },
     {
-     "label": "2026 年第三季營業毛利",
-     "value": "新台幣 243.5 萬元，去年同期毛損 193.9 萬元"
+     "label": "第三季營業毛利",
+     "value": "新台幣243.5萬元，去年同期毛損193.9萬元"
     },
     {
-     "label": "2026 年第三季營業損失",
-     "value": "新台幣 468.3 萬元，年減 58.2%"
+     "label": "第三季營業損失",
+     "value": "新台幣468.3萬元，年減58.2%"
     },
     {
-     "label": "2026 年第三季每股虧損",
-     "value": "新台幣 0.14 元，去年同期 0.30 元"
+     "label": "第三季基本每股虧損",
+     "value": "新台幣0.14元，去年同期0.30元"
     },
     {
-     "label": "2026 年前三季合併營收",
-     "value": "新台幣 2,917.4 萬元，年增 76.2%"
+     "label": "前三季合併營收",
+     "value": "新台幣2,917.4萬元，年增76.2%"
     },
     {
-     "label": "2026 年前三季每股虧損",
-     "value": "新台幣 0.54 元，去年同期 1.67 元"
+     "label": "前三季基本每股虧損",
+     "value": "新台幣0.54元，去年同期1.67元"
     }
    ],
-   "guidance": "未提供明確展望。2027 年規劃持續推動 AI 智慧工廠導入、維繫泰國廠房租賃，並研議與策略夥伴成立基金或合資事業。",
+   "guidance": "未提供明確展望。2027年規劃深化軍工合作與毛利管理、維持泰國廠房續租，並依客戶需求推動AI智慧工廠及研議設立基金或合資事業。",
    "drivers": [
-    "泰國曼谷工業廠房全面滿租，有助維持租賃收入。",
-    "持續推動 AI 智慧工廠場域導入，並評估 AI 系統與平台應用。"
+    "軍工業務營收成長，泰國廠房租賃提供穩定收入，兩者支撐本期營運改善。[富果整理（第三方AI摘要）](https://blog.fugle.tw/post/earnings-call-4154-2026-11-27)",
+    "曼谷約9,000平方公尺的工業廠房已全面滿租。"
    ],
    "risks": [
-    "第三季毛利轉正後仍有營業虧損，簡報未說明毛利改善能否延續。",
-    "基金與合資事業仍在研議，AI 導入也未揭露營收貢獻或落地時程。"
+    "第三季與前三季仍有營業虧損，毛利轉正能否持續仍待後續財報驗證。",
+    "AI智慧工廠與基金或合資案尚未揭露落地時程及獲利貢獻。"
    ],
    "qaHighlights": [],
    "tone": "持平",
    "evidence": "僅簡報"
   },
-  "analyzedAt": "2026-11-27T23:58:33+08:00",
+  "analyzedAt": "2026-11-28T00:10:17+08:00",
   "model": "gpt-6.2-sol",
-  "analyzedEvidence": 1,
+  "analyzedEvidence": 3,
   "firstSeen": "2026-11-27T23:51:27+08:00",
-  "state": "partial",
-  "pendingNote": "影音轉文字中"
+  "state": "done",
+  "pendingNote": ""
  },
  "4744-2026-11-27": {
   "key": "4744-2026-11-27",
@@ -69773,17 +69837,72 @@
   "videoUrl": "http://irconference.twse.com.tw/4744_10_20261127_ch.mp4",
   "note": "無",
   "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 2412,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-4744-2026-11-27"
+  },
+  "videoStatus": "ok",
   "deckStatus": "尚未上傳",
   "context": {
    "revenue": "2026-10 月營收 145 百萬元，YoY +101%，MoM +35%，累計 YoY -16%，YoY 101%，MoM連3月正成長，同期歷史新高，比前三月加速 106pp",
    "move": null
   },
-  "analysis": null,
+  "analysis": {
+   "industry": "機械與自動化",
+   "subIndustry": "製藥包裝自動化與軟膠囊生產設備",
+   "direction": "中性",
+   "headline": "皇將第三季營收跌幅收斂，單季仍虧損",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "獲利預期中性，10 月營收年增 101%，但法說主要回顧前三季營運，富果整理未提及新訂單金額或新品放量時程，尚不足以調整獲利預期。 [富果法說整理（第三方 AI 摘要）](https://blog.fugle.tw/post/earnings-call-4744-2026-11-27)",
+   "keyNumbers": [
+    {
+     "label": "2026 年前三季合併營收",
+     "value": "6.67 億元，年減 25.92%"
+    },
+    {
+     "label": "2026 年前三季毛利率",
+     "value": "47%，去年同期 45%"
+    },
+    {
+     "label": "2026 年前三季 EPS",
+     "value": "−0.84 元"
+    },
+    {
+     "label": "2026 年第三季營收年增率",
+     "value": "−5.75%"
+    },
+    {
+     "label": "2026 年第三季毛利率",
+     "value": "37%"
+    },
+    {
+     "label": "2026 年第三季 EPS",
+     "value": "−0.56 元"
+    }
+   ],
+   "guidance": "未提供明確展望",
+   "drivers": [
+    "皇將與韓國昌誠可透過既有通路交叉銷售，整合軟膠囊製造與下游包裝設備。",
+    "持續開發 U2 系列及智慧化軟膠囊設備，並籌備歐洲服務據點。"
+   ],
+   "risks": [
+    "藥廠資本支出遞延，印度製藥設備及美國軟膠囊設備需求下滑。",
+    "產品組合與呆滯存貨提列壓低第三季毛利率。",
+    "研發與銷售費用增加，加上應收帳款信用減損，拖累前三季獲利。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅摘要"
+  },
+  "analyzedAt": "2026-11-28T00:10:12+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 2,
   "firstSeen": "2026-11-27T23:51:27+08:00",
-  "state": "pending",
-  "pendingNote": "尚未判讀；簡報還沒上傳；影音轉文字中"
+  "state": "partial",
+  "pendingNote": "簡報還沒上傳"
  },
  "4745-2026-11-27": {
   "key": "4745-2026-11-27",
@@ -69799,17 +69918,73 @@
   "videoUrl": "http://irconference.twse.com.tw/4745_32_20261127_ch.mp4",
   "note": "無",
   "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 2366,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-4745-2026-11-27"
+  },
+  "videoStatus": "ok",
   "deckStatus": "尚未上傳",
   "context": {
    "revenue": null,
    "move": null
   },
-  "analysis": null,
+  "analysis": {
+   "industry": "醫材與醫療服務",
+   "subIndustry": "體外診斷試劑、放療設備與智慧醫療",
+   "direction": "利多",
+   "headline": "合富-KY估2027年ACME毛利占比升至17.4%",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "偏利多，2027 年 ACME 毛利占比有量化目標，但整體獲利增幅仍缺乏量化指引，且僅有第三方摘要可供判讀。[富果整理](https://blog.fugle.tw/post/earnings-call-4745-2026-11-27)",
+   "keyNumbers": [
+    {
+     "label": "2026 年前三季營收",
+     "value": "23.74 億元，年增持平"
+    },
+    {
+     "label": "2026 年前 10 月累計營收",
+     "value": "25.57 億元，年增 0.4%"
+    },
+    {
+     "label": "2026 年前三季毛利率",
+     "value": "17.78%，2025 全年為 13.06%"
+    },
+    {
+     "label": "2026 年前三季推銷費用",
+     "value": "年減 7.1%"
+    },
+    {
+     "label": "ACME 占全公司毛利比重（內部估計）",
+     "value": "2026 年 12.5%，2027 年 17.4%"
+    },
+    {
+     "label": "邁塔威導入進度（截至 2026 年 9 月）",
+     "value": "逾 10 家醫院"
+    }
+   ],
+   "guidance": "管理層審慎樂觀，內部估計 ACME 占全公司毛利比重將於 2027 年提高 4.9 個百分點。整體營收、毛利率及 EPS 尚無量化財測。",
+   "drivers": [
+    "中國醫療強基政策及醫師外出手術審批趨嚴，有利遠距手術指導需求，邁塔威已納入中國電信的全國醫院標準化方案。",
+    "台中榮總 ViewRay 已於 2026 年 11 月 9 日完成首例治療，公司正與其他醫院洽談複製收入分成模式。",
+    "體外診斷業務透過供應商讓利與費用控管，緩和集採降價的影響。"
+   ],
+   "risks": [
+    "中國集採持續壓低體外診斷產品單價，毛利率仍取決於供應商分攤降價的幅度。",
+    "ACME 的付費轉換與收入規模仍待驗證，毛利占比提高對整體獲利的貢獻尚難量化。",
+    "ViewRay 分成模式由公司先承擔設備成本，回收速度取決於治療量。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅摘要"
+  },
+  "analyzedAt": "2026-11-28T00:10:36+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 2,
   "firstSeen": "2026-11-27T23:51:27+08:00",
-  "state": "pending",
-  "pendingNote": "尚未判讀；簡報還沒上傳；影音轉文字中"
+  "state": "partial",
+  "pendingNote": "簡報還沒上傳"
  },
  "4938-2026-11-27": {
   "key": "4938-2026-11-27",
@@ -69905,8 +70080,13 @@
    "chars": 6428,
    "imageHeavy": false
   },
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 2081,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-5348-2026-11-27"
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 30 百萬元，YoY +11%，MoM +2%，累計 YoY +19%",
@@ -69914,58 +70094,60 @@
   },
   "analysis": {
    "industry": "觀光餐飲與零售",
-   "subIndustry": "運動用品零售與線上線下整合",
-   "direction": "中性",
-   "headline": "正能量智能第三季營業虧損縮至11.9萬元",
-   "score": 3,
-   "verdict": "一般",
-   "reason": "對獲利預期中性，簡報說明營收擴大與費用率下降如何帶動第三季虧損收斂，但第四季僅提及季節性需求，尚無足以調整獲利預期的新資訊。",
+   "subIndustry": "運動用品零售與跑者社群",
+   "direction": "利多",
+   "headline": "正能量智能本業近損平，瞄準2027年轉盈",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "偏利多，第三季營收成長、費用持穩，帶動本業虧損年減95.2%，富果整理另指出公司以2027年全年轉盈為目標。",
    "keyNumbers": [
     {
-     "label": "第三季合併營收",
-     "value": "8,077 萬元，年增 16.9%"
+     "label": "2026年第三季營收",
+     "value": "8,076.7萬元，年增16.9%"
     },
     {
-     "label": "第三季營業虧損",
-     "value": "11.9 萬元，年減 95.2%"
+     "label": "2026年第三季營業虧損",
+     "value": "11.9萬元，年減95.2%"
     },
     {
-     "label": "第三季營業費用率",
-     "value": "27.2%，去年同期 31.9%"
+     "label": "2026年第三季營業費用率",
+     "value": "27.2%，去年同期31.9%"
     },
     {
-     "label": "第三季毛利率",
-     "value": "27.0%，去年同期 28.3%"
+     "label": "2026年第三季毛利率",
+     "value": "27.0%，去年同期28.3%"
     },
     {
-     "label": "前三季 EPS",
-     "value": "−0.66 元，去年同期 −1.02 元"
+     "label": "2026年前三季EPS",
+     "value": "−0.66元，去年同期−1.02元"
     },
     {
-     "label": "前三季運動零售營收",
-     "value": "1.58 億元，占合併營收 71.0%"
+     "label": "2026年10月自結營收",
+     "value": "2,976萬元，年增11.46%"
     }
    ],
-   "guidance": "未提供明確展望。公司看好第四季馬拉松賽事與年節採購需求，未給營收、獲利目標或轉盈時程。",
+   "guidance": "簡報預期第四季受惠於路跑賽事與年節採購。富果整理補充，管理層認為2027年全年有較高機會轉盈，未提供量化財測。 [富果整理（第三方AI摘要）](https://blog.fugle.tw/post/earnings-call-5348-2026-11-27)",
    "drivers": [
-    "馬拉松世界台北市府店開幕，帶動前三季運動零售營收年增逾兩成。",
-    "第三季營收擴大、營業費用金額年減 0.3%，費用率下降帶動本業接近損平。",
-    "公司計畫將跑者社群模式延伸至登山及自行車，並布局 AI 智慧訓練與虛擬騎乘。"
+    "馬拉松世界台北市府店帶動零售成長，運動零售占前三季營收71%。",
+    "第三季營收年增16.9%，營業費用年減0.3%，費用率隨營收規模擴大而下降。",
+    "公司規劃將跑者社群模式延伸至登山與自行車，並導入AI智慧訓練。"
    ],
    "risks": [
-    "第三季毛利率年減 1.3 個百分點，本業仍小幅虧損。",
-    "跨運動社群與 AI 應用尚無營收目標或商業化時程。"
+    "第三季毛利率年減1.3個百分點，前三季EPS仍為負值。",
+    "跨運動社群與AI服務未揭露商業化時程或營收貢獻。"
    ],
-   "qaHighlights": [],
+   "qaHighlights": [
+    "富果整理的問答顯示，管理層預期2027年延續成長，並將全年轉盈列為團隊目標。 [富果整理](https://blog.fugle.tw/post/earnings-call-5348-2026-11-27)"
+   ],
    "tone": "持平",
    "evidence": "僅簡報"
   },
-  "analyzedAt": "2026-11-27T23:59:23+08:00",
+  "analyzedAt": "2026-11-28T00:10:39+08:00",
   "model": "gpt-6.2-sol",
-  "analyzedEvidence": 1,
+  "analyzedEvidence": 3,
   "firstSeen": "2026-11-27T23:51:27+08:00",
-  "state": "partial",
-  "pendingNote": "影音轉文字中"
+  "state": "done",
+  "pendingNote": ""
  },
  "5432-2026-11-27": {
   "key": "5432-2026-11-27",
@@ -69987,7 +70169,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "失敗：yt-dlp exit 1: ERROR: [youtube] VQivFkOHY_g: This video is not available",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 10 百萬元，YoY -33%，MoM -50%，累計 YoY +4%",
@@ -70046,7 +70228,7 @@
   "analyzedEvidence": 1,
   "firstSeen": "2026-11-27T23:51:27+08:00",
   "state": "partial",
-  "pendingNote": "影音轉文字中"
+  "pendingNote": "影音：失敗：yt-dlp exit 1: ERROR: [youtube] VQivFkOHY_g: This video is not available"
  },
  "5701-2026-11-27": {
   "key": "5701-2026-11-27",
@@ -70067,8 +70249,13 @@
    "chars": 25476,
    "imageHeavy": false
   },
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 2290,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-5701-2026-11-27"
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 46 百萬元，YoY -18%，MoM +11%，累計 YoY -7%",
@@ -70078,10 +70265,10 @@
    "industry": "觀光餐飲與零售",
    "subIndustry": "主題樂園與度假飯店",
    "direction": "利空",
-   "headline": "劍湖山前三季毛利率降4.7個百分點，樂園虧損逾倍",
-   "score": 4,
-   "verdict": "值得留意",
-   "reason": "偏利空，前三季毛利率明顯下滑，簡報指出促銷成效不如預期與雨天偏多拖累樂園來客，並揭露樂園是虧損擴大的主因。",
+   "headline": "劍湖山前十月入園年減16%，前三季虧損擴大",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "入園人次下滑對獲利預期偏利空，但法說主要解釋已公布的虧損，柯南聯名與企業包園方案也未揭露接單金額或營收貢獻時程（[富果整理](https://blog.fugle.tw/post/earnings-call-5701-2026-11-27)為第三方摘要，財務數字採公司簡報）。",
    "keyNumbers": [
     {
      "label": "2026年前三季合併營收",
@@ -70092,42 +70279,42 @@
      "value": "43.4%，年減4.7個百分點"
     },
     {
+     "label": "2026年前三季合併淨損",
+     "value": "8,807萬元，年增65.9%"
+    },
+    {
      "label": "2026年前三季EPS",
-     "value": "−0.62元，去年同期−0.37元"
+     "value": "−0.62元"
     },
     {
-     "label": "2026年前三季樂園稅前虧損",
-     "value": "6,026萬元，年增116.8%"
-    },
-    {
-     "label": "2026年1至10月樂園入園人次",
+     "label": "2026年1至10月入園人次",
      "value": "66.3萬人次，年減16%"
     },
     {
-     "label": "2026年1至10月飯店平均住房率",
+     "label": "2026年1至10月平均住房率",
      "value": "45.6%，年減0.3個百分點"
     }
    ],
    "guidance": "未提供明確展望",
    "drivers": [
-    "以《名偵探柯南》主題房、下午茶及樂園套票帶動住宿與園內消費。",
-    "結合包園與飯店宴會拓展企業家庭日及品牌車聚，並以樂齡旅遊方案爭取平日住房。"
+    "將名偵探柯南主題體驗延伸至飯店住宿與下午茶，搭配門票套裝提高客單價。",
+    "以樂齡慢遊拓展平日住宿客源，並以包園與晚宴承接企業家庭日及品牌車聚。"
    ],
    "risks": [
-    "10月入園人次年減33%，同月公司營收年減18%，來客壓力延續。",
-    "國旅補助流程複雜，帶客效果有限，戶外樂園也容易受雨天影響。",
-    "股東會已通過上限5,000萬股的普通股私募，若發行將稀釋既有股東持股。"
+    "前三季促銷成效低於預期、國旅補助帶客有限，第二、三季雨天偏多，拖累入園人次。",
+    "10月入園人次年減33%，同期公司月營收年減18%。",
+    "股東會已核准上限5,000萬股的普通股私募，若執行將稀釋既有股東持股比例。"
    ],
    "qaHighlights": [],
    "tone": "持平",
    "evidence": "僅簡報"
   },
-  "analyzedAt": "2026-11-28T00:00:07+08:00",
+  "analyzedAt": "2026-11-28T00:10:43+08:00",
   "model": "gpt-6.2-sol",
-  "analyzedEvidence": 1,
+  "analyzedEvidence": 3,
   "firstSeen": "2026-11-27T23:51:27+08:00",
-  "state": "partial",
-  "pendingNote": "影音轉文字中"
+  "state": "done",
+  "pendingNote": ""
  },
  "6118-2026-11-27": {
   "key": "6118-2026-11-27",
@@ -70143,17 +70330,73 @@
   "videoUrl": "http://irconference.twse.com.tw/6118_8_20261127_ch.mp4",
   "note": "無",
   "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 2190,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-6118-2026-11-27"
+  },
+  "videoStatus": "ok",
   "deckStatus": "尚未上傳",
   "context": {
    "revenue": "2026-10 月營收 931 百萬元，YoY +5%，MoM -9%，累計 YoY +8%",
    "move": null
   },
-  "analysis": null,
+  "analysis": {
+   "industry": "AI伺服器與電腦硬體",
+   "subIndustry": "電腦硬體與周邊代理通路",
+   "direction": "中性",
+   "headline": "建達估全年營收有望達110億元，第四季略低於第三季",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "全年110億元的展望提供第四季營收檢驗基準，但隱含營收略低於第三季，且獲利展望仍不明確，對獲利預期中性。",
+   "keyNumbers": [
+    {
+     "label": "第三季合併營收",
+     "value": "31.18億元，年增22.0%"
+    },
+    {
+     "label": "第三季毛利率",
+     "value": "4.95%，年增0.11個百分點"
+    },
+    {
+     "label": "第三季營業利益",
+     "value": "3,920萬元，去年同期1,010萬元"
+    },
+    {
+     "label": "第三季EPS",
+     "value": "0.36元，去年同期0.06元"
+    },
+    {
+     "label": "前三季合併營收",
+     "value": "79.38億元，年增8.5%"
+    },
+    {
+     "label": "前三季平均收款天數",
+     "value": "65.9天，去年同期55.1天"
+    }
+   ],
+   "guidance": "據富果整理，公司估2026年營收有機會達110億元，按前三季營收推算，第四季約30.62億元，季減約1.8%。2027至2029年預期持續成長，毛利率與EPS展望未量化。[富果法說整理（第三方 AI 摘要）](https://blog.fugle.tw/post/earnings-call-6118-2026-11-27)",
+   "drivers": [
+    "與Altos合作的AI工作站與伺服器已交付多個製造業專案。",
+    "拓展商用、監控及零組件業務，並新增軟體與大型家電產品線。",
+    "導入第三方物流以降低運費。"
+   ],
+   "risks": [
+    "大型專案授信期較長，推升應收款並拉長收款天數。",
+    "前三季存貨週轉天數由41.5天升至48.6天，資金占用增加。",
+    "第三季營業費用率受信用減損迴轉拉低，獲利改善的延續性仍待觀察。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅摘要"
+  },
+  "analyzedAt": "2026-11-28T00:10:59+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 2,
   "firstSeen": "2026-11-27T23:51:27+08:00",
-  "state": "pending",
-  "pendingNote": "尚未判讀；簡報還沒上傳；影音轉文字中"
+  "state": "partial",
+  "pendingNote": "簡報還沒上傳"
  },
  "6195-2026-11-27": {
   "key": "6195-2026-11-27",
@@ -70174,8 +70417,13 @@
    "chars": 2257,
    "imageHeavy": false
   },
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 2040,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-6195-2026-11-27"
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 221 百萬元，YoY +18%，MoM +13%，累計 YoY +16%",
@@ -70183,57 +70431,58 @@
   },
   "analysis": {
    "industry": "觀光餐飲與零售",
-   "subIndustry": "家具連鎖零售",
-   "direction": "中性",
-   "headline": "詩肯前九月淨利率達5%，未給後續展望",
+   "subIndustry": "家具與寢具零售",
+   "direction": "利多",
+   "headline": "詩肯前三季淨利率回升至5%，看穩明年毛利率",
    "score": 3,
    "verdict": "一般",
-   "reason": "對獲利預期中性，10月營收年增18%已公布，法說以回顧財務為主，未交代獲利改善能否延續。",
+   "reason": "定性展望偏利多，但內容以回顧已公布的獲利改善為主，2027 年毛利率與寢具布局均未提出量化目標。",
    "keyNumbers": [
     {
-     "label": "2026年前九月合併營收",
-     "value": "18.61億元"
+     "label": "2026 年前三季合併營收",
+     "value": "18.61 億元"
     },
     {
-     "label": "2026年前九月合併毛利率",
-     "value": "57.3%"
+     "label": "2026 年前三季營業毛利率",
+     "value": "57.3%（2025 全年 56.2%）"
     },
     {
-     "label": "2026年前九月合併營業費用率",
-     "value": "50.7%"
+     "label": "2026 年前三季營業費用率",
+     "value": "50.7%（2025 全年 52.2%）"
     },
     {
-     "label": "2026年前九月合併稅後淨利率",
-     "value": "5.0%"
+     "label": "2026 年前三季稅後淨利率",
+     "value": "5.0%（2025 全年 2.2%）"
     },
     {
-     "label": "2026年前九月Nova營收占比",
+     "label": "2026 年第三季底存貨",
+     "value": "4.00 億元"
+    },
+    {
+     "label": "2026 年前三季 Nova 營收占比",
      "value": "37.12%"
-    },
-    {
-     "label": "2025年EPS",
-     "value": "0.99元"
     }
    ],
-   "guidance": "未提供明確展望",
+   "guidance": "管理層對 2027 年維持穩定毛利率持樂觀看法，未給數值區間，並將加大寢具投入、延續 AI 行銷與明星商品策略。 [富果整理（第三方 AI 摘要）](https://blog.fugle.tw/post/earnings-call-6195-2026-11-27)",
    "drivers": [
-    "Nova布局新加坡與台灣中低價家具市場，為前九月營收占比最高的品牌。",
-    "前九月毛利率高於2025全年，營業費用率也低於2025全年。"
+    "聚焦床墊與電動沙發等主力商品，減少非熱銷品的安全庫存。",
+    "加大寢具投入，並持續提高百貨與購物中心門市比重。",
+    "以 AI 改善廣告投放與線上導流，追蹤到店成效。"
    ],
    "risks": [
-    "前九月與去年全年口徑不同，簡報未說明毛利率與費用率改善的原因及持續性。",
-    "台灣建物買賣移轉棟數在2025年低於2024年，家具需求仍受房市交易影響。"
+    "2025 年台灣建物買賣移轉棟數由 35.05 萬棟降至 26.13 萬棟，家具需求仍受房市交易影響。",
+    "前三季利潤率和 2025 全年屬不同期間，改善幅度仍待同期間數據驗證。"
    ],
    "qaHighlights": [],
    "tone": "持平",
-   "evidence": "僅簡報"
+   "evidence": "僅摘要"
   },
-  "analyzedAt": "2026-11-27T23:59:46+08:00",
+  "analyzedAt": "2026-11-28T00:11:02+08:00",
   "model": "gpt-6.2-sol",
-  "analyzedEvidence": 1,
+  "analyzedEvidence": 3,
   "firstSeen": "2026-11-27T23:51:27+08:00",
-  "state": "partial",
-  "pendingNote": "影音轉文字中"
+  "state": "done",
+  "pendingNote": ""
  },
  "6221-2026-11-27": {
   "key": "6221-2026-11-27",
@@ -70254,8 +70503,13 @@
    "chars": 6297,
    "imageHeavy": false
   },
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 2614,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-6221-2026-11-27"
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 539 百萬元，YoY +54%，MoM -13%，累計 YoY -15%，YoY 54%，連3月YoY成長，同期歷史新高，比前三月加速 48pp",
@@ -70263,57 +70517,57 @@
   },
   "analysis": {
    "industry": "軟體與資訊服務",
-   "subIndustry": "企業資訊系統整合與維運代管",
+   "subIndustry": "資通訊系統整合與維運代管",
    "direction": "中性",
    "headline": "晉泰第三季營收季增45%，營業利益季減48%",
    "score": 3,
    "verdict": "一般",
-   "reason": "獲利預期中性，10 月營收年增 54%，但簡報未解釋第三季營收與獲利走勢分歧，也未揭露新訂單金額或放量時程。",
+   "reason": "對獲利預期中性，富果整理將第三季營收季增歸因於大型專案交付，但後續設備出貨時程與獲利貢獻仍未量化。 [富果法說整理](https://blog.fugle.tw/post/earnings-call-6221-2026-11-27)",
    "keyNumbers": [
     {
-     "label": "2026 年第三季營收",
+     "label": "第三季營收",
      "value": "13.61 億元，季增 45%、年增 1%"
     },
     {
-     "label": "2026 年第三季毛利率",
-     "value": "19%，上季 35%、去年同期 19%（簡報整數）"
+     "label": "第三季毛利率",
+     "value": "19%，上季 35%、去年同期 19%"
     },
     {
-     "label": "2026 年第三季營業利益",
-     "value": "8,954 萬元，季減 48%、年減 19%"
+     "label": "第三季營業利益",
+     "value": "0.90 億元，季減 48%、年減 19%"
     },
     {
-     "label": "2026 年第三季 EPS",
-     "value": "0.43 元，上季 0.87 元、去年同期 0.62 元"
+     "label": "第三季 EPS",
+     "value": "0.43 元"
     },
     {
-     "label": "2026 年前三季營收",
-     "value": "33.26 億元，年減 20%"
+     "label": "前三季毛利額",
+     "value": "7.80 億元，依公司簡報年減 7%，與富果整理所述年增有出入"
     },
     {
-     "label": "2026 年第三季末存貨",
-     "value": "24.26 億元，2025 年底為 11.87 億元"
+     "label": "9 月底合約負債",
+     "value": "18.01 億元，去年底 13.25 億元"
     }
    ],
    "guidance": "未提供明確展望",
    "drivers": [
-    "維運代管結合遠端監控、AR 診斷與 AI 助理，並提供混合雲管理服務。",
-    "Smart+MES 已展示八大產業的導入案例，亞灣 2.0 專案已完成數位孿生系統。"
+    "持續拓展維運代管與雲端管理服務，並將 AI 報表及製程分析整合進 Smart+MES。",
+    "透過亞灣 2.0 專案完成數位孿生系統，拓展智慧港口與智慧製造應用。"
    ],
    "risks": [
-    "第三季營收季增，毛利額卻季減 23%，簡報未交代毛利率下滑原因。",
-    "第三季末存貨較去年底翻倍，簡報未說明去化時程。"
+    "富果整理指出，第二季有專案毛利回補，第三季毛利率回落，另受信用減損及運費、關務費用增加影響。 [富果法說整理](https://blog.fugle.tw/post/earnings-call-6221-2026-11-27)",
+    "富果整理指出，AI 設備出貨受單一供應鏈產能與交期限制而延後，合約負債何時轉為營收仍待確認。 [富果法說整理](https://blog.fugle.tw/post/earnings-call-6221-2026-11-27)"
    ],
    "qaHighlights": [],
    "tone": "持平",
    "evidence": "僅簡報"
   },
-  "analyzedAt": "2026-11-28T00:00:02+08:00",
+  "analyzedAt": "2026-11-28T00:11:06+08:00",
   "model": "gpt-6.2-sol",
-  "analyzedEvidence": 1,
+  "analyzedEvidence": 3,
   "firstSeen": "2026-11-27T23:51:27+08:00",
-  "state": "partial",
-  "pendingNote": "影音轉文字中"
+  "state": "done",
+  "pendingNote": ""
  },
  "6223-2026-11-27": {
   "key": "6223-2026-11-27",
@@ -70414,8 +70668,13 @@
    "chars": 169,
    "imageHeavy": true
   },
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 1984,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-6242-2026-11-27"
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 53 百萬元，YoY -8%，MoM +26%，累計 YoY -4%",
@@ -70425,29 +70684,30 @@
    "industry": "食品",
    "subIndustry": "保健食品與中草藥產品",
    "direction": "中性",
-   "headline": "立康主打保健品回購，未見量化展望",
-   "score": 2,
-   "verdict": "可略過",
-   "reason": "可讀內容僅說明會員回購模式，未見可改變獲利預期的新資訊，判為中性。",
+   "headline": "立康估全年毛利率維持66%至67%",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "對獲利預期中性，全年毛利率展望持穩，埔里新廠僅揭露申請使照的時程，短期獲利貢獻仍難估計。",
    "keyNumbers": [],
-   "guidance": "未提供明確展望",
+   "guidance": "公司預期2026年全年毛利率維持66%至67%，埔里新廠預計2027年進入建物使用執照申請階段，投產時程與營收貢獻未揭露。上述數字及時程來自第三方AI摘要，簡報可讀文字未能核對。[富果整理](https://blog.fugle.tw/post/earnings-call-6242-2026-11-27)",
    "drivers": [
-    "中草藥文化館透過現場體驗與專業諮詢吸引會員，並以電話及線上客服維繫回購。"
+    "觀光工廠透過現場健康諮詢累積會員，再由電話及線上客服帶動回購。",
+    "埔里新廠有望擴大接待量與客群，會員分眾行銷則著眼於提高回購率。"
    ],
    "risks": [
-    "10 月營收月增 26%，但仍年減 8%，累計營收年減 4%。",
-    "可讀簡報未揭露回購率或客單價，難以評估會員經營對獲利的貢獻。"
+    "出國旅遊分流國旅人潮，遊覽團停留時間縮短也壓抑現場成交。",
+    "通膨排擠保健品消費，10月營收雖月增26%，仍年減8%，累計年減4%。"
    ],
    "qaHighlights": [],
-   "tone": "無法判斷",
-   "evidence": "簡報多為圖片"
+   "tone": "持平",
+   "evidence": "僅摘要"
   },
-  "analyzedAt": "2026-11-27T23:59:42+08:00",
+  "analyzedAt": "2026-11-28T00:11:17+08:00",
   "model": "gpt-6.2-sol",
-  "analyzedEvidence": 1,
+  "analyzedEvidence": 3,
   "firstSeen": "2026-11-27T23:51:27+08:00",
-  "state": "partial",
-  "pendingNote": "影音轉文字中"
+  "state": "done",
+  "pendingNote": ""
  },
  "6265-2026-11-27": {
   "key": "6265-2026-11-27",
@@ -70469,7 +70729,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 259 百萬元，YoY +177%，MoM -44%，累計 YoY +585%，YoY 177%，連12月YoY成長，同期歷史新高",
@@ -70545,8 +70805,13 @@
    "chars": 6491,
    "imageHeavy": false
   },
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 3378,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-6290-2026-11-27"
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 936 百萬元，YoY -2%，MoM -12%，累計 YoY +9%",
@@ -70554,57 +70819,64 @@
   },
   "analysis": {
    "industry": "被動元件與連接器",
-   "subIndustry": "高功率電源線組與連接器",
-   "direction": "中性",
-   "headline": "良維資料中心營收占43%，2027年規劃開發800V線組",
-   "score": 3,
-   "verdict": "一般",
-   "reason": "資料中心營收占比上升是營運利多，2027 年路線圖僅揭露開發規格，獲利預期維持中性。",
+   "subIndustry": "AI 資料中心高電流電源線組與連接器",
+   "direction": "利多",
+   "headline": "AI線組推升毛利率，100A量產待認證",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "利多，第三季毛利率年增約 4.1 個百分點，富果整理將獲利改善歸因於高毛利資料中心產品占比提高，並指出部分客戶加快提貨，但公司尚未揭露 100A 的量產時點。",
    "keyNumbers": [
     {
-     "label": "2026 年第三季營收",
-     "value": "29.35 億元（財務摘要，趨勢圖列 29.36 億元）"
+     "label": "2026 Q3 營收",
+     "value": "新台幣 29.35 億元（簡報財務摘要，趨勢圖列 29.36 億元）"
     },
     {
-     "label": "2026 年第三季毛利率",
-     "value": "34.23%"
+     "label": "2026 Q3 毛利率",
+     "value": "34.23%（去年同期 30.1%）"
     },
     {
-     "label": "2026 年第三季 EPS",
-     "value": "3.97 元"
+     "label": "2026 Q3 EPS",
+     "value": "新台幣 3.97 元"
     },
     {
-     "label": "2026 年前十月資料中心營收占比",
-     "value": "43%"
+     "label": "2026 年 1–10 月資料中心營收占比",
+     "value": "43%（2025 全年 36%）"
     },
     {
-     "label": "2026 年前十月營收年增率",
+     "label": "2026 年 1–10 月累計營收年增率",
      "value": "+8.71%"
     },
     {
-     "label": "2027 年規劃開發的直流產品規格",
-     "value": "800V，125A／157A"
+     "label": "2027 年直流產品開發規格",
+     "value": "800V DC、125A／157A"
     }
    ],
-   "guidance": "未提供明確展望",
+   "guidance": "據富果整理，年底前客戶需求穩定，部分客戶加快提貨。公司將 100A 線組列為 2026 年底至 2027 年的成長動能，認證須經客戶核准，量產時點待定。簡報規劃 2027 年開發 125A／157A 直流產品。公司未提供量化營收或獲利財測。[富果整理](https://blog.fugle.tw/post/earnings-call-6290-2026-11-27) [公司法說會](https://www.longwell.com.tw/meeting/2026_OnlineInvestorMeeting.html)",
    "drivers": [
-    "資料中心營收占比由 2025 全年的 36% 升至 2026 年前十月的 43%。",
-    "AI 機櫃功率提升帶動高功率線組需求，產品布局涵蓋 100A AC Power Whip 與下一代 800V 直流互連。"
+    "高毛利資料中心線組占比提高，帶動產品組合改善。",
+    "AI 機櫃功率提升，帶動 100A AC 線組與 800V DC 互連的開發需求。",
+    "泰國產能支援美國客戶的中國以外生產需求。"
    ],
    "risks": [
-    "100A AC Power Whip 仍待客戶核准，800V 直流產品仍在開發，認證及量產時程待確認。",
-    "10 月營收月減 12%、年減 2%，第三季營收創高後單月動能轉弱。"
+    "10 月營收月減 12%、年減 2%，總營收短期仍有波動。",
+    "100A 線組須經客戶核准，800V DC 的認證與量產時間待定。",
+    "據富果整理，消費電子客戶受零組件缺料影響而減少提貨。"
    ],
-   "qaHighlights": [],
+   "qaHighlights": [
+    "富果整理指出，泰國廠營收占比接近四成，現有廠房短期可支應需求，後續擴建將視市場調整。",
+    "公司依客戶需求預估在指定倉庫備貨，客戶通常在資料中心接近通電時才提貨，目前庫存消耗速度穩定。",
+    "現有客戶的 800V DC 產品依其設計需求同步開發，Busbar 則正與外部技術夥伴評估與開發。",
+    "SpaceX 低軌衛星相關產品已在開發，預計 2027 年有初步成果。"
+   ],
    "tone": "持平",
    "evidence": "僅簡報"
   },
-  "analyzedAt": "2026-11-28T00:00:26+08:00",
+  "analyzedAt": "2026-11-28T00:11:28+08:00",
   "model": "gpt-6.2-sol",
-  "analyzedEvidence": 1,
+  "analyzedEvidence": 3,
   "firstSeen": "2026-11-27T23:51:27+08:00",
-  "state": "partial",
-  "pendingNote": "影音轉文字中"
+  "state": "done",
+  "pendingNote": ""
  },
  "6416-2026-11-27": {
   "key": "6416-2026-11-27",
@@ -70626,7 +70898,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 567 百萬元，YoY +127%，MoM -20%，累計 YoY +38%，YoY 127%，連6月YoY成長，同期歷史新高，比前三月加速 46pp",
