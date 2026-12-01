@@ -149,9 +149,20 @@
   "fileEn": "159820261130E001.pdf",
   "videoUrl": "http://irconference.twse.com.tw/1598_30_20261201_ch.mp4",
   "note": "完整財務業務資訊請至公開資訊觀測站之法人說明會一覽表或法說會項目下查閱。",
-  "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "deck": {
+   "file": "159820261130M001.pdf",
+   "pages": 51,
+   "chars": 9772,
+   "imageHeavy": false
+  },
+  "transcript": {
+   "minutes": 0,
+   "chars": 3741,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-1598-2026-12-01"
+  },
+  "videoStatus": "ok",
+  "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 584 百萬元，YoY +20%，MoM +8%，累計 YoY +2%，YoY 20%，連6月YoY成長，MoM連5月正成長，比前三月加速 2pp",
    "move": null
@@ -418,10 +429,59 @@
    "revenue": "2026-10 月營收 22 百萬元，YoY -11%，MoM -28%，累計 YoY -40%",
    "move": null
   },
-  "analysis": null,
+  "analysis": {
+   "industry": "電源與散熱",
+   "subIndustry": "電源供應器與馬達驅動控制",
+   "direction": "中性",
+   "headline": "聯昌毛利率轉正，馬達驅動器明年首季上市",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "依富果第三方 AI 摘要，毛利率轉正有產品線與成本調整支撐，新品與海外拓點也有時程，但短期營收仍承壓，新增獲利貢獻未量化，對獲利預期屬中性。[富果法說整理](https://blog.fugle.tw/post/earnings-call-2431-2026-12-01)",
+   "keyNumbers": [
+    {
+     "label": "毛利率由負轉正",
+     "value": "2026 年第 2 季"
+    },
+    {
+     "label": "軸向磁通馬達驅動器首批上市",
+     "value": "1 至 3 馬力，預計 2027 年第 1 季"
+    },
+    {
+     "label": "華沙據點",
+     "value": "預計 2027 年第 1 季設立"
+    },
+    {
+     "label": "美國銷售團隊",
+     "value": "規劃 2027 年下半年建立"
+    },
+    {
+     "label": "風機相關產品在台灣及亞太出貨時間",
+     "value": "約半年"
+    }
+   ],
+   "guidance": "短期營收仍受舊業務收斂影響。2027 年首季預計推出軸向磁通馬達驅動器並設立華沙據點，下半年規劃建立美國銷售團隊。未提供營收或獲利財測。",
+   "drivers": [
+    "退出需求疲弱的電視電源業務並優化成本結構，帶動毛利率轉正。",
+    "結合聯昌驅動控制與東元馬達技術，切入高效風機及半導體濕製程水泵應用。",
+    "以已在台灣及亞太出貨的風機產品拓展歐美市場。"
+   ],
+   "risks": [
+    "舊代工業務收斂，2026 年 10 月營收年減 11%，累計年減 40%。",
+    "新品上市及海外拓點已有規劃，訂單規模與放量時點仍未揭露。"
+   ],
+   "qaHighlights": [
+    "風機產品已向台灣及亞太數家客戶出貨約半年，將作為歐美拓展的起點。",
+    "移動載具控制器仍由數家台灣客戶驗證，待商業模式成熟後才推向海外。"
+   ],
+   "tone": "持平",
+   "evidence": "僅摘要"
+  },
+  "analyzedAt": "2026-12-02T00:05:00+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 2,
   "firstSeen": "2026-12-01T23:53:08+08:00",
-  "state": "pending",
-  "pendingNote": "尚未判讀；簡報還沒上傳；影音轉文字中"
+  "state": "partial",
+  "pendingNote": "簡報還沒上傳"
  },
  "2467-2026-12-01": {
   "key": "2467-2026-12-01",
@@ -449,10 +509,60 @@
    "revenue": "2026-10 月營收 1,013 百萬元，YoY +81%，MoM +7%，累計 YoY +84%，YoY 81%，連12月YoY成長，同期歷史新高",
    "move": null
   },
-  "analysis": null,
+  "analysis": {
+   "industry": "半導體設備",
+   "subIndustry": "先進封裝與先進PCB製程設備",
+   "direction": "中性",
+   "headline": "志聖前三季毛利率47%，未給新財測",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "對獲利預期中性，簡報回顧高成長與毛利率改善，台中與海外布局仍缺乏新增訂單、放量時程或獲利貢獻目標。",
+   "keyNumbers": [
+    {
+     "label": "2026年1–10月營收",
+     "value": "新台幣90.4億元，年增84%"
+    },
+    {
+     "label": "2026年前三季毛利率",
+     "value": "47.0%，2025全年為43.3%"
+    },
+    {
+     "label": "2026年前三季EPS",
+     "value": "新台幣10.67元"
+    },
+    {
+     "label": "2026年1–10月EPS",
+     "value": "新台幣11.72元，含10月自結"
+    },
+    {
+     "label": "2026上半年半導體與先進PCB營收占比",
+     "value": "合計70%，分別為46%及24%"
+    },
+    {
+     "label": "台中水湳研發用地取得金額",
+     "value": "新台幣18.2億元"
+    }
+   ],
+   "guidance": "未提供明確展望",
+   "drivers": [
+    "製程設備涵蓋HBM晶圓級熱製程、CoWoS先進封裝及ABF載板製程。",
+    "G2C+聯盟共享製造、研發與服務資源，可在同一客戶專案供應更多製程站點。",
+    "台中研發園區規劃支援設備驗證與量產導入，美國及馬來西亞據點支援在地服務。"
+   ],
+   "risks": [
+    "2026年上半年約86%營收來自大中華區，區域集中度高。",
+    "剩餘可轉債若全數轉換，加上視動股權交換，公司試算股數將由約1.615億股增至1.641億股，可能稀釋每股盈餘。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-02T00:04:40+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 1,
   "firstSeen": "2026-12-01T23:53:08+08:00",
-  "state": "pending",
-  "pendingNote": "尚未判讀；等待富果整理"
+  "state": "partial",
+  "pendingNote": "等待富果整理"
  },
  "2547-2026-12-01": {
   "key": "2547-2026-12-01",
@@ -467,9 +577,15 @@
   "fileEn": "254720261201E001.pdf",
   "videoUrl": "https://www.youtube.com/watch?v=p-ydqpBCDZw",
   "note": "無。",
-  "deck": null,
+  "deck": {
+   "file": "254720261201M001.pdf",
+   "pages": 20,
+   "chars": 4978,
+   "imageHeavy": false
+  },
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "等待富果整理",
+  "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 1,344 百萬元，YoY +193%，MoM +21%，累計 YoY +85%",
    "move": null
@@ -510,10 +626,63 @@
    "revenue": "2026-10 月營收 2,425 百萬元，YoY +5%，MoM +10%，累計 YoY +8%",
    "move": null
   },
-  "analysis": null,
+  "analysis": {
+   "industry": "金融",
+   "subIndustry": "產物保險",
+   "direction": "中性",
+   "headline": "新產前三季EPS 18.01元，颱風推升損失率",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "中性，保險服務與投資收益支撐前三季獲利，但第三季天災理賠仍在估算，公司也未提供足以調整獲利預期的新展望。",
+   "keyNumbers": [
+    {
+     "label": "2026 年前三季基本 EPS",
+     "value": "18.01 元（公司簡報第 18 頁，富果整理列為 16.01 元，以簡報為準）"
+    },
+    {
+     "label": "2026 年前三季稅後淨利",
+     "value": "56.91 億元"
+    },
+    {
+     "label": "2026 年前三季保險服務結果",
+     "value": "30.02 億元"
+    },
+    {
+     "label": "2026 年前三季營業外收支",
+     "value": "22.30 億元"
+    },
+    {
+     "label": "2026 年前三季保費收入",
+     "value": "219.22 億元"
+    },
+    {
+     "label": "2026 年第三季底每股淨值",
+     "value": "79.07 元"
+    }
+   ],
+   "guidance": "未提供明確展望",
+   "drivers": [
+    "富果整理指出，前三季保險服務結果與淨投資損益均優於去年同期。",
+    "公司以國內固定收益商品為投資重點，持續降低國外投資部位。"
+   ],
+   "risks": [
+    "第三季颱風推升自留綜合率，壓低保險服務獲利，火險、傷害險及旅遊險的最終理賠仍待評估。",
+    "2026 年起採 IFRS 17，簡報所列歷年財報的編製基礎不同，直接比較可能失真。"
+   ],
+   "qaHighlights": [
+    "科技廠房完工後的火險與續約，需視風險及保費是否合理才承接。",
+    "桃園公共工程險是否展延，取決於工程實際發包進度，保費依 IFRS 17 評估認列。",
+    "建國北路不動產處分利益是否反映在股利，將待年度結束後依整體獲利討論。以上問答依[富果整理](https://blog.fugle.tw/post/earnings-call-2850-2026-12-01)歸納。"
+   ],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-02T00:04:42+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 3,
   "firstSeen": "2026-12-01T23:53:08+08:00",
-  "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "state": "done",
+  "pendingNote": ""
  },
  "2882-2026-12-01": {
   "key": "2882-2026-12-01",
@@ -528,9 +697,15 @@
   "fileEn": "288220261130E001.pdf",
   "videoUrl": null,
   "note": "無",
-  "deck": null,
+  "deck": {
+   "file": "288220261130M001.pdf",
+   "pages": 68,
+   "chars": 25626,
+   "imageHeavy": false
+  },
   "transcript": null,
-  "videoStatus": "無影片",
+  "videoStatus": "等待富果整理",
+  "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 22,930 百萬元，YoY -61%，MoM +12%，累計 YoY +12%",
    "move": null
@@ -586,7 +761,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "無影片",
+  "videoStatus": "等待富果整理",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 17,633 百萬元，YoY -35%，MoM -17%，累計 YoY +22%",
@@ -610,9 +785,20 @@
   "fileEn": "291020261201E001.pdf",
   "videoUrl": "http://irconference.twse.com.tw/2910_10_20261201_ch.MP4",
   "note": "會議資料將於法說會後揭露於公開資訊觀測站及本公司網站。",
-  "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "deck": {
+   "file": "291020261201M001.pdf",
+   "pages": 20,
+   "chars": 1356,
+   "imageHeavy": true
+  },
+  "transcript": {
+   "minutes": 0,
+   "chars": 1596,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-2910-2026-12-01"
+  },
+  "videoStatus": "ok",
+  "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 49 百萬元，YoY +15%，MoM +11%，累計 YoY +7%",
    "move": null
@@ -635,9 +821,20 @@
   "fileEn": "302120261201E001.pdf",
   "videoUrl": "http://irconference.twse.com.tw/3021_15_20261201_ch.MP4",
   "note": "無",
-  "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "deck": {
+   "file": "302120261201M001.pdf",
+   "pages": 22,
+   "chars": 3918,
+   "imageHeavy": false
+  },
+  "transcript": {
+   "minutes": 0,
+   "chars": 2388,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-3021-2026-12-01"
+  },
+  "videoStatus": "ok",
+  "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 230 百萬元，YoY -12%，MoM -17%，累計 YoY -6%",
    "move": null
@@ -660,9 +857,20 @@
   "fileEn": "307320261201E001.pdf",
   "videoUrl": "http://irconference.twse.com.tw/3073_5_20261201_ch.mp4",
   "note": "本次採ZOOM視訊會議，報名請至：https://forms.gle/PEbhMQ89cr9hsFNR9，線上報名",
-  "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "deck": {
+   "file": "307320261201M001.pdf",
+   "pages": 21,
+   "chars": 10391,
+   "imageHeavy": false
+  },
+  "transcript": {
+   "minutes": 0,
+   "chars": 2883,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-3073-2026-12-01"
+  },
+  "videoStatus": "ok",
+  "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 19 百萬元，YoY +172%，MoM -18%，累計 YoY +193%",
    "move": "2026-12-01 跌幅前 100（-6.887052341597796%）"
@@ -685,9 +893,20 @@
   "fileEn": "323620261201E001.pdf",
   "videoUrl": "https://www.atec-group-main.com:8080/Shareholder_meeting/Investor_Conference_2026.mp4",
   "note": "無",
-  "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "deck": {
+   "file": "323620261201M001.pdf",
+   "pages": 26,
+   "chars": 6934,
+   "imageHeavy": false
+  },
+  "transcript": {
+   "minutes": 0,
+   "chars": 2293,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-3236-2026-12-01"
+  },
+  "videoStatus": "ok",
+  "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 208 百萬元，YoY +18%，MoM -10%，累計 YoY +21%",
    "move": null
@@ -710,9 +929,20 @@
   "fileEn": "351820261130E001.pdf",
   "videoUrl": "https://webpro.twse.com.tw/WebPortal/vod/101/A9CF9DD26552-94CC23A6-ED57-11F1-B91C/?categoryId=101",
   "note": "無",
-  "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "deck": {
+   "file": "351820261130E001.pdf",
+   "pages": 23,
+   "chars": 11063,
+   "imageHeavy": false
+  },
+  "transcript": {
+   "minutes": 0,
+   "chars": 2313,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-3518-2026-12-01"
+  },
+  "videoStatus": "ok",
+  "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 16 百萬元，YoY -29%，MoM -31%，累計 YoY -25%",
    "move": "2026-12-01 漲幅前 100（+9.931506849315067%）"
@@ -735,9 +965,15 @@
   "fileEn": "371120261130E001.pdf",
   "videoUrl": "https://tinyurl.com/bdd6k88t",
   "note": "無。",
-  "deck": null,
+  "deck": {
+   "file": "371120261130M001.pdf",
+   "pages": 16,
+   "chars": 4130,
+   "imageHeavy": false
+  },
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "等待富果整理",
+  "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 88,615 百萬元，YoY +47%，MoM +1%，累計 YoY +32%，YoY 47%，連12月YoY成長，MoM連8月正成長，5年新高，比前三月加速 2pp",
    "move": null
@@ -760,9 +996,15 @@
   "fileEn": "417120261130E001.pdf",
   "videoUrl": "https://youtu.be/JT-8MKTxz50",
   "note": "本次會議採線上報名，報名連結詳「4.法人說明會擇要訊息」",
-  "deck": null,
+  "deck": {
+   "file": "417120261130M001.pdf",
+   "pages": 28,
+   "chars": 5634,
+   "imageHeavy": false
+  },
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "等待富果整理",
+  "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 22 百萬元，YoY +12%，MoM +45%，累計 YoY +6%",
    "move": null
@@ -785,9 +1027,20 @@
   "fileEn": "531220261201E001.pdf",
   "videoUrl": "http://irconference.twse.com.tw/5312_19_20261201_ch.mp4",
   "note": "無",
-  "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "deck": {
+   "file": "531220261201M001.pdf",
+   "pages": 19,
+   "chars": 4264,
+   "imageHeavy": false
+  },
+  "transcript": {
+   "minutes": 0,
+   "chars": 2322,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-5312-2026-12-01"
+  },
+  "videoStatus": "ok",
+  "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 431 百萬元，YoY +15%，MoM +16%，累計 YoY +12%",
    "move": null
@@ -860,9 +1113,20 @@
   "fileEn": "667020261201E001.pdf",
   "videoUrl": "http://irconference.twse.com.tw/6670_39_20261201_ch.MP4",
   "note": "無",
-  "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "deck": {
+   "file": "667020261201M001.pdf",
+   "pages": 11,
+   "chars": 4894,
+   "imageHeavy": false
+  },
+  "transcript": {
+   "minutes": 0,
+   "chars": 2140,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-6670-2026-12-01"
+  },
+  "videoStatus": "ok",
+  "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 3,036 百萬元，YoY +21%，MoM +29%，累計 YoY +15%，YoY 21%，連7月YoY成長",
    "move": null
