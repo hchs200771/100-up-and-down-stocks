@@ -1,0 +1,107 @@
+{
+ "tradingDate": "2026-12-01",
+ "universe": {
+  "candidates": 55,
+  "priced": 55
+ },
+ "signals": [
+  {
+   "code": "6199",
+   "name": "天品",
+   "market": "tpex",
+   "close": 174.5,
+   "chg": 0.29,
+   "prevHigh": 174,
+   "prevHighDate": "2026-11-24",
+   "gap": 5,
+   "stop": 173.83,
+   "risk": 0.38,
+   "ma20": 169.95,
+   "money20": 1761,
+   "limitUp": false,
+   "dup": false
+  },
+  {
+   "code": "6782",
+   "name": "視陽",
+   "market": "twse",
+   "close": 327,
+   "chg": 5.48,
+   "prevHigh": 318,
+   "prevHighDate": "2026-11-27",
+   "gap": 2,
+   "stop": 309.19,
+   "risk": 5.45,
+   "ma20": 285.02,
+   "money20": 268,
+   "limitUp": false,
+   "dup": true
+  },
+  {
+   "code": "2597",
+   "name": "潤弘",
+   "market": "twse",
+   "close": 200,
+   "chg": 4.17,
+   "prevHigh": 198,
+   "prevHighDate": "2026-11-26",
+   "gap": 3,
+   "stop": 188.81,
+   "risk": 5.59,
+   "ma20": 177.15,
+   "money20": 132,
+   "limitUp": false,
+   "dup": false
+  },
+  {
+   "code": "6870",
+   "name": "騰雲",
+   "market": "tpex",
+   "close": 551,
+   "chg": 9.11,
+   "prevHigh": 533,
+   "prevHighDate": "2026-11-12",
+   "gap": 13,
+   "stop": 511.49,
+   "risk": 7.17,
+   "ma20": 443.43,
+   "money20": 214,
+   "limitUp": false,
+   "dup": false
+  },
+  {
+   "code": "2453",
+   "name": "凌群",
+   "market": "twse",
+   "close": 65,
+   "chg": 6.56,
+   "prevHigh": 62.8,
+   "prevHighDate": "2026-11-16",
+   "gap": 11,
+   "stop": 59.64,
+   "risk": 8.25,
+   "ma20": 56.9,
+   "money20": 154,
+   "limitUp": false,
+   "dup": false
+  }
+ ],
+ "others": [
+  {
+   "code": "2355",
+   "name": "敬鵬",
+   "market": "twse",
+   "close": 71.6,
+   "chg": 9.98,
+   "prevHigh": 69.33,
+   "prevHighDate": "2026-05-25",
+   "gap": 130,
+   "stop": 66.73,
+   "risk": 6.8,
+   "ma20": 56.5,
+   "money20": 2185,
+   "limitUp": true,
+   "dup": false
+  }
+ ]
+}
