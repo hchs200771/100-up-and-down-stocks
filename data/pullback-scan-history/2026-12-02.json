@@ -1,0 +1,35 @@
+{
+ "tradingDate": "2026-12-02",
+ "regime": {
+  "close": 41252.01171875,
+  "ema50": 43043.38,
+  "ok": false
+ },
+ "universe": {
+  "listed": 250,
+  "liquid": 203,
+  "minFutVolume": 50,
+  "priced": 203
+ },
+ "signals": [],
+ "watch": [
+  {
+   "code": "2618",
+   "name": "長榮航",
+   "market": "twse",
+   "close": 46.85,
+   "futVol": 3911,
+   "margin": "13.50%",
+   "adr": 5,
+   "mom": 30,
+   "pullback": 6.2,
+   "near": [
+    {
+     "name": "EMA21",
+     "price": 46.15,
+     "dist": 1.5
+    }
+   ]
+  }
+ ]
+}
