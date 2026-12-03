@@ -1,17 +1,37 @@
 {
   "month": "2026-11",
-  "coverage": 46,
+  "coverage": 91,
   "partial": true,
   "combinedJanFeb": false,
-  "universe": 17,
-  "illiquid": 22,
+  "universe": 34,
+  "illiquid": 44,
   "counts": {
-    "名單": 0,
+    "名單": 1,
     "有期貨": 0,
     "連3月": 0,
-    "MoM連3月": 0,
+    "MoM連3月": 1,
     "毛利率年減": 0,
-    "今日新到": 0
+    "今日新到": 1
   },
-  "entries": []
+  "entries": [
+    {
+      "code": "6679",
+      "name": "鈺太",
+      "market": "tpex",
+      "industry": "半導體業",
+      "rev": 101226,
+      "yoy": -0.3599286744062524,
+      "yoy3m": -0.2266050346837989,
+      "declineStreak": 2,
+      "momDeclineStreak": 7,
+      "r60": -0.2470023980815348,
+      "marginQuarter": "2026Q3",
+      "marginYoy": 0.08874615235627376,
+      "turnover": 33695058,
+      "close": 157,
+      "futures": null,
+      "firstSeen": "2026-12-03",
+      "fresh": true
+    }
+  ]
 }

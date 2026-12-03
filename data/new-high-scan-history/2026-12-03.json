@@ -1,0 +1,59 @@
+{
+ "tradingDate": "2026-12-03",
+ "universe": {
+  "candidates": 58,
+  "priced": 57
+ },
+ "signals": [
+  {
+   "code": "2597",
+   "name": "潤弘",
+   "market": "twse",
+   "close": 201.5,
+   "chg": 0.75,
+   "prevHigh": 200,
+   "prevHighDate": "2026-12-01",
+   "gap": 2,
+   "stop": 195.3,
+   "risk": 3.08,
+   "ma20": 180.68,
+   "money20": 151,
+   "limitUp": false,
+   "dup": true
+  }
+ ],
+ "others": [
+  {
+   "code": "1808",
+   "name": "潤隆",
+   "market": "twse",
+   "close": 46.25,
+   "chg": 6.2,
+   "prevHigh": 44.46,
+   "prevHighDate": "2026-10-28",
+   "gap": 26,
+   "stop": 42.61,
+   "risk": 7.87,
+   "ma20": 38.3,
+   "money20": 62,
+   "limitUp": false,
+   "dup": false
+  },
+  {
+   "code": "2471",
+   "name": "資通",
+   "market": "twse",
+   "close": 82.2,
+   "chg": 9.89,
+   "prevHigh": 78.2,
+   "prevHighDate": "2026-11-16",
+   "gap": 13,
+   "stop": 72.93,
+   "risk": 11.28,
+   "ma20": 64.86,
+   "money20": 935,
+   "limitUp": true,
+   "dup": false
+  }
+ ]
+}
