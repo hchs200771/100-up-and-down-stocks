@@ -8998,10 +8998,61 @@
    "revenue": "2026-10 月營收 199 百萬元，YoY +95%，MoM +6%，累計 YoY +37%",
    "move": null
   },
-  "analysis": null,
+  "analysis": {
+   "industry": "半導體設備",
+   "subIndustry": "半導體廠務潔淨管配件與氣體工程",
+   "direction": "利多",
+   "headline": "潔淨管材需求強勁，氫能管件已交付",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "半導體擴廠需求與氫能管件交付偏利多，但簡報未揭露新訂單規模、後續放量時程或獲利上修。",
+   "keyNumbers": [
+    {
+     "label": "2026 年前三季合併營收",
+     "value": "13.33 億元，年增 31.05%"
+    },
+    {
+     "label": "2026 年前三季毛利率",
+     "value": "25.09%，年增 4.98 個百分點"
+    },
+    {
+     "label": "2026 年前三季超潔淨元件營收占比",
+     "value": "52.66%"
+    },
+    {
+     "label": "2026 年第三季毛利率",
+     "value": "30.10%"
+    },
+    {
+     "label": "2026 年 10 月營收",
+     "value": "1.99 億元，年增 95.10%"
+    },
+    {
+     "label": "2026 年 10 月自結 EPS",
+     "value": "0.93 元，年增 342.86%，未經會計師查核或核閱"
+    }
+   ],
+   "guidance": "公司看好晶圓廠、先進封裝及記憶體擴產帶動潔淨管材與大川研業務，並預期化工外銷逐步回溫。相較 10 月法說，本次未更新季度營收或大川研的量化目標。",
+   "drivers": [
+    "台積電建廠、先進封裝與記憶體擴產帶動潔淨管材及氣體工程需求。",
+    "美國資料中心建置推升冷卻系統管件需求，日本高價管件市場逐步回溫。",
+    "氫能特殊規格管件於 2026 年取得訂單並完成交付。",
+    "儲能消防降溫系統已取得專利，另與金屬中心合作開發先進鍍膜用前驅物氣化模組。"
+   ],
+   "risks": [
+    "潔淨管材與氣體工程的需求受客戶建廠及擴產進度影響。",
+    "氫能管件未揭露訂單金額或後續交付量，儲能消防與鍍膜模組也未提供營收貢獻時程。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-03T23:39:53+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 1,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "尚未判讀；等待富果整理"
+  "state": "partial",
+  "pendingNote": "等待富果整理"
  },
  "2308-2026-12-02": {
   "key": "2308-2026-12-02",
@@ -9504,10 +9555,60 @@
    "revenue": "2026-10 月營收 597 百萬元，YoY +25%，MoM -6%，累計 YoY +24%",
    "move": null
   },
-  "analysis": null,
+  "analysis": {
+   "industry": "IC設計",
+   "subIndustry": "車用座艙、音訊與多媒體 IC",
+   "direction": "中性",
+   "headline": "凌陽第三季營業轉盈，未給後續展望",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "第三季營業轉盈屬已公布財報，法說未說明改善能否延續，也未揭露新訂單或量產時程，對獲利預期中性。",
+   "keyNumbers": [
+    {
+     "label": "第三季合併營收",
+     "value": "20.72 億元，年增 33%、季減 3%"
+    },
+    {
+     "label": "第三季毛利率",
+     "value": "48%，去年同期 46%，與上季持平"
+    },
+    {
+     "label": "第三季營業利益",
+     "value": "2.52 億元，去年同期虧損 0.33 億元"
+    },
+    {
+     "label": "第三季 EPS",
+     "value": "0.49 元，去年同期 −0.14 元"
+    },
+    {
+     "label": "第三季業外收益",
+     "value": "2.20 億元，其中金融資產評價利益 1.52 億元"
+    },
+    {
+     "label": "第三季期末存貨",
+     "value": "24.11 億元，年增 100%、季增 48%"
+    }
+   ],
+   "guidance": "未提供明確展望",
+   "drivers": [
+    "車用布局涵蓋智慧座艙、駕駛輔助與車艙音訊，並展示支援手機連結的機車儀表方案。",
+    "C3V、C5 晶片瞄準掃地機器人等應用，C5 另列自主移動機器人與陪伴機器人。"
+   ],
+   "risks": [
+    "期末存貨年增一倍，高於第三季營收年增 33%，簡報未說明備貨原因。",
+    "金融資產評價利益占第三季業外收益近七成，後續可能隨市價波動。",
+    "新產品應用未揭露客戶、訂單金額或量產時程。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-03T23:39:29+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 1,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "state": "partial",
+  "pendingNote": "等待富果整理"
  },
  "2409-2026-12-02": {
   "key": "2409-2026-12-02",
@@ -9663,9 +9764,10 @@
    "move": "2026-12-03 跌幅前 100（-1.4492753623188406%）"
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待富果整理"
+  "pendingNote": "判讀失敗，下次重試；等待富果整理"
  },
  "3017-2026-12-02": {
   "key": "3017-2026-12-02",
@@ -9772,10 +9874,64 @@
    "revenue": "2026-10 月營收 549 百萬元，YoY +12%，MoM -38%，累計 YoY +35%",
    "move": "2026-12-03 漲幅前 100（+9.985315712187957%）"
   },
-  "analysis": null,
+  "analysis": {
+   "industry": "AI伺服器與電腦硬體",
+   "subIndustry": "工業電腦與邊緣運算",
+   "direction": "利多",
+   "headline": "威強電看2027年穩健成長，400G防火牆有量產時程",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "偏利多，這次新增2027年成長展望與400G防火牆量產窗口，並說明高階視訊及網通專案出貨如何改善第三季獲利，但未量化新案營收貢獻。 [富果法說整理](https://blog.fugle.tw/post/earnings-call-3022-2026-12-02)",
+   "keyNumbers": [
+    {
+     "label": "第三季營收",
+     "value": "26.97 億元，年增 78%"
+    },
+    {
+     "label": "第三季毛利率",
+     "value": "32%，季增 4 個百分點、年減 1 個百分點"
+    },
+    {
+     "label": "第三季營業利益",
+     "value": "4.01 億元，年增 354%"
+    },
+    {
+     "label": "第三季 EPS",
+     "value": "2.42 元"
+    },
+    {
+     "label": "前三季毛利率",
+     "value": "30%，年減 4 個百分點"
+    },
+    {
+     "label": "400G 防火牆預計量產窗口",
+     "value": "2027 年至 2028 年第一季"
+    }
+   ],
+   "guidance": "公司預期 2027 年業績穩健成長，主要由網通資安、高階視訊與醫療新專案帶動。客戶提前下單拉長訂單能見度，公司未提供營收增幅或獲利目標。",
+   "drivers": [
+    "高階視訊與網通專案出貨，帶動第三季營業利益率升至 15%。",
+    "400G 資料中心防火牆已建置檢測設備，預計於 2027 年至 2028 年第一季進入量產。",
+    "採用 NVIDIA Jetson Thor 的醫療影像方案預計於 2027 年上半年提供樣品測試。"
+   ],
+   "risks": [
+    "記憶體價格波動與長交期預期延續至 2027 年，高階 PCB 與銅基板供應可能到 2028 年才緩解。",
+    "缺料漲價與成本轉嫁時差壓抑前三季毛利率，第三季毛利率雖回升，仍低於去年同期。",
+    "部分訂單提前反映客戶備料需求，終端需求增幅仍待確認。"
+   ],
+   "qaHighlights": [
+    "管理層指出，出貨至亞洲客戶的產品有相當一部分最終銷往美國。",
+    "人形機器人控制器正與歐美及日本客戶接洽，公司預期 2027 年開始樣品出貨，2028 年有機會較明顯放量。"
+   ],
+   "tone": "轉佳",
+   "evidence": "僅摘要"
+  },
+  "analyzedAt": "2026-12-03T23:39:38+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 2,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "state": "partial",
+  "pendingNote": "簡報下載失敗，下次重試"
  },
  "3037-2026-12-02": {
   "key": "3037-2026-12-02",
@@ -9803,10 +9959,59 @@
    "revenue": "2026-10 月營收 18,986 百萬元，YoY +68%，MoM +2%，累計 YoY +41%",
    "move": null
   },
-  "analysis": null,
+  "analysis": {
+   "industry": "PCB與載板",
+   "subIndustry": "IC載板與高密度互連板（HDI）",
+   "direction": "中性",
+   "headline": "欣興沿用第三季簡報，未更新展望",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "本場對獲利預期中性，論壇重申已公布的第三季毛利率與AI資料中心營收成長，未新增訂單、放量時程或財測。",
+   "keyNumbers": [
+    {
+     "label": "2026年第三季合併營收",
+     "value": "526.5億元，季增23%、年增55%"
+    },
+    {
+     "label": "2026年第三季毛利率",
+     "value": "28.8%，上季24.8%、去年同期13.4%"
+    },
+    {
+     "label": "2026年第三季營業利益",
+     "value": "105.28億元，季增58%、年增587%"
+    },
+    {
+     "label": "2026年第三季基本EPS",
+     "value": "6.36元，上季8.45元、去年同期1.44元"
+    },
+    {
+     "label": "2026年第三季載板營收",
+     "value": "占合併營收62%，年增69%"
+    },
+    {
+     "label": "2026年第三季AI資料中心應用營收",
+     "value": "占合併營收68%，年增115%"
+    }
+   ],
+   "guidance": "未提供明確展望",
+   "drivers": [
+    "AI資料中心應用營收占比由去年同期49%升至68%。",
+    "載板與HDI營收分別年增69%與52%。"
+   ],
+   "risks": [
+    "第三季業外淨收益季減70%，本期淨利季減22%。",
+    "AI資料中心應用占營收68%，營收對單一應用的需求變化更敏感。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-03T23:39:30+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 1,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "尚未判讀；等待富果整理"
+  "state": "partial",
+  "pendingNote": "等待富果整理"
  },
  "3049-2026-12-02": {
   "key": "3049-2026-12-02",
@@ -9840,9 +10045,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試"
  },
  "3189-2026-12-02": {
   "key": "3189-2026-12-02",
@@ -9870,10 +10076,37 @@
    "revenue": "2026-10 月營收 5,368 百萬元，YoY +49%，MoM +4%，累計 YoY +35%",
    "move": null
   },
-  "analysis": null,
+  "analysis": {
+   "industry": "PCB與載板",
+   "subIndustry": "ABF與BT封裝載板",
+   "direction": "中性",
+   "headline": "景碩十月營收年增49%，法說未交代成長來源",
+   "score": 2,
+   "verdict": "可略過",
+   "reason": "判讀中性，十月營收年增49%已公布，可讀簡報主要介紹封裝技術與載板競爭格局，未見足以改變獲利預期的新資訊。",
+   "keyNumbers": [
+    {
+     "label": "資本額",
+     "value": "新台幣52億元"
+    }
+   ],
+   "guidance": "未提供明確展望",
+   "drivers": [
+    "簡報提及先進封裝與光學共構封裝（CPO），未揭露景碩相關訂單或量產時程。"
+   ],
+   "risks": [
+    "月營收與產品組合圖表的數值未抽出，難以判斷成長來自哪些產品，以及能否延續。"
+   ],
+   "qaHighlights": [],
+   "tone": "無法判斷",
+   "evidence": "簡報多為圖片"
+  },
+  "analyzedAt": "2026-12-03T23:39:44+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 1,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "尚未判讀；等待富果整理"
+  "state": "partial",
+  "pendingNote": "等待富果整理"
  },
  "3232-2026-12-02": {
   "key": "3232-2026-12-02",
@@ -9932,10 +10165,61 @@
    "revenue": "2026-10 月營收 0 百萬元，YoY -100%，MoM -100%，累計 YoY -67%",
    "move": "2026-12-03 跌幅前 100（-2.0648967551622417%）"
   },
-  "analysis": null,
+  "analysis": {
+   "industry": "營建與資產",
+   "subIndustry": "住宅開發與銷售",
+   "direction": "利多",
+   "headline": "植上東門預計第四季交屋，明年上半年認列較多",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "交屋展望偏利多，富果整理補充「植上東門」的交屋起點與認列高峰，有助判斷營收回升時點，但銷售率僅17%，公司也未量化認列金額。",
+   "keyNumbers": [
+    {
+     "label": "2026年前三季營收",
+     "value": "2.98億元，年減61.39%"
+    },
+    {
+     "label": "2026年前三季EPS",
+     "value": "0.24元，去年同期0.74元"
+    },
+    {
+     "label": "2026年前三季毛利率",
+     "value": "40.31%，去年同期27.46%"
+    },
+    {
+     "label": "2026年第三季底負債比",
+     "value": "63.57%"
+    },
+    {
+     "label": "植上東門銷售率",
+     "value": "17%"
+    },
+    {
+     "label": "在建案預估可售總額",
+     "value": "104.8億元"
+    }
+   ],
+   "guidance": "富果整理指出，「植上東門」預計2026年第四季開始交屋，2027年上半年認列較多，「皇龍天韻」預計2027年第三季開始交屋。2027年營收以成屋去化為主，公司未提供全年營收或獲利財測。[富果法說整理（第三方AI摘要）](https://blog.fugle.tw/post/earnings-call-3512-2026-12-02)",
+   "drivers": [
+    "富果整理將前三季毛利率上升歸因於「東門CASA」與「植上東門」較高毛利的個案認列。",
+    "電子事業持續投入液冷零組件開發與認證，並尋求產銷合作。"
+   ],
+   "risks": [
+    "「植上東門」與「皇龍天韻」銷售率分別為17%與11%，後續認列規模取決於去化速度。",
+    "負債比由去年同期51.10%升至63.57%，在建工程持續投入，餘屋回款影響資金彈性。"
+   ],
+   "qaHighlights": [
+    "富果整理的問答顯示，「海興段」規劃於2027年第三季完工當季才開賣，管理層將全年營收重點放在「皇龍六璽」、「東門CASA」、「植上東門」與「皇龍天韻」的去化。"
+   ],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-03T23:40:15+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 3,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "state": "done",
+  "pendingNote": ""
  },
  "3557-2026-12-02": {
   "key": "3557-2026-12-02",
@@ -9963,10 +10247,64 @@
    "revenue": "2026-10 月營收 287 百萬元，YoY -1%，MoM -4%，累計 YoY -5%",
    "move": null
   },
-  "analysis": null,
+  "analysis": {
+   "industry": "其他傳產",
+   "subIndustry": "居家餐廚用品代工與自有品牌",
+   "direction": "利多",
+   "headline": "嘉威前三季轉盈，餐廚自有品牌拓展大通路",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "偏利多，法說說明前三季轉盈有高毛利業務成長與費控支撐，並揭露自有品牌進駐 Target、Costco，但新通路的獲利貢獻仍待量化。 [富果整理](https://blog.fugle.tw/post/earnings-call-3557-2026-12-02)",
+   "keyNumbers": [
+    {
+     "label": "2026 年第 2、3 季營收年增率",
+     "value": "分別為 35%、21%"
+    },
+    {
+     "label": "2026 年前三季營業利益",
+     "value": "1.43 億元，年增 26%"
+    },
+    {
+     "label": "2026 年前三季 EPS",
+     "value": "0.68 元，去年同期為 −0.27 元"
+    },
+    {
+     "label": "2026 年前三季毛利率",
+     "value": "34.9%，年增 0.7 個百分點"
+    },
+    {
+     "label": "PREPARA 截至 2026 年 10 月底營收年增率",
+     "value": "美國 110%、台灣 115%"
+    },
+    {
+     "label": "2026 年第 3 季底存貨",
+     "value": "8.21 億元，季增、年增均為 33%"
+    }
+   ],
+   "guidance": "管理層對 2027 年審慎樂觀，預期關稅、原料及運費壓力緩和，搭配新品與高毛利業務擴張帶動營收回升，未提供量化財測。",
+   "drivers": [
+    "高毛利國際貿易業務成長、費用控管與越南廠出貨支撐本業獲利，匯兌利益也挹注前三季轉盈。",
+    "PREPARA 新增美國 Target、Costco 通路，海外經銷由 7 國擴至 20 國。",
+    "FDG 透過休士頓倉儲深化美國在地銷售與零售通路補貨。"
+   ],
+   "risks": [
+    "10 月合併營收年減 1%、月減 4%，集團營收回升仍待後續確認。",
+    "第 3 季底存貨季增、年增均達 33%，擴張可能增加資金占用。",
+    "大型零售通路可放大銷量，也可能壓縮品牌毛利率。"
+   ],
+   "qaHighlights": [
+    "富果整理的問答指出，FDG 與 PREPARA 合計約占 2026 年集團營收一成，管理層未提供 2027 年占比目標。",
+    "管理層表示將按通路設計不同商品規格、價格帶與組合，以因應大型零售通路的毛利壓力。"
+   ],
+   "tone": "持平",
+   "evidence": "僅摘要"
+  },
+  "analyzedAt": "2026-12-03T23:40:02+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 2,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "state": "partial",
+  "pendingNote": "簡報下載失敗，下次重試"
  },
  "3595-2026-12-02": {
   "key": "3595-2026-12-02",
@@ -9989,10 +10327,28 @@
    "revenue": null,
    "move": null
   },
-  "analysis": null,
+  "analysis": {
+   "industry": "塑化與化工",
+   "subIndustry": "功能性膠帶",
+   "direction": "中性",
+   "headline": "山太士受邀法人座談，公開資訊僅有議程",
+   "score": 1,
+   "verdict": "可略過",
+   "reason": "本場判為中性，公開擇要僅列座談主題，未揭露足以改變獲利預期的新資訊。",
+   "keyNumbers": [],
+   "guidance": "未提供明確展望",
+   "drivers": [],
+   "risks": [],
+   "qaHighlights": [],
+   "tone": "無法判斷",
+   "evidence": "僅摘要"
+  },
+  "analyzedAt": "2026-12-03T23:39:57+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 0,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "尚未判讀；等待富果整理"
+  "state": "partial",
+  "pendingNote": "簡報下載失敗，下次重試；等待富果整理"
  },
  "3665-2026-12-02": {
   "key": "3665-2026-12-02",
@@ -10021,9 +10377,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待富果整理"
+  "pendingNote": "判讀失敗，下次重試；等待富果整理"
  },
  "3702-2026-12-02": {
   "key": "3702-2026-12-02",
@@ -10052,9 +10409,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待富果整理"
+  "pendingNote": "判讀失敗，下次重試；等待富果整理"
  },
  "4442-2026-12-02": {
   "key": "4442-2026-12-02",
@@ -10083,9 +10441,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；等待富果整理"
  },
  "4550-2026-12-02": {
   "key": "4550-2026-12-02",
@@ -10114,9 +10473,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "4588-2026-12-02": {
   "key": "4588-2026-12-02",
@@ -10145,9 +10505,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "4906-2026-12-02": {
   "key": "4906-2026-12-02",
@@ -10176,9 +10537,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "4935-2026-12-02": {
   "key": "4935-2026-12-02",
@@ -10212,9 +10574,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待富果整理"
+  "pendingNote": "判讀失敗，下次重試"
  },
  "5903-2026-12-02": {
   "key": "5903-2026-12-02",
@@ -10243,9 +10606,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待富果整理"
+  "pendingNote": "判讀失敗，下次重試；等待富果整理"
  },
  "5904-2026-12-02": {
   "key": "5904-2026-12-02",
@@ -10274,9 +10638,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待富果整理"
+  "pendingNote": "判讀失敗，下次重試；等待富果整理"
  },
  "6409-2026-12-02": {
   "key": "6409-2026-12-02",
@@ -10310,9 +10675,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試"
  },
  "6417-2026-12-02": {
   "key": "6417-2026-12-02",
@@ -10341,9 +10707,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待富果整理"
+  "pendingNote": "判讀失敗，下次重試；等待富果整理"
  },
  "6419-2026-12-02": {
   "key": "6419-2026-12-02",
@@ -10377,9 +10744,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試"
  },
  "6606-2026-12-02": {
   "key": "6606-2026-12-02",
@@ -10408,9 +10776,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報還沒上傳"
  },
  "6691-2026-12-02": {
   "key": "6691-2026-12-02",
@@ -10439,9 +10808,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待富果整理"
+  "pendingNote": "判讀失敗，下次重試；等待富果整理"
  },
  "6732-2026-12-02": {
   "key": "6732-2026-12-02",
@@ -10470,9 +10840,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待富果整理"
+  "pendingNote": "判讀失敗，下次重試；等待富果整理"
  },
  "6768-2026-12-02": {
   "key": "6768-2026-12-02",
@@ -10537,9 +10908,10 @@
    "move": "2026-12-03 跌幅前 100（-3.582089552238806%）"
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待富果整理"
+  "pendingNote": "判讀失敗，下次重試；等待富果整理"
  },
  "6925-2026-12-02": {
   "key": "6925-2026-12-02",
@@ -10573,9 +10945,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試"
  },
  "6996-2026-12-02": {
   "key": "6996-2026-12-02",
@@ -10604,9 +10977,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待富果整理"
+  "pendingNote": "判讀失敗，下次重試；等待富果整理"
  },
  "7686-2026-12-02": {
   "key": "7686-2026-12-02",
@@ -10635,9 +11009,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待富果整理"
+  "pendingNote": "判讀失敗，下次重試；等待富果整理"
  },
  "7751-2026-12-02": {
   "key": "7751-2026-12-02",
@@ -10666,6 +11041,7 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
   "pendingNote": "尚未判讀；影音轉文字中"
@@ -10733,9 +11109,10 @@
    "move": "2026-12-03 漲幅前 100（+9.870550161812297%）"
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試"
  },
  "8016-2026-12-02": {
   "key": "8016-2026-12-02",
@@ -10764,9 +11141,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待富果整理"
+  "pendingNote": "判讀失敗，下次重試；等待富果整理"
  },
  "8086-2026-12-02": {
   "key": "8086-2026-12-02",
@@ -10795,9 +11173,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待富果整理"
+  "pendingNote": "判讀失敗，下次重試；等待富果整理"
  },
  "8299-2026-12-02": {
   "key": "8299-2026-12-02",
@@ -10826,9 +11205,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待富果整理"
+  "pendingNote": "判讀失敗，下次重試；等待富果整理"
  },
  "8383-2026-12-02": {
   "key": "8383-2026-12-02",
