@@ -7019,10 +7019,61 @@
    "revenue": "2026-11 月營收 126 百萬元，YoY +1%，MoM +13%，累計 YoY +13%",
    "move": null
   },
-  "analysis": null,
+  "analysis": {
+   "industry": "生技新藥",
+   "subIndustry": "細胞治療新藥與細胞製劑委託開發製造（CDMO）",
+   "direction": "中性",
+   "headline": "長聖CAR001目標2027年完成二期a",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "對獲利預期中性，CAR001有臨床里程碑，但本次揭露的授權洽談與產品優化資訊仍不足以調整獲利預估。",
+   "keyNumbers": [
+    {
+     "label": "2026年前九月營收",
+     "value": "新台幣7.84億元，年增18.4%"
+    },
+    {
+     "label": "2026年前九月營業利益",
+     "value": "新台幣3.712億元，年增34.7%"
+    },
+    {
+     "label": "2026年前九月EPS",
+     "value": "新台幣3.42元，年增2.1%"
+    },
+    {
+     "label": "CAR001一期受試者",
+     "value": "15人"
+    },
+    {
+     "label": "CAR001一期細胞激素釋放症候群",
+     "value": "1級4例，2級以上0例"
+    },
+    {
+     "label": "CAR001二期a目標完成時間",
+     "value": "2027年"
+    }
+   ],
+   "guidance": "未提供明確展望。研發方面，公司規劃2027年完成CAR001二期a試驗。",
+   "drivers": [
+    "CDMO提供現金流支應研發，公司將前九月營業利益增幅高於營收歸因於營運槓桿與成本控管。",
+    "CAR001與EXO-001正與國際藥廠洽談全球專屬授權。",
+    "CAR001針對惡性神經膠質瘤取得美國FDA孤兒藥資格。"
+   ],
+   "risks": [
+    "CAR001一期僅15人，療效與安全性仍待後續試驗驗證。",
+    "授權仍在洽談，簡報未揭露簽約時間或交易金額。",
+    "公司稱多項優化產品可增加毛利10–15%，簡報未說明計算基準與貢獻時程。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-05T10:03:15+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 1,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "尚未判讀；等待富果整理"
+  "state": "partial",
+  "pendingNote": "等待富果整理"
  },
  "6728-2026-12-03": {
   "key": "6728-2026-12-03",
@@ -10446,19 +10497,19 @@
   },
   "analysis": {
    "industry": "其他傳產",
-   "subIndustry": "居家餐廚用品代工與自有品牌",
+   "subIndustry": "餐廚用品製造與品牌經營",
    "direction": "利多",
-   "headline": "嘉威前三季轉盈，餐廚自有品牌拓展大通路",
+   "headline": "嘉威前三季轉盈，Prepara毛利率估升13.27個百分點",
    "score": 4,
    "verdict": "值得留意",
-   "reason": "偏利多，法說說明前三季轉盈有高毛利業務成長與費控支撐，並揭露自有品牌進駐 Target、Costco，但新通路的獲利貢獻仍待量化。 [富果整理](https://blog.fugle.tw/post/earnings-call-3557-2026-12-02)",
+   "reason": "Prepara 暫估毛利率年增 13.27 個百分點，公司說明產品差異化、通路組合與成本優化是改善主因，對獲利預期偏利多，但品牌對合併獲利的貢獻尚未量化。",
    "keyNumbers": [
     {
-     "label": "2026 年第 2、3 季營收年增率",
-     "value": "分別為 35%、21%"
+     "label": "2026 年前三季合併營收",
+     "value": "31.65 億元，年減 6%"
     },
     {
-     "label": "2026 年前三季營業利益",
+     "label": "2026 年前三季合併營業利益",
      "value": "1.43 億元，年增 26%"
     },
     {
@@ -10466,39 +10517,36 @@
      "value": "0.68 元，去年同期為 −0.27 元"
     },
     {
-     "label": "2026 年前三季毛利率",
-     "value": "34.9%，年增 0.7 個百分點"
+     "label": "2026 年 Prepara 品牌毛利率",
+     "value": "暫估約 65%，較 2025 年增加 13.27 個百分點"
     },
     {
-     "label": "PREPARA 截至 2026 年 10 月底營收年增率",
-     "value": "美國 110%、台灣 115%"
+     "label": "Prepara 海外經銷市場",
+     "value": "截至 2026 年 10 月底由 7 國增至 20 國"
     },
     {
-     "label": "2026 年第 3 季底存貨",
-     "value": "8.21 億元，季增、年增均為 33%"
+     "label": "2026 年第三季底存貨",
+     "value": "8.21 億元，季增及年增均為 33%"
     }
    ],
-   "guidance": "管理層對 2027 年審慎樂觀，預期關稅、原料及運費壓力緩和，搭配新品與高毛利業務擴張帶動營收回升，未提供量化財測。",
+   "guidance": "2027 年 Prepara 將擴充保鮮與備餐品類、拓展美國重點通路及海外經銷，並加強定價與供應鏈管理。公司未提供合併營收或獲利財測。",
    "drivers": [
-    "高毛利國際貿易業務成長、費用控管與越南廠出貨支撐本業獲利，匯兌利益也挹注前三季轉盈。",
-    "PREPARA 新增美國 Target、Costco 通路，海外經銷由 7 國擴至 20 國。",
-    "FDG 透過休士頓倉儲深化美國在地銷售與零售通路補貨。"
+    "Prepara 透過產品差異化、調整通路組合及優化成本結構改善品牌毛利率。",
+    "Prepara 在美國新增 Target、Costco 通路，並擴大海外經銷覆蓋。",
+    "中國與越南雙基地可依產品、客戶及關稅條件彈性配置產能與出貨。"
    ],
    "risks": [
-    "10 月合併營收年減 1%、月減 4%，集團營收回升仍待後續確認。",
-    "第 3 季底存貨季增、年增均達 33%，擴張可能增加資金占用。",
-    "大型零售通路可放大銷量，也可能壓縮品牌毛利率。"
+    "10 月合併營收仍年減 1%、月減 4%，累計年減 5%。",
+    "第三季底存貨及短期借款分別年增 33% 與 59%，營運資金壓力升高。",
+    "Prepara 毛利率為品牌暫估值，簡報未揭露其對合併獲利的貢獻幅度。"
    ],
-   "qaHighlights": [
-    "富果整理的問答指出，FDG 與 PREPARA 合計約占 2026 年集團營收一成，管理層未提供 2027 年占比目標。",
-    "管理層表示將按通路設計不同商品規格、價格帶與組合，以因應大型零售通路的毛利壓力。"
-   ],
+   "qaHighlights": [],
    "tone": "持平",
-   "evidence": "僅摘要"
+   "evidence": "僅簡報"
   },
-  "analyzedAt": "2026-12-03T23:40:02+08:00",
+  "analyzedAt": "2026-12-05T10:02:51+08:00",
   "model": "gpt-6.2-sol",
-  "analyzedEvidence": 2,
+  "analyzedEvidence": 3,
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "done",
   "pendingNote": ""
@@ -10530,24 +10578,55 @@
    "move": null
   },
   "analysis": {
-   "industry": "塑化與化工",
-   "subIndustry": "功能性膠帶",
+   "industry": "半導體材料與化學",
+   "subIndustry": "先進封裝薄膜與探針清潔材料",
    "direction": "中性",
-   "headline": "山太士受邀法人座談，公開資訊僅有議程",
-   "score": 1,
-   "verdict": "可略過",
-   "reason": "本場判為中性，公開擇要僅列座談主題，未揭露足以改變獲利預期的新資訊。",
-   "keyNumbers": [],
+   "headline": "山太士前三季毛利率達72%，未給放量時程",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "對獲利預期中性，簡報呈現半導體材料占比與毛利率同步上升，但未說明高毛利能否延續，也未揭露新訂單或放量時程。",
+   "keyNumbers": [
+    {
+     "label": "2026年前三季營收",
+     "value": "5.90億元"
+    },
+    {
+     "label": "2026年前三季EPS",
+     "value": "5.99元"
+    },
+    {
+     "label": "2026年前三季毛利率",
+     "value": "72%"
+    },
+    {
+     "label": "2025年全年毛利率",
+     "value": "59%"
+    },
+    {
+     "label": "2026年前三季半導體材料營收占比",
+     "value": "85%"
+    },
+    {
+     "label": "2025年全年半導體材料營收占比",
+     "value": "68%"
+    }
+   ],
    "guidance": "未提供明確展望",
-   "drivers": [],
-   "risks": [],
+   "drivers": [
+    "半導體材料占營收85%，探針清潔片與抗翹曲平衡膜為主力產品。",
+    "研發聚焦先進封裝、玻璃基板、矽光子及熱管理材料。"
+   ],
+   "risks": [
+    "上櫃前現增的員工認股費用將於2027年第一季認列，金額已另行公告，最終以會計師核閱財報為準。",
+    "新材料未揭露客戶導入或放量時程，獲利貢獻仍難估算。"
+   ],
    "qaHighlights": [],
-   "tone": "無法判斷",
-   "evidence": "僅摘要"
+   "tone": "持平",
+   "evidence": "僅簡報"
   },
-  "analyzedAt": "2026-12-03T23:39:57+08:00",
+  "analyzedAt": "2026-12-05T10:03:09+08:00",
   "model": "gpt-6.2-sol",
-  "analyzedEvidence": 0,
+  "analyzedEvidence": 1,
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "partial",
   "pendingNote": "等待富果整理"
@@ -10578,11 +10657,60 @@
    "revenue": null,
    "move": "2026-12-04 跌幅前 100（-6.983240223463687%）"
   },
-  "analysis": null,
-  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
+  "analysis": {
+   "industry": "被動元件與連接器",
+   "subIndustry": "線束與連接器",
+   "direction": "中性",
+   "headline": "貿聯HPC營收年增61%，論壇未更新展望",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "本場對獲利預期中性，主要重述第三季成長，未揭露新訂單金額、放量時程或財測更新。",
+   "keyNumbers": [
+    {
+     "label": "2026年第三季營收",
+     "value": "新台幣278.8億元"
+    },
+    {
+     "label": "2026年第三季毛利率",
+     "value": "32.53%"
+    },
+    {
+     "label": "2026年第三季營業利益率",
+     "value": "20.78%"
+    },
+    {
+     "label": "2026年第三季EPS",
+     "value": "新台幣21.93元"
+    },
+    {
+     "label": "2026年第三季HPC營收年增率",
+     "value": "61%"
+    },
+    {
+     "label": "2026年第三季半導體設備業務營收年增率",
+     "value": "70%"
+    }
+   ],
+   "guidance": "未提供明確展望",
+   "drivers": [
+    "高電流電力傳輸、高速銅纜與光通訊產品升級，帶動HPC業務成長。",
+    "半導體設備業務擴大製造服務，承接更複雜的組件與子系統。",
+    "Interplex補足精密機構、機箱與高階組裝能力。"
+   ],
+   "risks": [
+    "HPC占第三季營收46%，相關需求與客戶導入時程變動會影響成長。",
+    "光通訊與液冷布局未揭露量產時程，獲利貢獻仍難估算。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-05T10:03:01+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 1,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；等待富果整理"
+  "state": "partial",
+  "pendingNote": "等待富果整理"
  },
  "3702-2026-12-02": {
   "key": "3702-2026-12-02",
@@ -10610,11 +10738,59 @@
    "revenue": "2026-10 月營收 149,296 百萬元，YoY +79%，MoM -32%，累計 YoY +73%",
    "move": null
   },
-  "analysis": null,
-  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
+  "analysis": {
+   "industry": "其他傳產",
+   "subIndustry": "半導體與電子零組件通路",
+   "direction": "中性",
+   "headline": "大聯大沿用舊財測，第四季營益率估逾3%",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "瑞銀論壇沿用11月17日簡報，第四季營益率回升與EPS季減均已公開，本場對獲利預期影響中性。",
+   "keyNumbers": [
+    {
+     "label": "第三季營收",
+     "value": "5,099.96億元，年增108.6%"
+    },
+    {
+     "label": "第三季營業利益率",
+     "value": "2.84%，季增0.22個百分點"
+    },
+    {
+     "label": "第三季EPS",
+     "value": "5.96元"
+    },
+    {
+     "label": "第四季營收財測",
+     "value": "4,800～5,300億元"
+    },
+    {
+     "label": "第四季營業利益率財測",
+     "value": "3.04%～3.12%"
+    },
+    {
+     "label": "第四季EPS財測",
+     "value": "5.13～5.81元"
+    }
+   ],
+   "guidance": "沿用11月17日第四季財測，預估營收4,800～5,300億元、毛利率4.35%～4.55%、營業利益率3.04%～3.12%、EPS 5.13～5.81元，假設平均匯率32.5。",
+   "drivers": [
+    "第三季運算（含伺服器）營收占比升至52%，第二季為45%。",
+    "第四季營業費用估63～76億元，低於第三季80.68億元，有助營業利益率回升。"
+   ],
+   "risks": [
+    "第四季EPS財測上緣5.81元仍低於第三季5.96元。",
+    "第三季營業現金流淨流出194.08億元，淨營運現金週期由52天增至56天。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-05T10:02:55+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 1,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；等待富果整理"
+  "state": "partial",
+  "pendingNote": "等待富果整理"
  },
  "4442-2026-12-02": {
   "key": "4442-2026-12-02",
@@ -10642,11 +10818,61 @@
    "revenue": null,
    "move": null
   },
-  "analysis": null,
-  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
+  "analysis": {
+   "industry": "紡織與製鞋",
+   "subIndustry": "機能性紡織面料",
+   "direction": "利多",
+   "headline": "第四季訂單能見度優於去年，越南二廠明年第四季量產",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "第四季訂單能見度優於去年同期，越南織染二廠也有明確量產時程，對獲利預期偏利多，但公司未量化新增訂單或獲利貢獻。",
+   "keyNumbers": [
+    {
+     "label": "2026 年第三季營收",
+     "value": "新台幣 6.36 億元，年增 77%"
+    },
+    {
+     "label": "2026 年第三季毛利率",
+     "value": "26%，年減約 3 個百分點"
+    },
+    {
+     "label": "2026 年第三季 EPS",
+     "value": "新台幣 1.79 元，年增 79%"
+    },
+    {
+     "label": "2026 年 10 月營收",
+     "value": "新台幣 1.89 億元，年增 66%"
+    },
+    {
+     "label": "2026 年前十月四家重點新客戶營收",
+     "value": "新台幣 3.63 億元，占營收 19.8%"
+    },
+    {
+     "label": "越南織染二廠預計量產",
+     "value": "2027 年第四季"
+    }
+   ],
+   "guidance": "公司看好 2026 年第四季出貨，前十月營收已超越 2025 年全年，全年獲利以挑戰歷史新高為目標。2027 年預期主力品牌訂單持續放量，新客戶與新應用訂單加速成長。",
+   "drivers": [
+    "第三季核心品牌出貨增加，營業費用率由去年同期 19% 降至 15%。",
+    "重點新客戶已進入量產出貨，採用品項及出貨量同步增加。",
+    "越南織染二廠整合織布、染整與後加工，公司指出已有客戶擴大合作。"
+   ],
+   "risks": [
+    "第四季實際出貨仍取決於品牌客戶拉貨進度。",
+    "成本端匯率變動使第三季毛利率年減約 3 個百分點。",
+    "越南子公司已用完虧損扣抵，前三季實質稅率由 19% 升至 23%。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-05T10:03:22+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 1,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；影音轉文字中"
+  "state": "partial",
+  "pendingNote": "影音轉文字中"
  },
  "4550-2026-12-02": {
   "key": "4550-2026-12-02",
@@ -10716,11 +10942,59 @@
    "revenue": "2026-10 月營收 105 百萬元，YoY +370%，MoM +4%，累計 YoY +38%",
    "move": null
   },
-  "analysis": null,
-  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
+  "analysis": {
+   "industry": "重電與電線電纜",
+   "subIndustry": "智慧電表與電力監控",
+   "direction": "利多",
+   "headline": "台電新標案1.64億元，2027年起待交逾11.8億元",
+   "score": 5,
+   "verdict": "重點關注",
+   "reason": "利多，11月取得的台電三相電表標案有明確金額與數量，簡報也量化了2027年起的待交訂單，提高營收能見度。",
+   "keyNumbers": [
+    {
+     "label": "2026年11月台電三相電表新標案",
+     "value": "3萬具，約新台幣1.64億元"
+    },
+    {
+     "label": "2027年起台電待交訂單",
+     "value": "單相48萬具、三相3萬具，合計逾新台幣11.8億元，未含選擇性增購"
+    },
+    {
+     "label": "2026年11至12月台電電表排定交貨",
+     "value": "8萬具"
+    },
+    {
+     "label": "2026年前三季營業利益年增率",
+     "value": "+54.59%"
+    },
+    {
+     "label": "2026年前三季毛利率",
+     "value": "34.06%"
+    },
+    {
+     "label": "2026年前三季EPS",
+     "value": "新台幣2.88元，年增53.19%"
+    }
+   ],
+   "guidance": "2027年起分批交付台電51萬具電表，依交貨認列營收。日本電表預計2027年完成認證，爭取2028年標案。",
+   "drivers": [
+    "台電跨年度標案分批交貨，11月新增三相電表訂單。",
+    "與日本東邦電氣合作開發4款智慧電表，樣品已完成並進入測試。"
+   ],
+   "risks": [
+    "台電實際交貨時間依通知而定，營收認列時點可能變動。",
+    "日本電表仍待認證與投標，接單尚未確定。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-05T10:03:41+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 3,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "判讀失敗，下次重試"
+  "state": "done",
+  "pendingNote": ""
  },
  "4906-2026-12-02": {
   "key": "4906-2026-12-02",
@@ -10790,11 +11064,59 @@
    "revenue": null,
    "move": null
   },
-  "analysis": null,
-  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
+  "analysis": {
+   "industry": "光學與光通訊",
+   "subIndustry": "光學微結構與導光元件",
+   "direction": "中性",
+   "headline": "茂林第三季本業轉盈，穿戴與醫療布局未量化",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "中性，第三季本業轉盈已反映在財報，法說僅提出穿戴與生技醫療布局，未揭露訂單、放量時程或獲利貢獻，尚不足以調整獲利預期。",
+   "keyNumbers": [
+    {
+     "label": "第三季營收",
+     "value": "新台幣13.18億元，季增27%"
+    },
+    {
+     "label": "第三季營業毛利",
+     "value": "新台幣2.03億元，季增55%"
+    },
+    {
+     "label": "第三季營業淨利",
+     "value": "新台幣2,067萬元，第二季為虧損4,242萬元"
+    },
+    {
+     "label": "第三季EPS",
+     "value": "0.34元，第二季為0.01元"
+    },
+    {
+     "label": "前三季營收",
+     "value": "新台幣34.01億元，年減20%"
+    },
+    {
+     "label": "前三季營業淨損",
+     "value": "新台幣8,746萬元，去年同期為營業淨利1.05億元"
+    }
+   ],
+   "guidance": "未提供明確展望",
+   "drivers": [
+    "拓展穿戴裝置與生技醫療等非顯示器應用。",
+    "整合生產與檢測流程，目標是提升良率與生產效率。"
+   ],
+   "risks": [
+    "前三季本業仍虧損，累計稅前獲利仰賴業外收益。",
+    "10月營收由9月的5.45億元降至3.93億元，第三季回升能否延續仍待觀察。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-05T10:03:30+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 3,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "判讀失敗，下次重試"
+  "state": "done",
+  "pendingNote": ""
  },
  "5903-2026-12-02": {
   "key": "5903-2026-12-02",
@@ -10854,11 +11176,59 @@
    "revenue": "2026-10 月營收 2,458 百萬元，YoY +14%，MoM +1%，累計 YoY +14%",
    "move": null
   },
-  "analysis": null,
-  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
+  "analysis": {
+   "industry": "觀光餐飲與零售",
+   "subIndustry": "美妝與生活用品零售",
+   "direction": "中性",
+   "headline": "寶雅維持2028年底625店目標",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "對獲利預期中性，本次主要回顧已公布的第三季業績，展店與自有品牌策略延續前次規劃，尚無足以調整獲利預期的新資訊。",
+   "keyNumbers": [
+    {
+     "label": "2026 年第三季營收",
+     "value": "73.59 億元，年增 15.0%"
+    },
+    {
+     "label": "2026 年第三季毛利率",
+     "value": "46.6%，年增 0.7 個百分點"
+    },
+    {
+     "label": "2026 年第三季 EPS",
+     "value": "0.95 元，年增 24.5%"
+    },
+    {
+     "label": "2026 年 10 月門市數",
+     "value": "498 家"
+    },
+    {
+     "label": "2026 年前三季自有品牌營收占比",
+     "value": "4.4%"
+    },
+    {
+     "label": "2026 年前三季電商營收占比",
+     "value": "2.6%"
+    }
+   ],
+   "guidance": "維持 2026、2027、2028 年底分別達 525、575、625 家門市的規劃，並逐步提高自有品牌營收占比。未提供下一季或全年營收、獲利財測。",
+   "drivers": [
+    "美妝與日用品需求穩健，展店計畫持續提高美妝店型占比。",
+    "公司計畫逐步提高自有品牌營收占比。",
+    "公司指出電商成長加快，獲利能力改善。"
+   ],
+   "risks": [
+    "10 月門市數距 2026 年底目標仍差 27 家，達標取決於後續開店進度。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-05T10:03:46+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 1,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；等待富果整理"
+  "state": "partial",
+  "pendingNote": "等待富果整理"
  },
  "6409-2026-12-02": {
   "key": "6409-2026-12-02",
@@ -10891,11 +11261,59 @@
    "revenue": "2026-10 月營收 1,611 百萬元，YoY +13%，MoM -14%，累計 YoY -2%",
    "move": null
   },
-  "analysis": null,
-  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
+  "analysis": {
+   "industry": "電源與散熱",
+   "subIndustry": "不斷電系統（UPS）與逆變器",
+   "direction": "中性",
+   "headline": "旭隼第三季毛利率年減3.5個百分點，未更新展望",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "第三季毛利率下滑屬已知利空，本次論壇重述既有財報與UPS需求趨勢，對獲利預期的新增影響為中性。",
+   "keyNumbers": [
+    {
+     "label": "2026年第三季營收",
+     "value": "56.66億元，年增9.3%"
+    },
+    {
+     "label": "2026年第三季毛利率",
+     "value": "25.4%，年減3.5個百分點"
+    },
+    {
+     "label": "2026年第三季營業利益",
+     "value": "10.27億元，年減10.1%"
+    },
+    {
+     "label": "2026年第三季EPS",
+     "value": "7.71元，去年同期7.32元"
+    },
+    {
+     "label": "2026年前三季營收",
+     "value": "154.25億元，年減2.9%"
+    },
+    {
+     "label": "2026年前三季稅後淨利",
+     "value": "17.80億元，年減40.4%"
+    }
+   ],
+   "guidance": "未提供明確展望",
+   "drivers": [
+    "公司預期伺服器及雲端設備成長將帶動UPS需求。",
+    "品牌客戶逐步釋出代工訂單，公司看好承接機會。"
+   ],
+   "risks": [
+    "第三季營收年增9.3%，營業利益仍年減10.1%，毛利率較去年同期低3.5個百分點。",
+    "公司未揭露新增代工訂單規模或出貨時程，短期獲利貢獻仍難估算。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-05T10:03:52+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 3,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "判讀失敗，下次重試"
+  "state": "done",
+  "pendingNote": ""
  },
  "6417-2026-12-02": {
   "key": "6417-2026-12-02",
@@ -10923,11 +11341,61 @@
    "revenue": "2026-10 月營收 153 百萬元，YoY +17%，MoM -11%，累計 YoY +22%",
    "move": null
   },
-  "analysis": null,
-  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
+  "analysis": {
+   "industry": "網通",
+   "subIndustry": "RFID與藍牙智慧標籤",
+   "direction": "中性",
+   "headline": "韋僑沿用11月簡報，未更新獲利展望",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "對獲利預期中性，醫療RFID與消費專案帶動的成長已於前次法說說明，本場沿用舊簡報，未新增財測、訂單或放量時程。",
+   "keyNumbers": [
+    {
+     "label": "2026年第三季營收",
+     "value": "5.10億元，年增25.85%、季增0.69%"
+    },
+    {
+     "label": "2026年第三季毛利率",
+     "value": "34.38%，季減0.33個百分點"
+    },
+    {
+     "label": "2026年第三季營業利益",
+     "value": "1.03億元，年增83.51%、季減2.96%"
+    },
+    {
+     "label": "2026年第三季EPS",
+     "value": "2.07元，年增54.48%"
+    },
+    {
+     "label": "2026年前三季毛利率",
+     "value": "34.55%，年增3.59個百分點"
+    },
+    {
+     "label": "2026年前三季醫療應用營收占比",
+     "value": "33%"
+    }
+   ],
+   "guidance": "未提供明確展望",
+   "drivers": [
+    "醫療耗材客戶持續轉用RFID，帶動醫療標籤出貨。",
+    "工業客戶需求穩健成長，消費應用專案已放量出貨。",
+    "無電池BLE標籤推進規模化生產，並強化捲對捲製程。"
+   ],
+   "risks": [
+    "第三季產品組合變動使毛利率季減，營業利益也較上季下滑。",
+    "第三季淨利創高部分來自外幣兌換利益增加。",
+    "無電池BLE尚未揭露訂單金額、產能或放量時程。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-05T10:03:59+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 1,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；等待富果整理"
+  "state": "partial",
+  "pendingNote": "等待富果整理"
  },
  "6419-2026-12-02": {
   "key": "6419-2026-12-02",
@@ -10960,11 +11428,59 @@
    "revenue": "2026-10 月營收 159 百萬元，YoY +297%，MoM +1%，累計 YoY +239%",
    "move": null
   },
-  "analysis": null,
-  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
+  "analysis": {
+   "industry": "營建與資產",
+   "subIndustry": "廠房機電整合工程",
+   "direction": "中性",
+   "headline": "機電工程營收逐季增，業外占稅前獲利逾七成",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "對獲利預期中性，法說將機電營收回升歸因於客戶建廠與工程進度，新增訂單、後續放量時程及獲利展望均未揭露。",
+   "keyNumbers": [
+    {
+     "label": "2026 年前三季總營收",
+     "value": "11.66 億元"
+    },
+    {
+     "label": "2026 年前三季機電整合營收",
+     "value": "9.03 億元（去年同期 2.94 億元）"
+    },
+    {
+     "label": "2026 年第三季機電整合營收",
+     "value": "3.83 億元"
+    },
+    {
+     "label": "2026 年前三季線上教育營收",
+     "value": "2.07 億元"
+    },
+    {
+     "label": "2026 年前三季稅前利益",
+     "value": "3.35 億元"
+    },
+    {
+     "label": "2026 年前三季其他部門及業外稅前損益",
+     "value": "2.45 億元"
+    }
+   ],
+   "guidance": "未提供明確展望",
+   "drivers": [
+    "機電整合營收隨客戶建廠及工程進度逐季增加，是前三季營收成長的主要來源。",
+    "線上教育營收及部門稅前利益均逐季增加。"
+   ],
+   "risks": [
+    "其他部門及業外合計占前三季稅前利益約 73%，台積電持股的投資損益有明顯季間波動。",
+    "機電營收受客戶建廠及工程進度影響，簡報未揭露在手訂單或後續認列時程。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-05T10:04:10+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 3,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "判讀失敗，下次重試"
+  "state": "done",
+  "pendingNote": ""
  },
  "6606-2026-12-02": {
   "key": "6606-2026-12-02",
@@ -10992,11 +11508,28 @@
    "revenue": "2026-10 月營收 84 百萬元，YoY +9%，MoM +4%，累計 YoY +23%",
    "move": null
   },
-  "analysis": null,
-  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
+  "analysis": {
+   "industry": "機械與自動化",
+   "subIndustry": "",
+   "direction": "中性",
+   "headline": "建德法說僅有出席公告，未見獲利新訊",
+   "score": 1,
+   "verdict": "可略過",
+   "reason": "現有資料僅確認建德出席法說，10 月營收年增 9% 已公布，未見足以改變獲利預期的利多或利空資訊，判為中性。",
+   "keyNumbers": [],
+   "guidance": "未提供明確展望",
+   "drivers": [],
+   "risks": [],
+   "qaHighlights": [],
+   "tone": "無法判斷",
+   "evidence": "僅摘要"
+  },
+  "analyzedAt": "2026-12-05T10:04:05+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 2,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "判讀失敗，下次重試"
+  "state": "done",
+  "pendingNote": ""
  },
  "6691-2026-12-02": {
   "key": "6691-2026-12-02",
@@ -11024,11 +11557,59 @@
    "revenue": "2026-10 月營收 4,723 百萬元，YoY +136%，MoM +3%，累計 YoY +116%",
    "move": null
   },
-  "analysis": null,
-  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
+  "analysis": {
+   "industry": "營建與資產",
+   "subIndustry": "科技廠房無塵室與機電統包工程",
+   "direction": "中性",
+   "headline": "洋基工程未認列營收升至592億元",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "未認列營收較9月底增加約21億元，但本次論壇未交代新增訂單來源或認列時程，對獲利預期影響中性。",
+   "keyNumbers": [
+    {
+     "label": "10月底未認列營收",
+     "value": "591.92億元，9月底為570.81億元"
+    },
+    {
+     "label": "2026年前三季營收",
+     "value": "327.58億元，年增113%"
+    },
+    {
+     "label": "2026年前三季毛利率",
+     "value": "17.62%，去年同期18.90%"
+    },
+    {
+     "label": "2026年前三季基本EPS",
+     "value": "30.62元，去年同期15.12元"
+    },
+    {
+     "label": "2026年前三季半導體營收占比",
+     "value": "64.68%"
+    },
+    {
+     "label": "2026年前三季資料中心營收占比",
+     "value": "12.26%，2025全年為6.43%"
+    }
+   ],
+   "guidance": "未提供明確展望。簡報列出ASML與資料中心在建案，未交代完工或營收認列時程，也未更新上次法說提出的2027年成長目標。",
+   "drivers": [
+    "未認列營收連續兩個揭露時點上升，支撐後續工程收入。",
+    "資料中心營收占比較2025全年提高，簡報另列出仍在施工的資料中心案。"
+   ],
+   "risks": [
+    "前三季毛利率年減1.28個百分點，簡報未說明下滑原因與後續走勢。",
+    "半導體貢獻近三分之二營收，營運仍受科技廠房建廠進度影響。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-05T10:04:19+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 1,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；等待富果整理"
+  "state": "partial",
+  "pendingNote": "等待富果整理"
  },
  "6732-2026-12-02": {
   "key": "6732-2026-12-02",
@@ -11056,11 +11637,55 @@
    "revenue": "2026-10 月營收 261 百萬元，YoY -30%，MoM -17%，累計 YoY -15%",
    "move": null
   },
-  "analysis": null,
-  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
+  "analysis": {
+   "industry": "IC設計",
+   "subIndustry": "光學與MEMS感測晶片",
+   "direction": "利空",
+   "headline": "工業用IMU驗證延至2027年",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "利空，工業用IMU原預計於2026年下半年進入驗證，本次簡報將驗證時程延至2027年，產品貢獻營收的時間可能後移。",
+   "keyNumbers": [
+    {
+     "label": "2026年第三季營收",
+     "value": "新台幣9.22億元，季減7.20%、年減12.85%"
+    },
+    {
+     "label": "2026年第三季毛利率",
+     "value": "21%，季持平、年增7個百分點"
+    },
+    {
+     "label": "2026年第三季營業利益率",
+     "value": "4%，季增1個百分點、年增5個百分點"
+    },
+    {
+     "label": "2026年第三季EPS",
+     "value": "新台幣1.27元，前季1.90元、去年同期0.99元"
+    },
+    {
+     "label": "2026年第三季MEMS營收占比",
+     "value": "14%，前季13%、去年同期11%"
+    }
+   ],
+   "guidance": "未提供明確展望。公司更新工業用IMU驗證時程至2027年，量產時程及營收貢獻仍待確認。",
+   "drivers": [
+    "電磁波吸收率感測產品持續打入手機品牌客戶，胎壓感測產品持續交付。",
+    "光學感測布局穿戴、車用與物聯網客戶。"
+   ],
+   "risks": [
+    "記憶體與零組件成本上升，手機品牌客戶對出貨量態度保守。",
+    "10月營收年減30%，降幅大於第三季的12.85%。"
+   ],
+   "qaHighlights": [],
+   "tone": "轉差",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-05T10:04:23+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 1,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；等待富果整理"
+  "state": "partial",
+  "pendingNote": "等待富果整理"
  },
  "6768-2026-12-02": {
   "key": "6768-2026-12-02",
@@ -11093,11 +11718,59 @@
    "revenue": null,
    "move": null
   },
-  "analysis": null,
-  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 3:53",
+  "analysis": {
+   "industry": "紡織與製鞋",
+   "subIndustry": "運動鞋代工",
+   "direction": "利空",
+   "headline": "志強估2026年足球鞋出貨降至1800萬雙",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "足球鞋全年出貨預估低於去年，對獲利預期偏利空，但簡報未說明下滑原因，也未交代毛利率何時回升。",
+   "keyNumbers": [
+    {
+     "label": "2026年足球鞋出貨估計",
+     "value": "1,800萬雙"
+    },
+    {
+     "label": "2025年足球鞋出貨",
+     "value": "2,200萬雙"
+    },
+    {
+     "label": "2026年前三季毛利率",
+     "value": "16.8%"
+    },
+    {
+     "label": "2026年前三季淨利率",
+     "value": "4.5%"
+    },
+    {
+     "label": "印尼廠規劃產能",
+     "value": "第一、第二階段各600萬雙"
+    },
+    {
+     "label": "葡萄牙廠月產能",
+     "value": "18萬至20萬雙"
+    }
+   ],
+   "guidance": "公司估計2026年足球鞋出貨1,800萬雙，未提供下一季或全年的營收與獲利財測。",
+   "drivers": [
+    "印尼廠分兩階段擴充產能，第二階段投產時程未揭露。",
+    "葡萄牙廠已上線，結合高階鞋款研發與自動化生產。"
+   ],
+   "risks": [
+    "2026年足球鞋出貨估計較2025年少400萬雙。",
+    "2026年前三季毛利率與淨利率均低於2025全年水準，簡報未說明改善時程。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-05T10:04:27+08:00",
+  "model": "gpt-6.2-sol",
+  "analyzedEvidence": 3,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "判讀失敗，下次重試"
+  "state": "done",
+  "pendingNote": ""
  },
  "6829-2026-12-02": {
   "key": "6829-2026-12-02",
