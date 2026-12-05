@@ -1564,7 +1564,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 88,615 百萬元，YoY +47%，MoM +1%，累計 YoY +32%",
@@ -9396,8 +9396,11 @@
    "chars": 3610,
    "imageHeavy": false
   },
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 37,
+   "chars": 7907
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 1,088 百萬元，YoY -5%，MoM -13%，累計 YoY +7%",
@@ -9452,12 +9455,13 @@
    "tone": "持平",
    "evidence": "僅簡報"
   },
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:50 PM. ERROR: Yo",
   "analyzedAt": "2026-12-03T23:38:49+08:00",
   "model": "gpt-6.2-sol",
-  "analyzedEvidence": 1,
+  "analyzedEvidence": 3,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "partial",
-  "pendingNote": "影音轉文字中"
+  "state": "done",
+  "pendingNote": ""
  },
  "2382-2026-12-02": {
   "key": "2382-2026-12-02",
@@ -12554,7 +12558,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 401 百萬元，YoY -5%，MoM -5%，累計 YoY +25%",
