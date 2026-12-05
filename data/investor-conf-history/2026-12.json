@@ -12227,8 +12227,11 @@
    "chars": 4819,
    "imageHeavy": false
   },
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 39,
+   "chars": 7093
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 301 百萬元，YoY +65%，MoM +9%，累計 YoY +61%",
@@ -12284,10 +12287,11 @@
   },
   "analyzedAt": "2026-12-05T10:05:10+08:00",
   "model": "gpt-6.2-sol",
-  "analyzedEvidence": 1,
+  "analyzedEvidence": 3,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "partial",
-  "pendingNote": "影音轉文字中"
+  "state": "done",
+  "pendingNote": "",
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:50 PM. ERROR: Yo"
  },
  "7762-2026-12-02": {
   "key": "7762-2026-12-02",
@@ -13240,6 +13244,7 @@
   "fileEn": "232320261204E001.pdf",
   "videoUrl": "http://irconference.twse.com.tw/2323_11_20261204_ch.mp4",
   "note": "本公司受邀參加凱基證券舉辦之線上法人說明會",
+  "externalError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:50 PM. ERROR: Yo",
   "deck": {
    "file": "232320261204M001.pdf",
    "pages": 9,
@@ -13326,6 +13331,7 @@
   "fileEn": "233720261027E001.pdf",
   "videoUrl": "http://irconference.twse.com.tw/2337_219_20261204_ch.mp4",
   "note": "無",
+  "externalError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:50 PM. ERROR: Yo",
   "deck": {
    "file": "233720261027M001.pdf",
    "pages": 20,
@@ -13487,6 +13493,7 @@
   "fileEn": "236520261204E001.pdf",
   "videoUrl": "https://www.youtube.com/watch?v=t4lr6vR-0VE",
   "note": "無",
+  "externalError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:50 PM. ERROR: Yo",
   "deck": {
    "file": "236520261204M001.pdf",
    "pages": 24,
@@ -13563,6 +13570,7 @@
   "fileEn": "238720261201E001.pdf",
   "videoUrl": "http://irconference.twse.com.tw/2387_13_20261204_ch.mp4",
   "note": "無",
+  "externalError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:50 PM. ERROR: Yo",
   "deck": {
    "file": "238720261201M001.pdf",
    "pages": 26,
@@ -13730,6 +13738,7 @@
   "fileEn": "259720261204E001.pdf",
   "videoUrl": "https://webpro.twse.com.tw/WebPortal/vod/101/A9CF9DD26552-7DD998F1-EFB4-11F1-B91C/?categoryId=101",
   "note": "無",
+  "externalError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:50 PM. ERROR: Yo",
   "deck": {
    "file": "259720261204M001.pdf",
    "pages": 25,
@@ -13814,6 +13823,7 @@
   "fileEn": "260520261203E001.pdf",
   "videoUrl": null,
   "note": "無",
+  "externalError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:50 PM. ERROR: Yo",
   "deck": {
    "file": "260520261203M001.pdf",
    "pages": 37,
@@ -14189,6 +14199,7 @@
   "fileEn": "460920261203E001.pdf",
   "videoUrl": "http://irconference.twse.com.tw/4609_3_20261204_ch.MP4",
   "note": "完整財務業務資訊請至公開資訊觀測站之法人說明會一覽表或法說會項目下查閱。",
+  "externalError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:50 PM. ERROR: Yo",
   "deck": {
    "file": "460920261203M001.pdf",
    "pages": 17,
@@ -14275,6 +14286,7 @@
   "fileEn": "535620261204E001.pdf",
   "videoUrl": "http://irconference.twse.com.tw/5356_5_20261204_ch.MP4",
   "note": "無",
+  "externalError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:50 PM. ERROR: Yo",
   "deck": {
    "file": "535620261204M001.pdf",
    "pages": 14,
@@ -14361,6 +14373,7 @@
   "fileEn": "552920261204E001.pdf",
   "videoUrl": null,
   "note": "無",
+  "externalError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:50 PM. ERROR: Yo",
   "deck": {
    "file": "552920261204M001.pdf",
    "pages": 21,
@@ -15045,6 +15058,7 @@
   "fileEn": "658820261204E001.pdf",
   "videoUrl": "https://drive.google.com/file/d/1FrDxF1ff25cKLBsmg9pQ4x5CdXGHhcMk/view?usp=sharing",
   "note": "報名網址：https://forms.gle/3Z81dqqGzVXNeJ3Z6",
+  "externalError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:50 PM. ERROR: Yo",
   "deck": {
    "file": "658820261204M001.pdf",
    "pages": 13,
@@ -15212,6 +15226,7 @@
   "fileEn": "670320261204E001.pdf",
   "videoUrl": "https://youtu.be/ZzFs13MOeT8",
   "note": "無",
+  "externalError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:50 PM. ERROR: Yo",
   "deck": {
    "file": "670320261204M001.pdf",
    "pages": 44,
@@ -15371,6 +15386,7 @@
   "fileEn": "676220261204E001.pdf",
   "videoUrl": "http://irconference.twse.com.tw/6762_8_20261204_ch.mp4",
   "note": "無",
+  "externalError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:50 PM. ERROR: Yo",
   "deck": {
    "file": "676220261204M001.pdf",
    "pages": 15,
@@ -15458,6 +15474,7 @@
   "fileEn": "755620261202E002.pdf",
   "videoUrl": null,
   "note": "無",
+  "externalError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:50 PM. ERROR: Yo",
   "deck": {
    "file": "755620261202M002.pdf",
    "pages": 23,
