@@ -9709,8 +9709,11 @@
    "chars": 4611,
    "imageHeavy": false
   },
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 45,
+   "chars": 11070
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 597 百萬元，YoY +25%，MoM -6%，累計 YoY +24%",
@@ -9764,12 +9767,13 @@
    "tone": "持平",
    "evidence": "僅簡報"
   },
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:50 PM. ERROR: Yo",
   "analyzedAt": "2026-12-03T23:39:29+08:00",
   "model": "gpt-6.2-sol",
-  "analyzedEvidence": 1,
+  "analyzedEvidence": 3,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "partial",
-  "pendingNote": "影音轉文字中"
+  "state": "done",
+  "pendingNote": ""
  },
  "2409-2026-12-02": {
   "key": "2409-2026-12-02",
@@ -9927,7 +9931,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 12,351 百萬元，YoY -83%，MoM -37%，累計 YoY +22%",
@@ -10389,8 +10393,11 @@
   "videoUrl": "http://irconference.twse.com.tw/3232_3_20261202_ch.mp4",
   "note": "本次會議採線上方式進行，請線上報名：https://reurl.cc/Vn9g7N",
   "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 13,
+   "chars": 2597
+  },
+  "videoStatus": "ok",
   "deckStatus": "尚未上傳",
   "context": {
    "revenue": "2026-10 月營收 82 百萬元，YoY +36%，MoM -3%，累計 YoY +13%",
@@ -10414,10 +10421,11 @@
   },
   "analyzedAt": "2026-12-05T10:02:24+08:00",
   "model": "gpt-6.2-sol",
-  "analyzedEvidence": 0,
+  "analyzedEvidence": 2,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "partial",
-  "pendingNote": "影音轉文字中"
+  "state": "done",
+  "pendingNote": "",
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:50 PM. ERROR: Yo"
  },
  "3512-2026-12-02": {
   "key": "3512-2026-12-02",
@@ -10853,8 +10861,13 @@
    "chars": 5902,
    "imageHeavy": false
   },
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 4369,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-4442-2026-12-02"
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": null,
@@ -10911,10 +10924,11 @@
   },
   "analyzedAt": "2026-12-05T10:03:22+08:00",
   "model": "gpt-6.2-sol",
-  "analyzedEvidence": 1,
+  "analyzedEvidence": 3,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "partial",
-  "pendingNote": "影音轉文字中"
+  "state": "done",
+  "pendingNote": "",
+  "analysisError": "codex exit 1: ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 2:50 PM. ERROR: Yo"
  },
  "4550-2026-12-02": {
   "key": "4550-2026-12-02",
