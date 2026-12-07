@@ -7785,10 +7785,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 36.3,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -11.33,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -12.16,
+  "backfill": true,
+  "excess": 0.41
  },
  {
   "code": "1201",
@@ -7807,10 +7808,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 12.45,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -11.83,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -13.03,
+  "backfill": true,
+  "excess": -2.6
  },
  {
   "code": "1215",
@@ -7832,10 +7834,11 @@
   },
   "entryDate": "2026-11-02",
   "entry": 104.5,
-  "lastDate": "2026-12-04",
-  "held": 24,
-  "ret": -4.41,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 25,
+  "ret": -4.89,
+  "backfill": true,
+  "excess": 9.35
  },
  {
   "code": "1227",
@@ -7847,17 +7850,21 @@
   "after": "2026-11-06",
   "surp": -1.09,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -12.99,
+   "excess": -12.68
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 27,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -13.18,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -14.29,
+  "backfill": true,
+  "excess": -10.08
  },
  {
   "code": "1303",
@@ -7876,10 +7883,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 315,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -17.09,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -25.35,
+  "backfill": true,
+  "excess": -12.78
  },
  {
   "code": "1307",
@@ -7891,17 +7899,21 @@
   "after": "2026-11-06",
   "surp": -1.84,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -15.01,
+   "excess": -14.7
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 29.8,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -15.01,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -16.19,
+  "backfill": true,
+  "excess": -11.98
  },
  {
   "code": "1326",
@@ -7913,17 +7925,21 @@
   "after": "2026-11-06",
   "surp": 0.81,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -1.21,
+   "excess": -0.89
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 64.2,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -0.43,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -4.63,
+  "backfill": true,
+  "excess": -0.43
  },
  {
   "code": "1416",
@@ -7942,10 +7958,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 18.55,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": -4.9,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": -8.94,
+  "backfill": true,
+  "excess": 2.7
  },
  {
   "code": "1563",
@@ -7967,10 +7984,11 @@
   },
   "entryDate": "2026-11-05",
   "entry": 72.9,
-  "lastDate": "2026-12-04",
-  "held": 21,
-  "ret": -29.53,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 22,
+  "ret": -33.3,
+  "backfill": true,
+  "excess": -23.86
  },
  {
   "code": "1582",
@@ -7992,10 +8010,11 @@
   },
   "entryDate": "2026-11-04",
   "entry": 65.8,
-  "lastDate": "2026-12-04",
-  "held": 22,
-  "ret": -8.64,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 23,
+  "ret": -13.2,
+  "backfill": true,
+  "excess": -2.11
  },
  {
   "code": "1605",
@@ -8007,17 +8026,21 @@
   "after": "2026-11-06",
   "surp": 4.84,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -10.72,
+   "excess": -10.41
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 32.55,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -9.49,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -13.49,
+  "backfill": true,
+  "excess": -9.28
  },
  {
   "code": "1608",
@@ -8036,10 +8059,11 @@
   },
   "entryDate": "2026-11-10",
   "entry": 31.25,
-  "lastDate": "2026-12-04",
-  "held": 18,
-  "ret": -13.23,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 19,
+  "ret": -17.23,
+  "backfill": true,
+  "excess": -8.94
  },
  {
   "code": "1709",
@@ -8058,10 +8082,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 53.4,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -24.46,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -28.21,
+  "backfill": true,
+  "excess": -15.64
  },
  {
   "code": "1714",
@@ -8080,10 +8105,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 15.7,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -17.46,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -20.33,
+  "backfill": true,
+  "excess": -7.76
  },
  {
   "code": "1786",
@@ -8104,10 +8130,11 @@
   },
   "entryDate": "2026-11-06",
   "entry": 44.65,
-  "lastDate": "2026-12-04",
-  "held": 20,
-  "ret": -8.76,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 21,
+  "ret": -10.78,
+  "backfill": true,
+  "excess": -10.11
  },
  {
   "code": "1795",
@@ -8126,10 +8153,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 152,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": -30.52,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": -33.81,
+  "backfill": true,
+  "excess": -22.17
  },
  {
   "code": "1802",
@@ -8151,10 +8179,11 @@
   },
   "entryDate": "2026-11-03",
   "entry": 64,
-  "lastDate": "2026-12-04",
-  "held": 23,
-  "ret": 2.85,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 24,
+  "ret": -7.46,
+  "backfill": true,
+  "excess": 5.7
  },
  {
   "code": "1904",
@@ -8173,10 +8202,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 23.25,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": -15.42,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": -16.93,
+  "backfill": true,
+  "excess": -5.29
  },
  {
   "code": "2006",
@@ -8198,10 +8228,11 @@
   },
   "entryDate": "2026-11-02",
   "entry": 90,
-  "lastDate": "2026-12-04",
-  "held": 24,
-  "ret": -7.03,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 25,
+  "ret": -7.25,
+  "backfill": true,
+  "excess": 6.99
  },
  {
   "code": "2009",
@@ -8220,10 +8251,11 @@
   },
   "entryDate": "2026-11-10",
   "entry": 35,
-  "lastDate": "2026-12-04",
-  "held": 18,
-  "ret": -14.87,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 19,
+  "ret": -18.3,
+  "backfill": true,
+  "excess": -10.01
  },
  {
   "code": "2010",
@@ -8244,10 +8276,11 @@
   },
   "entryDate": "2026-11-06",
   "entry": 21.8,
-  "lastDate": "2026-12-04",
-  "held": 20,
-  "ret": -1.96,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 21,
+  "ret": -3.57,
+  "backfill": true,
+  "excess": -2.91
  },
  {
   "code": "2030",
@@ -8266,10 +8299,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 25.55,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -8.41,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -10.17,
+  "backfill": true,
+  "excess": 0.26
  },
  {
   "code": "2031",
@@ -8281,17 +8315,21 @@
   "after": "2026-11-06",
   "surp": 1.33,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -5.97,
+   "excess": -5.66
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 43.6,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -5.06,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -5.52,
+  "backfill": true,
+  "excess": -1.31
  },
  {
   "code": "2034",
@@ -8303,17 +8341,21 @@
   "after": "2026-11-06",
   "surp": -0.78,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -1.28,
+   "excess": -0.96
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 21.65,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -0.58,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -2.43,
+  "backfill": true,
+  "excess": 1.77
  },
  {
   "code": "2049",
@@ -8332,10 +8374,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 301.5,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": 1.9,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -0.25,
+  "backfill": true,
+  "excess": 10.18
  },
  {
   "code": "2069",
@@ -8356,10 +8399,11 @@
   },
   "entryDate": "2026-11-06",
   "entry": 23.5,
-  "lastDate": "2026-12-04",
-  "held": 20,
-  "ret": -3.56,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 21,
+  "ret": -4.63,
+  "backfill": true,
+  "excess": -3.97
  },
  {
   "code": "2072",
@@ -8381,10 +8425,11 @@
   },
   "entryDate": "2026-11-05",
   "entry": 115,
-  "lastDate": "2026-12-04",
-  "held": 21,
-  "ret": -32.5,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 22,
+  "ret": -35.98,
+  "backfill": true,
+  "excess": -26.53
  },
  {
   "code": "2101",
@@ -8403,10 +8448,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 28.4,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -6.22,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -8.68,
+  "backfill": true,
+  "excess": 3.88
  },
  {
   "code": "2204",
@@ -8425,10 +8471,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 51.3,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -6.34,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -6.63,
+  "backfill": true,
+  "excess": 3.81
  },
  {
   "code": "2221",
@@ -8447,10 +8494,11 @@
   },
   "entryDate": "2026-11-10",
   "entry": 142.5,
-  "lastDate": "2026-12-04",
-  "held": 18,
-  "ret": -14.62,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 19,
+  "ret": -19.53,
+  "backfill": true,
+  "excess": -11.25
  },
  {
   "code": "2233",
@@ -8472,10 +8520,11 @@
   },
   "entryDate": "2026-11-05",
   "entry": 127.5,
-  "lastDate": "2026-12-04",
-  "held": 21,
-  "ret": -22.15,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 22,
+  "ret": -29.29,
+  "backfill": true,
+  "excess": -19.85
  },
  {
   "code": "2316",
@@ -8494,10 +8543,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 123,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": 6.33,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -4.24,
+  "backfill": true,
+  "excess": 6.19
  },
  {
   "code": "2332",
@@ -8516,10 +8566,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 16.35,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": 6.45,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": 1.56,
+  "backfill": true,
+  "excess": 14.12
  },
  {
   "code": "2344",
@@ -8541,10 +8592,11 @@
   },
   "entryDate": "2026-11-04",
   "entry": 147.5,
-  "lastDate": "2026-12-04",
-  "held": 22,
-  "ret": -19.11,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 23,
+  "ret": -20.49,
+  "backfill": true,
+  "excess": -9.4
  },
  {
   "code": "2347",
@@ -8563,10 +8615,11 @@
   },
   "entryDate": "2026-11-10",
   "entry": 81.2,
-  "lastDate": "2026-12-04",
-  "held": 18,
-  "ret": -10.93,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 19,
+  "ret": -12.53,
+  "backfill": true,
+  "excess": -4.25
  },
  {
   "code": "2348",
@@ -8585,10 +8638,11 @@
   },
   "entryDate": "2026-11-16",
   "entry": 63.9,
-  "lastDate": "2026-12-04",
-  "held": 14,
-  "ret": -12.01,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 15,
+  "ret": -15.3,
+  "backfill": true,
+  "excess": -4.08
  },
  {
   "code": "2352",
@@ -8600,17 +8654,21 @@
   "after": "2026-11-06",
   "surp": 0.67,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -4.1,
+   "excess": -3.79
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 27,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -2.81,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -7.44,
+  "backfill": true,
+  "excess": -3.23
  },
  {
   "code": "2353",
@@ -8631,10 +8689,11 @@
   },
   "entryDate": "2026-11-06",
   "entry": 27.6,
-  "lastDate": "2026-12-04",
-  "held": 20,
-  "ret": 1.95,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 21,
+  "ret": 0.14,
+  "backfill": true,
+  "excess": 0.8
  },
  {
   "code": "2354",
@@ -8653,10 +8712,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 54.5,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -12.33,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -16.09,
+  "backfill": true,
+  "excess": -3.52
  },
  {
   "code": "2355",
@@ -8675,10 +8735,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 60.7,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": 20.67,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": 9.79,
+  "backfill": true,
+  "excess": 22.36
  },
  {
   "code": "2356",
@@ -8697,10 +8758,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 53.3,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -22.07,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -26.57,
+  "backfill": true,
+  "excess": -16.13
  },
  {
   "code": "2357",
@@ -8719,10 +8781,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 913,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": -13.18,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": -18.44,
+  "backfill": true,
+  "excess": -6.8
  },
  {
   "code": "2359",
@@ -8741,10 +8804,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 101,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -7.91,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -13.06,
+  "backfill": true,
+  "excess": -0.49
  },
  {
   "code": "2362",
@@ -8763,10 +8827,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 41.6,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -11.04,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -13.57,
+  "backfill": true,
+  "excess": -3.13
  },
  {
   "code": "2363",
@@ -8788,10 +8853,11 @@
   },
   "entryDate": "2026-10-28",
   "entry": 55,
-  "lastDate": "2026-12-04",
-  "held": 27,
-  "ret": -21.22,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 28,
+  "ret": -26.22,
+  "backfill": true,
+  "excess": -9.44
  },
  {
   "code": "2371",
@@ -8810,10 +8876,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 27.25,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -8.84,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -12.33,
+  "backfill": true,
+  "excess": -1.89
  },
  {
   "code": "2376",
@@ -8832,10 +8899,11 @@
   },
   "entryDate": "2026-11-16",
   "entry": 286,
-  "lastDate": "2026-12-04",
-  "held": 14,
-  "ret": -10.2,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 15,
+  "ret": -16.67,
+  "backfill": true,
+  "excess": -5.45
  },
  {
   "code": "2377",
@@ -8854,10 +8922,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 147,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": -15.21,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": -17.25,
+  "backfill": true,
+  "excess": -5.61
  },
  {
   "code": "2382",
@@ -8876,10 +8945,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 294,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -8.75,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -11.47,
+  "backfill": true,
+  "excess": 1.1
  },
  {
   "code": "2399",
@@ -8898,10 +8968,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 42.65,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -23.56,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -29.54,
+  "backfill": true,
+  "excess": -16.97
  },
  {
   "code": "2402",
@@ -8920,10 +8991,11 @@
   },
   "entryDate": "2026-11-16",
   "entry": 51.4,
-  "lastDate": "2026-12-04",
-  "held": 14,
-  "ret": -12.74,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 15,
+  "ret": -19.94,
+  "backfill": true,
+  "excess": -8.73
  },
  {
   "code": "2408",
@@ -8945,10 +9017,11 @@
   },
   "entryDate": "2026-11-05",
   "entry": 370,
-  "lastDate": "2026-12-04",
-  "held": 21,
-  "ret": -3.69,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 22,
+  "ret": -10.31,
+  "backfill": true,
+  "excess": -0.87
  },
  {
   "code": "2413",
@@ -8967,10 +9040,11 @@
   },
   "entryDate": "2026-11-10",
   "entry": 46.6,
-  "lastDate": "2026-12-04",
-  "held": 18,
-  "ret": 22.16,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 19,
+  "ret": 17.44,
+  "backfill": true,
+  "excess": 25.73
  },
  {
   "code": "2425",
@@ -8989,10 +9063,11 @@
   },
   "entryDate": "2026-11-10",
   "entry": 28.45,
-  "lastDate": "2026-12-04",
-  "held": 18,
-  "ret": -15.35,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 19,
+  "ret": -20.97,
+  "backfill": true,
+  "excess": -12.69
  },
  {
   "code": "2427",
@@ -9011,10 +9086,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 21.1,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -7.46,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -12.43,
+  "backfill": true,
+  "excess": -2
  },
  {
   "code": "2439",
@@ -9036,10 +9112,11 @@
   },
   "entryDate": "2026-10-30",
   "entry": 75.8,
-  "lastDate": "2026-12-04",
-  "held": 25,
-  "ret": -21.03,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 26,
+  "ret": -24.73,
+  "backfill": true,
+  "excess": -8.42
  },
  {
   "code": "2451",
@@ -9060,10 +9137,11 @@
   },
   "entryDate": "2026-11-06",
   "entry": 229.5,
-  "lastDate": "2026-12-04",
-  "held": 20,
-  "ret": 4.64,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 21,
+  "ret": -1.24,
+  "backfill": true,
+  "excess": -0.58
  },
  {
   "code": "2458",
@@ -9085,10 +9163,11 @@
   },
   "entryDate": "2026-11-04",
   "entry": 117,
-  "lastDate": "2026-12-04",
-  "held": 22,
-  "ret": -9.13,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 23,
+  "ret": -12.12,
+  "backfill": true,
+  "excess": -1.04
  },
  {
   "code": "2464",
@@ -9107,10 +9186,11 @@
   },
   "entryDate": "2026-11-10",
   "entry": 160,
-  "lastDate": "2026-12-04",
-  "held": 18,
-  "ret": 11.29,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 19,
+  "ret": 4.42,
+  "backfill": true,
+  "excess": 12.7
  },
  {
   "code": "2466",
@@ -9129,10 +9209,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 458.5,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": -14.11,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": -12.36,
+  "backfill": true,
+  "excess": -0.72
  },
  {
   "code": "2478",
@@ -9151,10 +9232,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 106,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -13.98,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -21.91,
+  "backfill": true,
+  "excess": -9.34
  },
  {
   "code": "2491",
@@ -9166,17 +9248,21 @@
   "after": "2026-11-06",
   "surp": -50.67,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -18.62,
+   "excess": -18.31
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 35.2,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -20.47,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -26.01,
+  "backfill": true,
+  "excess": -21.81
  },
  {
   "code": "2495",
@@ -9197,10 +9283,11 @@
   },
   "entryDate": "2026-11-06",
   "entry": 25.75,
-  "lastDate": "2026-12-04",
-  "held": 20,
-  "ret": 10.68,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 21,
+  "ret": 4.46,
+  "backfill": true,
+  "excess": 5.12
  },
  {
   "code": "2498",
@@ -9222,10 +9309,11 @@
   },
   "entryDate": "2026-11-03",
   "entry": 39.9,
-  "lastDate": "2026-12-04",
-  "held": 23,
-  "ret": -13.37,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 24,
+  "ret": -15.75,
+  "backfill": true,
+  "excess": -2.58
  },
  {
   "code": "2501",
@@ -9247,10 +9335,11 @@
   },
   "entryDate": "2026-11-05",
   "entry": 20.6,
-  "lastDate": "2026-12-04",
-  "held": 21,
-  "ret": 4.51,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 22,
+  "ret": 3.54,
+  "backfill": true,
+  "excess": 12.99
  },
  {
   "code": "2520",
@@ -9262,17 +9351,21 @@
   "after": "2026-11-06",
   "surp": 0.78,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -4.66,
+   "excess": -4.34
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 33.15,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -4.66,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -6.32,
+  "backfill": true,
+  "excess": -2.11
  },
  {
   "code": "2539",
@@ -9291,10 +9384,11 @@
   },
   "entryDate": "2026-11-10",
   "entry": 29.55,
-  "lastDate": "2026-12-04",
-  "held": 18,
-  "ret": -2.28,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 19,
+  "ret": -2.78,
+  "backfill": true,
+  "excess": 5.5
  },
  {
   "code": "2546",
@@ -9306,17 +9400,21 @@
   "after": "2026-11-06",
   "surp": -1.03,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -8.75,
+   "excess": -8.43
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 98,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -8.54,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -10.59,
+  "backfill": true,
+  "excess": -6.38
  },
  {
   "code": "2605",
@@ -9335,10 +9433,11 @@
   },
   "entryDate": "2026-11-16",
   "entry": 33.9,
-  "lastDate": "2026-12-04",
-  "held": 14,
-  "ret": -7.52,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 15,
+  "ret": -10.61,
+  "backfill": true,
+  "excess": 0.6
  },
  {
   "code": "2617",
@@ -9357,10 +9456,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 30.55,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -9.91,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -11.55,
+  "backfill": true,
+  "excess": 1.02
  },
  {
   "code": "2634",
@@ -9379,10 +9479,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 54.7,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -11.46,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -14.02,
+  "backfill": true,
+  "excess": -1.45
  },
  {
   "code": "2636",
@@ -9401,10 +9502,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 70.6,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": 0.83,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": -0.73,
+  "backfill": true,
+  "excess": 10.91
  },
  {
   "code": "2637",
@@ -9423,10 +9525,11 @@
   },
   "entryDate": "2026-11-16",
   "entry": 98.3,
-  "lastDate": "2026-12-04",
-  "held": 14,
-  "ret": -6.79,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 15,
+  "ret": -8.21,
+  "backfill": true,
+  "excess": 3
  },
  {
   "code": "2731",
@@ -9438,17 +9541,21 @@
   "after": "2026-11-06",
   "surp": -1.66,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -6.08,
+   "excess": -5.77
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 136.5,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -6.08,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -7.54,
+  "backfill": true,
+  "excess": -3.34
  },
  {
   "code": "2915",
@@ -9467,10 +9574,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 56.1,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": -11.28,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": -12.17,
+  "backfill": true,
+  "excess": -0.53
  },
  {
   "code": "3006",
@@ -9492,10 +9600,11 @@
   },
   "entryDate": "2026-10-28",
   "entry": 269.5,
-  "lastDate": "2026-12-04",
-  "held": 27,
-  "ret": -21.18,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 28,
+  "ret": -26.37,
+  "backfill": true,
+  "excess": -9.59
  },
  {
   "code": "3016",
@@ -9517,10 +9626,11 @@
   },
   "entryDate": "2026-11-04",
   "entry": 119,
-  "lastDate": "2026-12-04",
-  "held": 22,
-  "ret": -19.24,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 23,
+  "ret": -27.31,
+  "backfill": true,
+  "excess": -16.22
  },
  {
   "code": "3019",
@@ -9542,10 +9652,11 @@
   },
   "entryDate": "2026-11-05",
   "entry": 125.5,
-  "lastDate": "2026-12-04",
-  "held": 21,
-  "ret": -4.17,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 22,
+  "ret": -10.55,
+  "backfill": true,
+  "excess": -1.1
  },
  {
   "code": "3022",
@@ -9557,17 +9668,21 @@
   "after": "2026-11-06",
   "surp": -1.76,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -3.25,
+   "excess": -2.94
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 75,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -0.85,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -2.85,
+  "backfill": true,
+  "excess": 1.35
  },
  {
   "code": "3028",
@@ -9589,10 +9704,11 @@
   },
   "entryDate": "2026-11-05",
   "entry": 58.3,
-  "lastDate": "2026-12-04",
-  "held": 21,
-  "ret": -6.07,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 22,
+  "ret": -10.19,
+  "backfill": true,
+  "excess": -0.75
  },
  {
   "code": "3033",
@@ -9611,10 +9727,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 38.95,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": -9.19,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": -11.75,
+  "backfill": true,
+  "excess": -0.11
  },
  {
   "code": "3036",
@@ -9635,10 +9752,11 @@
   },
   "entryDate": "2026-11-06",
   "entry": 176,
-  "lastDate": "2026-12-04",
-  "held": 20,
-  "ret": -4.56,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 21,
+  "ret": -8.26,
+  "backfill": true,
+  "excess": -7.59
  },
  {
   "code": "3044",
@@ -9657,10 +9775,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 520,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -1.55,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -8.85,
+  "backfill": true,
+  "excess": 1.58
  },
  {
   "code": "3048",
@@ -9679,10 +9798,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 45.25,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -8.87,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -13.62,
+  "backfill": true,
+  "excess": -1.06
  },
  {
   "code": "3078",
@@ -9701,10 +9821,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 39.2,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -18.82,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -22.91,
+  "backfill": true,
+  "excess": -10.34
  },
  {
   "code": "3114",
@@ -9723,10 +9844,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 34.9,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -12.48,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -17.49,
+  "backfill": true,
+  "excess": -4.92
  },
  {
   "code": "3135",
@@ -9748,10 +9870,11 @@
   },
   "entryDate": "2026-10-21",
   "entry": 143,
-  "lastDate": "2026-12-04",
-  "held": 31,
-  "ret": -22.26,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 32,
+  "ret": -27.51,
+  "backfill": true,
+  "excess": -10.63
  },
  {
   "code": "3141",
@@ -9773,10 +9896,11 @@
   },
   "entryDate": "2026-11-02",
   "entry": 74.5,
-  "lastDate": "2026-12-04",
-  "held": 24,
-  "ret": -17.63,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 25,
+  "ret": -22.73,
+  "backfill": true,
+  "excess": -8.5
  },
  {
   "code": "3218",
@@ -9795,10 +9919,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 126,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": 3.38,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": 2.19,
+  "backfill": true,
+  "excess": 13.83
  },
  {
   "code": "3219",
@@ -9817,10 +9942,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 109,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -20.03,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -25.91,
+  "backfill": true,
+  "excess": -15.47
  },
  {
   "code": "3260",
@@ -9842,10 +9968,11 @@
   },
   "entryDate": "2026-10-30",
   "entry": 352,
-  "lastDate": "2026-12-04",
-  "held": 25,
-  "ret": -22.03,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 26,
+  "ret": -24.16,
+  "backfill": true,
+  "excess": -7.86
  },
  {
   "code": "3290",
@@ -9867,10 +9994,11 @@
   },
   "entryDate": "2026-10-29",
   "entry": 51.4,
-  "lastDate": "2026-12-04",
-  "held": 26,
-  "ret": -17.8,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 27,
+  "ret": -19.46,
+  "backfill": true,
+  "excess": -1.58
  },
  {
   "code": "3305",
@@ -9889,10 +10017,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 105,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": 0.37,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -4.87,
+  "backfill": true,
+  "excess": 5.57
  },
  {
   "code": "3311",
@@ -9913,10 +10042,11 @@
   },
   "entryDate": "2026-11-06",
   "entry": 32.8,
-  "lastDate": "2026-12-04",
-  "held": 20,
-  "ret": 11.92,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 21,
+  "ret": 7.04,
+  "backfill": true,
+  "excess": 7.7
  },
  {
   "code": "3356",
@@ -9935,10 +10065,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 67,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -4.61,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -10.14,
+  "backfill": true,
+  "excess": 2.43
  },
  {
   "code": "3362",
@@ -9957,10 +10088,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 125.5,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": -22.1,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": -28.87,
+  "backfill": true,
+  "excess": -17.23
  },
  {
   "code": "3455",
@@ -9979,10 +10111,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 192,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -21.16,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -28.97,
+  "backfill": true,
+  "excess": -16.4
  },
  {
   "code": "3483",
@@ -10001,10 +10134,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 71,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -24.95,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -30.73,
+  "backfill": true,
+  "excess": -18.16
  },
  {
   "code": "3551",
@@ -10023,10 +10157,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 172.5,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -6.09,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -10.73,
+  "backfill": true,
+  "excess": -0.29
  },
  {
   "code": "3597",
@@ -10045,10 +10180,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 39.6,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -14.47,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -21.04,
+  "backfill": true,
+  "excess": -10.6
  },
  {
   "code": "3615",
@@ -10067,10 +10203,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 35.1,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -21.1,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -27.65,
+  "backfill": true,
+  "excess": -15.08
  },
  {
   "code": "3624",
@@ -10082,17 +10219,21 @@
   "after": "2026-11-06",
   "surp": 0.86,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -2.19,
+   "excess": -1.88
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 99.7,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": 1.22,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -8.81,
+  "backfill": true,
+  "excess": -4.6
  },
  {
   "code": "3661",
@@ -10104,17 +10245,21 @@
   "after": "2026-11-06",
   "surp": -0.94,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": 33.82,
+   "excess": 34.13
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 3110,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": 35.11,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": 30.77,
+  "backfill": true,
+  "excess": 34.97
  },
  {
   "code": "3673",
@@ -10133,10 +10278,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 63.5,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -17.91,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -23.5,
+  "backfill": true,
+  "excess": -13.06
  },
  {
   "code": "3694",
@@ -10155,10 +10301,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 40.5,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -5.4,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -12.56,
+  "backfill": true,
+  "excess": 0.01
  },
  {
   "code": "3702",
@@ -10177,10 +10324,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 94,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -14.84,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -18.46,
+  "backfill": true,
+  "excess": -8.02
  },
  {
   "code": "3703",
@@ -10192,17 +10340,21 @@
   "after": "2026-11-06",
   "surp": 3.05,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -2.91,
+   "excess": -2.6
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 21.5,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -1.75,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -2.45,
+  "backfill": true,
+  "excess": 1.76
  },
  {
   "code": "3704",
@@ -10224,10 +10376,11 @@
   },
   "entryDate": "2026-11-03",
   "entry": 38.25,
-  "lastDate": "2026-12-04",
-  "held": 23,
-  "ret": 1.38,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 24,
+  "ret": 5.04,
+  "backfill": true,
+  "excess": 18.2
  },
  {
   "code": "3706",
@@ -10246,10 +10399,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 70.1,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -15.85,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -19.56,
+  "backfill": true,
+  "excess": -9.12
  },
  {
   "code": "4114",
@@ -10268,10 +10422,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 27.55,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": -7.84,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": -8.75,
+  "backfill": true,
+  "excess": 2.89
  },
  {
   "code": "4123",
@@ -10290,10 +10445,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 28.4,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": -13.26,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": -15.37,
+  "backfill": true,
+  "excess": -3.73
  },
  {
   "code": "4155",
@@ -10312,10 +10468,11 @@
   },
   "entryDate": "2026-11-16",
   "entry": 18.25,
-  "lastDate": "2026-12-04",
-  "held": 14,
-  "ret": -12.91,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 15,
+  "ret": -14.83,
+  "backfill": true,
+  "excess": -3.61
  },
  {
   "code": "4167",
@@ -10336,10 +10493,11 @@
   },
   "entryDate": "2026-11-06",
   "entry": 17.55,
-  "lastDate": "2026-12-04",
-  "held": 20,
-  "ret": -6,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 21,
+  "ret": -8.56,
+  "backfill": true,
+  "excess": -7.9
  },
  {
   "code": "4536",
@@ -10358,10 +10516,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 148.5,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -11.02,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -13.38,
+  "backfill": true,
+  "excess": -2.94
  },
  {
   "code": "4707",
@@ -10380,10 +10539,11 @@
   },
   "entryDate": "2026-11-10",
   "entry": 28.1,
-  "lastDate": "2026-12-04",
-  "held": 18,
-  "ret": -15.53,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 19,
+  "ret": -22.12,
+  "backfill": true,
+  "excess": -13.83
  },
  {
   "code": "4714",
@@ -10402,10 +10562,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 11.1,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -16.89,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -20.59,
+  "backfill": true,
+  "excess": -8.02
  },
  {
   "code": "4716",
@@ -10417,17 +10578,21 @@
   "after": "2026-11-06",
   "surp": -4.65,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -25.88,
+   "excess": -25.57
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 17,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -25,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -26.47,
+  "backfill": true,
+  "excess": -22.26
  },
  {
   "code": "4736",
@@ -10446,10 +10611,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 130,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -9.05,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -10.58,
+  "backfill": true,
+  "excess": 1.98
  },
  {
   "code": "4746",
@@ -10468,10 +10634,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 46.5,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": -8.97,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": -12.09,
+  "backfill": true,
+  "excess": -0.45
  },
  {
   "code": "4755",
@@ -10490,10 +10657,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 125,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -6.59,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -10.98,
+  "backfill": true,
+  "excess": 1.58
  },
  {
   "code": "4763",
@@ -10512,10 +10680,11 @@
   },
   "entryDate": "2026-11-16",
   "entry": 41.55,
-  "lastDate": "2026-12-04",
-  "held": 14,
-  "ret": -20.44,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 15,
+  "ret": -22.49,
+  "backfill": true,
+  "excess": -11.27
  },
  {
   "code": "4903",
@@ -10534,10 +10703,11 @@
   },
   "entryDate": "2026-11-10",
   "entry": 52.8,
-  "lastDate": "2026-12-04",
-  "held": 18,
-  "ret": -15.74,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 19,
+  "ret": -22.37,
+  "backfill": true,
+  "excess": -14.08
  },
  {
   "code": "4915",
@@ -10558,10 +10728,11 @@
   },
   "entryDate": "2026-11-06",
   "entry": 50,
-  "lastDate": "2026-12-04",
-  "held": 20,
-  "ret": -14.28,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 21,
+  "ret": -17.28,
+  "backfill": true,
+  "excess": -16.62
  },
  {
   "code": "4938",
@@ -10580,10 +10751,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 92.5,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": -9.56,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": -12.8,
+  "backfill": true,
+  "excess": -1.16
  },
  {
   "code": "4967",
@@ -10605,10 +10777,11 @@
   },
   "entryDate": "2026-10-29",
   "entry": 287.5,
-  "lastDate": "2026-12-04",
-  "held": 26,
-  "ret": -18.85,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 27,
+  "ret": -22.5,
+  "backfill": true,
+  "excess": -4.62
  },
  {
   "code": "4968",
@@ -10630,10 +10803,11 @@
   },
   "entryDate": "2026-10-30",
   "entry": 92.1,
-  "lastDate": "2026-12-04",
-  "held": 25,
-  "ret": -23.49,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 26,
+  "ret": -27.51,
+  "backfill": true,
+  "excess": -11.21
  },
  {
   "code": "4973",
@@ -10645,17 +10819,21 @@
   "after": "2026-11-06",
   "surp": 10.52,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -14.46,
+   "excess": -14.15
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 122.5,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -12.83,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -18.14,
+  "backfill": true,
+  "excess": -13.93
  },
  {
   "code": "5013",
@@ -10674,10 +10852,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 67.5,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -33.1,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -36.96,
+  "backfill": true,
+  "excess": -24.39
  },
  {
   "code": "5202",
@@ -10696,10 +10875,11 @@
   },
   "entryDate": "2026-11-10",
   "entry": 20.5,
-  "lastDate": "2026-12-04",
-  "held": 18,
-  "ret": -12.54,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 19,
+  "ret": -21.07,
+  "backfill": true,
+  "excess": -12.79
  },
  {
   "code": "5209",
@@ -10711,17 +10891,21 @@
   "after": "2026-11-06",
   "surp": -0.84,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": 9.06,
+   "excess": 9.37
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 197,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": 8.81,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": 6.01,
+  "backfill": true,
+  "excess": 10.22
  },
  {
   "code": "5269",
@@ -10740,10 +10924,11 @@
   },
   "entryDate": "2026-11-10",
   "entry": 1230,
-  "lastDate": "2026-12-04",
-  "held": 18,
-  "ret": -6.28,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 19,
+  "ret": -10.34,
+  "backfill": true,
+  "excess": -2.06
  },
  {
   "code": "5285",
@@ -10762,10 +10947,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 80,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -12.71,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -20.96,
+  "backfill": true,
+  "excess": -8.39
  },
  {
   "code": "5289",
@@ -10777,17 +10963,21 @@
   "after": "2026-11-06",
   "surp": 4.72,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -5.91,
+   "excess": -5.6
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 882,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -2.97,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -9.43,
+  "backfill": true,
+  "excess": -5.22
  },
  {
   "code": "5426",
@@ -10806,10 +10996,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 28.6,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -19.99,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -26.11,
+  "backfill": true,
+  "excess": -13.54
  },
  {
   "code": "5443",
@@ -10831,10 +11022,11 @@
   },
   "entryDate": "2026-10-28",
   "entry": 100.5,
-  "lastDate": "2026-12-04",
-  "held": 27,
-  "ret": -21.78,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 28,
+  "ret": -27.75,
+  "backfill": true,
+  "excess": -10.97
  },
  {
   "code": "5464",
@@ -10853,10 +11045,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 45.4,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": -24.7,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": -32.19,
+  "backfill": true,
+  "excess": -20.55
  },
  {
   "code": "5469",
@@ -10877,10 +11070,11 @@
   },
   "entryDate": "2026-11-06",
   "entry": 57.5,
-  "lastDate": "2026-12-04",
-  "held": 20,
-  "ret": 22.37,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 21,
+  "ret": 14.37,
+  "backfill": true,
+  "excess": 15.03
  },
  {
   "code": "5515",
@@ -10899,10 +11093,11 @@
   },
   "entryDate": "2026-11-16",
   "entry": 48.55,
-  "lastDate": "2026-12-04",
-  "held": 14,
-  "ret": -12.94,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 15,
+  "ret": -15,
+  "backfill": true,
+  "excess": -3.79
  },
  {
   "code": "5522",
@@ -10921,10 +11116,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 56.9,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": 10.66,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": 9.43,
+  "backfill": true,
+  "excess": 21.07
  },
  {
   "code": "5904",
@@ -10946,10 +11142,11 @@
   },
   "entryDate": "2026-10-28",
   "entry": 73.5,
-  "lastDate": "2026-12-04",
-  "held": 27,
-  "ret": -5.62,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 28,
+  "ret": -6.3,
+  "backfill": true,
+  "excess": 10.48
  },
  {
   "code": "6112",
@@ -10971,10 +11168,11 @@
   },
   "entryDate": "2026-11-03",
   "entry": 49.3,
-  "lastDate": "2026-12-04",
-  "held": 23,
-  "ret": 11.59,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 24,
+  "ret": 1.24,
+  "backfill": true,
+  "excess": 14.4
  },
  {
   "code": "6116",
@@ -10995,10 +11193,11 @@
   },
   "entryDate": "2026-11-06",
   "entry": 10.9,
-  "lastDate": "2026-12-04",
-  "held": 20,
-  "ret": 5.84,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 21,
+  "ret": 0.33,
+  "backfill": true,
+  "excess": 0.99
  },
  {
   "code": "6127",
@@ -11017,10 +11216,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 49.9,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -21.43,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -28.14,
+  "backfill": true,
+  "excess": -15.57
  },
  {
   "code": "6150",
@@ -11039,10 +11239,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 79.8,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": 7.31,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": -3.34,
+  "backfill": true,
+  "excess": 8.3
  },
  {
   "code": "6155",
@@ -11061,10 +11262,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 59.4,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -23.48,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -29.63,
+  "backfill": true,
+  "excess": -19.19
  },
  {
   "code": "6177",
@@ -11083,10 +11285,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 42.95,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -0.47,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -1.4,
+  "backfill": true,
+  "excess": 9.04
  },
  {
   "code": "6190",
@@ -11105,10 +11308,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 58.6,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": 25.01,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": 15.8,
+  "backfill": true,
+  "excess": 28.37
  },
  {
   "code": "6191",
@@ -11129,10 +11333,11 @@
   },
   "entryDate": "2026-11-06",
   "entry": 64.6,
-  "lastDate": "2026-12-04",
-  "held": 20,
-  "ret": 13.19,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 21,
+  "ret": 5.3,
+  "backfill": true,
+  "excess": 5.96
  },
  {
   "code": "6192",
@@ -11151,10 +11356,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 102.5,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -6.44,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -8.98,
+  "backfill": true,
+  "excess": 3.59
  },
  {
   "code": "6196",
@@ -11166,17 +11372,21 @@
   "after": "2026-11-06",
   "surp": -1.37,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -12.84,
+   "excess": -12.52
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 400,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -8.96,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -16.59,
+  "backfill": true,
+  "excess": -12.38
  },
  {
   "code": "6199",
@@ -11195,10 +11405,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 168.5,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": 3.57,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": 4.16,
+  "backfill": true,
+  "excess": 15.8
  },
  {
   "code": "6202",
@@ -11220,10 +11431,11 @@
   },
   "entryDate": "2026-10-29",
   "entry": 55.6,
-  "lastDate": "2026-12-04",
-  "held": 26,
-  "ret": -22.17,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 27,
+  "ret": -26.39,
+  "backfill": true,
+  "excess": -8.52
  },
  {
   "code": "6213",
@@ -11235,17 +11447,21 @@
   "after": "2026-11-06",
   "surp": 1.33,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": 12.03,
+   "excess": 12.34
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 495.5,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": 17.68,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": 5.97,
+  "backfill": true,
+  "excess": 10.18
  },
  {
   "code": "6224",
@@ -11264,10 +11480,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 60.3,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": -6.39,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": -14.35,
+  "backfill": true,
+  "excess": -2.71
  },
  {
   "code": "6227",
@@ -11286,10 +11503,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 114,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -10.23,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -16.73,
+  "backfill": true,
+  "excess": -6.29
  },
  {
   "code": "6233",
@@ -11311,10 +11529,11 @@
   },
   "entryDate": "2026-11-05",
   "entry": 31.3,
-  "lastDate": "2026-12-04",
-  "held": 21,
-  "ret": -20.71,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 22,
+  "ret": -28.54,
+  "backfill": true,
+  "excess": -19.1
  },
  {
   "code": "6234",
@@ -11333,10 +11552,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 53,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -13.79,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -22.47,
+  "backfill": true,
+  "excess": -9.9
  },
  {
   "code": "6265",
@@ -11348,17 +11568,21 @@
   "after": "2026-11-06",
   "surp": -6.17,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -19.06,
+   "excess": -18.75
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 38.15,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -18.67,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -24.05,
+  "backfill": true,
+  "excess": -19.84
  },
  {
   "code": "6277",
@@ -11377,10 +11601,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 72.7,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -3.06,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -4.71,
+  "backfill": true,
+  "excess": 5.72
  },
  {
   "code": "6284",
@@ -11402,10 +11627,11 @@
   },
   "entryDate": "2026-11-05",
   "entry": 66.3,
-  "lastDate": "2026-12-04",
-  "held": 21,
-  "ret": -4.96,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 22,
+  "ret": -9.03,
+  "backfill": true,
+  "excess": 0.41
  },
  {
   "code": "6285",
@@ -11427,10 +11653,11 @@
   },
   "entryDate": "2026-11-05",
   "entry": 199,
-  "lastDate": "2026-12-04",
-  "held": 21,
-  "ret": 3.44,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 22,
+  "ret": -1.09,
+  "backfill": true,
+  "excess": 8.36
  },
  {
   "code": "6412",
@@ -11452,10 +11679,11 @@
   },
   "entryDate": "2026-11-05",
   "entry": 63,
-  "lastDate": "2026-12-04",
-  "held": 21,
-  "ret": -10.74,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 22,
+  "ret": -19.16,
+  "backfill": true,
+  "excess": -9.71
  },
  {
   "code": "6416",
@@ -11474,10 +11702,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 106.5,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": 25.24,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": 15.38,
+  "backfill": true,
+  "excess": 25.81
  },
  {
   "code": "6418",
@@ -11496,10 +11725,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 36.3,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -5.68,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -14.91,
+  "backfill": true,
+  "excess": -4.47
  },
  {
   "code": "6419",
@@ -11518,10 +11748,11 @@
   },
   "entryDate": "2026-11-16",
   "entry": 126.5,
-  "lastDate": "2026-12-04",
-  "held": 14,
-  "ret": -10.07,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 15,
+  "ret": -17.58,
+  "backfill": true,
+  "excess": -6.36
  },
  {
   "code": "6505",
@@ -11542,10 +11773,11 @@
   },
   "entryDate": "2026-11-06",
   "entry": 79.2,
-  "lastDate": "2026-12-04",
-  "held": 20,
-  "ret": 7.87,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 21,
+  "ret": 6.99,
+  "backfill": true,
+  "excess": 7.65
  },
  {
   "code": "6538",
@@ -11557,17 +11789,21 @@
   "after": "2026-11-06",
   "surp": 0.83,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -26.17,
+   "excess": -25.85
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 301,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -23.84,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -31.48,
+  "backfill": true,
+  "excess": -27.28
  },
  {
   "code": "6603",
@@ -11586,10 +11822,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 23.4,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -14.9,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -20.46,
+  "backfill": true,
+  "excess": -7.89
  },
  {
   "code": "6613",
@@ -11610,10 +11847,11 @@
   },
   "entryDate": "2026-11-06",
   "entry": 201.5,
-  "lastDate": "2026-12-04",
-  "held": 20,
-  "ret": 8.84,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 21,
+  "ret": 6.36,
+  "backfill": true,
+  "excess": 7.02
  },
  {
   "code": "6614",
@@ -11634,10 +11872,11 @@
   },
   "entryDate": "2026-11-06",
   "entry": 32.5,
-  "lastDate": "2026-12-04",
-  "held": 20,
-  "ret": 84.65,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 21,
+  "ret": 66.18,
+  "backfill": true,
+  "excess": 66.84
  },
  {
   "code": "6658",
@@ -11649,17 +11888,21 @@
   "after": "2026-11-06",
   "surp": 0.84,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -4.31,
+   "excess": -4
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 147.5,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -1.94,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -9.4,
+  "backfill": true,
+  "excess": -5.19
  },
  {
   "code": "6664",
@@ -11678,10 +11921,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 284.5,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": -0.94,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": -9.2,
+  "backfill": true,
+  "excess": 2.44
  },
  {
   "code": "6667",
@@ -11700,10 +11944,11 @@
   },
   "entryDate": "2026-11-10",
   "entry": 247,
-  "lastDate": "2026-12-04",
-  "held": 18,
-  "ret": 3.87,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 19,
+  "ret": 3.46,
+  "backfill": true,
+  "excess": 11.75
  },
  {
   "code": "6669",
@@ -11715,17 +11960,21 @@
   "after": "2026-11-06",
   "surp": -12.69,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -3.77,
+   "excess": -3.46
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 1570,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -1.86,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -8.87,
+  "backfill": true,
+  "excess": -4.66
  },
  {
   "code": "6672",
@@ -11744,10 +11993,11 @@
   },
   "entryDate": "2026-11-10",
   "entry": 518,
-  "lastDate": "2026-12-04",
-  "held": 18,
-  "ret": -11.11,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 19,
+  "ret": -19.99,
+  "backfill": true,
+  "excess": -11.7
  },
  {
   "code": "6693",
@@ -11769,10 +12019,11 @@
   },
   "entryDate": "2026-11-05",
   "entry": 139,
-  "lastDate": "2026-12-04",
-  "held": 21,
-  "ret": -21.09,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 22,
+  "ret": -29,
+  "backfill": true,
+  "excess": -19.56
  },
  {
   "code": "6716",
@@ -11784,17 +12035,21 @@
   "after": "2026-11-06",
   "surp": 1.59,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -5.73,
+   "excess": -5.42
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 73.8,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -3.84,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -9.53,
+  "backfill": true,
+  "excess": -5.32
  },
  {
   "code": "6743",
@@ -11813,10 +12068,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 30.65,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": 3.82,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": -5.64,
+  "backfill": true,
+  "excess": 6
  },
  {
   "code": "6751",
@@ -11838,10 +12094,11 @@
   },
   "entryDate": "2026-11-04",
   "entry": 74,
-  "lastDate": "2026-12-04",
-  "held": 22,
-  "ret": 24.69,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 23,
+  "ret": 12.25,
+  "backfill": true,
+  "excess": 23.34
  },
  {
   "code": "6854",
@@ -11863,10 +12120,11 @@
   },
   "entryDate": "2026-11-05",
   "entry": 82.3,
-  "lastDate": "2026-12-04",
-  "held": 21,
-  "ret": -26.1,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 22,
+  "ret": -30.84,
+  "backfill": true,
+  "excess": -21.4
  },
  {
   "code": "6902",
@@ -11885,10 +12143,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 128.5,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": 0.97,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": -5.25,
+  "backfill": true,
+  "excess": 6.39
  },
  {
   "code": "6907",
@@ -11909,10 +12168,11 @@
   },
   "entryDate": "2026-10-27",
   "entry": 156,
-  "lastDate": "2026-12-04",
-  "held": 28,
-  "ret": -32.64,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 29,
+  "ret": -38.02,
+  "backfill": true,
+  "excess": -21.58
  },
  {
   "code": "6913",
@@ -11931,10 +12191,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 136,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -8.31,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -9.78,
+  "backfill": true,
+  "excess": 0.66
  },
  {
   "code": "6933",
@@ -11953,10 +12214,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 363,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -23.86,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -31.44,
+  "backfill": true,
+  "excess": -18.87
  },
  {
   "code": "6962",
@@ -11978,10 +12240,11 @@
   },
   "entryDate": "2026-11-04",
   "entry": 29.9,
-  "lastDate": "2026-12-04",
-  "held": 22,
-  "ret": -10.12,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 23,
+  "ret": -15.47,
+  "backfill": true,
+  "excess": -4.38
  },
  {
   "code": "7610",
@@ -12000,10 +12263,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 1240,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -31.15,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -38.09,
+  "backfill": true,
+  "excess": -27.65
  },
  {
   "code": "7711",
@@ -12025,10 +12289,11 @@
   },
   "entryDate": "2026-11-04",
   "entry": 599,
-  "lastDate": "2026-12-04",
-  "held": 22,
-  "ret": -31.97,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 23,
+  "ret": -38.82,
+  "backfill": true,
+  "excess": -27.73
  },
  {
   "code": "7750",
@@ -12047,10 +12312,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 1515,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -13.79,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -22.04,
+  "backfill": true,
+  "excess": -11.6
  },
  {
   "code": "7767",
@@ -12069,10 +12335,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 55.4,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": 34.43,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": 21.08,
+  "backfill": true,
+  "excess": 33.64
  },
  {
   "code": "7805",
@@ -12084,17 +12351,21 @@
   "after": "2026-11-06",
   "surp": -2.86,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -3.22,
+   "excess": -2.9
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 380,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -3.48,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -8.87,
+  "backfill": true,
+  "excess": -4.67
  },
  {
   "code": "8016",
@@ -12115,10 +12386,11 @@
   },
   "entryDate": "2026-11-06",
   "entry": 234.5,
-  "lastDate": "2026-12-04",
-  "held": 20,
-  "ret": 3.47,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 21,
+  "ret": -0.58,
+  "backfill": true,
+  "excess": 0.08
  },
  {
   "code": "8069",
@@ -12130,17 +12402,21 @@
   "after": "2026-11-06",
   "surp": -0.85,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -14.72,
+   "excess": -14.41
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 145,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -13,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -18.52,
+  "backfill": true,
+  "excess": -14.31
  },
  {
   "code": "8110",
@@ -12162,10 +12438,11 @@
   },
   "entryDate": "2026-11-05",
   "entry": 38.25,
-  "lastDate": "2026-12-04",
-  "held": 21,
-  "ret": -13.26,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 22,
+  "ret": -19.93,
+  "backfill": true,
+  "excess": -10.49
  },
  {
   "code": "8112",
@@ -12184,10 +12461,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 83.3,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -5.99,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -8.39,
+  "backfill": true,
+  "excess": 2.05
  },
  {
   "code": "8131",
@@ -12209,10 +12487,11 @@
   },
   "entryDate": "2026-11-05",
   "entry": 55,
-  "lastDate": "2026-12-04",
-  "held": 21,
-  "ret": -9.31,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 22,
+  "ret": -16.04,
+  "backfill": true,
+  "excess": -6.6
  },
  {
   "code": "8147",
@@ -12231,10 +12510,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 109,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -15.91,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -23.34,
+  "backfill": true,
+  "excess": -10.77
  },
  {
   "code": "8150",
@@ -12253,10 +12533,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 84.6,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -11.7,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -18.55,
+  "backfill": true,
+  "excess": -8.12
  },
  {
   "code": "8163",
@@ -12278,10 +12559,11 @@
   },
   "entryDate": "2026-11-04",
   "entry": 27.6,
-  "lastDate": "2026-12-04",
-  "held": 22,
-  "ret": -15.98,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 23,
+  "ret": -20.87,
+  "backfill": true,
+  "excess": -9.79
  },
  {
   "code": "8213",
@@ -12300,10 +12582,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 40.55,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -2.19,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -9.46,
+  "backfill": true,
+  "excess": 0.97
  },
  {
   "code": "8271",
@@ -12325,10 +12608,11 @@
   },
   "entryDate": "2026-10-30",
   "entry": 183.5,
-  "lastDate": "2026-12-04",
-  "held": 25,
-  "ret": -19.39,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 26,
+  "ret": -22.66,
+  "backfill": true,
+  "excess": -6.35
  },
  {
   "code": "8299",
@@ -12340,17 +12624,21 @@
   "after": "2026-11-06",
   "surp": 5.8,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": 4.89,
+   "excess": 5.2
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 1645,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": 6.41,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": 5.8,
+  "backfill": true,
+  "excess": 10
  },
  {
   "code": "8341",
@@ -12362,17 +12650,21 @@
   "after": "2026-11-06",
   "surp": 0.87,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -2.99,
+   "excess": -2.68
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 74.8,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -3.53,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -4.86,
+  "backfill": true,
+  "excess": -0.66
  },
  {
   "code": "8390",
@@ -12384,17 +12676,21 @@
   "after": "2026-11-06",
   "surp": -1.29,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -12.44,
+   "excess": -12.13
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 78.17,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -10.65,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -15.51,
+  "backfill": true,
+  "excess": -11.31
  },
  {
   "code": "8422",
@@ -12406,17 +12702,21 @@
   "after": "2026-11-06",
   "surp": -18.48,
   "d20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-07",
+   "ret": -5.96,
+   "excess": -5.65
   },
   "d60": {
    "status": "open"
   },
   "entryDate": "2026-11-09",
   "entry": 23.25,
-  "lastDate": "2026-12-04",
-  "held": 19,
-  "ret": -5.96,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 20,
+  "ret": -8.97,
+  "backfill": true,
+  "excess": -4.77
  },
  {
   "code": "8478",
@@ -12435,10 +12735,11 @@
   },
   "entryDate": "2026-11-10",
   "entry": 125,
-  "lastDate": "2026-12-04",
-  "held": 18,
-  "ret": -19.78,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 19,
+  "ret": -22.66,
+  "backfill": true,
+  "excess": -14.38
  },
  {
   "code": "8926",
@@ -12457,10 +12758,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 50,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -5.59,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -6.89,
+  "backfill": true,
+  "excess": 5.68
  },
  {
   "code": "8932",
@@ -12479,10 +12781,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 78.1,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -35.28,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -39.13,
+  "backfill": true,
+  "excess": -26.56
  },
  {
   "code": "8936",
@@ -12501,10 +12804,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 39.75,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": -14.42,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": -16.94,
+  "backfill": true,
+  "excess": -5.3
  },
  {
   "code": "9802",
@@ -12525,10 +12829,11 @@
   },
   "entryDate": "2026-11-06",
   "entry": 60.7,
-  "lastDate": "2026-12-04",
-  "held": 20,
-  "ret": -7.5,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 21,
+  "ret": -9.81,
+  "backfill": true,
+  "excess": -9.15
  },
  {
   "code": "9907",
@@ -12550,10 +12855,11 @@
   },
   "entryDate": "2026-11-04",
   "entry": 14.6,
-  "lastDate": "2026-12-04",
-  "held": 22,
-  "ret": -11.89,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 23,
+  "ret": -12.23,
+  "backfill": true,
+  "excess": -1.14
  },
  {
   "code": "9914",
@@ -12572,10 +12878,11 @@
   },
   "entryDate": "2026-11-12",
   "entry": 60.5,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -5.54,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -6.54,
+  "backfill": true,
+  "excess": 6.03
  },
  {
   "code": "9933",
@@ -12594,10 +12901,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 50.2,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": 21.92,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": 17.74,
+  "backfill": true,
+  "excess": 28.18
  },
  {
   "code": "9945",
@@ -12616,10 +12924,11 @@
   },
   "entryDate": "2026-11-13",
   "entry": 28.05,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": -10.03,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": -10.92,
+  "backfill": true,
+  "excess": 0.72
  },
  {
   "code": "9958",
@@ -12638,10 +12947,11 @@
   },
   "entryDate": "2026-11-11",
   "entry": 76,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -25.19,
-  "backfill": true
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -28.48,
+  "backfill": true,
+  "excess": -18.04
  },
  {
   "code": "6922",
@@ -12716,9 +13026,10 @@
   },
   "entryDate": "2026-11-13",
   "entry": 34.5,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": -10.73
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": -13.48,
+  "excess": -1.84
  },
  {
   "code": "4909",
@@ -12737,9 +13048,10 @@
   },
   "entryDate": "2026-11-13",
   "entry": 31.7,
-  "lastDate": "2026-12-04",
-  "held": 15,
-  "ret": 12.51
+  "lastDate": "2026-12-07",
+  "held": 16,
+  "ret": 5.09,
+  "excess": 16.73
  },
  {
   "code": "6862",
@@ -12758,9 +13070,10 @@
   },
   "entryDate": "2026-11-12",
   "entry": 121.5,
-  "lastDate": "2026-12-04",
-  "held": 16,
-  "ret": -9.64
+  "lastDate": "2026-12-07",
+  "held": 17,
+  "ret": -16.63,
+  "excess": -4.07
  },
  {
   "code": "6596",
@@ -12807,9 +13120,10 @@
   },
   "entryDate": "2026-11-11",
   "entry": 70.5,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": -13.35
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -17.32,
+  "excess": -6.89
  },
  {
   "code": "8289",
@@ -12830,9 +13144,10 @@
   },
   "entryDate": "2026-11-06",
   "entry": 34.3,
-  "lastDate": "2026-12-04",
-  "held": 20,
-  "ret": 31.05
+  "lastDate": "2026-12-07",
+  "held": 21,
+  "ret": 18.07,
+  "excess": 18.73
  },
  {
   "code": "1623",
@@ -12851,9 +13166,10 @@
   },
   "entryDate": "2026-11-11",
   "entry": 164.5,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": 7.62
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": 4.28,
+  "excess": 14.71
  },
  {
   "code": "4561",
@@ -12872,9 +13188,10 @@
   },
   "entryDate": "2026-11-11",
   "entry": 40.6,
-  "lastDate": "2026-12-04",
-  "held": 17,
-  "ret": 2.99
+  "lastDate": "2026-12-07",
+  "held": 18,
+  "ret": -4.16,
+  "excess": 6.28
  },
  {
   "code": "5288",
@@ -12923,8 +13240,34 @@
   },
   "entryDate": "2026-11-06",
   "entry": 167,
-  "lastDate": "2026-12-04",
-  "held": 20,
-  "ret": -4.48
+  "lastDate": "2026-12-07",
+  "held": 21,
+  "ret": -5.67,
+  "excess": -5.01
+ },
+ {
+  "code": "5203",
+  "name": "訊連",
+  "market": "twse",
+  "quarter": "2026Q3",
+  "side": "bottom",
+  "announce": "2026-10-28",
+  "after": "2026-10-28",
+  "surp": -1.86,
+  "d20": {
+   "status": "closed",
+   "exitDate": "2026-11-26",
+   "ret": -9.79,
+   "excess": 9.04
+  },
+  "d60": {
+   "status": "open"
+  },
+  "entryDate": "2026-10-29",
+  "entry": 56.5,
+  "lastDate": "2026-12-07",
+  "held": 27,
+  "ret": 7.91,
+  "excess": 25.78
  }
 ]

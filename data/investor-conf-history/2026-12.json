@@ -617,7 +617,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 1,013 百萬元，YoY +81%，MoM +7%，累計 YoY +84%",
-   "move": null
+   "move": "2026-12-07 跌幅前 100（-9.945750452079565%）"
   },
   "analysis": {
    "industry": "半導體設備",
@@ -1486,7 +1486,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 16 百萬元，YoY -29%，MoM -31%，累計 YoY -25%",
-   "move": "2026-12-04 跌幅前 100（-6.25%）"
+   "move": null
   },
   "analysis": {
    "industry": "半導體材料與化學",
@@ -1564,7 +1564,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "影音在公司網頁，未轉",
+  "videoStatus": "處理中",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 88,615 百萬元，YoY +47%，MoM +1%，累計 YoY +32%",
@@ -2285,7 +2285,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 81 百萬元，YoY +23%，MoM +0%，累計 YoY +3%",
-   "move": "2026-12-04 跌幅前 100（-6.171428571428573%）"
+   "move": null
   },
   "analysis": {
    "industry": "軟體與資訊服務",
@@ -2782,7 +2782,7 @@
   "deckStatus": "尚未上傳",
   "context": {
    "revenue": "2026-10 月營收 403 百萬元，YoY +6%，MoM +1%，累計 YoY -3%",
-   "move": null
+   "move": "2026-12-07 漲幅前 100（+1.9762845849802373%）"
   },
   "analysis": {
    "industry": "其他傳產",
@@ -2929,7 +2929,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 26 百萬元，YoY -1%，MoM -18%，累計 YoY +11%",
-   "move": null
+   "move": "2026-12-07 漲幅前 100（+4.329004329004328%）"
   },
   "analysis": {
    "industry": "食品",
@@ -3009,7 +3009,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 34,942 百萬元，YoY +65%，MoM +2%，累計 YoY +31%",
-   "move": null
+   "move": "2026-12-07 跌幅前 100（-9.885931558935361%）"
   },
   "analysis": {
    "industry": "PCB與載板",
@@ -3097,7 +3097,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 317 百萬元，YoY +52%，MoM -2%，累計 YoY +21%",
-   "move": null
+   "move": "2026-12-07 漲幅前 100（+5.536332179930796%）"
   },
   "analysis": {
    "industry": "塑化與化工",
@@ -3235,8 +3235,8 @@
   "model": "gpt-6.2-sol",
   "analyzedEvidence": 2,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "partial",
-  "pendingNote": "簡報還沒上傳"
+  "state": "done",
+  "pendingNote": ""
  },
  "1460-2026-12-03": {
   "key": "1460-2026-12-03",
@@ -3319,8 +3319,8 @@
   "model": "gpt-6.2-sol",
   "analyzedEvidence": 2,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "partial",
-  "pendingNote": "簡報還沒上傳"
+  "state": "done",
+  "pendingNote": ""
  },
  "1504-2026-12-03": {
   "key": "1504-2026-12-03",
@@ -3692,7 +3692,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 16,938 百萬元，YoY +8%，MoM -24%，累計 YoY +5%",
-   "move": "2026-12-04 漲幅前 100（+9.826589595375722%）"
+   "move": "2026-12-07 跌幅前 100（-10%）"
   },
   "analysis": {
    "industry": "手機與消費電子",
@@ -3936,7 +3936,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 26,512 百萬元，YoY +226%，MoM +8%，累計 YoY +125%，YoY 226%，連12月YoY成長，MoM連9月正成長，5年新高，比前三月加速 59pp",
-   "move": null
+   "move": "2026-12-07 跌幅前 100（-9.955257270693513%）"
   },
   "analysis": {
    "industry": "PCB與載板",
@@ -4799,10 +4799,30 @@
    "revenue": "2026-10 月營收 546 百萬元，YoY +7%，MoM -10%，累計 YoY +1%",
    "move": null
   },
-  "analysis": null,
+  "analysis": {
+   "industry": "IC設計",
+   "subIndustry": "",
+   "direction": "中性",
+   "headline": "聯陽參加國泰產業論壇，未提供法說資料",
+   "score": 1,
+   "verdict": "可略過",
+   "reason": "中性：僅有參會公告，沒有足以改變獲利預期的新資訊。",
+   "keyNumbers": [],
+   "guidance": "未提供明確展望",
+   "drivers": [],
+   "risks": [
+    "缺少簡報與影音內容，無法評估營運展望。"
+   ],
+   "qaHighlights": [],
+   "tone": "無法判斷",
+   "evidence": "僅摘要"
+  },
+  "analyzedAt": "2026-12-07T23:48:37+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 0,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "尚未判讀；簡報還沒上傳；等待財報狗／富果整理"
+  "state": "partial",
+  "pendingNote": "等待財報狗／富果整理"
  },
  "3017-2026-12-03": {
   "key": "3017-2026-12-03",
@@ -4828,7 +4848,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 22,103 百萬元，YoY +34%，MoM +5%，累計 YoY +66%",
-   "move": "2026-12-04 跌幅前 100（-6.239737274220033%）"
+   "move": "2026-12-07 跌幅前 100（-9.98248686514886%）"
   },
   "analysis": {
    "industry": "電源與散熱",
@@ -4913,7 +4933,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 3,918 百萬元，YoY +91%，MoM +41%，累計 YoY +29%",
-   "move": "2026-12-04 漲幅前 100（+9.782608695652174%）"
+   "move": null
   },
   "analysis": {
    "industry": "軟體與資訊服務",
@@ -5093,7 +5113,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 1,428 百萬元，YoY +191%，MoM +4%，累計 YoY +150%，YoY 191%，連12月YoY成長，MoM連9月正成長，5年新高，比前三月加速 24pp",
-   "move": null
+   "move": "2026-12-07 跌幅前 100（-9.985935302390999%）"
   },
   "analysis": {
    "industry": "PCB與載板",
@@ -5173,7 +5193,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 5,472 百萬元，YoY +55%，MoM +2%，累計 YoY +37%，YoY 55%，連12月YoY成長，MoM連9月正成長，5年新高，比前三月加速 11pp",
-   "move": "2026-12-04 跌幅前 100（-6.935483870967742%）"
+   "move": "2026-12-07 跌幅前 100（-9.878682842287695%）"
   },
   "analysis": {
    "industry": "PCB與載板",
@@ -5311,7 +5331,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 4,186 百萬元，YoY +71%，MoM +24%，累計 YoY +69%，YoY 71%，連12月YoY成長，5年新高，比前三月加速 26pp",
-   "move": "2026-12-04 跌幅前 100（-6.408952187182096%）"
+   "move": null
   },
   "analysis": {
    "industry": "電源與散熱",
@@ -5386,7 +5406,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 275 百萬元，YoY +20%，MoM -6%，累計 YoY +65%",
-   "move": "2026-12-04 跌幅前 100（-9.749303621169917%）"
+   "move": null
   },
   "analysis": {
    "industry": "網通",
@@ -5553,7 +5573,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": null,
-   "move": "2026-12-04 跌幅前 100（-6.983240223463687%）"
+   "move": "2026-12-07 跌幅前 100（-9.90990990990991%）"
   },
   "analysis": {
    "industry": "被動元件與連接器",
@@ -5815,7 +5835,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 245 百萬元，YoY +11%，MoM +8%，累計 YoY +22%",
-   "move": null
+   "move": "2026-12-07 跌幅前 100（-10%）"
   },
   "analysis": {
    "industry": "塑化與化工",
@@ -6067,7 +6087,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 844 百萬元，YoY +40%，MoM +7%，累計 YoY +16%",
-   "move": "2026-12-04 跌幅前 100（-9.980237154150199%）"
+   "move": null
   },
   "analysis": {
    "industry": "鋼鐵與金屬",
@@ -6387,8 +6407,11 @@
    "chars": 614,
    "imageHeavy": true
   },
-  "transcript": null,
-  "videoStatus": "未設定 GROQ_API_KEY",
+  "transcript": {
+   "minutes": 16,
+   "chars": 3399
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 46 百萬元，YoY +28%，MoM -13%，累計 YoY +51%",
@@ -6396,53 +6419,57 @@
   },
   "analysis": {
    "industry": "PCB與載板",
-   "subIndustry": "印刷電路板（PCB）",
-   "direction": "中性",
-   "headline": "慶生第三季虧損收窄至500萬元，未給展望",
-   "score": 2,
-   "verdict": "可略過",
-   "reason": "中性，法說僅回顧已公布的財務數字，未提供虧損收窄的原因或足以改變獲利預期的新資訊。",
+   "subIndustry": "少量多樣多層印刷電路板",
+   "direction": "利多",
+   "headline": "營收回升帶動虧損收斂，季營收1.4億元可望損平",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "利多：公司說明營收規模回升使固定成本分攤下降，並提出可觀察損益兩平的季營收水準，但尚未承諾達成時程。",
    "keyNumbers": [
     {
-     "label": "2025 年營收",
-     "value": "3.26 億元"
+     "label": "2026年第三季營收",
+     "value": "1.3億元"
     },
     {
-     "label": "2025 年全年淨損",
-     "value": "1.08 億元"
+     "label": "2026年第一至第三季本期損益",
+     "value": "依序虧損1,400萬、700萬、500萬元"
     },
     {
-     "label": "2026 年第一季淨損",
-     "value": "1,400 萬元"
+     "label": "損益兩平觀察水準",
+     "value": "季營收約1.4億至1.5億元，有機會損益兩平或獲利"
     },
     {
-     "label": "2026 年第二季淨損",
-     "value": "700 萬元"
+     "label": "2025年營收與本期損益",
+     "value": "營收3.26億元，本期虧損1.08億元"
     },
     {
-     "label": "2026 年第三季淨損",
-     "value": "500 萬元"
+     "label": "產品應用占比",
+     "value": "工業電腦約50%、伺服器約30%、個人電腦約10%"
     }
    ],
-   "guidance": "未提供明確展望",
+   "guidance": "公司對未來審慎樂觀，表示可觀察季營收是否回升至1.4億至1.5億元，以爭取損益兩平或獲利；未提供達成時程或明確財測。",
    "drivers": [
-    "截至 2026 年 10 月，累計營收年增 51%，公司未說明成長來源或能否延續。"
+    "營收規模回升，固定成本分攤下降，帶動季度虧損逐步收斂。",
+    "少量多樣多層板應用涵蓋工業電腦與伺服器。"
    ],
    "risks": [
-    "2026 年前三季逐季減虧，但每季仍為虧損。",
-    "10 月營收年增 28%、月減 13%，單月營收較上月回落。",
-    "簡報第 13 頁標示的 2025 年前三季營收合計高於同份簡報的全年營收，季度營收口徑待確認。"
+    "2026年第三季仍虧損500萬元，損益兩平尚未達成。",
+    "公司因應上游原料可能漲價或缺貨而提高安全庫存，增加營運資金占用。",
+    "簡報營收圖標示2025年第一至第三季，逐字稿稱相同數字為2026年；逐字稿稱10月營收約4,200萬元，與所附月營收資料的4,600萬元不一致。"
    ],
-   "qaHighlights": [],
-   "tone": "無法判斷",
-   "evidence": "簡報多為圖片"
+   "qaHighlights": [
+    "管理層指出，第三季營收約1.3億元，未來若季營收回升至1.4億至1.5億元，有機會損益兩平或獲利。",
+    "針對營業活動現金流出較稅前虧損大的疑問，管理層表示與提高原料安全庫存有關，認為屬正常營運資金變化。"
+   ],
+   "tone": "持平",
+   "evidence": "簡報+影音"
   },
-  "analyzedAt": "2026-12-03T23:34:07+08:00",
-  "model": "gpt-6.2-sol",
-  "analyzedEvidence": 1,
+  "analyzedAt": "2026-12-07T23:50:02+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 3,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "partial",
-  "pendingNote": "影音：未設定 GROQ_API_KEY"
+  "state": "done",
+  "pendingNote": ""
  },
  "6213-2026-12-03": {
   "key": "6213-2026-12-03",
@@ -6468,7 +6495,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 6,390 百萬元，YoY +113%，MoM +6%，累計 YoY +63%，YoY 113%，連12月YoY成長，MoM連9月正成長，5年新高，比前三月加速 4pp",
-   "move": null
+   "move": "2026-12-07 跌幅前 100（-9.897610921501707%）"
   },
   "analysis": {
    "industry": "PCB與載板",
@@ -6544,7 +6571,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 2,232 百萬元，YoY +93%，MoM +9%，累計 YoY +62%",
-   "move": null
+   "move": "2026-12-07 跌幅前 100（-9.989909182643794%）"
   },
   "analysis": {
    "industry": "半導體封測",
@@ -6706,7 +6733,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 176 百萬元，YoY -7%，MoM -21%，累計 YoY +32%",
-   "move": "2026-12-04 跌幅前 100（-5.747126436781609%）"
+   "move": null
   },
   "analysis": {
    "industry": "光學與光通訊",
@@ -6788,7 +6815,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 198 百萬元，YoY +32%，MoM +3%，累計 YoY +30%",
-   "move": "2026-12-04 漲幅前 100（+8.752735229759299%）"
+   "move": null
   },
   "analysis": {
    "industry": "IC設計",
@@ -7083,7 +7110,7 @@
   "summary": "本公司自辦之法人說明會",
   "fileZh": "671220261203M001.pdf",
   "fileEn": "671220261203E001.pdf",
-  "videoUrl": "https://drive.google.com/file/d/1r6h8jCj2atwFmFmFQCEKwie_0T0jbHjn/view?usp=sharing",
+  "videoUrl": "https://www.youtube.com/watch?v=mQZrW-z54mc",
   "note": "無。",
   "deck": {
    "file": "671220261203M001.pdf",
@@ -7092,7 +7119,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "影音在公司網頁，未轉",
+  "videoStatus": "處理中",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 126 百萬元，YoY +1%，MoM +13%，累計 YoY +13%",
@@ -7152,7 +7179,7 @@
   "analyzedEvidence": 1,
   "firstSeen": "2026-12-03T23:27:00+08:00",
   "state": "partial",
-  "pendingNote": "等待財報狗／富果整理"
+  "pendingNote": "影音轉文字中"
  },
  "6728-2026-12-03": {
   "key": "6728-2026-12-03",
@@ -7174,7 +7201,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "影音在公司網頁，未轉",
+  "videoStatus": "處理中",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 380 百萬元，YoY -1%，MoM -19%，累計 YoY +10%",
@@ -7427,7 +7454,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 191 百萬元，YoY +32%，MoM -7%，累計 YoY +20%",
-   "move": "2026-12-04 漲幅前 100（+9.89159891598916%）"
+   "move": null
   },
   "analysis": {
    "industry": "軟體與資訊服務",
@@ -7674,7 +7701,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "影音在公司網頁，未轉",
+  "videoStatus": "處理中",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 2,851 百萬元，YoY +31%，MoM +2%，累計 YoY +31%",
@@ -7894,8 +7921,8 @@
   "model": "gpt-6.1-terra",
   "analyzedEvidence": 4,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "partial",
-  "pendingNote": "簡報還沒上傳"
+  "state": "done",
+  "pendingNote": ""
  },
  "8466-2026-12-03": {
   "key": "8466-2026-12-03",
@@ -7926,7 +7953,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": null,
-   "move": "2026-12-04 漲幅前 100（+9.943181818181818%）"
+   "move": null
   },
   "analysis": {
    "industry": "其他傳產",
@@ -8007,10 +8034,30 @@
    "revenue": "2026-10 月營收 1,516 百萬元，YoY +125%，MoM -6%，累計 YoY +121%",
    "move": null
   },
-  "analysis": null,
+  "analysis": {
+   "industry": "電源與散熱",
+   "subIndustry": "熱交換器",
+   "direction": "中性",
+   "headline": "高力出席產業論壇，未提供法說內容",
+   "score": 1,
+   "verdict": "可略過",
+   "reason": "中性：僅有出席論壇的公告，缺乏可判斷獲利預期的新資訊。",
+   "keyNumbers": [],
+   "guidance": "未提供明確展望",
+   "drivers": [],
+   "risks": [
+    "未提供簡報或影音，無法評估營運展望及月營收成長原因。"
+   ],
+   "qaHighlights": [],
+   "tone": "無法判斷",
+   "evidence": "僅摘要"
+  },
+  "analyzedAt": "2026-12-07T23:48:38+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 0,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "pending",
-  "pendingNote": "尚未判讀；簡報還沒上傳；等待財報狗／富果整理"
+  "state": "partial",
+  "pendingNote": "等待財報狗／富果整理"
  },
  "9945-2026-12-03": {
   "key": "9945-2026-12-03",
@@ -8702,7 +8749,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "影音在公司網頁，未轉",
+  "videoStatus": "處理中",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 59 百萬元，YoY +2%，MoM +5%，累計 YoY +3%",
@@ -9032,7 +9079,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "影音在公司網頁，未轉",
+  "videoStatus": "處理中",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 112 百萬元，YoY +17%，MoM -5%，累計 YoY +11%",
@@ -9286,7 +9333,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 74,666 百萬元，YoY +30%，MoM +14%，累計 YoY +36%",
-   "move": null
+   "move": "2026-12-07 跌幅前 100（-10%）"
   },
   "analysis": {
    "industry": "電源與散熱",
@@ -9604,7 +9651,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 26,512 百萬元，YoY +226%，MoM +8%，累計 YoY +125%，YoY 226%，連12月YoY成長，MoM連9月正成長，5年新高，比前三月加速 59pp",
-   "move": null
+   "move": "2026-12-07 跌幅前 100（-9.955257270693513%）"
   },
   "analysis": {
    "industry": "PCB與載板",
@@ -9906,7 +9953,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 4,426 百萬元，YoY +29%，MoM +9%，累計 YoY +34%",
-   "move": null
+   "move": "2026-12-07 跌幅前 100（-9.950248756218906%）"
   },
   "analysis": {
    "industry": "半導體封測",
@@ -10075,7 +10122,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 22,103 百萬元，YoY +34%，MoM +5%，累計 YoY +66%",
-   "move": "2026-12-04 跌幅前 100（-6.239737274220033%）"
+   "move": "2026-12-07 跌幅前 100（-9.98248686514886%）"
   },
   "analysis": {
    "industry": "電源與散熱",
@@ -10239,7 +10286,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 18,986 百萬元，YoY +68%，MoM +2%，累計 YoY +41%",
-   "move": null
+   "move": "2026-12-07 跌幅前 100（-9.898477157360407%）"
   },
   "analysis": {
    "industry": "PCB與載板",
@@ -10404,7 +10451,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 5,472 百萬元，YoY +55%，MoM +2%，累計 YoY +37%，YoY 55%，連12月YoY成長，MoM連9月正成長，5年新高，比前三月加速 11pp",
-   "move": "2026-12-04 跌幅前 100（-6.935483870967742%）"
+   "move": "2026-12-07 跌幅前 100（-9.878682842287695%）"
   },
   "analysis": {
    "industry": "PCB與載板",
@@ -10764,7 +10811,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": null,
-   "move": "2026-12-04 跌幅前 100（-6.983240223463687%）"
+   "move": "2026-12-07 跌幅前 100（-9.90990990990991%）"
   },
   "analysis": {
    "industry": "被動元件與連接器",
@@ -12061,7 +12108,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 232 百萬元，YoY +56%，MoM +8%，累計 YoY +44%",
-   "move": "2026-12-04 漲幅前 100（+9.907120743034056%）"
+   "move": null
   },
   "analysis": {
    "industry": "半導體設備",
@@ -12148,7 +12195,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 20 百萬元，YoY -2%，MoM -19%，累計 YoY +5%",
-   "move": "2026-12-04 跌幅前 100（-7.042253521126761%）"
+   "move": null
   },
   "analysis": {
    "industry": "軟體與資訊服務",
@@ -12398,7 +12445,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 301 百萬元，YoY +65%，MoM +9%，累計 YoY +61%",
-   "move": "2026-12-04 跌幅前 100（-6.502463054187192%）"
+   "move": null
   },
   "analysis": {
    "industry": "半導體設備",
@@ -12568,7 +12615,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 358 百萬元，YoY +162%，MoM -2%，累計 YoY +54%",
-   "move": "2026-12-04 跌幅前 100（-8.541973490427099%）"
+   "move": "2026-12-07 跌幅前 100（-9.98389694041868%）"
   },
   "analysis": {
    "industry": "PCB與載板",
@@ -13186,8 +13233,13 @@
    "chars": 1815,
    "imageHeavy": true
   },
-  "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "transcript": {
+   "minutes": 0,
+   "chars": 2275,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-1616-2026-12-04"
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 441 百萬元，YoY +5%，MoM -13%，累計 YoY +7%",
@@ -13196,56 +13248,56 @@
   "analysis": {
    "industry": "重電與電線電纜",
    "subIndustry": "電力電纜",
-   "direction": "中性",
-   "headline": "億泰前三季毛利率降至9%，2027年看電網需求",
-   "score": 3,
-   "verdict": "一般",
-   "reason": "前三季毛利率與獲利下滑屬已知利空，2027 年展望僅提需求方向，未提供足以改變獲利預期的新資訊。",
+   "direction": "利多",
+   "headline": "在手訂單延至2027年後，原料成本壓縮毛利",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "偏利多：富果整理提及訂單延至2027年後，提供具體能見度，但未揭露金額，原料成本仍壓抑獲利。",
    "keyNumbers": [
     {
-     "label": "2026 年前三季營收年增率",
-     "value": "+5.10%"
+     "label": "2026年前三季營收",
+     "value": "42.62億元，年增5.10%"
     },
     {
-     "label": "2026 年前三季毛利率",
-     "value": "9%，去年同期 16%（簡報取整）"
+     "label": "2026年前三季毛利率",
+     "value": "簡報約9%，去年同期約16%"
     },
     {
-     "label": "2026 年前三季營業淨利年增率",
-     "value": "−40.80%"
+     "label": "2026年前三季稅後淨利",
+     "value": "1.58億元，年減62.39%"
     },
     {
-     "label": "2026 年前三季稅後淨利年增率",
-     "value": "−62.39%"
+     "label": "2026年前三季EPS",
+     "value": "0.83元，去年同期2.22元"
     },
     {
-     "label": "2026 年前三季基本 EPS",
-     "value": "0.83 元，去年同期 2.22 元"
+     "label": "電力電纜銷售占比",
+     "value": "2026年第三季88%"
     },
     {
-     "label": "2026 年第三季電力電纜銷售占比",
-     "value": "88%"
+     "label": "在手訂單能見度",
+     "value": "富果整理稱延續至2027年以後，未揭露金額"
     }
    ],
-   "guidance": "公司預期 AI、高科技廠擴廠及強韌電網需求支撐 2027 年營收穩健成長，未提供量化財測、訂單金額或出貨時程。",
+   "guidance": "公司預期AI、高科技廠擴建及強韌電網需求帶動2027年營收穩健成長；未提供量化財測。富果整理稱在手訂單延至2027年以後。",
    "drivers": [
-    "高科技廠擴廠帶動電線電纜需求。",
-    "政府強韌電網計畫持續釋出需求。"
+    "AI算力中心與高科技廠擴建帶動電力電纜需求。",
+    "強韌電網建設帶動輸配電纜需求。"
    ],
    "risks": [
-    "前三季營收年增 5.10%，毛利率與營業淨利同步下滑，簡報未說明原因或修復時程。",
-    "10 月營收年增 22%，現有資料仍無法判斷毛利率是否回升。"
+    "富果整理指出原物料漲價侵蝕獲利；前三季毛利率及稅後淨利明顯年減。",
+    "訂單金額、交付節奏及毛利率未揭露，能見度不等於獲利保證。"
    ],
    "qaHighlights": [],
    "tone": "持平",
-   "evidence": "簡報多為圖片"
+   "evidence": "富果整理"
   },
-  "analyzedAt": "2026-12-05T09:50:53+08:00",
-  "model": "gpt-6.2-sol",
-  "analyzedEvidence": 1,
+  "analyzedAt": "2026-12-07T23:48:13+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 3,
   "firstSeen": "2026-12-05T09:49:36+08:00",
-  "state": "partial",
-  "pendingNote": "等待財報狗／富果整理"
+  "state": "done",
+  "pendingNote": ""
  },
  "1626-2026-12-04": {
   "key": "1626-2026-12-04",
@@ -13266,8 +13318,11 @@
    "chars": 2841,
    "imageHeavy": false
   },
-  "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "transcript": {
+   "minutes": 30,
+   "chars": 5424
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": null,
@@ -13275,12 +13330,12 @@
   },
   "analysis": {
    "industry": "手機與消費電子",
-   "subIndustry": "小家電品牌與OEM／ODM",
-   "direction": "利空",
-   "headline": "營收微增，前三季毛利率降至15%",
-   "score": 3,
-   "verdict": "一般",
-   "reason": "外銷消費降級與高端庫存去化困難，對獲利預期偏利空，但法說主要回顧已公布財報，未量化後續影響。",
+   "subIndustry": "小家電",
+   "direction": "利多",
+   "headline": "整併工廠降成本，2027年力拚轉盈",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "利多：公司說明毛利下滑與整廠資遣成本有關，並預期2027年上半年逐步顯現整併效益，但節省金額及轉盈幅度尚未量化。",
    "keyNumbers": [
     {
      "label": "2026年前三季營收",
@@ -13288,40 +13343,41 @@
     },
     {
      "label": "2026年前三季毛利率",
-     "value": "15%，上年同期19%（簡報列示）"
-    },
-    {
-     "label": "2026年前三季營業損失",
-     "value": "新台幣3.39億元，上年同期0.72億元"
+     "value": "約15%，去年同期約19%"
     },
     {
      "label": "2026年前三季淨損",
-     "value": "新台幣4.32億元，上年同期0.46億元"
+     "value": "新台幣4.32億元，去年同期淨損約0.46億元"
     },
     {
-     "label": "2025年手持小風扇銷售",
-     "value": "約新台幣1.55億元、26萬台"
+     "label": "前三季工廠整併資遣費用",
+     "value": "約新台幣2億元，約占營收3%"
     }
    ],
-   "guidance": "未提供明確展望",
+   "guidance": "公司希望2027年轉虧為盈，預期工廠整併效益於第一、二季逐步顯現；未提供量化財測或節省金額。",
    "drivers": [
-    "開發衣物護理取暖一體機等四季產品，降低對夏季風扇與冬季電暖器的依賴。",
-    "布局跨境電商、實體零售與代理通路，拓展自有品牌海外銷售。"
+    "深圳生產整併至九江，預期減少重複的製造管理成本。",
+    "調整訂單結構，降低對低毛利訂單的依賴。",
+    "開發四季型小家電並拓展自有品牌海外通路。"
    ],
    "risks": [
-    "歐美與東北亞外銷市場低迷，消費偏向低價基本款，高端產品庫存去化困難。",
-    "中國小家電市場競爭轉向爭奪既有需求，削價策略效益下降。"
+    "消費降級與價格競爭使高價產品銷售承壓。",
+    "日圓貶值、人民幣匯率及原物料波動影響外銷獲利。",
+    "退出部分低毛利訂單，替代營收與整併後獲利改善仍待驗證。"
    ],
-   "qaHighlights": [],
-   "tone": "持平",
-   "evidence": "僅簡報"
+   "qaHighlights": [
+    "管理層表示，深圳製造部門結束後，相關重複管理費用預期2027年不再發生，成本改善可望在上半年逐步顯現。",
+    "管理層表示已退出部分低毛利或無毛利訂單，將尋求其他業務填補，並以2027年轉盈為目標。"
+   ],
+   "tone": "轉佳",
+   "evidence": "簡報+影音"
   },
-  "analyzedAt": "2026-12-05T09:50:57+08:00",
-  "model": "gpt-6.2-sol",
-  "analyzedEvidence": 1,
+  "analyzedAt": "2026-12-07T23:48:51+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 3,
   "firstSeen": "2026-12-05T09:49:36+08:00",
-  "state": "partial",
-  "pendingNote": "等待財報狗／富果整理"
+  "state": "done",
+  "pendingNote": ""
  },
  "2308-2026-12-04": {
   "key": "2308-2026-12-04",
@@ -13343,11 +13399,11 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "videoStatus": "無影片",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 74,666 百萬元，YoY +30%，MoM +14%，累計 YoY +36%",
-   "move": null
+   "move": "2026-12-07 跌幅前 100（-10%）"
   },
   "analysis": {
    "industry": "電源與散熱",
@@ -13654,7 +13710,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 146 百萬元，YoY +14%，MoM -18%，累計 YoY +20%",
@@ -13723,8 +13779,8 @@
   "time": "14:30",
   "place": "新北市三重區重新路五段492號(本公司一樓會議室)",
   "summary": "公司營運概況報告",
-  "fileZh": "236520261204M001.pdf",
-  "fileEn": "236520261204E001.pdf",
+  "fileZh": "236520261207M001.pdf",
+  "fileEn": "236520261207E001.pdf",
   "videoUrl": "https://www.youtube.com/watch?v=t4lr6vR-0VE",
   "note": "無",
   "external": {
@@ -13741,9 +13797,9 @@
    "searchedAt": "2026-12-05T19:27:36+08:00"
   },
   "deck": {
-   "file": "236520261204M001.pdf",
+   "file": "236520261207E001.pdf",
    "pages": 24,
-   "chars": 6659,
+   "chars": 6793,
    "imageHeavy": false
   },
   "transcript": {
@@ -14156,7 +14212,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "videoStatus": "無影片",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 788 百萬元，YoY +92%，MoM +33%，累計 YoY +48%",
@@ -14359,7 +14415,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": null,
-   "move": "2026-12-04 跌幅前 100（-7.193229901269394%）"
+   "move": "2026-12-07 漲幅前 100（+9.878419452887538%）"
   },
   "analysis": {
    "industry": "營建與資產",
@@ -14440,11 +14496,11 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "videoStatus": "無影片",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 5,472 百萬元，YoY +55%，MoM +2%，累計 YoY +37%，YoY 55%，連12月YoY成長，MoM連9月正成長，5年新高，比前三月加速 11pp",
-   "move": "2026-12-04 跌幅前 100（-6.935483870967742%）"
+   "move": "2026-12-07 跌幅前 100（-9.878682842287695%）"
   },
   "analysis": {
    "industry": "PCB與載板",
@@ -14514,7 +14570,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 54 百萬元，YoY -22%，MoM -16%，累計 YoY -42%",
-   "move": "2026-12-04 漲幅前 100（+8.577405857740585%）"
+   "move": "2026-12-07 漲幅前 100（+6.743737957610789%）"
   },
   "analysis": {
    "industry": "手機與消費電子",
@@ -14605,7 +14661,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 18 百萬元，YoY +79%，MoM -36%，累計 YoY -1%",
-   "move": null
+   "move": "2026-12-07 漲幅前 100（+2.301790281329923%）"
   },
   "analysis": {
    "industry": "手機與消費電子",
@@ -14816,11 +14872,11 @@
    "imageHeavy": true
   },
   "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "videoStatus": "無影片",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 201 百萬元，YoY +5181%，MoM -75%，累計 YoY +6321%",
-   "move": "2026-12-04 漲幅前 100（+4.383561643835616%）"
+   "move": null
   },
   "analysis": {
    "industry": "營建與資產",
@@ -14882,17 +14938,70 @@
   "videoUrl": "http://irconference.twse.com.tw/6115_10_20261204_ch.mp4",
   "note": "無",
   "deck": null,
-  "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "transcript": {
+   "minutes": 25,
+   "chars": 6553
+  },
+  "videoStatus": "ok",
   "deckStatus": "尚未上傳",
   "context": {
    "revenue": "2026-11 月營收 682 百萬元，YoY +7%，MoM -7%，累計 YoY +12%",
    "move": null
   },
-  "analysis": null,
+  "analysis": {
+   "industry": "重電與電線電纜",
+   "subIndustry": "電源線組與電纜",
+   "direction": "利空",
+   "headline": "銅價漲幅難轉嫁，第三季毛利率降至13.68%",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "利空：公司說明第三季毛利率明顯下滑源於銅價上漲難以充分轉嫁，且營收成長主要來自售價調整而非需求增加。",
+   "keyNumbers": [
+    {
+     "label": "前三季營收",
+     "value": "62.55億元，去年同期56.13億元"
+    },
+    {
+     "label": "前三季稅後淨利",
+     "value": "4.29億元，去年同期3.77億元"
+    },
+    {
+     "label": "前三季EPS",
+     "value": "2.31元，去年同期2.03元"
+    },
+    {
+     "label": "第三季毛利率",
+     "value": "13.68%，去年同期17.37%"
+    },
+    {
+     "label": "台灣自動化設備投資",
+     "value": "約4,600萬元"
+    },
+    {
+     "label": "海外設備更新投資",
+     "value": "約6,600萬元"
+    }
+   ],
+   "guidance": "未提供明確展望。",
+   "drivers": [
+    "管理層指出AI相關產業擴張較強，但未量化對公司營收的貢獻。",
+    "美國投資及設廠開始獲利，挹注業外表現。"
+   ],
+   "risks": [
+    "第三季銅價漲幅超過產品售價調整幅度，毛利率承壓；公司未說明後續改善時程。",
+    "消費性電子終端需求較去年疲軟，營收成長主要反映售價調整。",
+    "應收帳款及存貨增加，使前三季營運現金流出。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅影音"
+  },
+  "analyzedAt": "2026-12-07T23:49:48+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 2,
   "firstSeen": "2026-12-05T09:49:36+08:00",
-  "state": "pending",
-  "pendingNote": "尚未判讀；簡報還沒上傳；等待財報狗／富果整理"
+  "state": "done",
+  "pendingNote": ""
  },
  "6140-2026-12-04": {
   "key": "6140-2026-12-04",
@@ -14923,7 +15032,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 500 百萬元，YoY +276%，MoM +88%，累計 YoY +5%",
-   "move": "2026-12-04 跌幅前 100（-7.341772151898734%）"
+   "move": "2026-12-07 漲幅前 100（+3.1420765027322397%）"
   },
   "analysis": {
    "industry": "軟體與資訊服務",
@@ -15009,7 +15118,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 122 百萬元，YoY +145%，MoM +108%，累計 YoY -17%",
-   "move": "2026-12-04 漲幅前 100（+9.923664122137406%）"
+   "move": "2026-12-07 跌幅前 100（-9.895833333333332%）"
   },
   "analysis": {
    "industry": "軟體與資訊服務",
@@ -15171,11 +15280,11 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 896 百萬元，YoY +24%，MoM +12%，累計 YoY +19%",
-   "move": "2026-12-04 漲幅前 100（+9.932279909706546%）"
+   "move": "2026-12-07 漲幅前 100（+9.856262833675563%）"
   },
   "analysis": {
    "industry": "網通",
@@ -15251,7 +15360,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "videoStatus": "無影片",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 3,453 百萬元，YoY +32%，MoM -10%，累計 YoY +29%",
@@ -15331,11 +15440,11 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "videoStatus": "無影片",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 16,858 百萬元，YoY +78%，MoM +5%，累計 YoY +45%",
-   "move": "2026-12-04 跌幅前 100（-6.122448979591836%）"
+   "move": null
   },
   "analysis": {
    "industry": "網通",
@@ -15410,11 +15519,11 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "videoStatus": "無影片",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 801 百萬元，YoY +101%，MoM +14%，累計 YoY +45%，YoY 101%，連11月YoY成長，MoM連9月正成長，5年新高，比前三月加速 40pp",
-   "move": "2026-12-04 跌幅前 100（-6.560283687943262%）"
+   "move": "2026-12-07 跌幅前 100（-9.867172675521822%）"
   },
   "analysis": {
    "industry": "半導體設備",
@@ -15484,16 +15593,36 @@
   "note": "會議簡報等資料將依規定於期限前揭露於公開資訊觀測站。",
   "deck": null,
   "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "videoStatus": "無影片",
   "deckStatus": "尚未上傳",
   "context": {
    "revenue": "2026-11 月營收 285 百萬元，YoY +21%，MoM +9%，累計 YoY +41%，YoY 21%，連12月YoY成長，同期歷史新高",
    "move": null
   },
-  "analysis": null,
+  "analysis": {
+   "industry": "AI伺服器與電腦硬體",
+   "subIndustry": "伺服器滑軌",
+   "direction": "中性",
+   "headline": "南俊參加券商論壇，尚無法說內容",
+   "score": 1,
+   "verdict": "可略過",
+   "reason": "中性：僅有論壇擇要，未揭露足以改變獲利預期的新資訊。",
+   "keyNumbers": [],
+   "guidance": "未提供明確展望",
+   "drivers": [],
+   "risks": [
+    "缺少簡報與法說內容，無法評估後續訂單及獲利展望。"
+   ],
+   "qaHighlights": [],
+   "tone": "無法判斷",
+   "evidence": "僅摘要"
+  },
+  "analyzedAt": "2026-12-07T23:48:26+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 0,
   "firstSeen": "2026-12-05T09:49:36+08:00",
-  "state": "pending",
-  "pendingNote": "尚未判讀；簡報還沒上傳；等待財報狗／富果整理"
+  "state": "partial",
+  "pendingNote": "等待財報狗／富果整理"
  },
  "6588-2026-12-04": {
   "key": "6588-2026-12-04",
@@ -15536,7 +15665,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 25 百萬元，YoY +62%，MoM -1%，累計 YoY +123%",
@@ -15719,7 +15848,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 539 百萬元，YoY +1%，MoM +61%，累計 YoY +13%",
-   "move": null
+   "move": "2026-12-07 漲幅前 100（+4.250797024442083%）"
   },
   "analysis": {
    "industry": "觀光餐飲與零售",
@@ -15815,7 +15944,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 123 百萬元，YoY -6%，MoM -16%，累計 YoY +11%",
-   "move": null
+   "move": "2026-12-07 跌幅前 100（-9.983633387888707%）"
   },
   "analysis": {
    "industry": "被動元件與連接器",
@@ -15998,7 +16127,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "videoStatus": "無影片",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 82 百萬元，YoY +34%，MoM -4%，累計 YoY +21%",
@@ -16077,11 +16206,11 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "videoStatus": "無影片",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 5,223 百萬元，YoY +79%，MoM -9%，累計 YoY +92%",
-   "move": "2026-12-04 跌幅前 100（-5.988857938718663%）"
+   "move": "2026-12-07 跌幅前 100（-9.925925925925926%）"
   },
   "analysis": {
    "industry": "半導體設備",
@@ -16254,7 +16383,7 @@
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 38 百萬元，YoY +205%，MoM -17%，累計 YoY +84%",
-   "move": null
+   "move": "2026-12-07 漲幅前 100（+3.4246575342465757%）"
   },
   "analysis": {
    "industry": "電源與散熱",
@@ -16659,5 +16788,2334 @@
   "firstSeen": "2026-12-05T09:49:36+08:00",
   "state": "done",
   "pendingNote": ""
+ },
+ "1560-2026-12-07": {
+  "key": "1560-2026-12-07",
+  "code": "1560",
+  "name": "中砂",
+  "market": "sii",
+  "date": "2026-12-07",
+  "time": "09:00",
+  "place": "Nomura Singapore Limited(10 Marina Boulevard, MBFC Tower 2, Singapore)",
+  "summary": "本公司受邀參加野村證券舉辦之「Nomura Taiwan Corporate Day 2026 in Singapore and Hong Kong」，說明本公司第三季業務與財務概況。",
+  "fileZh": "156020261203M001.pdf",
+  "fileEn": "156020261203E001.pdf",
+  "videoUrl": null,
+  "note": "無",
+  "deck": {
+   "file": "156020261203M001.pdf",
+   "pages": 33,
+   "chars": 7823,
+   "imageHeavy": false
+  },
+  "transcript": null,
+  "videoStatus": "等待財報狗／富果整理",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-11 月營收 950 百萬元，YoY +31%，MoM +2%，累計 YoY +26%，YoY 31%，連12月YoY成長，MoM連6月正成長，5年新高，比前三月加速 0pp",
+   "move": null
+  },
+  "analysis": {
+   "industry": "半導體材料與化學",
+   "subIndustry": "CMP鑽石碟、測試與再生晶圓",
+   "direction": "利多",
+   "headline": "中砂維持鑽石碟擴產與晶圓漲價展望",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "利多方向延續前次法說的擴產與漲價展望，簡報未顯示足以改變獲利預期的明確新資訊。",
+   "keyNumbers": [
+    {
+     "label": "2026年第三季營收",
+     "value": "26.9億元，年增28.8%、季增8.1%"
+    },
+    {
+     "label": "2026年第三季毛利率與EPS",
+     "value": "毛利率42.2%，季增2.2個百分點；EPS 3.91元"
+    },
+    {
+     "label": "2026年前三季營收與EPS",
+     "value": "營收74.8億元，年增25.1%；EPS 10.35元"
+    },
+    {
+     "label": "鑽石碟月產能目標",
+     "value": "2026年底8萬顆、2027年底11萬顆"
+    },
+    {
+     "label": "12吋晶圓月產能",
+     "value": "目前40萬片滿載，2027年第三季目標43萬片"
+    },
+    {
+     "label": "2026年資本支出預算",
+     "value": "22.6億元"
+    }
+   ],
+   "guidance": "公司預期先進製程與封裝鑽石碟需求逐季增加，美系記憶體及IDM客戶持續放量；2026年第四季部分晶圓產品漲價約10%，高階產品占比提高有助營收與毛利率。簡報另稱部分產品第三季已開始漲價，實際生效時點待釐清。",
+   "drivers": [
+    "2／1.6奈米及先進封裝帶動鑽石碟需求，並持續擴產。",
+    "12吋測試晶圓出貨增加，高階產品比重與部分產品售價提升。",
+    "高階砂輪及ABF鑽石精密模具需求成長。"
+   ],
+   "risks": [
+    "第三季鑽石碟營收約62%來自台灣單一最大客戶，客戶集中度高。",
+    "擴產效益取決於先進製程需求與客戶放量進度。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-07T23:45:41+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 1,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "partial",
+  "pendingNote": "等待財報狗／富果整理"
+ },
+ "1727-2026-12-07": {
+  "key": "1727-2026-12-07",
+  "code": "1727",
+  "name": "中華化",
+  "market": "sii",
+  "date": "2026-12-07",
+  "time": "14:00",
+  "place": "採Webex線上會議方式進行",
+  "summary": "受邀參加統一證券舉辦之法說會，說明本公司之營運概況",
+  "fileZh": "172720261207M001.pdf",
+  "fileEn": "172720261207E001.pdf",
+  "videoUrl": "http://irconference.twse.com.tw/1727_14_20261207_ch.mp4",
+  "note": "無",
+  "deck": {
+   "file": "172720261207M001.pdf",
+   "pages": 31,
+   "chars": 4992,
+   "imageHeavy": false
+  },
+  "transcript": null,
+  "videoStatus": "等待財報狗／富果整理",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-10 月營收 258 百萬元，YoY +70%，MoM +2%，累計 YoY +32%",
+   "move": null
+  },
+  "analysis": {
+   "industry": "半導體材料與化學",
+   "subIndustry": "電子級硫酸",
+   "direction": "利多",
+   "headline": "擬年底籌資20億元擴產，軍工標案支撐未來3年",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "偏利多：公司提出20億元籌資擴產計畫及重大軍工標案，但未揭露標案金額與獲利貢獻。",
+   "keyNumbers": [
+    {
+     "label": "年底擬籌資",
+     "value": "新台幣20億元"
+    },
+    {
+     "label": "軍工標案獲利展望",
+     "value": "公司稱可支撐特化事業未來3年獲利，未提供金額"
+    },
+    {
+     "label": "麥寮廠電力成本",
+     "value": "公司估計較觀音廠低50%"
+    }
+   ],
+   "guidance": "公司表示年底擬籌資20億元，擴大先進製程電子級硫酸產能及技術支持；2027年可能公布策略結盟，並稱重大軍工標案可支撐特化事業未來3年獲利，未提供財務預測或量產時程。",
+   "drivers": [
+    "先進製程及先進封裝增加清洗需求，可望帶動高純度電子級硫酸用量。",
+    "與台塑集團合作經營麥寮廠，公司預期可改善電力成本、原料供應及資金支援。",
+    "公司稱取得重大軍工標案，並規劃2027年策略結盟。"
+   ],
+   "risks": [
+    "籌資及擴產尚屬計畫，未揭露資金用途細項、增產規模與量產時程。",
+    "軍工標案及潛在結盟未揭露金額、合作對象或實際獲利貢獻。",
+    "簡報多頁財務圖表未抽出文字，無法核對獲利及產品組合變化；公司對技術與認證優勢的說法仍待進一步查證。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-07T23:44:40+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 1,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "partial",
+  "pendingNote": "等待財報狗／富果整理"
+ },
+ "2038-2026-12-07": {
+  "key": "2038-2026-12-07",
+  "code": "2038",
+  "name": "海光",
+  "market": "sii",
+  "date": "2026-12-07",
+  "time": "14:00",
+  "place": "https://www.youtube.com/live/IsKY1XBF7AA",
+  "summary": "本公司舉辦115年法人說明會，於會中說明營業概況。",
+  "fileZh": "203820261207M001.pdf",
+  "fileEn": "203820261207E001.pdf",
+  "videoUrl": "https://www.youtube.com/live/IsKY1XBF7AA",
+  "note": "無",
+  "deck": {
+   "file": "203820261207M001.pdf",
+   "pages": 10,
+   "chars": 1681,
+   "imageHeavy": false
+  },
+  "transcript": null,
+  "videoStatus": "等待財報狗／富果整理",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-10 月營收 693 百萬元，YoY +21%，MoM +30%，累計 YoY -15%",
+   "move": null
+  },
+  "analysis": {
+   "industry": "鋼鐵與金屬",
+   "subIndustry": "鋼筋",
+   "direction": "利空",
+   "headline": "海光鋼筋需求疲弱，第三季毛利率降至負6.9%",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "利空在於鋼筋需求疲弱、第三季虧損擴大，但法說主要回顧已公布數據，未提出新的獲利展望。",
+   "keyNumbers": [
+    {
+     "label": "2026 年第三季營收",
+     "value": "16.23 億元，年減 10.8%"
+    },
+    {
+     "label": "2026 年第三季毛利率",
+     "value": "負 6.9%，去年同期為負 1.4%"
+    },
+    {
+     "label": "2026 年第三季每股虧損",
+     "value": "0.79 元，去年同期虧損 0.35 元"
+    },
+    {
+     "label": "2026 年前三季鋼筋銷量",
+     "value": "31.1 萬噸，去年同期為 36.5 萬噸"
+    },
+    {
+     "label": "2026 年 10 月營收",
+     "value": "6.93 億元，年增 21%、月增 30%"
+    }
+   ],
+   "guidance": "未提供明確展望",
+   "drivers": [],
+   "risks": [
+    "營建景氣低迷、建商推案保守，鋼筋需求疲弱。",
+    "南部土方去化受阻，延宕工程進度；能源與原料成本上升也增加鋼筋成本壓力。",
+    "第三季毛利率較去年同期惡化，虧損擴大。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-07T23:44:19+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 1,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "partial",
+  "pendingNote": "等待財報狗／富果整理"
+ },
+ "2308-2026-12-07": {
+  "key": "2308-2026-12-07",
+  "code": "2308",
+  "name": "台達電",
+  "market": "sii",
+  "date": "2026-12-07",
+  "time": "14:30",
+  "place": "元大證券辦公室",
+  "summary": "本公司受元大證券邀請，將於上述時間地點，向法人投資者說明本公司115年第3季之財務報告相關資訊。",
+  "fileZh": "230820261029M001.pdf",
+  "fileEn": "230820261029E001.pdf",
+  "videoUrl": "http://irconference.twse.com.tw/2308_465_20261207_ch.mp4",
+  "note": "無",
+  "deck": {
+   "file": "230820261029M001.pdf",
+   "pages": 20,
+   "chars": 4997,
+   "imageHeavy": false
+  },
+  "transcript": {
+   "minutes": 0,
+   "chars": 3759,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-2308-2026-12-07"
+  },
+  "videoStatus": "ok",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-10 月營收 74,666 百萬元，YoY +30%，MoM +14%，累計 YoY +36%",
+   "move": "2026-12-07 跌幅前 100（-10%）"
+  },
+  "analysis": {
+   "industry": "電源與散熱",
+   "subIndustry": "資料中心電源與液冷散熱",
+   "direction": "利多",
+   "headline": "台達電估第四季營收優於第三季，液冷全年增七至八成",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "利多：公司提出第四季營收成長與液冷全年增幅展望，並解釋第三季毛利率下滑及後續改善因素，但缺乏完整財測。",
+   "keyNumbers": [
+    {
+     "label": "2026 年第三季營收",
+     "value": "1,971 億元，年增 31%、季增 8%"
+    },
+    {
+     "label": "2026 年第三季毛利率",
+     "value": "34.1%，較前季 35.6% 下降 1.5 個百分點"
+    },
+    {
+     "label": "2026 年第三季每股盈餘",
+     "value": "9.04 元"
+    },
+    {
+     "label": "第三季存貨跌價準備",
+     "value": "約 39 億元，影響毛利率約 1.7 個百分點"
+    },
+    {
+     "label": "2026 年液冷營收展望",
+     "value": "全年預估年增 70%～80%"
+    },
+    {
+     "label": "2026 年資料中心相關營收占比",
+     "value": "預期超過 50%"
+    }
+   ],
+   "guidance": "預期 2026 年第四季營收優於第三季；液冷全年營收年增 70%～80%。產品調價與存貨準備迴轉效益預期在 2027 年第一季更顯著；公司未提供正式財務預測。",
+   "drivers": [
+    "超大型雲端業者投資資料中心，帶動電源、液冷與關鍵零組件需求。",
+    "產品逐步反映成本調漲，營收擴大亦有助攤提營業費用。",
+    "車用業務下半年改善，自動化業務拓展半導體資本支出市場。"
+   ],
+   "risks": [
+    "零組件長短料與客戶資料中心建置延遲，可能遞延出貨。",
+    "第三季毛利率季減，預期中的存貨準備迴轉仍取決於客戶拉貨。",
+    "營收集中資料中心，客戶建置與伺服器世代轉換可能使訂單時點波動。",
+    "關稅退稅的會計沖銷可能使營收及毛利率指標失真；依富果整理，實質獲利金額不受影響。"
+   ],
+   "qaHighlights": [
+    "管理層以資料中心而非單獨 AI 營收衡量相關業務，預期 2026 年占比超過五成。",
+    "液冷前三季營收已逾 600 億元，全年預估年增七至八成；富果整理未提供 2027 年具體成長率。",
+    "美國關稅退稅將沖減營收及營業費用，影響比率呈現，但不影響實質營業利益。"
+   ],
+   "tone": "轉佳",
+   "evidence": "富果整理"
+  },
+  "analyzedAt": "2026-12-07T23:46:38+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 3,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "done",
+  "pendingNote": ""
+ },
+ "2313-2026-12-07": {
+  "key": "2313-2026-12-07",
+  "code": "2313",
+  "name": "華通",
+  "market": "sii",
+  "date": "2026-12-07",
+  "time": "09:00",
+  "place": "Nomura Singapore Limited (10 Marina Boulevard, MBFC Tower 2, Singapore)",
+  "summary": "本公司受邀參加野村證券舉辦之「Nomura Taiwan Corporate Day 2026 in Singapore and Hong Kong」，說明公司營運概況與產業趨勢。",
+  "fileZh": "231320261127M001.pdf",
+  "fileEn": "231320261127E001.pdf",
+  "videoUrl": null,
+  "note": "無",
+  "deck": {
+   "file": "231320261127M001.pdf",
+   "pages": 14,
+   "chars": 4482,
+   "imageHeavy": false
+  },
+  "transcript": null,
+  "videoStatus": "等待財報狗／富果整理",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-11 月營收 8,279 百萬元，YoY +23%，MoM -6%，累計 YoY +15%，YoY 23%，連7月YoY成長，同期歷史新高，比前三月加速 7pp",
+   "move": null
+  },
+  "analysis": {
+   "industry": "PCB與載板",
+   "subIndustry": "高階HDI與厚板",
+   "direction": "中性",
+   "headline": "華通沿用11月簡報，聚焦光通與低軌衛星",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "中性：本次沿用既有簡報，雖有光通與衛星題材，但未提出新的量化公司展望。",
+   "keyNumbers": [
+    {
+     "label": "2026年前三季營收",
+     "value": "新台幣621億元"
+    },
+    {
+     "label": "2026年第三季毛利率",
+     "value": "21.3%"
+    },
+    {
+     "label": "2026年前三季毛利率",
+     "value": "19.4%"
+    },
+    {
+     "label": "2026年第三季資料中心營收",
+     "value": "年增129%，占總營收10%"
+    },
+    {
+     "label": "2026年第三季航太營收",
+     "value": "年增44%，占總營收22%"
+    },
+    {
+     "label": "泰國廠產能",
+     "value": "每月50萬平方英尺，2025年第一季起量產"
+    }
+   ],
+   "guidance": "未提供明確的公司營收或獲利展望；簡報預期2030年全球低軌衛星年度部署量突破1萬顆，屬產業預測。",
+   "drivers": [
+    "AI資料中心帶動高速光通模組與高階HDI電路板需求。",
+    "低軌衛星通訊及手機直連應用擴大，帶動衛星通訊板需求。",
+    "HLC+HDI厚板已穩定量產6+N+6以上規格，並提供9+N+9開發方案。"
+   ],
+   "risks": [
+    "2026年第三季SMT營收年減40%。",
+    "產業需求預測與新產品布局尚未轉化為本次法說的具體營收或獲利指引。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-07T23:44:20+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 1,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "partial",
+  "pendingNote": "等待財報狗／富果整理"
+ },
+ "2481-2026-12-07": {
+  "key": "2481-2026-12-07",
+  "code": "2481",
+  "name": "強茂",
+  "market": "sii",
+  "date": "2026-12-07",
+  "time": "10:00",
+  "place": "新加坡及香港",
+  "summary": "本公司受邀參加野村證券舉辦之投資論壇，說明115年第三季本公司營運成果。",
+  "fileZh": "248120261204M001.pdf",
+  "fileEn": "248120261204E001.pdf",
+  "videoUrl": null,
+  "note": "無",
+  "deck": {
+   "file": "248120261204M001.pdf",
+   "pages": 16,
+   "chars": 4847,
+   "imageHeavy": false
+  },
+  "transcript": null,
+  "videoStatus": "等待財報狗／富果整理",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-10 月營收 1,368 百萬元，YoY +33%，MoM -10%，累計 YoY +22%",
+   "move": null
+  },
+  "analysis": {
+   "industry": "晶圓製造與記憶體",
+   "subIndustry": "分離式元件",
+   "direction": "中性",
+   "headline": "前3季車用營收年增47%，未提供新展望",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "中性：法說以已公布財報及車用成績為主，未提出足以改變未來獲利預期的新展望。",
+   "keyNumbers": [
+    {
+     "label": "2026年第三季營收",
+     "value": "新台幣43.497億元，年增33.0%"
+    },
+    {
+     "label": "2026年第三季毛利率",
+     "value": "37.3%，季增4.1、年增6.0個百分點"
+    },
+    {
+     "label": "2026年第三季每股稅後盈餘",
+     "value": "1.70元"
+    },
+    {
+     "label": "2026年前三季車用產品營收",
+     "value": "年增47%"
+    },
+    {
+     "label": "2026年前三季營收占比",
+     "value": "車用電子35%，AI應用12%"
+    },
+    {
+     "label": "2026年第三季平均銷貨日數",
+     "value": "108天，前季為99天"
+    }
+   ],
+   "guidance": "未提供明確展望。",
+   "drivers": [
+    "前三季車用產品營收年增47%，車用電子占整體營收35%。",
+    "產品涵蓋伺服器、資料中心、電源及車用應用，前三季AI應用占營收12%。"
+   ],
+   "risks": [
+    "第三季平均銷貨日數由前季99天增至108天，須留意存貨去化。",
+    "簡報未說明毛利率改善的原因及持續性，也未提供後續展望。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-07T23:44:35+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 1,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "partial",
+  "pendingNote": "等待財報狗／富果整理"
+ },
+ "2516-2026-12-07": {
+  "key": "2516-2026-12-07",
+  "code": "2516",
+  "name": "新建",
+  "market": "sii",
+  "date": "2026-12-07",
+  "time": "15:30",
+  "place": "臺灣證券交易所1樓資訊展示中心(台北市信義區信義路五段7號1樓)",
+  "summary": "公司財務營運概況及未來展望",
+  "fileZh": "251620261207M001.pdf",
+  "fileEn": "251620261207E001.pdf",
+  "videoUrl": "https://webpro.twse.com.tw/WebPortal/vod/101/A9CF9DD26552-61A6C382-F215-11F1-B91C/?categoryId=101",
+  "note": "無",
+  "deck": {
+   "file": "251620261207M001.pdf",
+   "pages": 17,
+   "chars": 3164,
+   "imageHeavy": false
+  },
+  "transcript": {
+   "minutes": 0,
+   "chars": 3057,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-2516-2026-12-07"
+  },
+  "videoStatus": "ok",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-10 月營收 648 百萬元，YoY -28%，MoM +19%，累計 YoY -24%",
+   "move": "2026-12-07 漲幅前 100（+1.9543973941368076%）"
+  },
+  "analysis": {
+   "industry": "營建與資產",
+   "subIndustry": "公共工程與統包營建",
+   "direction": "中性",
+   "headline": "三鶯線延伸工程合約70.26億元，未提供財測",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "中性：雖有大型工程支撐業務，但未揭露營收認列時程或具體獲利展望，對獲利預期的影響難以評估。",
+   "keyNumbers": [
+    {
+     "label": "2026 前三季營收",
+     "value": "56.43 億元"
+    },
+    {
+     "label": "2026 前三季毛利率",
+     "value": "約 5.79%；2025 全年約 4.01%"
+    },
+    {
+     "label": "2026 前三季 EPS",
+     "value": "1.06 元"
+    },
+    {
+     "label": "三鶯線延伸桃園八德段合約總價",
+     "value": "70.26 億元"
+    },
+    {
+     "label": "台 61 線苗栗段合約總價",
+     "value": "96.58 億元"
+    },
+    {
+     "label": "蘆竹社宅工程合約總價",
+     "value": "49.92 億元"
+    }
+   ],
+   "guidance": "未提供明確展望。",
+   "drivers": [
+    "持續承攬捷運、公路及社會住宅工程，並拓展 BOT 與統包業務。",
+    "富果整理指出三鶯線延伸工程於 2026 年 11 月取得；合約總價不等於尚未認列的營收。"
+   ],
+   "risks": [
+    "10 月營收年減 28%，累計營收年減 24%。",
+    "未說明工程收入認列時程，也未解釋毛利率改善的原因及持續性。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "富果整理"
+  },
+  "analyzedAt": "2026-12-07T23:48:06+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 3,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "done",
+  "pendingNote": ""
+ },
+ "2881-2026-12-07": {
+  "key": "2881-2026-12-07",
+  "code": "2881",
+  "name": "富邦金",
+  "market": "sii",
+  "date": "2026-12-07",
+  "time": "13:30",
+  "place": "線上會議",
+  "summary": "討論富邦金控財務及業務相關資訊",
+  "fileZh": "288120261204M001.pdf",
+  "fileEn": "288120261204E001.pdf",
+  "videoUrl": null,
+  "note": "無",
+  "deck": {
+   "file": "288120261204M001.pdf",
+   "pages": 50,
+   "chars": 23930,
+   "imageHeavy": false
+  },
+  "transcript": null,
+  "videoStatus": "等待財報狗／富果整理",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-10 月營收 12,351 百萬元，YoY -83%，MoM -37%，累計 YoY +22%",
+   "move": null
+  },
+  "analysis": {
+   "industry": "金融",
+   "subIndustry": "金融控股",
+   "direction": "中性",
+   "headline": "沿用12月2日簡報，未新增獲利展望",
+   "score": 2,
+   "verdict": "可略過",
+   "reason": "中性：本次沿用前次法說簡報，主要回顧已公布的前三季業績，沒有足以改變獲利預期的新資訊。",
+   "keyNumbers": [
+    {
+     "label": "前三季稅後淨利",
+     "value": "1,272.4億元"
+    },
+    {
+     "label": "前三季每股盈餘",
+     "value": "8.80元"
+    },
+    {
+     "label": "前三季稅後淨利加計FVOCI權益工具處分利益",
+     "value": "2,499.8億元"
+    },
+    {
+     "label": "富邦證券前三季稅後淨利",
+     "value": "178.9億元，年增134.6%"
+    },
+    {
+     "label": "富邦人壽前三季初年度等價保費",
+     "value": "396億元，年減4.6%"
+    },
+    {
+     "label": "北富銀前三季淨利差",
+     "value": "1.32%，年增13個基點"
+    }
+   ],
+   "guidance": "未提供明確展望；簡報表示增加海外債券投放有助提升經常性收益，但未量化。",
+   "drivers": [
+    "北富銀存放款成長及淨利差提升，帶動利息淨收益成長。",
+    "台股交投熱絡及股市走揚，挹注證券與壽險投資收益。"
+   ],
+   "risks": [
+    "富邦人壽躉繳及短年期繳商品占比提高，初年度等價保費與新契約CSM利潤率下降。",
+    "投資收益受到股市、匯率及避險成本變動影響。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-07T23:46:03+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 1,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "partial",
+  "pendingNote": "等待財報狗／富果整理"
+ },
+ "2915-2026-12-07": {
+  "key": "2915-2026-12-07",
+  "code": "2915",
+  "name": "潤泰全",
+  "market": "sii",
+  "date": "2026-12-07",
+  "time": "14:30",
+  "place": "臺灣證券交易所1樓資訊展示中心(台北市信義路五段7號)",
+  "summary": "說明本公司營運概況",
+  "fileZh": "291520261207M001.pdf",
+  "fileEn": "291520261207E001.pdf",
+  "videoUrl": "https://webpro.twse.com.tw/WebPortal/vod/101/A9CF9DD26552-AC0C3810-F20B-11F1-B91C/?categoryId=101",
+  "note": "無",
+  "deck": {
+   "file": "291520261207M001.pdf",
+   "pages": 19,
+   "chars": 3547,
+   "imageHeavy": false
+  },
+  "transcript": {
+   "minutes": 0,
+   "chars": 3001,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-2915-2026-12-07"
+  },
+  "videoStatus": "ok",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-10 月營收 88 百萬元，YoY -48%，MoM -20%，累計 YoY -30%",
+   "move": null
+  },
+  "analysis": {
+   "industry": "紡織與製鞋",
+   "subIndustry": "紡織貿易與品牌代理",
+   "direction": "利多",
+   "headline": "中壢土地變更獲核准，待簽三方協議",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "利多：中壢土地變更取得核准並進入協議階段，但尚無完成時程或變現計畫。",
+   "keyNumbers": [
+    {
+     "label": "2026 前三季 EPS",
+     "value": "12.20 元；去年同期 2.52 元"
+    },
+    {
+     "label": "2026 前三季營業利益",
+     "value": "0.55 億元；去年同期 1.40 億元"
+    },
+    {
+     "label": "2026 前三季潤成投控認列收益",
+     "value": "88.25 億元；去年同期 42.13 億元"
+    },
+    {
+     "label": "2026 前三季潤泰創新認列收益",
+     "value": "32.49 億元；去年同期 16.87 億元"
+    },
+    {
+     "label": "中和店停業相關費用",
+     "value": "第三季提列退休金及資遣費約 5,000 萬元"
+    },
+    {
+     "label": "中壢一廠土地",
+     "value": "變更後 4,965 坪；公司預估市價 25.82 億元"
+    }
+   ],
+   "guidance": "未提供明確財測或土地變現時程；中和店停業後，場地轉出租。",
+   "drivers": [
+    "中壢土地工業區變更住宅區已獲內政部核准，正進行三方協議簽署。",
+    "南山人壽及潤泰創新權益法收益支撐前三季獲利。",
+    "中和店結束營業後轉租，可望減輕後續營運虧損。"
+   ],
+   "risks": [
+    "土地變更仍待簽署協議，實際開發與變現時程未明。",
+    "前三季營業利益年減，2026 年 10 月營收年減 48%。",
+    "獲利高度仰賴轉投資表現；土地預估市價及潛在利益不等於已實現獲利。"
+   ],
+   "qaHighlights": [
+    "富果整理指出，中和店因單店經營失去採購及費用分攤規模而停業，原場地出租予大全聯。",
+    "中壢土地案已完成部分用地協商，目前待與桃園市政府及國有財產局簽署三方協議；公司不急於短期變現。"
+   ],
+   "tone": "持平",
+   "evidence": "富果整理"
+  },
+  "analyzedAt": "2026-12-07T23:48:58+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 3,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "done",
+  "pendingNote": ""
+ },
+ "3037-2026-12-07": {
+  "key": "3037-2026-12-07",
+  "code": "3037",
+  "name": "欣興",
+  "market": "sii",
+  "date": "2026-12-07",
+  "time": "10:00",
+  "place": "新加坡、香港",
+  "summary": "本公司受邀參加Nomura舉辦之Nomura Taiwan Corporate Day，會中就本公司已公開發布之財務數字、經營績效等相關資訊作說明。",
+  "fileZh": "303720261111M001.pdf",
+  "fileEn": "303720261111E001.pdf",
+  "videoUrl": null,
+  "note": "無。",
+  "deck": {
+   "file": "303720261111M001.pdf",
+   "pages": 9,
+   "chars": 2756,
+   "imageHeavy": false
+  },
+  "transcript": null,
+  "videoStatus": "等待財報狗／富果整理",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-10 月營收 18,986 百萬元，YoY +68%，MoM +2%，累計 YoY +41%",
+   "move": "2026-12-07 跌幅前 100（-9.898477157360407%）"
+  },
+  "analysis": {
+   "industry": "PCB與載板",
+   "subIndustry": "IC載板",
+   "direction": "中性",
+   "headline": "欣興沿用第三季簡報，未更新展望",
+   "score": 2,
+   "verdict": "可略過",
+   "reason": "中性：本場沿用已公開的第三季簡報，沒有新的獲利展望或轉折原因說明。",
+   "keyNumbers": [
+    {
+     "label": "2026 第三季營收",
+     "value": "526.5 億元，年增 55%、季增 23%"
+    },
+    {
+     "label": "2026 第三季毛利率",
+     "value": "28.8%，前季 24.8%、去年同期 13.4%"
+    },
+    {
+     "label": "2026 第三季基本每股盈餘",
+     "value": "6.36 元"
+    },
+    {
+     "label": "2026 第三季 AI 資料中心營收",
+     "value": "占營收 68%，年增 115%、季增 35%"
+    },
+    {
+     "label": "2026 第三季載板營收",
+     "value": "占營收 62%，年增 69%、季增 26%"
+    }
+   ],
+   "guidance": "未提供明確展望。",
+   "drivers": [
+    "第三季 AI 資料中心及載板營收成長，帶動營收結構變化；簡報未提供後續放量時程。"
+   ],
+   "risks": [
+    "第三季毛利率雖明顯提升，簡報未說明成因及持續性。",
+    "當日股價下跌 9.90%，但現有資料不足以判定跌因。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-07T23:45:42+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 1,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "partial",
+  "pendingNote": "等待財報狗／富果整理"
+ },
+ "3081-2026-12-07": {
+  "key": "3081-2026-12-07",
+  "code": "3081",
+  "name": "聯亞",
+  "market": "otc",
+  "date": "2026-12-07",
+  "time": "14:00",
+  "place": "高盛證券台北辦公室",
+  "summary": "本公司受邀參加高盛證券Asia Tech Tour會議，說明本公司之營運概況。",
+  "fileZh": "308120261106M001.pdf",
+  "fileEn": "308120261106E001.pdf",
+  "videoUrl": null,
+  "note": "無",
+  "deck": {
+   "file": "308120261106M001.pdf",
+   "pages": 17,
+   "chars": 4494,
+   "imageHeavy": false
+  },
+  "transcript": null,
+  "videoStatus": "等待財報狗／富果整理",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-11 月營收 636 百萬元，YoY +202%，MoM +12%，累計 YoY +148%，YoY 202%，連12月YoY成長，MoM連16月正成長，5年新高，比前三月加速 18pp",
+   "move": "2026-12-07 跌幅前 100（-9.880239520958083%）"
+  },
+  "analysis": {
+   "industry": "光學與光通訊",
+   "subIndustry": "光通訊磊晶",
+   "direction": "中性",
+   "headline": "沿用第三季財報，未提供訂單或放量展望",
+   "score": 2,
+   "verdict": "可略過",
+   "reason": "中性：簡報以已公布財報及產業趨勢為主，缺少足以改變獲利預期的新資訊。",
+   "keyNumbers": [
+    {
+     "label": "2026 年第三季營收",
+     "value": "15.62 億元，年增 183%"
+    },
+    {
+     "label": "2026 年第三季毛利率",
+     "value": "59%，去年同期為 44%"
+    },
+    {
+     "label": "2026 年第三季每股盈餘",
+     "value": "6.12 元"
+    },
+    {
+     "label": "2026 年前三季每股盈餘",
+     "value": "13.88 元"
+    },
+    {
+     "label": "2026 年 11 月營收",
+     "value": "6.36 億元，年增 202%、月增 12%"
+    }
+   ],
+   "guidance": "未提供明確展望；簡報僅提及 2028 年前高速產品顯著成長的產業趨勢，未提供公司訂單或量產時程。",
+   "drivers": [
+    "產品涵蓋資料中心、矽光子及光通訊應用。",
+    "11 月營收年增 202%，維持強勁成長。"
+   ],
+   "risks": [
+    "毛利率大幅提升，但簡報未說明原因及持續性。",
+    "未揭露新增訂單、客戶或放量時程，難以評估未來成長。",
+    "法說當日股價下跌約 9.88%，惟資料不足以判定原因。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-07T23:45:41+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 1,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "partial",
+  "pendingNote": "等待財報狗／富果整理"
+ },
+ "3288-2026-12-07": {
+  "key": "3288-2026-12-07",
+  "code": "3288",
+  "name": "點晶",
+  "market": "otc",
+  "date": "2026-12-07",
+  "time": "14:00",
+  "place": "線上法說會",
+  "summary": "本公司受邀參加群益金鼎證券舉辦之線上法人說明會",
+  "fileZh": "328820261207M001.pdf",
+  "fileEn": "328820261207E001.pdf",
+  "videoUrl": "http://irconference.twse.com.tw/3288_3_20261207_ch.mp4",
+  "note": "本次會議採線上方式進行，請線上報名：https://capital.surveycake.biz/s/eLG6V",
+  "deck": {
+   "file": "328820261207M001.pdf",
+   "pages": 28,
+   "chars": 3494,
+   "imageHeavy": false
+  },
+  "transcript": {
+   "minutes": 0,
+   "chars": 2257,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-3288-2026-12-07"
+  },
+  "videoStatus": "ok",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-10 月營收 7 百萬元，YoY +52%，MoM -37%，累計 YoY +16%",
+   "move": null
+  },
+  "analysis": {
+   "industry": "IC設計",
+   "subIndustry": "LED驅動與電源監控晶片",
+   "direction": "中性",
+   "headline": "GPU管理晶片驗證中，2030年目標調整產品結構",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "中性：雖有2030年產品組合目標及GPU晶片驗證進度，但缺少訂單、量產時程與獲利貢獻，尚難調整獲利預期。",
+   "keyNumbers": [
+    {
+     "label": "2026年前三季營收",
+     "value": "5,877.6萬元"
+    },
+    {
+     "label": "2026年前三季淨損",
+     "value": "733.5萬元"
+    },
+    {
+     "label": "轉動／移動晶片營收占比",
+     "value": "2026年約2%；2030年目標50.5%"
+    },
+    {
+     "label": "靜態監控／驅動晶片營收占比",
+     "value": "2026年約98%；2030年目標49.5%"
+    }
+   ],
+   "guidance": "公司目標至2030年使轉動／移動晶片營收占比達50.5%，但未提供下一季或全年營收、獲利財測。",
+   "drivers": [
+    "開發GPU散熱及過功率監控晶片，富果整理指出目前處於測試驗證階段。",
+    "布局車用儀表板、節能馬達驅動與儲能相關產品，簡報列有2027至2028年產品規劃。"
+   ],
+   "risks": [
+    "前三季仍虧損，新產品缺少訂單、量產與獲利貢獻資訊。",
+    "2030年產品組合目標仰賴新產品推廣，達成進度仍待觀察。",
+    "美國進口關稅、供應鏈變動及呆帳增加可能影響營運。"
+   ],
+   "qaHighlights": [
+    "富果整理補充，GPU散熱與過功率監控晶片PS200-10正進行測試驗證；整理未明確標示法人問答。"
+   ],
+   "tone": "持平",
+   "evidence": "富果整理"
+  },
+  "analyzedAt": "2026-12-07T23:48:56+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 3,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "done",
+  "pendingNote": ""
+ },
+ "3529-2026-12-07": {
+  "key": "3529-2026-12-07",
+  "code": "3529",
+  "name": "力旺",
+  "market": "otc",
+  "date": "2026-12-07",
+  "time": "09:00",
+  "place": "12/07–12/08：新加坡－野村新加坡辦公室；\n12/09–12/10：香港－香港四季酒店",
+  "summary": "本公司受邀參加Nomura舉辦之Nomura Taiwan Corporate Day 2026，說明本公司財務及業務相關資訊。",
+  "fileZh": "352920261130M001.pdf",
+  "fileEn": "352920261130E001.pdf",
+  "videoUrl": null,
+  "note": "會議簡報等資料將依規定於期限前揭露於公開資訊觀測站。",
+  "deck": {
+   "file": "352920261130M001.pdf",
+   "pages": 34,
+   "chars": 15490,
+   "imageHeavy": false
+  },
+  "transcript": null,
+  "videoStatus": "等待財報狗／富果整理",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-10 月營收 726 百萬元，YoY +17%，MoM +309%，累計 YoY +21%",
+   "move": "2026-12-07 漲幅前 100（+9.826589595375722%）"
+  },
+  "analysis": {
+   "industry": "IC設計",
+   "subIndustry": "矽智財（嵌入式非揮發性記憶體與安全IP）",
+   "direction": "中性",
+   "headline": "先進製程授權逾160件，未揭露量產時程",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "中性：簡報延續前次逾160件先進製程授權及AI、安全IP布局，未提供足以改變獲利預期的新展望。",
+   "keyNumbers": [
+    {
+     "label": "先進製程累計授權設計定案",
+     "value": "逾160件，其中3～7奈米71件、12／16奈米96件"
+    },
+    {
+     "label": "2026年前三季出貨",
+     "value": "750萬片8吋約當晶圓"
+    },
+    {
+     "label": "2026年10月營收",
+     "value": "新台幣7.26億元，年增17%、月增309%"
+    },
+    {
+     "label": "台積電製程註冊IP",
+     "value": "逾850項"
+    }
+   ],
+   "guidance": "未提供明確展望",
+   "drivers": [
+    "先進製程授權涵蓋FPGA、CPU、SSD控制器及網通晶片，未來量產可望帶動權利金。",
+    "OTP記憶體修復與PUF安全IP布局AI伺服器、資料中心及邊緣裝置。"
+   ],
+   "risks": [
+    "先進製程授權未揭露量產時程或預期權利金，對獲利貢獻難以量化。",
+    "AI與安全應用未揭露具體新增訂單金額或放量時程。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-07T23:46:37+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 1,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "partial",
+  "pendingNote": "等待財報狗／富果整理"
+ },
+ "3567-2026-12-07": {
+  "key": "3567-2026-12-07",
+  "code": "3567",
+  "name": "逸昌",
+  "market": "otc",
+  "date": "2026-12-07",
+  "time": "14:30",
+  "place": "線上法說會",
+  "summary": "本公司受邀參加富邦證券舉辦之線上法說會，向投資人說明本公司營運狀況。",
+  "fileZh": "356720261207M001.pdf",
+  "fileEn": "356720261207E001.pdf",
+  "videoUrl": "http://irconference.twse.com.tw/3567_5_20261207_ch.mp4",
+  "note": "無",
+  "deck": {
+   "file": "356720261207M001.pdf",
+   "pages": 19,
+   "chars": 3391,
+   "imageHeavy": false
+  },
+  "transcript": {
+   "minutes": 0,
+   "chars": 3225,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-3567-2026-12-07"
+  },
+  "videoStatus": "ok",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-10 月營收 29 百萬元，YoY +9%，MoM +4%，累計 YoY +5%",
+   "move": null
+  },
+  "analysis": {
+   "industry": "半導體封測",
+   "subIndustry": "晶圓針測與成品測試",
+   "direction": "利多",
+   "headline": "第四季營收估略優第三季，明年擬投資6千萬元",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "利多：公司提出第四季營收略增及明年具體資本支出計畫，但尚未量化訂單與獲利貢獻。",
+   "keyNumbers": [
+    {
+     "label": "2026第三季營收",
+     "value": "8,072萬元，季增14%、年增9%"
+    },
+    {
+     "label": "2026第三季毛利率",
+     "value": "39%，季增及年增均為7個百分點"
+    },
+    {
+     "label": "2026前三季每股盈餘",
+     "value": "0.88元，年增28%"
+    },
+    {
+     "label": "2026全年預估資本支出",
+     "value": "近7,000萬元，主要增加成品測試機台"
+    },
+    {
+     "label": "2027預估資本支出",
+     "value": "約6,000萬元"
+    },
+    {
+     "label": "目前整體設備開機率",
+     "value": "約五至六成"
+    }
+   ],
+   "guidance": "預估2026年第四季營收略優於第三季；2027年營運展望仍待收集客戶及產業資訊後評估。",
+   "drivers": [
+    "客戶對成品IC新測試平台需求增加，公司持續添購成品測試設備。",
+    "客戶開機數增加，帶動晶圓針測營收改善。"
+   ],
+   "risks": [
+    "終端消費需求尚未明顯好轉，客戶仍有庫存管理壓力。",
+    "記憶體漲價推升3C產品價格，壓抑需求；舊測試平台使用率也因產品轉換而下降。",
+    "新增設備的訂單量及獲利貢獻尚未量化，2027年營運展望仍不明朗。"
+   ],
+   "qaHighlights": [
+    "管理層表示，晶圓針測因客戶開機數增加而改善；成品測試營收則大致持平去年。",
+    "整體設備開機率約五至六成，受客戶去庫存、3C消費需求及舊平台使用率下降影響。"
+   ],
+   "tone": "持平",
+   "evidence": "富果整理"
+  },
+  "analyzedAt": "2026-12-07T23:49:19+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 3,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "done",
+  "pendingNote": ""
+ },
+ "3609-2026-12-07": {
+  "key": "3609-2026-12-07",
+  "code": "3609",
+  "name": "三一東林",
+  "market": "otc",
+  "date": "2026-12-07",
+  "time": "14:00",
+  "place": "台北市忠孝東路二段95號13樓1301會議室",
+  "summary": "本公司受邀參加兆豐證券舉辦之法人說明會，說明本公司營運概況。",
+  "fileZh": "360920261207M001.pdf",
+  "fileEn": "360920261207E001.pdf",
+  "videoUrl": "http://irconference.twse.com.tw/3609_4_20261207_ch.mp4",
+  "note": "報名連結如下：https://forms.gle/KwcYf8pQmAXvsRYa9",
+  "deck": {
+   "file": "360920261207M001.pdf",
+   "pages": 37,
+   "chars": 5660,
+   "imageHeavy": false
+  },
+  "transcript": null,
+  "videoStatus": "等待財報狗／富果整理",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-10 月營收 16 百萬元，YoY -62%，MoM -70%，累計 YoY -30%",
+   "move": "2026-12-07 漲幅前 100（+4.273504273504273%）"
+  },
+  "analysis": {
+   "industry": "機械與自動化",
+   "subIndustry": "洗車設備與智慧照明",
+   "direction": "中性",
+   "headline": "2027年規劃洗車據點50處，AI案場仍在討論",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "利多題材包括洗車拓點與AI算力，但前者屬規劃情境、後者仍在討論，尚無明確訂單或獲利貢獻。",
+   "keyNumbers": [
+    {
+     "label": "2026年第三季營收",
+     "value": "新台幣9,973.6萬元"
+    },
+    {
+     "label": "2026年第三季毛利率",
+     "value": "12%，前一季為28%"
+    },
+    {
+     "label": "2026年第三季每股虧損",
+     "value": "1.24元"
+    },
+    {
+     "label": "2027年洗車據點規劃",
+     "value": "年底累計50處，含既有據點；屬拓點情境"
+    },
+    {
+     "label": "討論中的資料中心案場",
+     "value": "列有15MW、45MW及120MW案場，尚在討論"
+    }
+   ],
+   "guidance": "未提供明確營收或獲利財測；洗車業務提出2027年底累計50處據點情境，智慧照明規劃推進技術整合、場域驗證及商業化準備。",
+   "drivers": [
+    "規劃擴展AI洗車據點，2027年依季度逐步拓點。",
+    "智慧照明結合感測與本地AI，探索居家照護及跨產業應用。",
+    "布局AI算力與資料中心系統整合，案場仍在討論。"
+   ],
+   "risks": [
+    "2026年第三季毛利率由前季28%降至12%，營業虧損擴大；簡報未說明毛利變動原因。",
+    "2026年10月營收年減62%、月減70%；前10月累計年減30%。",
+    "洗車據點為拓點情境，實際點位仍須驗證；AI案場尚無確認訂單金額或獲利貢獻。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-07T23:47:48+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 1,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "partial",
+  "pendingNote": "等待財報狗／富果整理"
+ },
+ "4116-2026-12-07": {
+  "key": "4116-2026-12-07",
+  "code": "4116",
+  "name": "明基醫",
+  "market": "otc",
+  "date": "2026-12-07",
+  "time": "14:30",
+  "place": "視訊系統：WebexMeeting",
+  "summary": "本公司受邀參加台新綜合證券舉辦之線上法人說明會藉此活動讓法人及投資者更瞭解公司營運成果及未來發展。",
+  "fileZh": "411620261207M001.pdf",
+  "fileEn": "411620261207E001.pdf",
+  "videoUrl": "http://irconference.twse.com.tw/4116_11_20261207_ch.mp4",
+  "note": "無",
+  "deck": {
+   "file": "411620261207M001.pdf",
+   "pages": 17,
+   "chars": 3887,
+   "imageHeavy": false
+  },
+  "transcript": {
+   "minutes": 0,
+   "chars": 4189,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-4116-2026-12-07"
+  },
+  "videoStatus": "ok",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-11 月營收 457 百萬元，YoY +3%，MoM +3%，累計 YoY +4%",
+   "move": null
+  },
+  "analysis": {
+   "industry": "醫材與醫療服務",
+   "subIndustry": "醫療器材與耗材",
+   "direction": "中性",
+   "headline": "第三季營業利益大減，2027年推設備耗材整合",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "整體中性：2027年新品與整合方案已有時程，但缺乏可評估獲利貢獻的數字，第三季獲利壓力則已反映在財報。",
+   "keyNumbers": [
+    {
+     "label": "2026年第三季營收",
+     "value": "12.70億元，年減4%、季減11%"
+    },
+    {
+     "label": "2026年第三季營業利益",
+     "value": "1,390萬元，年減83%、季減85%"
+    },
+    {
+     "label": "2026年第三季EPS",
+     "value": "15.05元"
+    },
+    {
+     "label": "台中廠一次性處分利益",
+     "value": "約6.9億元"
+    },
+    {
+     "label": "2026年前三季營收",
+     "value": "40.24億元，年增4%"
+    },
+    {
+     "label": "2026年前三季醫療服務營收",
+     "value": "12.4億元，年增9%"
+    }
+   ],
+   "guidance": "未提供量化財測；公司規劃2027年推出新世代設備、拓點及導入設備耗材整合方案，2028年起加速成長。",
+   "drivers": [
+    "透析與血液事業擴張，醫療服務及動物醫療平台持續成長。",
+    "2027年規劃推出新世代手術燈、手術檯，並擴展針劑耗材及海外市場。"
+   ],
+   "risks": [
+    "第三季營業利益年減83%；富果整理指出，新增子公司、透析通路擴張及不動產處分相關費用推升費用。",
+    "第三季EPS受台中廠一次性處分利益挹注，難以直接反映經常性獲利。",
+    "新產品及整合方案尚未提供營收或獲利貢獻目標。"
+   ],
+   "qaHighlights": [
+    "印度手術設備標案2026年業績成長近30%，公司規劃持續拓展區域型醫院。",
+    "上海廠供應中國市場，台灣龜山廠供應台灣及包括歐洲在內的其他海外市場。",
+    "廠房處分所得除償債外，主要規劃投入醫療研發及產品；是否配發股東仍待董事會決議。"
+   ],
+   "tone": "持平",
+   "evidence": "富果整理"
+  },
+  "analyzedAt": "2026-12-07T23:49:40+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 3,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "done",
+  "pendingNote": ""
+ },
+ "4566-2026-12-07": {
+  "key": "4566-2026-12-07",
+  "code": "4566",
+  "name": "時碩工業",
+  "market": "sii",
+  "date": "2026-12-07",
+  "time": "14:30",
+  "place": "台北市中山區建國北路一段96號13樓 (台証金融大樓)",
+  "summary": "本公司受邀參加台新證券舉辦之法人說明會，報告本公司營運狀況。",
+  "fileZh": "456620261204M001.pdf",
+  "fileEn": "456620261204E001.pdf",
+  "videoUrl": null,
+  "note": "無。",
+  "deck": {
+   "file": "456620261204M001.pdf",
+   "pages": 24,
+   "chars": 5101,
+   "imageHeavy": false
+  },
+  "transcript": null,
+  "videoStatus": "等待財報狗／富果整理",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-11 月營收 670 百萬元，YoY +68%，MoM -1%，累計 YoY +31%，YoY 68%，連12月YoY成長，同期歷史新高，比前三月加速 14pp",
+   "move": null
+  },
+  "analysis": {
+   "industry": "汽車與零組件",
+   "subIndustry": "精密金屬零組件",
+   "direction": "利多",
+   "headline": "AI液冷前三季營收年增逾23倍，泰國廠第四季投產",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "利多在於AI液冷營收快速成長及泰國廠投產，但量產與擴產方向已在上次法說提及，未提出新的量化獲利展望。",
+   "keyNumbers": [
+    {
+     "label": "2026年前三季營收",
+     "value": "46.4億元，年增23%"
+    },
+    {
+     "label": "2026年前三季AI液冷營收",
+     "value": "約3億元，占營收6.2%，年增2,315%"
+    },
+    {
+     "label": "2026年第三季營收",
+     "value": "18.18億元，年增43%、季增24%"
+    },
+    {
+     "label": "2026年第三季營業利益",
+     "value": "1.31億元，年增84%、季增60%"
+    },
+    {
+     "label": "2026年第三季毛利率",
+     "value": "23.2%，前季24.2%"
+    },
+    {
+     "label": "2026年前三季稀釋每股盈餘",
+     "value": "2.06元"
+    }
+   ],
+   "guidance": "未提供下一季或全年量化財測；公司表示泰國廠預計2026年第四季正式生產營運。",
+   "drivers": [
+    "AI液冷2026年進入量產，前三季營收快速成長。",
+    "泰國廠第四季投產，可望擴充製造布局並受惠中國加一需求。",
+    "航太零組件布局涵蓋發動機、輔助動力及熱管理系統。"
+   ],
+   "risks": [
+    "第三季毛利率較前季下降1個百分點，簡報提及存貨跌價及呆滯損失有輕微影響。",
+    "新產能及AI液冷未提供未來訂單金額或獲利貢獻預測。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-07T23:47:13+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 1,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "partial",
+  "pendingNote": "等待財報狗／富果整理"
+ },
+ "4716-2026-12-07": {
+  "key": "4716-2026-12-07",
+  "code": "4716",
+  "name": "大立",
+  "market": "otc",
+  "date": "2026-12-07",
+  "time": "14:00",
+  "place": "高雄市永安區永工二路18號",
+  "summary": "說明本公司營運概況、財務及業務相關資訊。",
+  "fileZh": "471620261206M001.pdf",
+  "fileEn": "471620261206E001.pdf",
+  "videoUrl": "https://youtu.be/NIAsGjzMc_A",
+  "note": "無",
+  "deck": {
+   "file": "471620261206M001.pdf",
+   "pages": 18,
+   "chars": 2097,
+   "imageHeavy": true
+  },
+  "transcript": null,
+  "videoStatus": "等待財報狗／富果整理",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-10 月營收 42 百萬元，YoY -16%，MoM +29%，累計 YoY -2%",
+   "move": null
+  },
+  "analysis": {
+   "industry": "塑化與化工",
+   "subIndustry": "合成樹脂與導電高分子",
+   "direction": "中性",
+   "headline": "大立前三季毛利率升至16%，CPO仍處探索階段",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "中性：毛利率雖較去年同期改善，但簡報未說明原因與持續性，CPO應用也缺乏量化目標及時程。",
+   "keyNumbers": [
+    {
+     "label": "2026年前三季營收",
+     "value": "3.99億元，與去年同期大致持平"
+    },
+    {
+     "label": "2026年前三季毛利率",
+     "value": "16%，去年同期為9%"
+    },
+    {
+     "label": "2026年前三季營業損失",
+     "value": "5,062萬元，去年同期損失6,240萬元"
+    },
+    {
+     "label": "2026年前三季淨損",
+     "value": "818萬元，去年同期淨損7,605萬元"
+    },
+    {
+     "label": "2026年前三季每股損失",
+     "value": "0.07元，去年同期損失0.82元"
+    }
+   ],
+   "guidance": "未提供明確展望",
+   "drivers": [
+    "大立晶材以自主液晶材料發展反射式顯示平台，布局材料、面板與整機整合。",
+    "探索液晶材料在共同封裝光學（CPO）的應用，尚未揭露商業化時程或營收目標。"
+   ],
+   "risks": [
+    "前三季仍呈營業虧損，毛利率改善原因及持續性未獲說明。",
+    "CPO應用仍在可行性評估階段，未見訂單或獲利貢獻資訊。",
+    "10月營收年減16%，需求動能仍待觀察。"
+   ],
+   "qaHighlights": [],
+   "tone": "無法判斷",
+   "evidence": "簡報多為圖片"
+  },
+  "analyzedAt": "2026-12-07T23:47:28+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 1,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "partial",
+  "pendingNote": "等待財報狗／富果整理"
+ },
+ "5704-2026-12-07": {
+  "key": "5704-2026-12-07",
+  "code": "5704",
+  "name": "老爺知",
+  "market": "otc",
+  "date": "2026-12-07",
+  "time": "14:30",
+  "place": "線上說明會。",
+  "summary": "本公司受邀參加台新證券舉辦之線上法人說明會。",
+  "fileZh": null,
+  "fileEn": null,
+  "videoUrl": "http://irconference.twse.com.tw/5704_3_20261207_ch.mp4",
+  "note": "無。",
+  "deck": null,
+  "transcript": {
+   "minutes": 0,
+   "chars": 4214,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-5704-2026-12-07"
+  },
+  "videoStatus": "ok",
+  "deckStatus": "尚未上傳",
+  "context": {
+   "revenue": "2026-10 月營收 38 百萬元，YoY +3%，MoM +37%，累計 YoY -32%",
+   "move": null
+  },
+  "analysis": {
+   "industry": "觀光餐飲與零售",
+   "subIndustry": "觀光旅館",
+   "direction": "利空",
+   "headline": "改裝年增折舊5500萬，估壓抑毛利率",
+   "score": 5,
+   "verdict": "重點關注",
+   "reason": "利空：公司量化改裝後每年新增折舊及未來數年毛利率壓力，對獲利預期有重大影響。",
+   "keyNumbers": [
+    {
+     "label": "改裝總投資",
+     "value": "8.5億元"
+    },
+    {
+     "label": "改裝後新增折舊攤提",
+     "value": "預估每年約5,500萬元"
+    },
+    {
+     "label": "未來數年毛利率影響",
+     "value": "預估約5%至8%"
+    },
+    {
+     "label": "2027年平均房價目標",
+     "value": "6,000元；改裝前約5,100元"
+    },
+    {
+     "label": "損益兩平住房率",
+     "value": "平均房價6,000元時，概估約56%至60%"
+    },
+    {
+     "label": "2026年1至2月住房率",
+     "value": "超過80%，受寒假及春節旺季帶動"
+    }
+   ],
+   "guidance": "公司以2027年平均房價6,000元為目標，估計在此房價下全年損益兩平需住房率約56%至60%；未提供營收或獲利財測。",
+   "drivers": [
+    "飯店於2026年9月改裝復業，吸引既有客戶及嘗鮮旅客回流。",
+    "升級設施及服務後，公司目標將平均房價由改裝前約5,100元提升至6,000元。"
+   ],
+   "risks": [
+    "改裝後每年新增約5,500萬元折舊攤提，預估未來數年毛利率受影響約5%至8%；摘要未明確說明此數值是否為百分點。",
+    "房價目標與損益兩平住房率皆為估計，實際復業後住房率及獲利仍待驗證。",
+    "缺工、成本上升及出國旅遊分流，可能限制國旅需求與漲價空間。"
+   ],
+   "qaHighlights": [
+    "管理層表示，8.5億元改裝資金包括現金增資約4.4億元、銀行借款3億元及自有資金1.1億元。",
+    "管理層估計新增折舊攤提每年約5,500萬元，毛利率影響約5%至8%，實際情況仍視資產與營收變動而定。",
+    "管理層以2027年平均房價6,000元為目標，估算損益兩平住房率約56%至60%。"
+   ],
+   "tone": "持平",
+   "evidence": "富果整理"
+  },
+  "analyzedAt": "2026-12-07T23:47:54+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 2,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "partial",
+  "pendingNote": "簡報還沒上傳"
+ },
+ "6462-2026-12-07": {
+  "key": "6462-2026-12-07",
+  "code": "6462",
+  "name": "神盾",
+  "market": "otc",
+  "date": "2026-12-07",
+  "time": "14:00",
+  "place": "福邦證券14樓(台北市中正區忠孝西路一段6號14樓)",
+  "summary": "本公司受邀參加福邦證券舉辦之法人說明會，說明公司營運狀況。",
+  "fileZh": "646220261207M001.pdf",
+  "fileEn": "646220261207E001.pdf",
+  "videoUrl": "http://irconference.twse.com.tw/6462_99_20261207_ch.MP4",
+  "note": "無",
+  "deck": {
+   "file": "646220261207M001.pdf",
+   "pages": 15,
+   "chars": 6136,
+   "imageHeavy": false
+  },
+  "transcript": null,
+  "videoStatus": "等待財報狗／富果整理",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-10 月營收 459 百萬元，YoY +45%，MoM -8%，累計 YoY +53%",
+   "move": null
+  },
+  "analysis": {
+   "industry": "IC設計",
+   "subIndustry": "生物辨識與記憶體邏輯晶片",
+   "direction": "中性",
+   "headline": "神盾第三季毛利率回升，記憶體晶片布局待驗證",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "中性：第三季毛利率回升，但仍虧損；記憶體晶片布局未揭露訂單或量產時程，尚難改變獲利預期。",
+   "keyNumbers": [
+    {
+     "label": "2026 年第三季營收",
+     "value": "18.25 億元，季增 11.0%、年增 24.8%"
+    },
+    {
+     "label": "2026 年第三季毛利率",
+     "value": "38.5%，季增 12.0、年增 8.2 個百分點"
+    },
+    {
+     "label": "2026 年第三季營業損失",
+     "value": "6.30 億元，去年同期損失 3.58 億元"
+    },
+    {
+     "label": "2026 年第三季 EPS",
+     "value": "−4.62 元，去年同期為 −4.55 元"
+    },
+    {
+     "label": "2026 年前三季營收",
+     "value": "57.40 億元，年增 53.6%"
+    },
+    {
+     "label": "2026 年前三季 EPS",
+     "value": "−7.67 元，去年同期為 −12.50 元"
+    }
+   ],
+   "guidance": "未提供明確展望。",
+   "drivers": [
+    "簡報提出客製化 HBM 基礎邏輯晶片及 UCIe 記憶體邏輯小晶片方向，可望受惠 AI 高效運算需求。"
+   ],
+   "risks": [
+    "第三季營業損失年增，毛利率回升尚未帶動營業轉盈。",
+    "新晶片方向未揭露具體訂單、營收貢獻或量產時程。",
+    "簡報未說明第三季毛利率回升的原因及持續性。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-07T23:47:30+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 1,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "partial",
+  "pendingNote": "等待財報狗／富果整理"
+ },
+ "6510-2026-12-07": {
+  "key": "6510-2026-12-07",
+  "code": "6510",
+  "name": "精測",
+  "market": "otc",
+  "date": "2026-12-07",
+  "time": "09:00",
+  "place": "新加坡、香港",
+  "summary": "本公司受邀參加野村證券舉辦之「Nomura Taiwan Corporate Day 2026」，會中就本公司10/28法說會已公開之財務數字、經營績效等相關資訊進行說明。",
+  "fileZh": "651020261102M001.pdf",
+  "fileEn": "651020261102E001.pdf",
+  "videoUrl": null,
+  "note": "無。",
+  "deck": {
+   "file": "651020261102M001.pdf",
+   "pages": 21,
+   "chars": 5207,
+   "imageHeavy": false
+  },
+  "transcript": null,
+  "videoStatus": "等待財報狗／富果整理",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-11 月營收 801 百萬元，YoY +101%，MoM +14%，累計 YoY +45%，YoY 101%，連11月YoY成長，MoM連9月正成長，5年新高，比前三月加速 40pp",
+   "move": "2026-12-07 跌幅前 100（-9.867172675521822%）"
+  },
+  "analysis": {
+   "industry": "半導體設備",
+   "subIndustry": "探針卡與測試介面",
+   "direction": "中性",
+   "headline": "精測沿用第三季簡報，未提供新展望",
+   "score": 2,
+   "verdict": "可略過",
+   "reason": "中性：本次沿用已公開的第三季財報，未見足以改變獲利預期的新資訊。",
+   "keyNumbers": [
+    {
+     "label": "2026年第三季營收",
+     "value": "19.05億元，年增53%"
+    },
+    {
+     "label": "2026年第三季毛利率",
+     "value": "57.3%，年增1.0個百分點"
+    },
+    {
+     "label": "2026年第三季EPS",
+     "value": "16.75元"
+    },
+    {
+     "label": "2026年第三季HPC營收占比",
+     "value": "65.9%"
+    },
+    {
+     "label": "2026年第三季自由現金流",
+     "value": "負400萬元"
+    }
+   ],
+   "guidance": "未提供明確展望",
+   "drivers": [
+    "第三季HPC應用占營收65.9%，較去年同期的31.2%提升。"
+   ],
+   "risks": [
+    "第三季自由現金流為負400萬元，營運現金流入低於資本支出。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-07T23:47:10+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 1,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "partial",
+  "pendingNote": "等待財報狗／富果整理"
+ },
+ "7757-2026-12-07": {
+  "key": "7757-2026-12-07",
+  "code": "7757",
+  "name": "金色三麥",
+  "market": "otc",
+  "date": "2026-12-07",
+  "time": "14:00",
+  "place": "Webex線上會議",
+  "summary": "受邀參加福邦證券舉辦線上法人說明會，就本公司已公開之財務業務資訊作說明。",
+  "fileZh": "775720261206M001.pdf",
+  "fileEn": "775720261206E001.pdf",
+  "videoUrl": "http://irconference.twse.com.tw/7757_6_20261207_ch.mp4",
+  "note": "無。",
+  "deck": {
+   "file": "775720261206M001.pdf",
+   "pages": 12,
+   "chars": 421,
+   "imageHeavy": true
+  },
+  "transcript": {
+   "minutes": 0,
+   "chars": 3703,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-7757-2026-12-07"
+  },
+  "videoStatus": "ok",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-10 月營收 172 百萬元，YoY -10%，MoM -8%，累計 YoY +1%",
+   "move": null
+  },
+  "analysis": {
+   "industry": "觀光餐飲與零售",
+   "subIndustry": "連鎖餐飲與精釀啤酒",
+   "direction": "利多",
+   "headline": "三麥茶樓明年確定增兩店，費用可望正常化",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "偏利多：公司提出第四季獲利改善及明年費用正常化展望，並解釋前三季淨利率下降原因，但未量化獲利改善幅度。",
+   "keyNumbers": [
+    {
+     "label": "2026 前三季營收",
+     "value": "17.33 億元，年增 1.7%"
+    },
+    {
+     "label": "2026 前三季毛利率",
+     "value": "53.97%，與去年同期持平"
+    },
+    {
+     "label": "2026 前三季淨利率",
+     "value": "6.14%，去年同期為 8.75%"
+    },
+    {
+     "label": "2026 前三季 EPS",
+     "value": "4.65 元"
+    },
+    {
+     "label": "三麥茶樓 2027 年展店",
+     "value": "確定新開 2 家，另 3 家洽談中"
+    }
+   ],
+   "guidance": "公司預期 2026 年第四季營收與獲利改善，2027 年前期投入費用回歸常態；未提供量化財測。",
+   "drivers": [
+    "第四季餐飲旺季、改裝門市復業及新店營運效益逐步顯現。",
+    "三麥茶樓拓展日常餐飲市場，即飲調酒及海外酒類通路尋求成長。"
+   ],
+   "risks": [
+    "前三季淨利率年減 2.61 個百分點；改裝停業、新店延遲及酒類行銷投入影響獲利。",
+    "10 月營收年減 10%；新店與通路投入能否如期轉化為獲利仍待觀察。",
+    "日本蜂蜜啤酒訂單公關事件曾衝擊短期酒類銷售，影響金額未量化。"
+   ],
+   "qaHighlights": [
+    "管理層表示，改裝停業期間仍須負擔人事及折舊，加上新店延遲與酒類行銷費用，使淨利率下滑；預期 2027 年費用回歸常態。",
+    "三麥茶樓 2027 年確定新開 2 家、另有 3 家洽談中；高雄另規劃微兜二代店。",
+    "啤酒已進入美國 5 州通路；海外餐飲授權仍在洽談，三麥茶樓須先於國內不同商圈驗證。",
+    "法人詢問全年 EPS 能否維持 10 元，摘要所載回覆未提供明確數字。"
+   ],
+   "tone": "轉佳",
+   "evidence": "富果整理"
+  },
+  "analyzedAt": "2026-12-07T23:49:51+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 3,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "done",
+  "pendingNote": ""
+ },
+ "8054-2026-12-07": {
+  "key": "8054-2026-12-07",
+  "code": "8054",
+  "name": "安國",
+  "market": "otc",
+  "date": "2026-12-07",
+  "time": "15:00",
+  "place": "福邦證券總公司(台北市中正區忠孝西路一段6號14樓)",
+  "summary": "受邀參加福邦證券舉辦之法人說明會，就本公司已公開之財務業務資訊作說明。",
+  "fileZh": "805420261207M001.pdf",
+  "fileEn": "805420261207E001.pdf",
+  "videoUrl": "https://www.alcormicro.com/zh-tw/investor_conference/",
+  "note": "無",
+  "deck": {
+   "file": "805420261207M001.pdf",
+   "pages": 24,
+   "chars": 6738,
+   "imageHeavy": false
+  },
+  "transcript": null,
+  "videoStatus": "等待財報狗／富果整理",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-10 月營收 268 百萬元，YoY +29%，MoM +18%，累計 YoY +124%",
+   "move": null
+  },
+  "analysis": {
+   "industry": "IC設計",
+   "subIndustry": "ASIC設計服務與伺服器CPU",
+   "direction": "中性",
+   "headline": "Mobius100目標2027年試產、2028下半年量產",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "中性：CPU平台已有目標時程，但尚無訂單、營收貢獻或量產承諾，對獲利預期的影響仍難估計。",
+   "keyNumbers": [
+    {
+     "label": "2026年第三季營收",
+     "value": "15.43億元，年增75%、季增30%"
+    },
+    {
+     "label": "2026年第三季毛利率",
+     "value": "17%，年減3個百分點"
+    },
+    {
+     "label": "2026年第三季EPS",
+     "value": "0.09元"
+    },
+    {
+     "label": "2026年前三季營收",
+     "value": "44.32億元，年增135%"
+    },
+    {
+     "label": "2026年前三季毛利率",
+     "value": "16%，年減12個百分點"
+    },
+    {
+     "label": "Mobius100目標時程",
+     "value": "2027年第一季流片、第四季工程樣品，2028年下半年量產"
+    }
+   ],
+   "guidance": "未提供明確財務展望。公司目標於2027年推進Mobius100流片、驗證及客戶導入，2028年下半年量產；簡報註明時程非量產承諾。",
+   "drivers": [
+    "持續交付既有ASIC量產專案，並拓展新設計服務與後續量產機會。",
+    "以Mobius100與Chiplet整合能力，布局伺服器CPU及客製化運算平台。"
+   ],
+   "risks": [
+    "前三季毛利率年減12個百分點，簡報未說明降幅原因及後續趨勢。",
+    "CPU平台距目標量產仍有時程，客戶導入與營收貢獻尚未明確。",
+    "第三季合併營業損失0.77億元，仍處虧損。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-07T23:47:52+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 1,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "partial",
+  "pendingNote": "等待財報狗／富果整理"
+ },
+ "8476-2026-12-07": {
+  "key": "8476-2026-12-07",
+  "code": "8476",
+  "name": "台境*",
+  "market": "sii",
+  "date": "2026-12-07",
+  "time": "14:00",
+  "place": "線上法說會",
+  "summary": "本公司受邀參加群益金鼎證券舉辦之線上法人說明會，說明本公司營運概況及業務相關資訊",
+  "fileZh": "847620261204M001.pdf",
+  "fileEn": "847620261204E001.pdf",
+  "videoUrl": "http://irconference.twse.com.tw/8476_10_20261207_ch.mp4",
+  "note": "無",
+  "deck": null,
+  "transcript": null,
+  "videoStatus": "等待財報狗／富果整理",
+  "deckStatus": "下載失敗",
+  "context": {
+   "revenue": "2026-10 月營收 31 百萬元，YoY -65%，MoM —，累計 YoY -36%",
+   "move": null
+  },
+  "analysis": {
+   "industry": "其他傳產",
+   "subIndustry": "環保工程",
+   "direction": "中性",
+   "headline": "台境法說資料待補，暫無具體展望",
+   "score": 1,
+   "verdict": "可略過",
+   "reason": "中性：僅有例行法說公告，缺少簡報與法說內容，無法判斷是否有影響獲利預期的新資訊。",
+   "keyNumbers": [
+    {
+     "label": "2026 年 10 月營收",
+     "value": "3,100 萬元，年減 65%"
+    },
+    {
+     "label": "2026 年累計營收年增率",
+     "value": "-36%"
+    }
+   ],
+   "guidance": "未提供明確展望",
+   "drivers": [],
+   "risks": [
+    "10 月營收年減 65%，累計營收年減 36%；原因及後續展望未見說明。"
+   ],
+   "qaHighlights": [],
+   "tone": "無法判斷",
+   "evidence": "僅摘要"
+  },
+  "analyzedAt": "2026-12-07T23:49:10+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 0,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "partial",
+  "pendingNote": "簡報下載失敗，下次重試；等待財報狗／富果整理"
+ },
+ "8927-2026-12-07": {
+  "key": "8927-2026-12-07",
+  "code": "8927",
+  "name": "北基",
+  "market": "otc",
+  "date": "2026-12-07",
+  "time": "14:00",
+  "place": "玉山銀行第二總部17樓1702會議室\n(台北市松山區敦化北路315號17樓)",
+  "summary": "公告本公司受玉山證券邀請舉辦法人說明會",
+  "fileZh": "892720261207M002.pdf",
+  "fileEn": "892720261207E002.pdf",
+  "videoUrl": "https://www.nspco.com.tw/102meeting/",
+  "note": "完整財務業務資訊請至公開資訊觀測站之法人說明會一覽表或法說會項目下 查閱",
+  "deck": {
+   "file": "892720261207M002.pdf",
+   "pages": 24,
+   "chars": 5920,
+   "imageHeavy": false
+  },
+  "transcript": null,
+  "videoStatus": "等待財報狗／富果整理",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-10 月營收 827 百萬元，YoY -24%，MoM +2%，累計 YoY +28%",
+   "move": null
+  },
+  "analysis": {
+   "industry": "觀光餐飲與零售",
+   "subIndustry": "加油站",
+   "direction": "利多",
+   "headline": "一字寬預計2027年完工，已售287戶",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "利多：簡報揭露建案銷售與完工時程，以及電巴未認列合約金額，提供後續營收觀察依據，但未提供獲利預測。",
+   "keyNumbers": [
+    {
+     "label": "2026年前三季營收",
+     "value": "102.11億元，年增35.42%"
+    },
+    {
+     "label": "2026年前三季毛利率",
+     "value": "16.22%，去年同期17.10%"
+    },
+    {
+     "label": "2026年前三季EPS",
+     "value": "0.65元，去年同期0.12元"
+    },
+    {
+     "label": "2026年前三季土地建設營收",
+     "value": "30.00億元，年增260.6%"
+    },
+    {
+     "label": "一字寬建案",
+     "value": "總銷38.82億元，307戶已售287戶，預計2027年完工"
+    },
+    {
+     "label": "電動巴士合約",
+     "value": "已簽約未認列3.35億元，合約總價4.93億元"
+    }
+   ],
+   "guidance": "一字寬預計2027年完工，艾美柏預計2030年完工；未提供營收或獲利財測。",
+   "drivers": [
+    "一字寬已售約93.49%，預計2027年完工；實際交屋認列時間及金額仍待確認。",
+    "綠能業務包括光電、綠電轉供與電巴銷售；電巴已有3.35億元合約尚未認列。",
+    "持續評估非核心不動產處分，並規劃降低有息負債。"
+   ],
+   "risks": [
+    "前三季毛利率年減0.88個百分點；簡報未說明原因或後續趨勢。",
+    "土地建設營收受交屋及資產處分時點影響，獲利可能波動；建案總銷不等於公司可認列營收或獲利。",
+    "10月營收年減24%；前三季資產負債表顯示負債總額約238.31億元。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-07T23:48:28+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 1,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "partial",
+  "pendingNote": "等待財報狗／富果整理"
+ },
+ "8930-2026-12-07": {
+  "key": "8930-2026-12-07",
+  "code": "8930",
+  "name": "青鋼",
+  "market": "otc",
+  "date": "2026-12-07",
+  "time": "14:00",
+  "place": "線上法人說明會",
+  "summary": "受邀參加華南永昌證券舉辦之線上法人說明會，就本\n公司已公開之財務業務資訊做說明。",
+  "fileZh": "893020261207M001.pdf",
+  "fileEn": "893020261207E001.pdf",
+  "videoUrl": "http://irconference.twse.com.tw/8930_5_20261207_ch.mp4",
+  "note": "無",
+  "deck": {
+   "file": "893020261207M001.pdf",
+   "pages": 40,
+   "chars": 5354,
+   "imageHeavy": false
+  },
+  "transcript": {
+   "minutes": 0,
+   "chars": 3803,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-8930-2026-12-07"
+  },
+  "videoStatus": "ok",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-11 月營收 134 百萬元，YoY +30%，MoM +9%，累計 YoY +1%，YoY 30%，連3月YoY成長，MoM連3月正成長，比前三月加速 27pp",
+   "move": null
+  },
+  "analysis": {
+   "industry": "鋼鐵與金屬",
+   "subIndustry": "金屬建材與輕鋼架",
+   "direction": "利多",
+   "headline": "訂單排至2027年第三季，毛利率可望回升",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "利多：管理層說明第三季毛利率下滑的原料成本原因，並預期第四季起隨新報價反映而改善，但回升幅度未量化。",
+   "keyNumbers": [
+    {
+     "label": "2026年第三季營收",
+     "value": "3.38億元，年減2%"
+    },
+    {
+     "label": "2026年第三季毛利率",
+     "value": "24%，去年同期為26%"
+    },
+    {
+     "label": "2026年第三季EPS",
+     "value": "0.51元，去年同期為0.70元"
+    },
+    {
+     "label": "2026年11月營收",
+     "value": "1.34億元，年增29.68%"
+    },
+    {
+     "label": "訂單能見度",
+     "value": "接單排至2027年第三季"
+    },
+    {
+     "label": "新產線進度",
+     "value": "兩條產線原定2026年第二季及第四季投產，預計各遞延兩季"
+    }
+   ],
+   "guidance": "公司預期第四季起毛利率隨反映成本的新訂單出貨逐步改善，未提供具體毛利率或獲利財測；接單已排至2027年第三季，兩條新產線預計遞延兩季量產。",
+   "drivers": [
+    "半導體及AI供應鏈擴廠、公共建設與大型醫院需求，可望彌補住宅市場萎縮。",
+    "新接訂單逐步反映原料漲價，管理層預期有助毛利率改善。"
+   ],
+   "risks": [
+    "銀行放款緊縮使住宅建案趨於保守，工地出貨延緩。",
+    "新產線安裝進度落後，量產延後兩季；金屬原料價格波動仍可能影響毛利。",
+    "富果整理指出，歐盟碳邊境措施增加外銷成本，出口量受影響。"
+   ],
+   "qaHighlights": [
+    "管理層表示，金屬天花板系列約占營收15%至20%；半導體案場占比因持續變動，未提供精確數字。",
+    "公司因價格與獲利條件不符，放棄承接桃園機場第三航廈天花懸吊案；富果整理稱該案規模約15億元，並非公司已取得的訂單金額。"
+   ],
+   "tone": "轉佳",
+   "evidence": "富果整理"
+  },
+  "analyzedAt": "2026-12-07T23:48:14+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 3,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "done",
+  "pendingNote": ""
+ },
+ "9917-2026-12-07": {
+  "key": "9917-2026-12-07",
+  "code": "9917",
+  "name": "中保科",
+  "market": "sii",
+  "date": "2026-12-07",
+  "time": "14:30",
+  "place": "中興保全科技會議室",
+  "summary": "本公司受邀參加元大證券所舉辦之線上法人說明會，說明本公司營運成果及營運展望。",
+  "fileZh": "991720261207M002.pdf",
+  "fileEn": "991720261207E002.pdf",
+  "videoUrl": null,
+  "note": "無",
+  "deck": {
+   "file": "991720261207E002.pdf",
+   "pages": 20,
+   "chars": 6116,
+   "imageHeavy": false
+  },
+  "transcript": null,
+  "videoStatus": "等待財報狗／富果整理",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": "2026-10 月營收 1,573 百萬元，YoY +2%，MoM -3%，累計 YoY +2%",
+   "move": null
+  },
+  "analysis": {
+   "industry": "其他傳產",
+   "subIndustry": "保全與智慧城市服務",
+   "direction": "中性",
+   "headline": "中保科推進 AI 與資安，未提供獲利展望",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "整體中性：AI 與資安具成長題材，但未量化未來獲利貢獻或提出具體展望。",
+   "keyNumbers": [
+    {
+     "label": "2026 前三季營收",
+     "value": "144.16 億元，年增 2.36%"
+    },
+    {
+     "label": "2026 前三季毛利率",
+     "value": "33.67%，年增 0.48 個百分點"
+    },
+    {
+     "label": "2026 前三季營業利益",
+     "value": "24.95 億元，年增 7.52%"
+    },
+    {
+     "label": "2026 前三季 EPS",
+     "value": "4.94 元，年增 3.89%"
+    },
+    {
+     "label": "寶華智慧科技前三季營收",
+     "value": "年增 49%"
+    },
+    {
+     "label": "麗寶保全前三季營收",
+     "value": "15.8 億元，年增 18%"
+    }
+   ],
+   "guidance": "未提供明確展望。",
+   "drivers": [
+    "AI 應用分為內部效率提升與對外技術服務，涵蓋智慧交通及影像辨識。",
+    "寶華智慧科技提供資安整合、檢測、監控與顧問服務，前三季營收年增 49%。"
+   ],
+   "risks": [
+    "AI 與資安業務未揭露未來獲利貢獻及具體放量時程。",
+    "最新 10 月營收年增 2%，整體成長幅度溫和。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-07T23:49:28+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 1,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "partial",
+  "pendingNote": "等待財報狗／富果整理"
+ },
+ "7548-2026-12-02": {
+  "key": "7548-2026-12-02",
+  "code": "7548",
+  "name": "偉喬生醫",
+  "market": "rotc",
+  "date": "2026-12-02",
+  "time": "14:00",
+  "place": "臺北市中山區建國北路一段96號B1 (台新證券股務代理部 福爾摩沙廳)",
+  "summary": "說明本公司營運概況與未來展望。",
+  "fileZh": "754820261202M001.pdf",
+  "fileEn": "754820261202E001.pdf",
+  "videoUrl": null,
+  "note": "",
+  "deck": {
+   "file": "754820261202M001.pdf",
+   "pages": 31,
+   "chars": 5643,
+   "imageHeavy": false
+  },
+  "transcript": null,
+  "videoStatus": "無影片",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": null,
+   "move": null
+  },
+  "analysis": {
+   "industry": "醫材與醫療服務",
+   "subIndustry": "體外診斷試劑與生物性原料",
+   "direction": "利多",
+   "headline": "國際供貨帶動上半年轉盈，EPS 2.11元",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "利多：上半年營運轉盈，簡報指出國際業務供貨帶動本業成長，但未量化後續展望。",
+   "keyNumbers": [
+    {
+     "label": "2026年上半年營收",
+     "value": "2.07億元"
+    },
+    {
+     "label": "2026年上半年毛利率",
+     "value": "52.91%"
+    },
+    {
+     "label": "2026年上半年營業利益",
+     "value": "3,765萬元；2025全年營業損失4,220萬元"
+    },
+    {
+     "label": "2026年上半年EPS",
+     "value": "2.11元"
+    },
+    {
+     "label": "2026年上半年國際銷貨額",
+     "value": "逾1.5億元"
+    },
+    {
+     "label": "腎毒素試劑台灣推廣",
+     "value": "15家以上醫院正式上線，16家以上申請進院"
+    }
+   ],
+   "guidance": "未提供明確展望；公司規劃擴大國際原料客戶、推廣腎毒素試劑，並推進日本及美國取證，未列量化目標或時程。",
+   "drivers": [
+    "國際體外診斷原料持續供貨，帶動2026年上半年本業成長。",
+    "腎毒素試劑已取得5個市場准入，持續拓展醫院及海外通路。",
+    "與日本檢測試劑製造商共同開發檢測平台試劑，並整合集團研發及臨床前服務。"
+   ],
+   "risks": [
+    "未揭露國際供貨訂單金額、持續期限及獲利可持續性。",
+    "海外推廣及日本、美國取證尚無明確完成時程。",
+    "2025年全年虧損，上半年轉盈後仍須觀察後續表現。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-07T23:49:09+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 1,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "partial",
+  "pendingNote": "等待財報狗／富果整理"
+ },
+ "7977-2026-12-01": {
+  "key": "7977-2026-12-01",
+  "code": "7977",
+  "name": "亞洲準譯",
+  "market": "rotc",
+  "date": "2026-12-01",
+  "time": "14:00",
+  "place": "台北君悅酒店三樓凱悅廳二區（台北市信義區松壽路2號3樓）",
+  "summary": "本公司召開興櫃前法人說明會，說明本公司營運概況與未來展望。",
+  "fileZh": "797720261201M001.pdf",
+  "fileEn": "797720261201E001.pdf",
+  "videoUrl": null,
+  "note": "",
+  "deck": {
+   "file": "797720261201M001.pdf",
+   "pages": 36,
+   "chars": 11033,
+   "imageHeavy": false
+  },
+  "transcript": null,
+  "videoStatus": "無影片",
+  "deckStatus": "ok",
+  "context": {
+   "revenue": null,
+   "move": null
+  },
+  "analysis": {
+   "industry": "醫材與醫療服務",
+   "subIndustry": "感染病原基因定序檢測",
+   "direction": "利多",
+   "headline": "估2026營收倍增，2027台灣轉盈",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "利多：公司提出2026年營收年增逾100%及2027年台灣轉盈展望，但未提供完整獲利財測。",
+   "keyNumbers": [
+    {
+     "label": "2025年營收年增率",
+     "value": "201%"
+    },
+    {
+     "label": "2026年1至10月營收",
+     "value": "新台幣5,774.9萬元"
+    },
+    {
+     "label": "2026年營收年增率預估",
+     "value": "逾100%"
+    },
+    {
+     "label": "2026年10月累計簽約醫療機構",
+     "value": "50間"
+    },
+    {
+     "label": "醫院導入進度",
+     "value": "已提案76間、已上線13間"
+    },
+    {
+     "label": "日本臨床研究",
+     "value": "16家醫療研究單位加入"
+    }
+   ],
+   "guidance": "公司預估2026年營收年增逾100%，並以2027年台灣業務加速轉盈為目標；未提供明確獲利金額。",
+   "drivers": [
+    "mNGS感染檢測擴大醫院導入，累計簽約50間。",
+    "第二產品線tNGS的TB／NTM檢測已於2026年10月送證。",
+    "日本多中心臨床研究已展開，規劃推進法規審查與保險給付。"
+   ],
+   "risks": [
+    "醫院導入涉及審查及自費核准，商業化進度可能影響營收與轉盈時程。",
+    "日本法規與保險給付進度取決於臨床收案及審查結果。",
+    "簡報未提供完整獲利財測，2027年轉盈目標仍待驗證。"
+   ],
+   "qaHighlights": [],
+   "tone": "持平",
+   "evidence": "僅簡報"
+  },
+  "analyzedAt": "2026-12-07T23:49:29+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 1,
+  "firstSeen": "2026-12-07T23:43:33+08:00",
+  "state": "partial",
+  "pendingNote": "等待財報狗／富果整理"
  }
 }
