@@ -7118,8 +7118,11 @@
    "chars": 4806,
    "imageHeavy": false
   },
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 40,
+   "chars": 10672
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 126 百萬元，YoY +1%，MoM +13%，累計 YoY +13%",
@@ -7127,59 +7130,58 @@
   },
   "analysis": {
    "industry": "生技新藥",
-   "subIndustry": "細胞治療新藥與細胞製劑委託開發製造（CDMO）",
-   "direction": "中性",
-   "headline": "長聖CAR001目標2027年完成二期a",
-   "score": 3,
-   "verdict": "一般",
-   "reason": "對獲利預期中性，CAR001有臨床里程碑，但本次揭露的授權洽談與產品優化資訊仍不足以調整獲利預估。",
+   "subIndustry": "細胞治療",
+   "direction": "利多",
+   "headline": "CAR001 二期已收 6 人，目標明年收滿",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "利多：CAR001 公布個案療效與二期收案進度，但樣本仍少，對未來獲利的影響尚難量化。",
    "keyNumbers": [
     {
-     "label": "2026年前九月營收",
-     "value": "新台幣7.84億元，年增18.4%"
+     "label": "2026 年前九月營收",
+     "value": "新台幣 7.84 億元，年增 18.4%"
     },
     {
-     "label": "2026年前九月營業利益",
-     "value": "新台幣3.712億元，年增34.7%"
+     "label": "2026 年前九月 EPS",
+     "value": "新台幣 3.42 元，年增 2.1%"
     },
     {
-     "label": "2026年前九月EPS",
-     "value": "新台幣3.42元，年增2.1%"
+     "label": "CAR001 一期安全性",
+     "value": "15 名受試者，無 2 級以上細胞激素釋放症候群、神經毒性或移植物抗宿主疾病"
     },
     {
-     "label": "CAR001一期受試者",
-     "value": "15人"
+     "label": "CAR001 一期腦瘤個案",
+     "value": "管理層表示追蹤至第 486 天仍未見腫瘤；屬單一個案"
     },
     {
-     "label": "CAR001一期細胞激素釋放症候群",
-     "value": "1級4例，2級以上0例"
-    },
-    {
-     "label": "CAR001二期a目標完成時間",
-     "value": "2027年"
+     "label": "CAR001 二期收案",
+     "value": "已收 6 人，目標收案 27 人"
     }
    ],
-   "guidance": "未提供明確展望。研發方面，公司規劃2027年完成CAR001二期a試驗。",
+   "guidance": "未提供明確財務展望。公司目標於 2027 年收滿 CAR001 二期a受試者；完成後視安全性與療效，尋求申請台灣暫時性藥證。EXO-001 最快可能於 2027 年向美國申請臨床試驗。",
    "drivers": [
-    "CDMO提供現金流支應研發，公司將前九月營業利益增幅高於營收歸因於營運槓桿與成本控管。",
-    "CAR001與EXO-001正與國際藥廠洽談全球專屬授權。",
-    "CAR001針對惡性神經膠質瘤取得美國FDA孤兒藥資格。"
+    "CAR001 二期a持續收案，公司計畫聚焦腦瘤等適應症，並洽談國際授權。",
+    "CDMO 業務提供現金流，支應新藥研發；EXO-001 正進行臨床前開發。"
    ],
    "risks": [
-    "CAR001一期僅15人，療效與安全性仍待後續試驗驗證。",
-    "授權仍在洽談，簡報未揭露簽約時間或交易金額。",
-    "公司稱多項優化產品可增加毛利10–15%，簡報未說明計算基準與貢獻時程。"
+    "CAR001 療效目前以少數個案為主，尚須等待二期完整結果，臨時藥證與授權均未確定。",
+    "二期收案進度較慢；管理層表示希望增加腦瘤個案，台大試驗中心仍待倫理審查。",
+    "逐字稿記載二期已收的 3 名大腸直腸癌患者中，2 名疾病惡化；資料尚未完全確認。"
    ],
-   "qaHighlights": [],
+   "qaHighlights": [
+    "一期大腸直腸癌患者較多，管理層表示主要與試驗主持醫師收案背景有關，並非特意選擇該癌別。",
+    "二期已收 3 名大腸直腸癌及 3 名膠質母細胞瘤患者；後者僅 1 人已有追蹤結果，其餘尚未到追蹤時間。",
+    "管理層表示收案放慢與希望增加腦瘤個案有關，仍以 2027 年收滿為目標。"
+   ],
    "tone": "持平",
-   "evidence": "僅簡報"
+   "evidence": "簡報+影音"
   },
-  "analyzedAt": "2026-12-05T10:03:15+08:00",
-  "model": "gpt-6.2-sol",
-  "analyzedEvidence": 1,
+  "analyzedAt": "2026-12-07T23:52:24+08:00",
+  "model": "gpt-6.1-terra",
+  "analyzedEvidence": 3,
   "firstSeen": "2026-12-03T23:27:00+08:00",
-  "state": "partial",
-  "pendingNote": "影音轉文字中"
+  "state": "done",
+  "pendingNote": ""
  },
  "6728-2026-12-03": {
   "key": "6728-2026-12-03",
@@ -7201,7 +7203,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 380 百萬元，YoY -1%，MoM -19%，累計 YoY +10%",
@@ -7701,7 +7703,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 2,851 百萬元，YoY +31%，MoM +2%，累計 YoY +31%",
@@ -8749,7 +8751,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 59 百萬元，YoY +2%，MoM +5%，累計 YoY +3%",
@@ -9079,7 +9081,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-10 月營收 112 百萬元，YoY +17%，MoM -5%，累計 YoY +11%",
