@@ -1,17 +1,17 @@
 {
   "month": "2026-11",
-  "coverage": 504,
+  "coverage": 819,
   "partial": true,
   "combinedJanFeb": false,
-  "universe": 230,
-  "illiquid": 210,
+  "universe": 343,
+  "illiquid": 368,
   "counts": {
     "名單": 10,
-    "有期貨": 4,
-    "連3月": 3,
-    "MoM連3月": 3,
+    "有期貨": 5,
+    "連3月": 4,
+    "MoM連3月": 2,
     "毛利率年減": 3,
-    "今日新到": 5
+    "今日新到": 2
   },
   "entries": [
     {
@@ -24,11 +24,11 @@
       "yoy3m": -0.5149747114347348,
       "declineStreak": 4,
       "momDeclineStreak": 5,
-      "r60": -0.20992366412213737,
+      "r60": -0.1954022988505747,
       "marginQuarter": "2026Q3",
       "marginYoy": -0.02583889642535897,
-      "turnover": 137741586,
-      "close": 103.5,
+      "turnover": 121552643,
+      "close": 105,
       "futures": {
         "level": "級距1",
         "margin": "13.50%"
@@ -46,11 +46,11 @@
       "yoy3m": -0.3669967404075176,
       "declineStreak": 1,
       "momDeclineStreak": 0,
-      "r60": 0.020325203252032464,
+      "r60": 0.04166666666666674,
       "marginQuarter": "2026Q3",
       "marginYoy": 0.24990226126943382,
-      "turnover": 335870769,
-      "close": 25.1,
+      "turnover": 243481226,
+      "close": 25,
       "futures": {
         "level": "級距3",
         "margin": "20.25%"
@@ -68,17 +68,39 @@
       "yoy3m": -0.26230900292637627,
       "declineStreak": 3,
       "momDeclineStreak": 0,
-      "r60": -0.2755498059508409,
+      "r60": -0.2536327608982827,
       "marginQuarter": "2026Q3",
       "marginYoy": 0.006607742725799282,
-      "turnover": 120009633,
-      "close": 280,
+      "turnover": 86397908,
+      "close": 282.5,
       "futures": {
         "level": "級距1",
         "margin": "13.50%"
       },
       "firstSeen": "2026-12-05",
       "fresh": false
+    },
+    {
+      "code": "2498",
+      "name": "宏達電",
+      "market": "twse",
+      "industry": "通信網路業",
+      "rev": 227227,
+      "yoy": -0.23807368212804336,
+      "yoy3m": 0.009184723131399064,
+      "declineStreak": 1,
+      "momDeclineStreak": 2,
+      "r60": -0.13681592039800994,
+      "marginQuarter": "2026Q3",
+      "marginYoy": 0.04851681538201935,
+      "turnover": 105758349,
+      "close": 34.7,
+      "futures": {
+        "level": "級距3",
+        "margin": "20.25%"
+      },
+      "firstSeen": "2026-12-08",
+      "fresh": true
     },
     {
       "code": "2385",
@@ -90,36 +112,17 @@
       "yoy3m": -0.23572389628208945,
       "declineStreak": 4,
       "momDeclineStreak": 0,
-      "r60": -0.1583710407239819,
+      "r60": -0.10426540284360186,
       "marginQuarter": "2026Q3",
       "marginYoy": -0.056445164002158016,
-      "turnover": 150958242,
-      "close": 93,
+      "turnover": 115166095,
+      "close": 94.5,
       "futures": {
         "level": "級距1",
         "margin": "13.50%"
       },
       "firstSeen": "2026-12-07",
-      "fresh": true
-    },
-    {
-      "code": "5222",
-      "name": "全訊",
-      "market": "twse",
-      "industry": "半導體業",
-      "rev": 36781,
-      "yoy": -0.5580640897785574,
-      "yoy3m": -0.4731114795819997,
-      "declineStreak": 1,
-      "momDeclineStreak": 1,
-      "r60": -0.3364928909952607,
-      "marginQuarter": "2026Q3",
-      "marginYoy": 0.08323906677385617,
-      "turnover": 20664809,
-      "close": 70,
-      "futures": null,
-      "firstSeen": "2026-12-07",
-      "fresh": true
+      "fresh": false
     },
     {
       "code": "8227",
@@ -131,14 +134,14 @@
       "yoy3m": -0.11345807345807346,
       "declineStreak": 1,
       "momDeclineStreak": 1,
-      "r60": 0.25304878048780477,
+      "r60": 0.05277777777777781,
       "marginQuarter": "2026Q3",
       "marginYoy": 0.00040800532991369654,
-      "turnover": 685749927,
-      "close": 205.5,
+      "turnover": 697014787,
+      "close": 189.5,
       "futures": null,
       "firstSeen": "2026-12-07",
-      "fresh": true
+      "fresh": false
     },
     {
       "code": "8054",
@@ -150,14 +153,14 @@
       "yoy3m": -0.21339735041646846,
       "declineStreak": 1,
       "momDeclineStreak": 1,
-      "r60": -0.22584541062801933,
+      "r60": -0.2448979591836734,
       "marginQuarter": "2026Q3",
       "marginYoy": -0.025741973816747976,
-      "turnover": 143671672,
-      "close": 64.1,
+      "turnover": 109049486,
+      "close": 62.9,
       "futures": null,
       "firstSeen": "2026-12-07",
-      "fresh": true
+      "fresh": false
     },
     {
       "code": "6679",
@@ -169,33 +172,33 @@
       "yoy3m": -0.2266050346837989,
       "declineStreak": 2,
       "momDeclineStreak": 7,
-      "r60": -0.3115942028985508,
+      "r60": -0.2706766917293233,
       "marginQuarter": "2026Q3",
       "marginYoy": 0.08874615235627376,
-      "turnover": 38082044,
-      "close": 142.5,
+      "turnover": 29153265,
+      "close": 145.5,
       "futures": null,
       "firstSeen": "2026-12-03",
       "fresh": false
     },
     {
-      "code": "4956",
-      "name": "光鋐",
-      "market": "twse",
-      "industry": "光電業",
-      "rev": 79398,
-      "yoy": -0.2842448773539832,
-      "yoy3m": -0.1973285563850503,
-      "declineStreak": 1,
-      "momDeclineStreak": 4,
-      "r60": -0.21794871794871795,
+      "code": "3317",
+      "name": "尼克森",
+      "market": "tpex",
+      "industry": "半導體業",
+      "rev": 150880,
+      "yoy": -0.34050179211469533,
+      "yoy3m": -0.3033811561372598,
+      "declineStreak": 4,
+      "momDeclineStreak": 2,
+      "r60": -0.2743362831858407,
       "marginQuarter": "2026Q3",
-      "marginYoy": 0.02789153278537957,
-      "turnover": 29955604,
-      "close": 27.45,
+      "marginYoy": 0.015208172760786176,
+      "turnover": 22048496,
+      "close": 41,
       "futures": null,
-      "firstSeen": "2026-12-05",
-      "fresh": false
+      "firstSeen": "2026-12-08",
+      "fresh": true
     },
     {
       "code": "3051",
@@ -207,14 +210,14 @@
       "yoy3m": -0.11854384423831665,
       "declineStreak": 1,
       "momDeclineStreak": 1,
-      "r60": -0.05116279069767449,
+      "r60": 0.05411764705882338,
       "marginQuarter": "2026Q3",
       "marginYoy": 0.10811195913357025,
-      "turnover": 196758019,
-      "close": 20.4,
+      "turnover": 304348479,
+      "close": 22.4,
       "futures": null,
       "firstSeen": "2026-12-07",
-      "fresh": true
+      "fresh": false
     }
   ]
 }
