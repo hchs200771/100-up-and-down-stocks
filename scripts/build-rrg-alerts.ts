@@ -53,6 +53,7 @@ export type StrengthTier = (typeof STRENGTH_TIERS)[number];
 export type SectorStrengthRow = {
   sector: string;
   short: string;
+  members: [string, string, string][];
   tier: StrengthTier;
   rs60: number;
   mom60: number;
@@ -91,6 +92,7 @@ function buildSectorStrength(series: any[]): SectorStrengthRow[] {
     rows.push({
       sector: s.ticker,
       short: s.short || s.ticker,
+      members: s.members ?? [],
       tier,
       rs60: m[0], mom60: m[1], rs20: f[0], mom20: f[1],
       quadrant60: quadOf(m), quadrant20: qFast,

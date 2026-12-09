@@ -275,6 +275,7 @@ interface RrgAlert {
 interface SectorStrengthRow {
   sector: string;
   short: string;
+  members?: [string, string, string][];
   tier: "主流" | "轉強中" | "退潮" | "弱勢";
   rs60: number;
   streakDays: number;
@@ -2159,11 +2160,22 @@ function renderMoneyFlow(rrg: RrgBlock | null | undefined, link: string): string
     const shown = tier === "弱勢" ? list.slice(0, 8) : list;
     const chips = shown.length
       ? shown
-          .map(
-            (r) => `<span title="${escHtml(r.sector)}" style="display:inline-block; margin:0 4px 5px 0; padding:2px 7px; border:1px solid ${m.color}40; border-radius:6px; background:#fff; font-size:12px; white-space:nowrap;">
-              <strong style="color:#1f2937;">${escHtml(r.short)}</strong>
-              <span style="color:#6b7280;"> ${streakText(r)}</span> ${relText(r.ret20Rel)}</span>`,
-          )
+          .map((r) => {
+            const title = escHtml(r.sector);
+            const style = `display:inline-block; margin:0 4px 5px 0; padding:2px 7px; border:1px solid ${m.color}40; border-radius:6px; background:#fff; font-size:12px; white-space:nowrap;`;
+            const label = `<strong style="color:#1f2937;">${escHtml(r.short)}</strong>
+              <span style="color:#6b7280;"> ${streakText(r)}</span> ${relText(r.ret20Rel)}`;
+            if (!r.members?.length) return `<span title="${title}" style="${style}">${label}</span>`;
+
+            const members = r.members.map(([code, name, suffix]) => {
+              const ticker = `${encodeURIComponent(code)}${encodeURIComponent(suffix || ".TW")}`;
+              return `<a href="https://tw.stock.yahoo.com/quote/${ticker}/technical-analysis" target="_blank" rel="noopener">${escHtml(name)} <small>${escHtml(code)}</small></a>`;
+            }).join("");
+            return `<details class="money-flow-chip" title="${title}" style="${style} vertical-align:top;">
+              <summary style="cursor:pointer; list-style:none;">${label}</summary>
+              <div style="display:flex; flex-wrap:wrap; gap:4px 10px; margin-top:4px; white-space:normal;">${members}</div>
+            </details>`;
+          })
           .join("") + (list.length > shown.length ? `<span style="font-size:11px; color:#9ca3af;">…另 ${list.length - shown.length} 組</span>` : "")
       : `<span style="font-size:12px; color:#9ca3af;">—</span>`;
     return `<div style="margin-bottom:8px; padding:8px 10px; border-radius:8px; background:${m.bg};">
@@ -2172,6 +2184,7 @@ function renderMoneyFlow(rrg: RrgBlock | null | undefined, link: string): string
       </div>`;
   }).join("");
   return `<div style="background:#fff; border:2px solid #c7d2fe; border-radius:10px; padding:12px 14px; margin-bottom:12px;">
+      <style>.money-flow-chip > summary::-webkit-details-marker{display:none}</style>
       <div style="margin-bottom:8px;"><span style="font-size:15px; font-weight:800; color:#111827;">🧭 資金流向：主流與弱勢</span>
         <span style="font-size:11px; color:#9ca3af;"> 資料至 ${escHtml(rrg!.asOf)}</span>
         ${link ? `<span style="float:right;">${link}</span>` : ""}</div>

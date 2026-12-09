@@ -291,12 +291,12 @@ async function actualHomeRenderer(hedgeSnapshot: unknown = null) {
   const { WATCH_LEVEL_LABELS, summarizeWatch } = await import("../scripts/lib/hedge-fund-watch.ts");
   const source = readFileSync(new URL("../scripts/send-report.ts", import.meta.url), "utf8");
   const ast = ts.createSourceFile("send-report.ts", source, ts.ScriptTarget.Latest, true);
-  const wanted = new Set(["renderHome", "renderSummaryParagraphs", "renderMarketRegime", "escHtml"]);
+  const wanted = new Set(["renderHome", "renderSummaryParagraphs", "renderMarketRegime", "renderMoneyFlow", "escHtml"]);
   const functions = ast.statements.filter((node) => ts.isFunctionDeclaration(node) && wanted.has(node.name?.text ?? ""));
   assert.equal(functions.length, wanted.size);
-  // renderHome 會讀模組層級的 CHART_LINKS（及其依賴的 YAHOO_QUOTE），一起抽出來才能單獨執行。
-  const links = ast.statements.filter((node) => ts.isVariableStatement(node) && /^const (YAHOO_QUOTE|CHART_LINKS)\b/.test(node.getText(ast)));
-  const js = ts.transpileModule([...links, ...functions].map((node) => node.getText(ast)).join("\n"), {
+  const variables = ast.statements.filter((node) => ts.isVariableStatement(node) &&
+    /^const (YAHOO_QUOTE|CHART_LINKS|STRENGTH_TIER_META|STRENGTH_TIER_ORDER|STRENGTH_DEFINITION|streakText|relText|upDown)\b/.test(node.getText(ast)));
+  const js = ts.transpileModule([...variables, ...functions].map((node) => node.getText(ast)).join("\n"), {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
   }).outputText;
   return runInNewContext(`${js}\nrenderHome`, {
@@ -304,6 +304,36 @@ async function actualHomeRenderer(hedgeSnapshot: unknown = null) {
     readDataJson: (path: string) => path === "data/hedge-fund-watch-latest.json" ? hedgeSnapshot : null,
   });
 }
+
+test("actual renderHome: money flow chips toggle and link to member technical analysis", async () => {
+  const { JSDOM } = await import("jsdom");
+  const renderHome = await actualHomeRenderer();
+  const date = "2026-12-09";
+  const row = { tier: "主流", rs60: 102, streakDays: 3, daysCapped: false, ret20Rel: 1 };
+  const sectorStrength = [
+    { ...row, sector: "有成分股", short: "有成分股", members: [["2330", "台積電"], ["A/B", "上櫃 <公司>", ".TWO"]] },
+    { ...row, sector: "空成分股", short: "空成分股", members: [] },
+    { ...row, sector: "舊格式", short: "舊格式" },
+  ];
+  const dom = new JSDOM(renderHome({ a: { date, summary: "摘要", rrg: { asOf: date, sectorStrength } }, tabs: [] }));
+  try {
+    const doc: Document = dom.window.document;
+    assert.equal(doc.querySelectorAll("details.money-flow-chip").length, 1);
+    const chip = doc.querySelector<HTMLDetailsElement>('details[title="有成分股"]')!;
+    const summary = chip.querySelector("summary")!;
+    assert.match(summary.textContent!, /強 3 日/);
+    assert.equal(chip.open, false);
+    summary.click();
+    assert.equal(chip.open, true);
+    assert.deepEqual(Array.from(chip.querySelectorAll("a"), (a) => [a.href, a.textContent, a.target, a.rel]), [
+      ["https://tw.stock.yahoo.com/quote/2330.TW/technical-analysis", "台積電 2330", "_blank", "noopener"],
+      ["https://tw.stock.yahoo.com/quote/A%2FB.TWO/technical-analysis", "上櫃 <公司> A/B", "_blank", "noopener"],
+    ]);
+    summary.click();
+    assert.equal(chip.open, false);
+    assert.equal(doc.querySelectorAll('span[title="空成分股"], span[title="舊格式"]').length, 2);
+  } finally { dom.window.close(); }
+});
 
 test("actual renderHome: hedge fund row prefixes each level and separates the reasons", async () => {
   const { JSDOM } = await import("jsdom");
@@ -511,7 +541,7 @@ async function actualSummaryReport(picksHtml = "") {
     renderIntl: (intl: { summary: string }) => intl ? `<h3>🌐 國際情勢</h3><p>${intl.summary}</p>` : "",
     renderKol: blank, renderRrg: blank, renderIndexContribution: blank, renderTdcc: blank,
     renderLegend: blank, renderScoringRubric: blank, renderPicks: () => picksHtml,
-    renderMarketRegime: blank, renderHoldingLevel: blank, readDataJson: () => null,
+    renderMarketRegime: blank, renderHoldingLevel: blank, renderMoneyFlow: blank, readDataJson: () => null,
   });
 }
 
