@@ -40,7 +40,8 @@ function home() {
   const node = ast.statements.find((n) => ts.isFunctionDeclaration(n) && n.name?.text === "renderHome")!;
   // renderHome 會讀模組層級的 CHART_LINKS（及其依賴的 YAHOO_QUOTE），一起抽出來才能單獨執行。
   const links = ast.statements.filter((n) => ts.isVariableStatement(n) && /^const (YAHOO_QUOTE|CHART_LINKS)\b/.test(n.getText(ast)));
-  const js = ts.transpileModule([...links, node].map((n) => n.getText(ast)).join("\n"), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
+  const summary = ast.statements.find((n) => ts.isFunctionDeclaration(n) && n.name?.text === "renderSummaryParagraphs")!;
+  const js = ts.transpileModule([...links, summary, node].map((n) => n.getText(ast)).join("\n"), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
   const render = runInNewContext(`${js}\nrenderHome`, { escHtml: (s: string) => s, readDataJson: () => null, renderMarketRegime: () => "", renderHoldingLevel: () => "" });
   return render({ a: { date: "2026-11-03", summary: "摘要" }, tabs: [] });
 }
@@ -70,4 +71,19 @@ test("home audio shows only matching date and reports missing current audio as n
     else { assert.equal(box.hidden, false); assert.ok(box.textContent?.includes("語音版尚未啟動")); assert.equal(dom.window.document.querySelector("audio")!.hidden, true); }
     dom.window.close();
   }
+});
+
+test("market audio extracts keep dates, monthly HY comparison and exclude stale snapshots", async () => {
+  const { marketExtracts } = await import("../scripts/build-audio-brief.ts");
+  const date = "2026-11-09";
+  const credit = Array.from({ length: 22 }, (_, i) => ({ date: i === 21 ? date : `2026-10-${String(i + 1).padStart(2, '0')}`, hyOas: 300 + i, sp500: 6000 }));
+  const breadth = [{ date, pctAboveMa60: 13.7, pctAboveMa20: 9.8, n: 1729 }];
+  const foreign = { tradingDate: date, stale: false, today: { spotYi: -900 }, position: { entryPrice: 123 } };
+  const extracts = marketExtracts(date, breadth, credit, foreign);
+  assert.deepEqual(extracts.breadth, { date, pctAboveMa60: 13.7, n: 1729 });
+  assert.deepEqual(extracts.creditSpread, { date, hyOas: 321, monthAgo: { date: '2026-10-01', hyOas: 300 } });
+  assert.deepEqual(extracts.foreignSpot, { date, today: { spotYi: -900 } });
+  assert.deepEqual(marketExtracts('2026-11-10', breadth, credit, foreign), { breadth: null, creditSpread: null, foreignSpot: null });
+  assert.equal(marketExtracts(date, null, null, { ...foreign, stale: true }).foreignSpot, null);
+  assert.equal(marketExtracts(date, null, [credit.at(-1)], null).creditSpread?.monthAgo, undefined);
 });

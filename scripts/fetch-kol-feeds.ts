@@ -1,13 +1,14 @@
 import "dotenv/config";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { resolve } from "node:path";
+import { readKolProgress, writeKolProgress, type ReadyKolItem } from "./lib/kol-snapshot.ts";
 
 /**
- * 財經 KOL 新內容抓取：Podcast RSS、YouTube feed、股癌 Telegram 公開預覽與駿哥 X 本機 inbox，
+ * 財經 KOL 新內容抓取：Podcast RSS、YouTube feed、股癌 Telegram 公開預覽與 X 本機 inbox，
  * 挑出「還沒上過報告」的新節目／貼文；Telegram 自動翻頁，X 由互動瀏覽器先擷取，
- * 盡量取得全文，寫到 data/tmp/kol-items.json 給 kol-brief-worker 判讀。
+ * 盡量取得全文，逐筆寫到 data/tmp/kol-progress.json，send 前再快照給 kol-brief-worker 判讀。
  *
  * 全文來源（由好到差）：
  * 1. YouTube 字幕（免金鑰）：先直接打 YouTube player API 拿字幕軌（不需要任何外部工具），
@@ -35,6 +36,7 @@ interface Source {
   name: string;
   platform: "youtube" | "podcast" | "telegram" | "x";
   feed: string;
+  handle?: string;
 }
 
 const SOURCES: Source[] = [
@@ -45,7 +47,8 @@ const SOURCES: Source[] = [
   { key: "statementdog", name: "財報狗", platform: "podcast", feed: "https://feed.firstory.me/rss/user/clcftm46z000201z45w1c47fi" },
   { key: "ayen", name: "淡定聽台指", platform: "podcast", feed: "https://rss.buzzsprout.com/1901075.rss" },
   { key: "gooaye-tg", name: "股癌 Telegram", platform: "telegram", feed: "https://t.me/s/Gooaye" },
-  { key: "qq_timmy", name: "駿哥（X）", platform: "x", feed: "data/kol/x-inbox/QQ_Timmy.json" },
+  { key: "qq_timmy", name: "駿哥（X）", platform: "x", feed: "data/kol/x-inbox/QQ_Timmy.json", handle: "QQ_Timmy" },
+  { key: "bill_ackman", name: "Bill Ackman（X）", platform: "x", feed: "data/kol/x-inbox/BillAckman.json", handle: "BillAckman" },
 ];
 
 const LOOKBACK_DAYS = Number(process.env.KOL_LOOKBACK_DAYS ?? 7);
@@ -84,7 +87,17 @@ const cwd = process.cwd();
 const kolDir = resolve(cwd, "data/kol");
 const transcriptDir = resolve(kolDir, "transcripts");
 const seenPath = resolve(kolDir, "seen.json");
-const outPath = resolve(cwd, "data/tmp/kol-items.json");
+const outPath = resolve(cwd, "data/tmp/kol-progress.json");
+// One deadline covers captions, audio, yt-dlp fallback and transcription together.
+let itemDeadline = 0;
+function remaining(limit: number): number {
+  const ms = itemDeadline ? itemDeadline - Date.now() : limit;
+  if (ms <= 0) throw new Error("KOL item timeout");
+  return Math.min(limit, ms);
+}
+function kolFetch(url: string, init: RequestInit = {}) {
+  return fetch(url, { ...init, signal: AbortSignal.timeout(remaining(itemDeadline ? 120_000 : 30_000)) });
+}
 
 interface FeedItem {
   id: string;
@@ -178,7 +191,7 @@ async function telegramPosts(feed: string, cutoff: number): Promise<PostItem[]> 
   for (let page = 0; page < 3; page++) {
     let batch: PostItem[];
     try {
-      const res = await fetch(`${feed}${before ? `?before=${before}` : ""}`, { headers: { "User-Agent": "Mozilla/5.0" } });
+      const res = await kolFetch(`${feed}${before ? `?before=${before}` : ""}`, { headers: { "User-Agent": "Mozilla/5.0" } });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       batch = parseTelegram(await res.text());
     } catch (err) {
@@ -195,9 +208,9 @@ async function telegramPosts(feed: string, cutoff: number): Promise<PostItem[]> 
 }
 
 /** X 只能讀互動瀏覽器留下的 inbox；缺檔／格式不符由來源層 warn 並略過。 */
-function xPosts(feed: string): PostItem[] {
+function xPosts(feed: string, handle: string | undefined): PostItem[] {
   const inbox = JSON.parse(readFileSync(resolve(cwd, feed), "utf8"));
-  if (inbox?.handle !== "QQ_Timmy" || !Array.isArray(inbox.posts)) throw new Error("invalid X inbox");
+  if (!handle || inbox?.handle !== handle || !Array.isArray(inbox.posts)) throw new Error("invalid X inbox");
   const posts = new Map<string, PostItem>();
   for (const post of inbox.posts) {
     const published = new Date(typeof post?.postedAt === "string" ? post.postedAt : "");
@@ -206,8 +219,8 @@ function xPosts(feed: string): PostItem[] {
       console.warn("fetch-kol-feeds: invalid X inbox post, skipped");
       continue;
     }
-    const id = `x:QQ_Timmy/${post.id}`;
-    posts.set(id, { id, url: `https://x.com/QQ_Timmy/status/${post.id}`, published, text: post.text, images: post.images ?? "" });
+    const id = `x:${handle}/${post.id}`;
+    posts.set(id, { id, url: `https://x.com/${handle}/status/${post.id}`, published, text: post.text, images: post.images ?? "" });
   }
   return [...posts.values()];
 }
@@ -228,11 +241,11 @@ function bundlePosts(src: Source, posts: PostItem[], seen: Record<string, string
     return `[${stamp}] ${post.url}\n${post.text}${post.images ? `\n圖片內容：${post.images}` : ""}`;
   }).join("\n\n").slice(0, MAX_TEXT_CHARS);
   return {
-    id: `${src.platform === "telegram" ? "tg:Gooaye" : "x:QQ_Timmy"}@${tradingDate}`,
+    id: `${src.platform === "telegram" ? "tg:Gooaye" : `x:${src.handle}`}@${tradingDate}`,
     source: src.name,
     platform: src.platform,
     title: `${fresh.length} 則新貼文（${shortDate(oldest)}–${shortDate(newest)}）`,
-    url: src.platform === "telegram" ? "https://t.me/Gooaye" : "https://x.com/QQ_Timmy",
+    url: src.platform === "telegram" ? "https://t.me/Gooaye" : `https://x.com/${src.handle}`,
     publishedAt: newest,
     basis: "posts",
     notes: "",
@@ -267,7 +280,7 @@ interface CaptionTrack {
  * 不依賴 yt-dlp。
  */
 async function youtubePlayer(videoId: string) {
-  const res = await fetch("https://www.youtube.com/youtubei/v1/player?prettyPrint=false", {
+  const res = await kolFetch("https://www.youtube.com/youtubei/v1/player?prettyPrint=false", {
     method: "POST",
     headers: { "Content-Type": "application/json", "User-Agent": YT_ANDROID_UA },
     body: JSON.stringify({
@@ -289,7 +302,7 @@ async function youtubeCaptions(player: any): Promise<string> {
     (t.kind === "asr" ? 10 : 0) + Math.max(0, ["zh-TW", "zh-Hant", "zh", "zh-HK", "zh-CN", "zh-Hans"].indexOf(t.languageCode));
   const track = tracks.filter((t) => t.languageCode.startsWith("zh")).sort((a, b) => rank(a) - rank(b))[0];
   if (!track) return "";
-  const cap = await fetch(`${track.baseUrl.replace(/&fmt=[^&]*/, "")}&fmt=json3`);
+  const cap = await kolFetch(`${track.baseUrl.replace(/&fmt=[^&]*/, "")}&fmt=json3`);
   if (!cap.ok) throw new Error(`caption HTTP ${cap.status}`);
   const json = await cap.json();
   const lines: string[] = [];
@@ -315,7 +328,7 @@ async function youtubeAudio(player: any): Promise<{ data: Buffer; ext: string } 
       const parts: Buffer[] = [];
       for (let start = 0; start < total; start += 10 * 1024 * 1024) {
         const end = Math.min(total, start + 10 * 1024 * 1024) - 1;
-        const res = await fetch(fmt.url, { headers: { Range: `bytes=${start}-${end}`, "User-Agent": YT_ANDROID_UA } });
+        const res = await kolFetch(fmt.url, { headers: { Range: `bytes=${start}-${end}`, "User-Agent": YT_ANDROID_UA } });
         if (!res.ok) throw new Error(`audio HTTP ${res.status}`);
         parts.push(Buffer.from(await res.arrayBuffer()));
       }
@@ -370,7 +383,7 @@ function youtubeAudioViaYtDlp(videoId: string): { data: Buffer; ext: string } | 
     execFileSync(
       YTDLP,
       ["-f", "worstaudio[ext=m4a]/worstaudio", "-o", `${tmp}.%(ext)s`, `https://www.youtube.com/watch?v=${videoId}`],
-      { stdio: "ignore", timeout: 600_000 },
+      { stdio: "ignore", timeout: remaining(600_000), killSignal: "SIGKILL" },
     );
   } catch {
     // yt-dlp 不在或下載失敗，下面找不到檔案就當作沒有
@@ -391,7 +404,7 @@ function youtubeTranscriptViaYtDlp(videoId: string, outFile: string): string {
       // 英文亂辨識再翻成中文，內容不可用，而且翻譯軌很容易吃 HTTP 429。
       ["--skip-download", "--write-auto-subs", "--write-subs", "--sub-langs", "zh-TW", "--sub-format", "vtt",
         "-o", `${tmp}.%(ext)s`, `https://www.youtube.com/watch?v=${videoId}`],
-      { stdio: "ignore", timeout: 120_000 },
+      { stdio: "ignore", timeout: remaining(120_000), killSignal: "SIGKILL" },
     );
   } catch {
     // 沒字幕或 yt-dlp 不在都會走到這裡；下面找不到檔案就當作沒有
@@ -438,7 +451,7 @@ async function groqTranscribe(key: string, data: Buffer, ext: string): Promise<s
       form.append("language", "zh");
       form.append("response_format", "text");
       form.append("prompt", GROQ_PROMPT);
-      const res = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
+      const res = await kolFetch("https://api.groq.com/openai/v1/audio/transcriptions", {
         method: "POST",
         headers: { Authorization: `Bearer ${key}` },
         body: form,
@@ -470,7 +483,7 @@ async function transcribeAudio(data: Buffer, ext: string, outFile: string): Prom
   const audioFile = outFile.replace(/\.txt$/, `.${ext}`);
   try {
     writeFileSync(audioFile, data);
-    execFileSync("sh", ["-c", TRANSCRIBER.cmd, "kol-transcribe", audioFile, outFile], { stdio: "ignore", timeout: 1_800_000 });
+    execFileSync("sh", ["-c", TRANSCRIBER.cmd, "kol-transcribe", audioFile, outFile], { stdio: "ignore", timeout: remaining(1_800_000), killSignal: "SIGKILL" });
     return existsSync(outFile) ? readFileSync(outFile, "utf8").trim() : "";
   } finally {
     rmSync(audioFile, { force: true });
@@ -481,7 +494,7 @@ async function podcastTranscript(audioUrl: string, outFile: string): Promise<str
   if (!TRANSCRIBER || groqExhausted) return "";
   try {
     // Buzzsprout 等 CDN 不帶 User-Agent 會回 403
-    const res = await fetch(audioUrl, { redirect: "follow", headers: { "User-Agent": "Mozilla/5.0" } });
+    const res = await kolFetch(audioUrl, { redirect: "follow", headers: { "User-Agent": "Mozilla/5.0" } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const ext = audioUrl.match(/\.(mp3|m4a|aac|wav|ogg)(?:\?|$)/i)?.[1].toLowerCase() ?? "mp3";
     return await transcribeAudio(Buffer.from(await res.arrayBuffer()), ext, outFile);
@@ -495,7 +508,7 @@ async function podcastTranscript(audioUrl: string, outFile: string): Promise<str
 async function fetchFeed(url: string): Promise<string> {
   for (let attempt = 1; ; attempt++) {
     try {
-      const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" } });
+      const res = await kolFetch(url, { headers: { "User-Agent": "Mozilla/5.0" } });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return await res.text();
     } catch (err) {
@@ -530,15 +543,24 @@ async function main() {
   const tradingDate = readTradingDate();
   const seen: Record<string, string> = existsSync(seenPath) ? JSON.parse(readFileSync(seenPath, "utf8")) : {};
   const cutoff = Date.now() - LOOKBACK_DAYS * 86400_000;
-  const out: unknown[] = [];
+  const out = new Map(readKolProgress(outPath).map((it) => [it.id, it]));
+  const ready = (item: ReadyKolItem) => {
+    // A new post bundle supersedes the previous capture from this source.
+    if (item.postIds) for (const [id, prior] of out) {
+      if (prior.postIds && prior.url === item.url) out.delete(id);
+    }
+    out.set(item.id, item);
+    writeKolProgress(outPath, [...out.values()]);
+  };
+  const pending: { src: Source; it: FeedItem }[] = [];
 
-  for (const src of SOURCES) {
+  for (const src of [...SOURCES].sort((a, b) => Number(b.platform === "telegram" || b.platform === "x") - Number(a.platform === "telegram" || a.platform === "x"))) {
     if (src.platform === "telegram" || src.platform === "x") {
       try {
-        const posts = src.platform === "telegram" ? await telegramPosts(src.feed, cutoff) : xPosts(src.feed);
+        const posts = src.platform === "telegram" ? await telegramPosts(src.feed, cutoff) : xPosts(src.feed, src.handle);
         const bundle = bundlePosts(src, posts, seen, tradingDate, cutoff);
         if (bundle) {
-          out.push(bundle);
+          ready(bundle);
           console.log(`fetch-kol-feeds: ${src.name} | ${bundle.title} | posts ${bundle.text.length} chars`);
         }
       } catch (err) {
@@ -561,14 +583,26 @@ async function main() {
       .slice(0, MAX_PER_SOURCE);
 
     for (const it of fresh) {
+      pending.push({ src, it });
       const file = cacheFile(it.id);
-      let text = existsSync(file) ? readFileSync(file, "utf8").trim() : "";
+      const text = existsSync(file) ? readFileSync(file, "utf8").trim() : "";
+      if (text) ready({ id: it.id, source: src.name, platform: src.platform, title: it.title,
+        url: it.url, publishedAt: taipeiDate(it.published), basis: "transcript",
+        notes: it.notes.slice(0, 3000), text: text.slice(0, MAX_TEXT_CHARS) });
+    }
+  }
+  for (const { src, it } of pending) {
+    const file = cacheFile(it.id);
+    let text = existsSync(file) ? readFileSync(file, "utf8").trim() : "";
+    itemDeadline = Date.now() + Number(process.env.KOL_ITEM_TIMEOUT_SECONDS ?? 1800) * 1000;
+    try {
       if (!text && it.videoId) text = await youtubeTranscript(it.videoId, file);
       if (!text && it.audio) text = await podcastTranscript(it.audio, file);
+      remaining(1);
       const basis = text ? "transcript" : "notes";
       // Groq 額度用完而沒轉到的，標記起來讓 attach-kol 先不要標已讀，下次執行補轉
       const deferred = !text && groqExhausted;
-      out.push({
+      ready({
         id: it.id,
         source: src.name,
         platform: src.platform,
@@ -581,14 +615,45 @@ async function main() {
         text: text.slice(0, MAX_TEXT_CHARS),
       });
       console.log(`fetch-kol-feeds: ${src.name} | ${it.title} | ${basis}${text ? ` ${text.length} chars` : ""}`);
+    } catch (err) {
+      console.warn(`fetch-kol-feeds: ${it.title}: ${(err as Error).message}; left unseen`);
+    } finally {
+      itemDeadline = 0;
     }
   }
-
-  writeFileSync(outPath, `${JSON.stringify({ tradingDate, generatedAt: new Date().toISOString(), items: out }, null, 2)}\n`, "utf8");
-  console.log(`fetch-kol-feeds: ${out.length} new item(s) → data/tmp/kol-items.json`);
+  console.log(`fetch-kol-feeds: ${out.size} ready item(s) → data/tmp/kol-progress.json`);
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+const lock = resolve(kolDir, "fetch.lock");
+mkdirSync(kolDir, { recursive: true });
+function acquireLock(): boolean {
+  try { mkdirSync(lock); } catch {
+    // Serialize stale-lock recovery too: two overlapping starters must not both reap it.
+    const reaper = resolve(lock, "reap");
+    try { mkdirSync(reaper); } catch { return false; }
+    try {
+      let pid = 0;
+      try { pid = Number(readFileSync(resolve(lock, "pid"), "utf8")); } catch {
+        if (Date.now() - statSync(lock).birthtimeMs < 60_000) return false;
+      }
+      if (pid > 0) {
+        try { process.kill(pid, 0); return false; } catch (err) {
+          if ((err as NodeJS.ErrnoException).code !== "ESRCH") return false;
+        }
+      }
+      rmSync(lock, { recursive: true, force: true });
+      try { mkdirSync(lock); } catch { return false; }
+    } finally { rmSync(reaper, { recursive: true, force: true }); }
+  }
+  writeFileSync(resolve(lock, "pid"), String(process.pid));
+  return true;
+}
+if (acquireLock()) {
+  const release = () => {
+    try {
+      if (readFileSync(resolve(lock, "pid"), "utf8") === String(process.pid)) rmSync(lock, { recursive: true, force: true });
+    } catch { /* Already released. */ }
+  };
+  process.on("exit", release);
+  main().catch((err) => { console.error(err); process.exitCode = 1; });
+} else console.log("fetch-kol-feeds: already running; keeping existing fetch");

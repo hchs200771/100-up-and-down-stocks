@@ -80,7 +80,7 @@ if (existsSync(analysisPath)) {
   try {
     const a = JSON.parse(readFileSync(analysisPath, "utf-8"));
     timestamp = String(a.timestamp ?? a.date ?? "");
-    summary = String(a.summary ?? "");
+    summary = [a.marketSummary, a.summary].filter(Boolean).join("\n");
   } catch {
     // fall through to generic metadata
   }

@@ -112,7 +112,7 @@ FRED 有 T+1 時差，`asOf` 通常是前一個美國交易日。數字會經 `a
 
 ### 報告的「🏠 總覽」分頁
 
-`send-report.ts` 會自動把一個總覽分頁插到最前面，列出每個分頁**在回答什麼問題**（不是內容摘要），並給第一次看的人一條建議閱讀動線：國際情勢 → 市場總覽 → 指數貢獻 → 上漲族群 → 族群輪動 → 操作建議。
+`send-report.ts` 會自動把一個總覽分頁插到最前面，列出每個分頁**在回答什麼問題**（不是內容摘要），並給第一次看的人一條建議閱讀動線：市場總覽（含國際情勢） → 指數貢獻 → 上漲族群 → 族群輪動 → 操作建議。
 
 兩個維護重點：
 
@@ -153,6 +153,16 @@ Sankey 的節點量有上限（前 10 大產業 + 合併節點；佔總戰場 6%
 **`tradingDate` 一定取自 FMTQIK 的日期欄，不能用執行當下的日期**：這支在收盤前、假日或隔天早上跑，交易所回的都是「上一個交易日」的數字，用時鐘當日期會讓 send-report 的新鮮度檢查誤判而整個分頁消失。
 
 **這一步失敗就跳過，不影響當日報告。**
+
+### Step 1.67 — 大盤趨勢（可與其他 script 平行）
+
+```
+npx tsx scripts/build-taiex-trend.ts
+```
+
+抓最近 6 個月的 FMTQIK（每月一次請求），算加權指數的 MA20／MA60，輸出 `data/taiex-trend-latest.json`。`send-report.ts` 在「📊 市場儀表板」裡畫「📈 大盤趨勢」卡片：月線之上／之下、MA20 與 MA60 位置、規則狀態，以及可展開的「原因：回測依據」。
+
+「原因」的內容寫死在 `send-report.ts` 的 `renderTaiexTrend`，來源是 `docs/taiex-swing-results.md`（`scripts/research-taiex-ma.py`、`scripts/research-taiex-factors.py`）。重跑回測後數字有變，兩邊要一起改。`tradingDate` 與 `analysis.date` 不符時卡片會略過。**這一步失敗就跳過。**
 
 ### Step 1.68 — 融資餘額／維持率 + 外資選擇權（可與其他 script 平行）
 
@@ -514,9 +524,9 @@ data/tmp/intl-brief.txt
 
 規則有兩條，都定義在 `check-story-facts.ts`：直接寫「N月營收」；以及句中提到營收、且未公布月份後 15 字內出現金額或增減幅（抓「8月預計月增7%至10.8億元」這種沒把「營收」接在月份後面的寫法）。第二條刻意收窄條件，避免誤殺「8月28日拉漲停」這類單純的日期敘述。
 
-### Step 5 — 盤後總結（250 字內）
+### Step 5 — 盤後總結（市場總覽／產業與個股，各 150–200 字）
 
-以資深台股操盤手的口吻寫 250 字內總結。**使用者以做多為主，重點放在強勢族群的波段機會。**
+依 `scripts/prompts/group-finalizer.md` Step 7，以資深台股操盤手口吻寫兩段各 150–200 字的繁體中文總結：`marketSummary` 市場總覽（挑 3–5 個最有資訊量的大盤、資金、國際重點；缺失或過期資料略過）與 `summary` 產業與個股（主線延續、新主線、補漲事件、退潮分化及 memory 比較；同族群同時強弱時須交代換手／分化／退潮）。市場溫度數字放前者，市場寬度與信用利差的解讀、日期與資料來源規則遵照該 Step 7。**使用者以做多為主，重點放在強勢族群的波段機會。**
 
 **寫總結前先跑籌碼彙總（純 script）：**
 
@@ -542,7 +552,7 @@ npx tsx scripts/group-chips.ts
 
 寫好後，用 Edit 一次完成兩件事：
 
-1. 把這段 summary 加進 `data/tmp/classification.json` 的 `"summary"` 欄位（250 字內）。
+1. 把兩段總結加進 `data/tmp/classification.json` 的 `"marketSummary"` 與 `"summary"` 欄位（各 150–200 字）。寫總結前執行 `npx tsx scripts/build-breadth-history.ts`，失敗繼續；只引用日期等於交易日的市場寬度。
 2. **給每個強勢族群標 `"call"` 欄位**（打分驗證迴路的輸入，之後 scorecard `byCall` 會回頭驗證這些判斷的勝率）：
    - `"順勢"` — 主流、可加碼或續抱
    - `"觀察"` — 新進場或訊號不足，先看一天
@@ -555,7 +565,7 @@ npx tsx scripts/group-chips.ts
 npx tsx scripts/assemble-analysis.ts
 ```
 
-這支 script 讀 `data/tmp/classification.json` + `data/tmp/stories/<id>.txt`，機械合併成 `data/analysis-latest.json`（結構：`{timestamp, date, gainers:[{category,stocks,story,stage?,call?}], losers:[...], summary}`），正是 `send-report.ts` 期望的格式。`call` 會跟著快照進 `analysis-history/`，隔天 score-report 用它算 `byCall` 勝率。故事文字不會經過你的 output。
+這支 script 讀 `data/tmp/classification.json` + `data/tmp/stories/<id>.txt`，機械合併成 `data/analysis-latest.json`（結構：`{timestamp, date, gainers:[{category,stocks,story,stage?,call?}], losers:[...], marketSummary?, summary}`），正是 `send-report.ts` 期望的格式。`call` 會跟著快照進 `analysis-history/`，隔天 score-report 用它算 `byCall` 勝率。故事文字不會經過你的 output。
 
 **同時**它會讀 `data/intl-market-latest.json`（國際數字）+ `data/tmp/intl-brief.txt`（國際 worker 的判讀），併成 `analysis.intl = {summary, indices}`。兩者皆缺就不附 `intl`，報告自動略過國際區塊。看它印出的 `intl ... idx / brief ...` 統計確認有併進來。
 

@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "conclusion",
+    "industries"
+  ],
+  "properties": {
+    "conclusion": {
+      "type": "string"
+    },
+    "industries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "industry",
+          "view",
+          "companies",
+          "insight"
+        ],
+        "properties": {
+          "industry": {
+            "type": "string"
+          },
+          "view": {
+            "type": "string",
+            "enum": [
+              "轉強",
+              "持平",
+              "轉弱",
+              "分歧"
+            ]
+          },
+          "companies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "insight": {
+            "type": "string"
+          }
+        }
+      },
+      "maxItems": 12
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { latestKolHistory } from "./lib/kol-snapshot.ts";
 import * as OpenCC from "opencc-js";
 
 /**
@@ -14,7 +15,7 @@ import * as OpenCC from "opencc-js";
  * fetch 端會把當天標記的節目視為仍然是新的，所以重跑不會讓 KOL 區塊消失。
  * 另外每天留一份 data/kol/history/YYYY-MM-DD.json，給 worker 比對「看法有沒有轉向」。
  *
- * 任何一份缺席就不動 analysis-latest.json；idempotent，可重跑。
+ * 空快照或 worker 失敗則附上最近歷史摘要；idempotent，可重跑。
  */
 
 const cwd = process.cwd();
@@ -61,8 +62,15 @@ function main() {
   const analysis = readJson<Record<string, unknown>>(analysisPath);
   const fetched = readJson<{ tradingDate?: string; items: FetchedItem[] }>(itemsPath);
   const brief = readJson<{ overview?: string; items?: BriefItem[] }>(briefPath);
-  if (!analysis || !fetched || !brief) {
-    console.log("attach-kol: missing analysis / kol-items / kol-brief, leaving analysis untouched");
+  if (!analysis) return;
+  const day = String(analysis.tradingDate ?? analysis.date ?? fetched?.tradingDate ?? "").slice(0, 10);
+  const fallback = () => {
+    analysis.kol = latestKolHistory(historyDir, day) ?? { date: "", overview: "尚無可用 KOL 摘要，背景抓取完成後將於下次報告更新。", items: [] };
+    writeFileSync(analysisPath, `${JSON.stringify(analysis, null, 2)}\n`, "utf8");
+    console.log(`attach-kol: using latest history (${(analysis.kol as { date: string }).date || "none"})`);
+  };
+  if (!fetched || fetched.tradingDate !== day || !fetched.items?.length || !brief || !Array.isArray(brief.items)) {
+    fallback();
     return;
   }
 
@@ -88,7 +96,6 @@ function main() {
       };
     });
 
-  const day = fetched.tradingDate || String(analysis.date ?? "").slice(0, 10) || new Date().toISOString().slice(0, 10);
   mkdirSync(historyDir, { recursive: true });
   const seen = readJson<Record<string, string>>(seenPath) ?? {};
   // 只標記「上了報告」或「已有逐字稿仍被判定無料」的節目。只有節目說明而被跳過的
@@ -106,13 +113,11 @@ function main() {
   writeFileSync(seenPath, `${JSON.stringify(seen, null, 2)}\n`, "utf8");
 
   if (items.length === 0) {
-    console.log("attach-kol: no new KOL insight, KOL section omitted");
-    delete analysis.kol;
-    writeFileSync(analysisPath, `${JSON.stringify(analysis, null, 2)}\n`, "utf8");
+    fallback();
     return;
   }
 
-  analysis.kol = { overview: toTW((brief.overview ?? "").trim()), items };
+  analysis.kol = { date: day, overview: toTW((brief.overview ?? "").trim()), items };
   writeFileSync(analysisPath, `${JSON.stringify(analysis, null, 2)}\n`, "utf8");
   writeFileSync(resolve(historyDir, `${day}.json`), `${JSON.stringify(analysis.kol, null, 2)}\n`, "utf8");
 

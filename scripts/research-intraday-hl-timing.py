@@ -92,6 +92,52 @@ def slot_summary(days, t):
                 median_bp=st.median(returns), close_higher_pct=100*sum(r > 0 for r in returns)/len(days))
 
 
+def window_metrics(days, start):
+    """Summarize recomputed extremes; callers supply only observations at/after start."""
+    n = len(days)
+    out = dict(n=n, start=clock(start) + (":05" if start == S0 else ":00"),
+               end="13:25:00", first_window_end="09:15:00",
+               first_bucket_minutes=(33300-start)/60, last_bucket_minutes=25)
+    for side in ("high", "low"):
+        first = sum(start <= x[side+"_time"] < 33300 for x in days)
+        last = sum(46800 <= x[side+"_time"] <= S1 for x in days)
+        out[side+"_first_window_count"] = first
+        out[side+"_first_window_pct"] = 100*first/n if n else None
+        out[side+"_last_window_count"] = last
+        out[side+"_last_window_pct"] = 100*last/n if n else None
+    out["high_before_low_pct"] = 100*sum(x["high_time"] < x["low_time"] for x in days)/n if n else None
+    out["mean_range_pct"] = st.mean(100*(x["high"]-x["low"])/x["open"] for x in days) if n else None
+    return out
+
+
+def open_sensitivity(days):
+    starts = [S0, 32460, 32520, 32580, 32700, 33000]
+    rows, at_0905 = [], []
+    for start in starts:
+        truncated = []
+        for day in days:
+            seq = [(t, day["points"][t]) for t in day["times"] if t >= start]
+            high, low = max(v for _, v in seq), min(v for _, v in seq)
+            truncated.append(dict(high=high, low=low, open=seq[0][1], gap=day["gap"],
+                                  high_time=next(t for t, v in seq if v == high),
+                                  low_time=next(t for t, v in seq if v == low)))
+        rows.append(window_metrics(truncated, start))
+        if start == 32700:
+            at_0905 = truncated
+    groups = {"開高≥0.5%": [x for x in at_0905 if x["gap"] >= .005],
+              "平開(±0.5%)": [x for x in at_0905 if abs(x["gap"]) < .005],
+              "開低≤−0.5%": [x for x in at_0905 if x["gap"] <= -.005]}
+    early = {}
+    for side in ("high", "low"):
+        xs = [x for x in days if x[side+"_time"] < 32700]
+        gap_n = sum(abs(x["gap"]) >= .005 for x in xs)
+        early[side] = dict(n=len(xs), pct=100*len(xs)/len(days), absolute_gap_ge_0_5_count=gap_n,
+                           absolute_gap_ge_0_5_pct=100*gap_n/len(xs) if xs else None)
+    return dict(method="各起點起至13:25重算高低點，同價取首次；振幅=(高−低)/起點或之後首筆×100；首桶終點固定09:15（不含）；末桶13:00–13:25（含）；跳空固定以09:00:05對前收，平開為−0.5%至+0.5%之間（不含邊界）。",
+                starts=rows, groups_0905={name: window_metrics(xs, 32700) for name, xs in groups.items()},
+                full_window_extreme_before_0905=early)
+
+
 def analyze(days, audit):
     groups = {"全部": days, "跳空開高≥0.5%": [x for x in days if x["gap"] >= .005],
               "平開(±0.5%)": [x for x in days if abs(x["gap"]) < .005],
@@ -122,7 +168,8 @@ def analyze(days, audit):
     return dict(generated_at=datetime.now(timezone.utc).isoformat(),
                 start=days[0]["date"], end=days[-1]["date"], n=len(days), audit=audit,
                 method="加權指數5秒資料；09:00:05–13:25:00；極值同價取首次；至少3100筆；跳空對前一日官方收盤；時點缺值取之前最近一筆；未扣成本。",
-                groups=result, yearly=yearly, high_0930_1030=conditional)
+                groups=result, yearly=yearly, high_0930_1030=conditional,
+                open_sensitivity=open_sensitivity(days))
 
 
 def svg_start(title):
@@ -161,6 +208,27 @@ def bars(filename, title, series):
     (CHARTS / filename).write_text("".join(parts)+"</svg>\n", encoding="utf-8")
 
 
+def sensitivity_chart(out):
+    rows = out["open_sensitivity"]["starts"]
+    parts = svg_start("加權開盤起算時間敏感度：重算高低點落在09:15前的比例")
+    y = grid(parts, 0, 50, range(0, 51, 10), "交易日占比（%）")
+    for j, (key, name, color) in enumerate([
+            ("high_first_window_pct", "區間高點", "#c55"),
+            ("low_first_window_pct", "區間低點", "#2679c8")]):
+        parts.append(text(350+j*260, 55, name, color=color))
+        points = [(70+i*850/(len(rows)-1), y(r[key])) for i, r in enumerate(rows)]
+        coords = " ".join(f"{x:.2f},{yy:.2f}" for x, yy in points)
+        parts.append(f'<polyline fill="none" stroke="{color}" stroke-width="2" points="{coords}"/>')
+        for (x, yy), row in zip(points, rows):
+            parts.append(f'<circle cx="{x:.2f}" cy="{yy:.2f}" r="3" fill="{color}"><title>{name} {row["start"]}：{row[key]:.1f}%</title></circle>')
+            parts.append(text(x, yy+(-9 if j == 0 else 18), f'{row[key]:.1f}', "middle", color))
+    for i, row in enumerate(rows):
+        parts.append(text(70+i*850/(len(rows)-1), 430, row["start"], "middle"))
+    parts.append(text(70, 454, "起算時間（等距排列）；各日起點至13:25重算極值，同價取首次。"))
+    parts.append(text(70, 478, "首桶終點固定09:15（不含），桶寬隨起點縮短；09:05首桶為10分鐘，09:10為5分鐘。"))
+    (CHARTS / "06-open-sensitivity.svg").write_text("".join(parts)+"</svg>\n", encoding="utf-8")
+
+
 def charts(out):
     CHARTS.mkdir(parents=True, exist_ok=True)
     groups = out["groups"]
@@ -195,6 +263,7 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     charts(out)
+    sensitivity_chart(out)
     print(f"樣本 {out['start']}～{out['end']}：{out['n']} 日；略過 {len(audit['skipped'])} 檔")
     for name, group in out["groups"].items():
         first, last = group["buckets"][0], group["buckets"][-1]
@@ -203,6 +272,8 @@ def main():
             print(f"  {s['time']} 位置 {s['position']:.2f}，至13:25 {s['mean_bp']:+.1f}bp")
     print("結果：", OUT.relative_to(ROOT))
     print("圖表：", CHARTS.relative_to(ROOT))
+    for s in out["open_sensitivity"]["starts"]:
+        print(f"{s['start']}起（首桶{s['first_bucket_minutes']:g}分鐘）：09:15前高／低 {s['high_first_window_pct']:.1f}%／{s['low_first_window_pct']:.1f}%；13:00後高／低 {s['high_last_window_pct']:.1f}%／{s['low_last_window_pct']:.1f}%；先高後低 {s['high_before_low_pct']:.1f}%；平均振幅 {s['mean_range_pct']:.2f}%")
 
 
 if __name__ == "__main__":

@@ -43,6 +43,7 @@ interface Classification {
   timestamp: string;
   date: string;
   summary?: string;
+  marketSummary?: string;
   gainers?: Group[];
   losers?: Group[];
 }
@@ -112,6 +113,7 @@ function buildRrg():
       quadrants: Record<string, string[]>;
       regime: { kind: string; sectors: string[]; note: string }[];
       alerts: { kind: string; sector: string; detail: string; severity: string }[];
+      sectorStrength?: unknown[];
     }
   | undefined {
   if (!existsSync(rrgAlertsPath)) return undefined;
@@ -124,6 +126,8 @@ function buildRrg():
       quadrants: raw.quadrants,
       regime: Array.isArray(raw.regime) ? raw.regime : [],
       alerts: Array.isArray(raw.alerts) ? raw.alerts : [],
+      // 族群強弱分級（主流／轉強中／退潮／弱勢）：首頁「資金流向」卡片與族群輪動分頁的排行表
+      ...(Array.isArray(raw.sectorStrength) ? { sectorStrength: raw.sectorStrength } : {}),
     };
   } catch {
     console.warn("tw-rrg-alerts.json unreadable, skipping RRG block");
@@ -260,6 +264,7 @@ function main() {
     date: cls.date,
     gainers: fill(cls.gainers, streakFor),
     losers: fill(cls.losers),
+    ...(typeof cls.marketSummary === "string" ? { marketSummary: toTW(cls.marketSummary) } : {}),
     summary: toTW(typeof cls.summary === "string" ? cls.summary : ""),
     ...(intl ? { intl } : {}),
     ...(rrg ? { rrg } : {}),

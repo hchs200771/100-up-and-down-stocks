@@ -45,6 +45,7 @@ const TRAPS: Record<string, string[]> = {
 
 interface StockRef {
   code: string;
+  name: string;
   market: Market;
 }
 
@@ -61,7 +62,7 @@ function load() {
     try {
       const snap = JSON.parse(readFileSync(resolve(dir, f), "utf-8")) as { stocks: Record<string, { n: string; m: Market }> };
       for (const [code, s] of Object.entries(snap.stocks ?? {})) {
-        const ref = { code, market: s.m };
+        const ref = { code, name: s.n, market: s.m };
         byCode.set(code, ref);
         byName.set(s.n, ref);
         // 敘述裡常省略 -KY／-創 這類後綴（「泰福」而不是「泰福-KY」）
@@ -74,6 +75,16 @@ function load() {
   }
   cache = { byCode, byName };
   return cache;
+}
+
+/** 最新月份的公司名稱；查不到時保留代號。 */
+export function stockName(code: string): string {
+  return load().byCode.get(code)?.name ?? code;
+}
+
+/** 公司中文名稱轉代號，含省略 -KY 等後綴的名稱。 */
+export function stockCode(name: string): string | undefined {
+  return load().byName.get(name)?.code;
 }
 
 /** Yahoo 股市個股頁。上櫃用 .TWO；查不到市場別時用 .TW（Yahoo 會自動導到正確頁）。 */

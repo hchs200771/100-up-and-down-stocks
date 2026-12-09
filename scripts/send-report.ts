@@ -1,3 +1,7 @@
+import { renderForeignSpotSignal } from "./lib/foreign-spot-card";
+import { summarizeWatch, WATCH_LEVEL_LABELS, type WatchSnapshot } from "./lib/hedge-fund-watch";
+import type { ForeignSpotReport } from "./fetch-foreign-spot-signal";
+import { withRecent5, triggeredPairs, type BrokerReport } from "./fetch-broker-watch";
 import { computeMarketRegime, type Ma20Fields, type MarketRegime } from "./lib/market-regime";
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -128,6 +132,17 @@ interface IntlEvent {
   chain: string;  // 一句影響鏈
 }
 
+/** 未來 7 天總經行事曆（worker 寫、attach-intl.ts 過濾掉已過的） */
+interface IntlCalendarItem {
+  date: string;   // 台北日期 YYYY-MM-DD
+  time: string;   // 台北時間 HH:MM，全天事件為空字串
+  region: string; // 美國 / 日本 / 台灣 …
+  cat: string;    // 數據 / 央行 / 休市 / 財報 …
+  title: string;
+  level: string;  // 高 / 中
+  note: string;   // 前值／預期或為什麼重要
+}
+
 /** 美股指標股：價格來自 fetch-intl-market.ts，why/tw 由 worker 補 */
 interface IntlMover {
   symbol: string;
@@ -162,6 +177,8 @@ interface IntlBlock {
   summary: string;
   window?: string;
   events?: IntlEvent[];
+  calendar?: IntlCalendarItem[];
+  fedwatch?: string;
   indices: IntlIndex[];
   credit?: CreditSpread[];
   movers?: IntlMover[];
@@ -183,8 +200,37 @@ interface KolItem {
 }
 
 interface KolBlock {
+  date?: string;
   overview: string;
   items: KolItem[];
+}
+
+/** build-taiex-trend.ts 的輸出（data/taiex-trend-latest.json） */
+interface TaiexTrend {
+  tradingDate: string;
+  close: number;
+  ma20: number;
+  ma60: number;
+  devMA20: number;
+  devMA60: number;
+  aboveMA20: boolean;
+  ma20AboveMA60: boolean;
+  ma20Rising: boolean;
+  ma60Rising: boolean;
+  ma20StreakDays: number;
+  lastCrossDate: string | null;
+  strongSeason: boolean;
+  seasonComboHold: boolean;
+  /** 抱股水位（舊檔沒有這些欄位，首頁水位區塊就不顯示） */
+  level?: number;
+  prevLevel?: number;
+  levelSince?: string;
+  lastDifferentLevel?: number | null;
+  chg1d?: number;
+  chg5d?: number;
+  chg20d?: number;
+  high52w?: number;
+  fromHigh52w?: number;
 }
 
 /** build-index-contribution.ts 的輸出（data/index-contribution-latest.json） */
@@ -225,12 +271,25 @@ interface RrgAlert {
   severity: string;
 }
 
+/** build-rrg-alerts.ts 的族群強弱分級（固定籃子，跨日可比） */
+interface SectorStrengthRow {
+  sector: string;
+  short: string;
+  tier: "主流" | "轉強中" | "退潮" | "弱勢";
+  rs60: number;
+  streakDays: number;
+  daysCapped: boolean;
+  ret20Rel: number | null;
+  ret60Rel?: number | null;
+}
+
 interface RrgBlock {
   asOf: string;
   mainWindow: number;
   quadrants: Record<string, string[]>;
   regime: { kind: string; sectors: string[]; note: string }[];
   alerts: RrgAlert[];
+  sectorStrength?: SectorStrengthRow[];
 }
 
 interface Analysis {
@@ -240,6 +299,7 @@ interface Analysis {
   gainers: CategoryGroup[];
   losers: CategoryGroup[];
   summary: string;
+  marketSummary?: string;
   longTermStrategy?: string;
   playbook?: string;
   intl?: IntlBlock;
@@ -458,7 +518,7 @@ function renderCategoryBlock(
   </div>`;
 }
 
-interface CreditHistoryPoint { date: string; hyOas: number }
+interface CreditHistoryPoint { date: string; hyOas: number; sp500?: number }
 interface BreadthHistoryPoint { date: string; pctAboveMa60: number }
 interface SentimentHistory { credit?: CreditHistoryPoint[]; breadth?: BreadthHistoryPoint[] }
 
@@ -472,9 +532,70 @@ function loadSentimentHistory(): SentimentHistory {
     } catch { return undefined; }
   }
   return {
-    credit: load<CreditHistoryPoint>("data/credit-spread-history.json", "hyOas"),
+    credit: load<CreditHistoryPoint>("data/credit-spread-history.json", "hyOas")?.map(p => ({
+      date: p.date, hyOas: p.hyOas,
+      ...(typeof p.sp500 === "number" && Number.isFinite(p.sp500) ? { sp500: p.sp500 } : {}),
+    })),
     breadth: load<BreadthHistoryPoint>("data/breadth-history.json", "pctAboveMa60"),
   };
+}
+
+/** US trading dates share one X axis; missing stock closes remain gaps. */
+export function renderCreditVsSp500(credit: CreditHistoryPoint[]): string {
+  const history = credit.filter(p => Number.isFinite(p.hyOas)).sort((a, b) => a.date.localeCompare(b.date));
+  // OAS also has month-end weekend observations; exclude these from trading-day windows.
+  const trading = history.filter(p => ![0, 6].includes(new Date(`${p.date}T00:00:00Z`).getUTCDay()));
+  const points = trading.slice(-80);
+  if (!points.length) return "";
+  const last = points[points.length - 1];
+  const stockLast = [...points].reverse().find(p => Number.isFinite(p.sp500));
+  const monthAgo = trading[trading.length - 22];
+  const change = monthAgo ? last.hyOas - monthAgo.hyOas : null;
+  const stockColor = "#2563eb", creditColor = "#d97706";
+  const w = 560, h = 210, l = 58, r = 54, t = 22, b = 40;
+  const iw = w - l - r, ih = h - t - b;
+  const x = (i: number) => l + (points.length === 1 ? iw / 2 : i / (points.length - 1) * iw);
+  const fmt = (v: number) => v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function series(key: "hyOas" | "sp500", color: string, left: boolean) {
+    const vals = points.map(p => Number.isFinite(p[key]) ? p[key]! : null);
+    const valid = vals.filter((v): v is number => v !== null);
+    if (!valid.length) return "";
+    const min = Math.min(...valid), max = Math.max(...valid), pad = (max - min || Math.abs(min) * 0.01 || 1) * 0.08;
+    const lo = min - pad, hi = max + pad;
+    const y = (v: number) => t + ih - (v - lo) / (hi - lo) * ih;
+    let connected = false;
+    const path = vals.map((v, i) => {
+      if (v === null) { connected = false; return ""; }
+      const cmd = connected ? "L" : "M";
+      connected = true;
+      return `${cmd}${x(i).toFixed(1)},${y(v).toFixed(1)}`;
+    }).join(" ");
+    const ticks = [lo, (lo + hi) / 2, hi].map(v => `<text x="${left ? l - 6 : w - r + 6}" y="${y(v).toFixed(1)}" text-anchor="${left ? "end" : "start"}" dominant-baseline="middle" font-size="9" fill="${color}">${Math.round(v).toLocaleString("en-US")}</text>`).join("");
+    return `<path class="credit-${key}" d="${path}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round"/>${ticks}`;
+  }
+  const dates = [...new Set([0, Math.floor((points.length - 1) / 2), points.length - 1])]
+    .map(i => `<text x="${x(i).toFixed(1)}" y="${h - 25}" text-anchor="middle" font-size="9" fill="#64748b">${points[i].date.slice(5)}</text>`).join("");
+  return `<div class="credit-sp500" style="background:#f8fafc; border:1px solid #e2e8f0; padding:12px 15px; border-radius:8px; margin-top:10px;">
+    <div style="font-size:12px; font-weight:bold; color:#334155;">美國信用利差 vs 標普 500（近${points.length}個美國交易日）</div>
+    <div style="font-size:12px; margin:6px 0;">最新（${last.date}）：標普 500 ${stockLast ? fmt(stockLast.sp500!) + (stockLast.date !== last.date ? `（${stockLast.date}）` : "") : "暫無資料"}；HY 利差 ${last.hyOas} bps；1 個月變化 <span style="color:${change === null ? "#64748b" : change >= 0 ? "#dc2626" : "#16a34a"}">${change === null ? "資料不足" : `${change >= 0 ? "+" : ""}${change} bps`}</span></div>
+    <div style="overflow-x:auto;"><svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="max-width:100%;">
+      <text x="${l}" y="12" font-size="9" fill="${stockColor}">${stockLast ? "標普 500 收盤（左軸）" : ""}</text>
+      <text x="${w-r}" y="12" text-anchor="end" font-size="9" fill="${creditColor}">HY OAS bps（右軸）</text>
+      ${series("sp500", stockColor, true)}${series("hyOas", creditColor, false)}${dates}
+      ${stockLast ? `<line x1="${l}" x2="${l+16}" y1="${h-9}" y2="${h-9}" stroke="${stockColor}"/><text x="${l+20}" y="${h-6}" font-size="9" fill="${stockColor}">標普 500</text>` : ""}
+      <line x1="240" x2="256" y1="${h-9}" y2="${h-9}" stroke="${creditColor}"/><text x="260" y="${h-6}" font-size="9" fill="${creditColor}">HY 利差（未反轉）</text>
+    </svg></div>
+    <div style="font-size:11px; color:#64748b; margin-top:6px;">高收益債利差與標普週報酬同步反向（相關 −0.72），是風險溫度計，不是領先指標。</div>
+    <details style="font-size:11px; color:#64748b; margin-top:6px; line-height:1.7;">
+      <summary style="cursor:pointer;">為什麼要看這張圖：搭配市場寬度判斷恐慌的性質</summary>
+      <ul>
+        <li><strong>利差是「錢有沒有真的在逃」的溫度計。</strong>高收益債利差＝垃圾債比美債多要的利息；資金怕違約時會拋售垃圾債，利差就擴大。它跟股市同步反向（美股週相關 −0.72、台股 −0.56），但用它預測之後 5～60 日的報酬，相關幾乎是 0，所以不能拿來猜明天。</li>
+        <li><strong>市場寬度（站上 60 日線比例）只有極端值有用。</strong>跌破 20% 時，賣壓已擴散到幾乎所有股票，之後 20 日加權平均 +7.6%（平常 +1.8%）；30～80% 之間的水位，以及從上往下跌破 70／60／50／40／30%，都沒有顯著的後續差異，所以不要把寬度當減碼線。</li>
+        <li><strong>兩個一起看：</strong>寬度跌到 20% 以下時，看這張圖判斷恐慌從哪裡來。利差沒有明顯擴大，代表賣壓主要在股市內部（籌碼、題材退潮），比較接近 20% 極端值那種「恐慌後反彈」的樣態；利差同時快速擴大，代表信用市場也在避險，BAA 利差快速擴大後台股 60 日平均最大回撤 −11.9%（平常 −8.2%），底部可能拖得更久，宜分批、不要一次接滿。</li>
+        <li>注意：「寬度＜20%」加上「利差擴大」的組合只有少數幾段事件，沒辦法單獨回測，上面是解讀框架，不是經過驗證的進出場規則。</li>
+      </ul>
+    </details>
+  </div>`;
 }
 
 /**
@@ -483,7 +604,7 @@ function loadSentimentHistory(): SentimentHistory {
  * **雙軌渲染**，兩者都要維護：
  * - 伺服器端先畫一張靜態 SVG（三條資料都畫上去），信件端看到的就是它，沒有 JS 也完整。
  * - 網頁端 JS 接手後，打開「顯示哪些資料」的 checkbox 與滑鼠 hover 的十字線＋數值框，
- *   新增信用利差（反轉）與站上 MA60 比例只在網頁提供，預設關閉，靜態 SVG 不變。
+ *   站上 MA60 比例在靜態圖含 20% 參考線；網頁版可勾選，預設關閉。
  *   並在勾選改變時整張重畫（Y 軸會跟著只剩下的序列重新縮放）。
  *
  * 為什麼 checkbox 預設 `display:none` 由 JS 打開：信件沒有 JS，一排點不動的核取方塊
@@ -495,7 +616,7 @@ function loadSentimentHistory(): SentimentHistory {
 export function renderRetailTrend(history: MarketHistoryEntry[], marginHistory?: MarginHistoryEntry[], sentiment?: SentimentHistory): string {
   const points = history
     .filter((h) => h.retailNetLots !== null && h.retailNetLots !== undefined)
-    .slice(-40);
+    .slice(-80);
 
   if (points.length < 2) return "";
 
@@ -532,31 +653,33 @@ export function renderRetailTrend(history: MarketHistoryEntry[], marginHistory?:
   const marginSeries = points.map((p) => marginByDate.get(p.date)?.marginAmount ?? null);
   const maintSeries = points.map((p) => marginByDate.get(p.date)?.maintenance ?? null);
   const breadthByDate = new Map((sentiment?.breadth ?? []).map(p => [p.date, p.pctAboveMa60]));
-  const credit = [...(sentiment?.credit ?? [])].sort((a, b) => a.date.localeCompare(b.date));
-  // Same-date US closes occur after TW closes: use the latest strictly earlier US date.
-  const creditSeries = points.map(p => {
-    let latest: number | null = null;
-    for (const row of credit) { if (row.date >= p.date) break; latest = row.hyOas; }
-    return latest;
-  });
   const breadthSeries = points.map(p => breadthByDate.get(p.date) ?? null);
-  const hasCredit = creditSeries.some(v => v !== null);
   const hasBreadth = breadthSeries.some(v => v !== null);
   const hasMargin = marginSeries.filter((v) => v !== null).length >= 2;
 
   // ---- 幾何 ----
   const svgW = 560;
-  const svgH = 190;
+  const svgH = 220;
   const padL = 48;
   const padR = 54;
-  const padT = 14;
-  const padB = 34;
+  const padT = 24;
+  const padB = 54;
   const innerW = svgW - padL - padR;
   const innerH = svgH - padT - padB;
   const lotsMin = -maxTick;
   const lotsSpan = maxTick - lotsMin || 1;
 
   const xSvg = (i: number) => (points.length === 1 ? padL + innerW / 2 : padL + (i / (points.length - 1)) * innerW);
+  // 月初刻度獨立於重繪群組；首筆若太靠近下個月初就略過。
+  const monthStarts = points.map((p, i) => i > 0 && p.date.slice(0, 7) !== points[i - 1].date.slice(0, 7) ? i : -1).filter(i => i >= 0);
+  if (!monthStarts.length || xSvg(monthStarts[0]) - xSvg(0) >= 30) monthStarts.unshift(0);
+  const monthTicks = monthStarts.map(i => {
+    const x = xSvg(i).toFixed(1), bottom = padT + innerH;
+    return `<line x1="${x}" x2="${x}" y1="${padT}" y2="${bottom}" stroke="#e2e8f0"/>
+<line x1="${x}" x2="${x}" y1="${bottom}" y2="${bottom + 4}" stroke="#94a3b8"/>
+<text x="${x}" y="${bottom + 15}" text-anchor="middle" font-size="9" fill="#64748b">${Number(points[i].date.slice(5, 7))}月</text>`;
+  }).join("");
+
   const ySvgLots = (v: number) => padT + innerH - ((v - lotsMin) / lotsSpan) * innerH;
   const zeroY = ySvgLots(0);
 
@@ -580,7 +703,7 @@ export function renderRetailTrend(history: MarketHistoryEntry[], marginHistory?:
     .join("\n");
 
   /** 把任一條序列（可含 null）畫成右軸折線，回傳 polyline 與刻度。 */
-  function rightAxisLine(values: (number | null)[], color: string, offset: number) {
+  function rightAxisLine(values: (number | null)[], color: string, offset: number, width = 1.8) {
     const valid = values.map((v, i) => ({ i, v })).filter((p) => p.v !== null) as { i: number; v: number }[];
     if (valid.length < 2) return { path: "", ticks: "", lo: 0, hi: 1 };
     const min = Math.min(...valid.map((p) => p.v));
@@ -600,7 +723,7 @@ export function renderRetailTrend(history: MarketHistoryEntry[], marginHistory?:
     });
     if (cur.length > 1) segs.push(cur.join(" "));
     const path = segs
-      .map((pts) => `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round"/>`)
+      .map((pts) => `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linejoin="round"/>`)
       .join("");
     const ticks = [lo, (lo + hi) / 2, hi]
       .map((v) => {
@@ -612,8 +735,26 @@ export function renderRetailTrend(history: MarketHistoryEntry[], marginHistory?:
   }
 
   const taiexVals = points.map((p) => (p.taiexClose ?? null) as number | null);
-  const taiexLine = rightAxisLine(taiexVals, "#4f46e5", 0);
+  const taiexLine = rightAxisLine(taiexVals, "#4f46e5", 0, 2.6);
+  const taiexValid = taiexVals.map((v, i) => ({ v, i })).filter(p => p.v !== null) as { v: number; i: number }[];
+  const taiexExtrema = taiexValid.length < 2 ? [] : [
+    { ...taiexValid.reduce((a, b) => b.v > a.v ? b : a), label: "高" },
+    { ...taiexValid.reduce((a, b) => b.v < a.v ? b : a), label: "低" },
+  ];
+  const taiexMarkers = taiexExtrema.map(p => {
+    const x = xSvg(p.i), y = padT + innerH - ((p.v - taiexLine.lo) / (taiexLine.hi - taiexLine.lo)) * innerH;
+    const anchor = x < 100 ? "start" : x > svgW - 100 ? "end" : "middle";
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="#4f46e5"/>
+<text x="${x.toFixed(1)}" y="${(y + (p.label === "高" ? -8 : 13)).toFixed(1)}" text-anchor="${anchor}" fill="#4f46e5" font-size="9">${p.label} ${Math.round(p.v).toLocaleString()}（${points[p.i].date.slice(5).replace("-", "/")}）</text>`;
+  }).join("");
   const marginLine = hasMargin ? rightAxisLine(marginSeries, "#ea580c", 0) : { path: "", ticks: "" };
+
+  const breadthY = (v: number) => padT + innerH * (1 - v / 100);
+  const breadthPath = breadthSeries.map((v, i) => v === null ? "" : `${i === 0 || breadthSeries[i - 1] === null ? "M" : "L"}${xSvg(i).toFixed(1)},${breadthY(v).toFixed(1)}`).join(" ");
+  const breadthStatic = hasBreadth ? `<path d="${breadthPath}" fill="none" stroke="#0f766e" stroke-width="1.8"/>
+    <line x1="${padL}" x2="${svgW-padR}" y1="${breadthY(20)}" y2="${breadthY(20)}" stroke="#0f766e" stroke-dasharray="4,3"/>
+    <text x="${padL+4}" y="${breadthY(20)-4}" font-size="9" fill="#0f766e">20% 極端低檔</text>
+    ${[0, 20, 100].map(v => `<text x="${svgW-padR-4}" y="${breadthY(v)}" text-anchor="end" font-size="9" fill="#0f766e">${v}%</text>`).join("")}` : "";
 
   const zeroLine = `<line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${svgW - padR}" y2="${zeroY.toFixed(1)}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,2"/>`;
 
@@ -621,7 +762,7 @@ export function renderRetailTrend(history: MarketHistoryEntry[], marginHistory?:
   const legend =
     `<rect x="${padL}" y="${legendY - 8}" width="10" height="8" fill="#dc2626" fill-opacity="0.7"/>` +
     `<text x="${padL + 13}" y="${legendY}" font-size="9" fill="#64748b">散戶淨多空（萬口）</text>` +
-    `<line x1="${padL + 108}" y1="${legendY - 4}" x2="${padL + 124}" y2="${legendY - 4}" stroke="#4f46e5" stroke-width="1.8"/>` +
+    `<line x1="${padL + 108}" y1="${legendY - 4}" x2="${padL + 124}" y2="${legendY - 4}" stroke="#4f46e5" stroke-width="2.6"/>` +
     `<text x="${padL + 127}" y="${legendY}" font-size="9" fill="#4f46e5">加權指數</text>` +
     (hasMargin
       ? `<line x1="${padL + 190}" y1="${legendY - 4}" x2="${padL + 206}" y2="${legendY - 4}" stroke="#ea580c" stroke-width="1.8"/>` +
@@ -631,10 +772,11 @@ export function renderRetailTrend(history: MarketHistoryEntry[], marginHistory?:
   // 網頁版 hover 用的資料；短 key 控制體積
   const payload = {
     d: points.map((p) => p.date.slice(5)),
+    dates: points.map(p => p.date),
+    e: taiexExtrema,
     r: lotsValues,
     p: points.map((p) => (p.retailNetPct ?? null)),
     t: taiexVals,
-    c: hasCredit ? creditSeries : null,
     b: hasBreadth ? breadthSeries : null,
     m: hasMargin ? marginSeries : null,
     n: hasMargin ? maintSeries : null,
@@ -655,32 +797,27 @@ export function renderRetailTrend(history: MarketHistoryEntry[], marginHistory?:
       ${cb("t", "加權指數", "#4f46e5", true)}
       ${hasMargin ? cb("m", "融資餘額", "#ea580c", false) : ""}
       ${hasMargin ? cb("n", "融資維持率", "#0891b2", false) : ""}
-      ${hasCredit ? cb("c", "美國高收益債利差（反轉）", "#7c3aed", false) : ""}
       ${hasBreadth ? cb("b", "站上60日線比例", "#0f766e", false) : ""}
     </div>
     <div style="margin-top:8px; overflow-x:auto; position:relative;" class="rt-wrap">
       <svg xmlns="http://www.w3.org/2000/svg" width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" style="max-width:100%; overflow:visible;" class="rt-svg">
+        <g class="rt-months">${monthTicks}</g>
         <g class="rt-bars">${svgBars}</g>
         ${zeroLine}
         ${leftTicks}
-        <g class="rt-taiex">${taiexLine.path}${taiexLine.ticks}</g>
+        <g class="rt-taiex">${taiexLine.path}${taiexLine.ticks}${taiexMarkers}</g>
+        <g class="rt-breadth">${breadthStatic}</g>
         <g class="rt-margin" style="display:none">${marginLine.path}</g>
-        <g class="rt-hover" style="display:none"><line class="rt-vline" y1="${padT}" y2="${padT + innerH}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/></g>
+        <g class="rt-hover" style="display:none"><line class="rt-vline" y1="${padT}" y2="${padT + innerH}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/><rect class="rt-date-bg" y="${padT + innerH + 3}" width="52" height="18" rx="4" fill="#0f172a"/><text class="rt-date" y="${padT + innerH + 16}" text-anchor="middle" fill="#fff" font-size="10"/></g>
         <g class="rt-legend">${legend}</g>
       </svg>
       <div class="rt-tip" style="display:none; position:absolute; pointer-events:none; background:rgba(15,23,42,.92); color:#fff; font-size:11px; line-height:1.6; padding:6px 8px; border-radius:5px; white-space:nowrap; z-index:5;"></div>
     </div>
     <div style="font-size:11px; color:#94a3b8; margin-top:6px;" class="rt-hint">
-      融資餘額與維持率僅含<strong>上市</strong>；維持率是用「Σ個股融資餘額張數×收盤價 ÷ 融資金額」自算的，與券商公布值會有零點幾個百分點差異，看趨勢與 166%／130% 兩條線即可。
+      融資餘額與維持率僅含<strong>上市</strong>；維持率採財經 M 平方算法自算：「Σ普通股融資餘額張數×收盤價 ÷ 融資金額」，不含融券，分子排除 ETF，所以比含 ETF 的算法低約 8～9 點；看趨勢與 130% 追繳線即可。
     </div>
     <details style="font-size:11px; color:#64748b; margin-top:6px; line-height:1.7;">
-      <summary style="cursor:pointer;">為什麼信用利差、市場寬度會跟指數一起動？</summary>
-      <strong>美國高收益債利差（反轉畫）</strong>
-      <ul>
-        <li>利差＝垃圾債殖利率減公債殖利率，是債券投資人借錢給體質較差企業要求的風險補償。景氣轉弱、違約疑慮升高、或資金撤出風險資產時，債市會立刻要求更高補償，利差就擴大；股票對同一批公司的求償順位比債券更後面，風險偏好一降一起被賣，所以兩者同步反向。圖上把座標反轉，線往下＝利差擴大＝風險升溫。</li>
-        <li>回測（HY 利差 2023/11 起，長期用 Moody's Baa−10Y 2016 起）：週變動相關 S&amp;P500 −0.72、加權 −0.56。台股較弱，因為台股主要跟半導體景氣、外資與匯率走，美國信用只是其中一條傳導。</li>
-        <li>但它不太能「預測」：利差 20 日內急擴 20% 以上之後，加權接下來 60 日的最大回撤平均 −11.9%（平常 −8.2%），可是之後平均報酬並不差——急擴通常伴隨恐慌賣壓，政策與市場修復後就反彈。所以當風險溫度計用：擴大時降槓桿、別急著加碼，不是放空訊號。</li>
-      </ul>
+      <summary style="cursor:pointer;">市場寬度與極端低檔</summary>
       <strong>站上60日線比例（市場寬度）</strong>
       <ul>
         <li>指數看的是「權值股漲多少」，寬度看的是「多少股票在漲」。大部分時間兩者同向（週變動相關 +0.67）。</li>
@@ -697,20 +834,20 @@ export function renderRetailTrend(history: MarketHistoryEntry[], marginHistory?:
       var D=JSON.parse(raw.textContent), G=D.g;
       var svg=root.querySelector('.rt-svg'), wrap=root.querySelector('.rt-wrap'), tip=root.querySelector('.rt-tip');
       var ctrl=root.querySelector('.rt-ctrl'); if(ctrl) ctrl.style.display='block';
-      var on={r:true,t:true,m:false,n:false,c:false,b:false};
+      var on={r:true,t:true,m:false,n:false,b:false};
       var innerW=G.w-G.l-G.rr, innerH=G.h-G.t-G.b;
-      var COL={r:'#dc2626',t:'#4f46e5',m:'#ea580c',n:'#0891b2',c:'#7c3aed',b:'#0f766e'};
-      var NAME={r:'散戶淨多空',t:'加權指數',m:'融資餘額',n:'融資維持率',c:'HY利差（反轉）',b:'站上60日線比例'};
+      var COL={r:'#dc2626',t:'#4f46e5',m:'#ea580c',n:'#0891b2',b:'#0f766e'};
+      var NAME={r:'散戶淨多空',t:'加權指數',m:'融資餘額',n:'融資維持率',b:'站上60日線比例'};
       function x(i){return D.d.length===1?G.l+innerW/2:G.l+(i/(D.d.length-1))*innerW}
       function fmtWan(v){return (v/10000).toFixed(1)+'萬'}
-      function seg(vals,color,lo,hi){
+      function seg(vals,color,lo,hi,width){
         var y=function(v){return G.t+innerH-((v-lo)/(hi-lo))*innerH};
         var out='',cur=[];
         for(var i=0;i<vals.length;i++){
-          if(vals[i]===null){ if(cur.length>1) out+='<polyline points="'+cur.join(' ')+'" fill="none" stroke="'+color+'" stroke-width="1.8" stroke-linejoin="round"/>'; cur=[]; }
+          if(vals[i]===null){ if(cur.length>1) out+='<polyline points="'+cur.join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linejoin="round"/>'; cur=[]; }
           else cur.push(x(i).toFixed(1)+','+y(vals[i]).toFixed(1));
         }
-        if(cur.length>1) out+='<polyline points="'+cur.join(' ')+'" fill="none" stroke="'+color+'" stroke-width="1.8" stroke-linejoin="round"/>';
+        if(cur.length>1) out+='<polyline points="'+cur.join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linejoin="round"/>';
         return out;
       }
       function range(vals){
@@ -720,6 +857,7 @@ export function renderRetailTrend(history: MarketHistoryEntry[], marginHistory?:
         return [mn-sp*0.08, mx+sp*0.08];
       }
       function paint(){
+        root.querySelector('.rt-breadth').innerHTML='';
         // 長條
         var bars='';
         if(on.r){
@@ -731,38 +869,55 @@ export function renderRetailTrend(history: MarketHistoryEntry[], marginHistory?:
         }
         root.querySelector('.rt-bars').innerHTML=bars;
         // 右軸折線：一次只給一條完整刻度，多條時只畫線避免刻度打架
-        var lines=[], keys=['t','m','n','c','b'], drawn=[];
+        var lines=[], keys=['t','m','n','b'], drawn=[], placed=[];
         keys.forEach(function(k){
           var vals=D[k]; if(!on[k]||!vals) return;
           var r=range(vals); if(!r) return;
           if(k==='b') r=[0,100];
-          if(k==='c') r=[r[1],r[0]];
           drawn.push({k:k,lo:r[0],hi:r[1]});
-          lines.push(seg(vals,COL[k],r[0],r[1]));
+          lines.push(seg(vals,COL[k],r[0],r[1],k==='t'?2.6:1.8));
+          // 每條勾選的折線都標出區間高低點，顏色跟線一致
+          var hi=-1, lo=-1;
+          for(var j=0;j<vals.length;j++){ if(vals[j]===null) continue; if(hi<0||vals[j]>vals[hi]) hi=j; if(lo<0||vals[j]<vals[lo]) lo=j; }
+          var fmtV=function(v){return k==='n'||k==='b'?v.toFixed(1)+'%':k==='m'?Math.round(v).toLocaleString()+'億':Math.round(v).toLocaleString()};
+          [{i:hi,label:'高'},{i:lo,label:'低'}].forEach(function(p){
+            if(p.i<0) return;
+            var v=vals[p.i], xx=x(p.i), yy=G.t+innerH-((v-r[0])/(r[1]-r[0]))*innerH;
+            var anchor=xx<100?'start':xx>G.w-100?'end':'middle';
+            var txt=p.label+' '+fmtV(v)+'（'+D.d[p.i].replace('-','/')+'）', tw=txt.length*7;
+            var x1=anchor==='start'?xx:anchor==='end'?xx-tw:xx-tw/2, ty=yy+(p.label==='高'?-8:13), dy=p.label==='高'?-11:11;
+            // 多條線同一天創高低時標籤會疊在一起：重疊就往外錯開一行
+            for(var guard=0;guard<6&&placed.some(function(q){return Math.abs(q.y-ty)<10&&x1<q.x2&&x1+tw>q.x1});guard++){
+              ty+=dy;
+              if(ty>G.t+innerH+2){ ty=yy-8; dy=-11; }  // 往下會撞到月份刻度，改從點上方往上疊
+            }
+            placed.push({x1:x1,x2:x1+tw,y:ty});
+            lines.push('<circle cx="'+xx.toFixed(1)+'" cy="'+yy.toFixed(1)+'" r="3" fill="'+COL[k]+'"/><text x="'+xx.toFixed(1)+'" y="'+ty.toFixed(1)+'" text-anchor="'+anchor+'" fill="'+COL[k]+'" font-size="9">'+txt+'</text>');
+          });
           if(k==='b'){
             var refY=G.t+innerH*0.8;
-            lines.push('<line x1="'+G.l+'" x2="'+(G.w-G.rr)+'" y1="'+refY+'" y2="'+refY+'" stroke="'+COL.b+'" stroke-dasharray="4,3"/><text x="'+(G.l+4)+'" y="'+(refY-4)+'" font-size="9" fill="'+COL.b+'">20% 超賣</text>');
+            lines.push('<line x1="'+G.l+'" x2="'+(G.w-G.rr)+'" y1="'+refY+'" y2="'+refY+'" stroke="'+COL.b+'" stroke-dasharray="4,3"/><text x="'+(G.l+4)+'" y="'+(refY-4)+'" font-size="9" fill="'+COL.b+'">20% 極端低檔</text>');
           }
         });
         var ticks='';
         if(drawn.length===1){
           var d0=drawn[0], yy=function(v){return G.t+innerH-((v-d0.lo)/(d0.hi-d0.lo))*innerH};
           [d0.lo,(d0.lo+d0.hi)/2,d0.hi].forEach(function(v){
-            ticks+='<text x="'+(G.w-G.rr+6)+'" y="'+yy(v).toFixed(1)+'" text-anchor="start" dominant-baseline="middle" font-size="9" fill="'+COL[d0.k]+'">'+(d0.k==='n'||d0.k==='b'?v.toFixed(0)+'%':d0.k==='c'?Math.round(v)+'bps':Math.round(v).toLocaleString())+'</text>';
+            ticks+='<text x="'+(G.w-G.rr+6)+'" y="'+yy(v).toFixed(1)+'" text-anchor="start" dominant-baseline="middle" font-size="9" fill="'+COL[d0.k]+'">'+(d0.k==='n'||d0.k==='b'?v.toFixed(0)+'%':Math.round(v).toLocaleString())+'</text>';
           });
         }
         root.querySelector('.rt-taiex').innerHTML=lines.join('')+ticks;
         root.querySelector('.rt-margin').innerHTML='';
         // 圖例
         var lg='', lx=G.l, ly=G.h-16, legendX=G.l;
-        var legendRows=on.c||on.b?2:1;
+        var legendRows=on.b?2:1;
         svg.setAttribute('height',G.h+(legendRows-1)*16);
         svg.setAttribute('viewBox','0 0 '+G.w+' '+(G.h+(legendRows-1)*16));
         if(on.r){ lg+='<rect x="'+lx+'" y="'+(ly-8)+'" width="10" height="8" fill="#dc2626" fill-opacity="0.7"/><text x="'+(lx+13)+'" y="'+ly+'" font-size="9" fill="#64748b">散戶淨多空（萬口）</text>'; lx+=122; }
         keys.forEach(function(k){
           if(!on[k]||!D[k]) return;
           if(lx+NAME[k].length*9+30>G.w-8){lx=legendX;ly+=16;}
-          lg+='<line x1="'+lx+'" y1="'+(ly-4)+'" x2="'+(lx+16)+'" y2="'+(ly-4)+'" stroke="'+COL[k]+'" stroke-width="1.8"/><text x="'+(lx+19)+'" y="'+ly+'" font-size="9" fill="'+COL[k]+'">'+NAME[k]+'</text>';
+          lg+='<line x1="'+lx+'" y1="'+(ly-4)+'" x2="'+(lx+16)+'" y2="'+(ly-4)+'" stroke="'+COL[k]+'" stroke-width="'+(k==='t'?2.6:1.8)+'"/><text x="'+(lx+19)+'" y="'+ly+'" font-size="9" fill="'+COL[k]+'">'+NAME[k]+'</text>';
           lx+=NAME[k].length*9+30;
         });
         root.querySelector('.rt-legend').innerHTML=lg;
@@ -778,12 +933,16 @@ export function renderRetailTrend(history: MarketHistoryEntry[], marginHistory?:
       function show(e){
         var i=nearest(e.clientX);
         hov.style.display=''; vline.setAttribute('x1',x(i).toFixed(1)); vline.setAttribute('x2',x(i).toFixed(1));
-        var h='<div style="color:#cbd5e1;margin-bottom:2px;">'+D.d[i]+'</div>';
+        var date=D.d[i].replace('-','/'), weekday='日一二三四五六'.charAt(new Date(D.dates[i]+'T00:00:00Z').getUTCDay());
+        var dx=Math.max(26,Math.min(G.w-26,x(i)));
+        root.querySelector('.rt-date-bg').setAttribute('x',dx-26);
+        root.querySelector('.rt-date').setAttribute('x',dx);
+        root.querySelector('.rt-date').textContent=date;
+        var h='<div style="color:#fff;font-size:12px;font-weight:bold;margin-bottom:2px;">'+date+'（週'+weekday+'）</div>';
         if(on.r) h+='<div><span style="color:'+(D.r[i]>=0?'#f87171':'#4ade80')+'">■</span> 散戶淨'+(D.r[i]>=0?'多':'空')+' '+(D.r[i]>=0?'+':'-')+fmtWan(Math.abs(D.r[i]))+'口'+(D.p[i]!==null?'（'+(D.p[i]>=0?'+':'')+D.p[i].toFixed(2)+'%）':'')+'</div>';
         if(on.t&&D.t[i]!==null) h+='<div><span style="color:#818cf8">—</span> 加權 '+D.t[i].toLocaleString()+'</div>';
         if(on.m&&D.m&&D.m[i]!==null) h+='<div><span style="color:#fb923c">—</span> 融資 '+D.m[i].toLocaleString()+' 億</div>';
         if(on.n&&D.n&&D.n[i]!==null) h+='<div><span style="color:#22d3ee">—</span> 維持率 '+D.n[i].toFixed(1)+'%</div>';
-        if(on.c&&D.c&&D.c[i]!==null) h+='<div><span style="color:#c4b5fd">—</span> HY利差 '+Math.round(D.c[i])+' bps</div>';
         if(on.b&&D.b&&D.b[i]!==null) h+='<div><span style="color:#5eead4">—</span> 站上60MA '+D.b[i].toFixed(1)+'%</div>';
         tip.innerHTML=h; tip.style.display='block';
         var box=svg.getBoundingClientRect(), wb=wrap.getBoundingClientRect();
@@ -850,7 +1009,42 @@ function renderForeignOptions(o: MarginOptionsReport["options"] | null | undefin
   </div>`;
 }
 
-function renderMarketDashboard(market: MarketBlock | null | undefined, retailHistory?: MarketHistoryEntry[], marginHistory?: MarginHistoryEntry[], mo?: MarginOptionsReport | null, sentiment?: SentimentHistory): string {
+/**
+ * 大盤趨勢：月線上／下、MA20 與 MA60 的位置，加上規則狀態。
+ * 「原因」收在 <details> 裡，內容是 docs/taiex-swing-results.md 的回測結論（2000～2026）。
+ */
+function renderTaiexTrend(t: TaiexTrend | null | undefined): string {
+  if (!t) return "";
+  const n0 = (v: number) => Math.round(v).toLocaleString();
+  const sgn = (v: number) => `${v >= 0 ? "+" : ""}${v.toFixed(1)}%`;
+  const up = "#dc2626", down = "#16a34a";
+  const posColor = t.aboveMA20 ? up : down;
+  const dir = (rising: boolean) => (rising ? "上揚" : "下彎");
+  const chip = (label: string, hold: boolean, note = "") =>
+    `<span style="display:inline-block; margin:2px 6px 2px 0; padding:1px 8px; border-radius:10px; font-size:12px; background:${hold ? "#fef2f2" : "#f0fdf4"}; color:${hold ? up : down}; white-space:nowrap;">${label}：${hold ? "持有" : "空手"}${note}</span>`;
+  const cross = t.lastCrossDate ? `，${t.lastCrossDate.slice(5)} 起${t.ma20AboveMA60 ? "黃金交叉" : "死亡交叉"}` : "，半年內沒有交叉";
+  const li = (s: string) => `<li style="margin-bottom:4px;">${s}</li>`;
+  return `<div style="margin-top:12px; padding:10px 12px; background:#fff; border:1px solid #e2e8f0; border-left:4px solid ${posColor}; border-radius:6px; font-size:13px; line-height:1.7;">
+    <div style="font-weight:bold; color:#334155; margin-bottom:2px;">📈 大盤趨勢</div>
+    <div><strong style="color:${posColor};">${t.aboveMA20 ? "月線之上" : "月線之下"}</strong>：收 ${t.close.toLocaleString()}，${t.aboveMA20 ? "高於" : "低於"} MA20 ${sgn(t.devMA20)}，已連續 ${t.ma20StreakDays} 個交易日${t.aboveMA20 ? "站上" : "跌破"}月線。</div>
+    <div style="color:#475569;">MA20 ${n0(t.ma20)}（${dir(t.ma20Rising)}）／MA60 ${n0(t.ma60)}（${dir(t.ma60Rising)}，收盤${t.devMA60 >= 0 ? "高於" : "低於"} ${sgn(t.devMA60)}）；MA20 在 MA60 ${t.ma20AboveMA60 ? "之上（多頭排列）" : "之下（空頭排列）"}${cross}。</div>
+    <div style="margin-top:4px;">${chip("月線規則", t.aboveMA20)}${chip("波段規則 MA20>MA60", t.ma20AboveMA60)}<span style="display:inline-block; margin:2px 6px 2px 0; padding:1px 8px; border-radius:10px; font-size:12px; background:#f1f5f9; color:#475569; white-space:nowrap;">季節：${t.strongSeason ? "11～4 月（偏強季）" : "5～10 月（偏弱季）"}</span>${chip("追蹤組合", t.seasonComboHold, "（未驗證）")}</div>
+    <details style="margin-top:6px;">
+      <summary style="cursor:pointer; color:#2563eb;">原因：回測依據（加權指數 2000～2026，點開）</summary>
+      <ul style="margin:6px 0 0; padding-left:18px; color:#475569;">
+        ${li("<strong>月線的價值在躲大空頭，不在多賺。</strong>收盤站上 MA20 持有、跌破空手：年化 9.5%、最大回撤 -24%；買進持有是 6.6%、-66%。但 2020 年後的多頭裡，每條均線規則都輸給買進持有（月線規則 19.9% 對 23.3%）。")}
+        ${li("<strong>收盤確認就當下進出。</strong>改成隔天開盤成交，年化掉到 6.3%；連 2 日確認剩 4.4%、連 3 日 3.6%。指數漲幅幾乎都在隔夜跳空，多等一天就讓掉了。")}
+        ${li("<strong>MA20 對 MA60 決定波段。</strong>黃金交叉持有、死亡交叉出場：一年約 2 次、勝率 55%、持有中位數 45 天，一半以上的單子抱超過 2 個月；年化 8.2%、回撤 -30%。只看月線一年會進出 12 次、持有中位數 6 天。")}
+        ${li("<strong>被洗是常態。</strong>每條規則的短單合計都是虧的（虧掉 6～7 成），靠少數長波段賺回來；事前無法分辨哪一筆會變長波段。高點回落 8%、ATR 移動停利都更差。")}
+        ${li("<strong>其他大盤因子都不顯著。</strong>動能、波動、融資、外資台指期淨多單、美股 SPY 都測過；融資 20 日減少之後 60 日反而偏弱，三個年代都一樣。")}
+        ${li("<strong>季節是唯一方向一致的訊號，但還不夠顯著。</strong>11～4 月 25 年中有 19 年贏過 5～10 月（t=1.4）。「11～4 月全抱、5～10 月只在 MA20>MA60」年化 12.2%，是看過結果才挑出的組合，只做前瞻追蹤。")}
+        ${li("以上都是 1 倍名目本金；用台指期保證金開槓桿，報酬和回撤等比放大。完整數字見 docs/taiex-swing-results.md。")}
+      </ul>
+    </details>
+  </div>`;
+}
+
+function renderMarketDashboard(market: MarketBlock | null | undefined, retailHistory?: MarketHistoryEntry[], marginHistory?: MarginHistoryEntry[], mo?: MarginOptionsReport | null, sentiment?: SentimentHistory, taiexTrend?: TaiexTrend | null, foreignSpot?: ForeignSpotReport | null): string {
   if (!market) return "";
 
   const rows: string[] = [];
@@ -900,7 +1094,7 @@ function renderMarketDashboard(market: MarketBlock | null | undefined, retailHis
   if (mg) {
     const dColor = mg.dAmount >= 0 ? "#dc2626" : "#16a34a";
     const dSign = mg.dAmount >= 0 ? "+" : "";
-    // 166% 是追繳線、130% 是斷頭線。整體維持率離這兩條還很遠時只是背景資訊，
+    // 130% 是追繳線；166.7% 約為融資 6 成買進的損益兩平水位。離追繳線還很遠時只是背景資訊，
     // 逼近時才是風險訊號，所以低於門檻才變色。
     const mt = mg.maintenance;
     const mtColor = mt === null ? "#9ca3af" : mt < 140 ? "#dc2626" : mt < 166 ? "#ea580c" : "#334155";
@@ -908,7 +1102,7 @@ function renderMarketDashboard(market: MarketBlock | null | undefined, retailHis
       `<tr><td style="padding: 6px 10px 6px 0; color: #6b7280; white-space: nowrap; width: 1%; border-top: 1px solid #eef2f7;">融資餘額(上市)</td><td style="padding: 6px 8px; border-top: 1px solid #eef2f7; font-weight: bold;">${mg.twseAmount.toLocaleString()} 億</td><td style="padding: 6px 8px; border-top: 1px solid #eef2f7; color: ${dColor}; font-weight: bold;">${dSign}${mg.dAmount.toFixed(1)} 億<span style="color:#9ca3af; font-weight:normal; font-size:11px;">　${mg.twseLots.toLocaleString()} 張${mg.tpexLots ? `／上櫃 ${mg.tpexLots.toLocaleString()} 張` : ""}</span></td></tr>`,
     );
     rows.push(
-      `<tr><td style="padding: 6px 10px 6px 0; color: #6b7280; white-space: nowrap; width: 1%; border-top: 1px solid #eef2f7;">融資維持率</td><td style="padding: 6px 8px; border-top: 1px solid #eef2f7; color: ${mtColor}; font-weight: bold;" colspan="2">${mt === null ? "—" : `${mt.toFixed(1)}%`}<span style="color:#9ca3af; font-weight:normal; font-size:11px;">　自算值，追繳線 166%／斷頭線 130%${mg.maintenanceCoverage ? `　涵蓋 ${mg.maintenanceCoverage.stocks} 檔` : ""}</span></td></tr>`,
+      `<tr><td style="padding: 6px 10px 6px 0; color: #6b7280; white-space: nowrap; width: 1%; border-top: 1px solid #eef2f7;">融資維持率</td><td style="padding: 6px 8px; border-top: 1px solid #eef2f7; color: ${mtColor}; font-weight: bold;" colspan="2">${mt === null ? "—" : `${mt.toFixed(1)}%`}<span style="color:#9ca3af; font-weight:normal; font-size:11px;">　M 平方算法自算，追繳線 130%${mg.maintenanceCoverage ? `　涵蓋 ${mg.maintenanceCoverage.stocks} 檔` : ""}</span></td></tr>`,
     );
   }
 
@@ -922,8 +1116,11 @@ function renderMarketDashboard(market: MarketBlock | null | undefined, retailHis
   <table style="border-collapse: collapse; font-size: 14px; width: 100%; line-height: 1.5;">
     ${rows.join("\n    ")}
   </table>
+  ${renderTaiexTrend(taiexTrend)}
   ${trendHtml}
+  ${renderCreditVsSp500(sentiment?.credit ?? [])}
   ${optionsHtml}
+  ${renderForeignSpotSignal(foreignSpot, foreignSpot?.tradingDate ?? "")}
 </div>`;
 }
 
@@ -1020,6 +1217,7 @@ const EVENT_CAT_COLOR: Record<string, [string, string]> = {
   財報: ["#dcfce7", "#15803d"],
   科技: ["#dcfce7", "#15803d"],
   原物料: ["#fef9c3", "#a16207"],
+  休市: ["#f3e8ff", "#7e22ce"],
 };
 
 function renderIntlEvents(events: IntlEvent[] | null | undefined, window: string | undefined): string {
@@ -1047,6 +1245,43 @@ function renderIntlEvents(events: IntlEvent[] | null | undefined, window: string
     <div style="font-weight:bold; color:#0369a1; font-size:14px; margin-bottom:4px;">🕒 過去一天大事</div>
     ${win}
     <table style="width:100%; border-collapse:collapse; font-size:13px; background-color:#ffffff; border:1px solid #e0f2fe; border-radius:6px;"><tbody>${rows}</tbody></table>
+  </div>`;
+}
+
+/**
+ * 未來 7 天總經行事曆：券商週末發的「下週重要數據」，但每天以當下為起點滾動，
+ * 已公布的不再出現。依日期分組，高重要度的粗體加左側色條。
+ */
+function renderIntlCalendar(items: IntlCalendarItem[] | null | undefined, fedwatch: string | undefined): string {
+  if ((!items || items.length === 0) && !fedwatch) return "";
+  const weekday = ["日", "一", "二", "三", "四", "五", "六"];
+  const rows: string[] = [];
+  let lastDate = "";
+  for (const e of items ?? []) {
+    if (e.date !== lastDate) {
+      lastDate = e.date;
+      const label = `${e.date.slice(5).replace("-", "/")}（${weekday[new Date(`${e.date}T12:00:00Z`).getUTCDay()]}）`;
+      rows.push(`<tr><td colspan="3" style="padding:6px 8px 2px; font-weight:bold; color:#0369a1; font-size:12px; border-top:1px solid #e0f2fe;">${label}</td></tr>`);
+    }
+    const [bg, fg] = EVENT_CAT_COLOR[e.cat] ?? ["#e5e7eb", "#374151"];
+    const high = e.level === "高";
+    const accent = high ? "border-left:3px solid #0284c7;" : "border-left:3px solid transparent;";
+    const note = e.note ? `<span style="color:#64748b; font-size:12px;">　${escHtml(e.note)}</span>` : "";
+    const region = e.region ? `<span style="color:#6b7280;">${escHtml(e.region)}</span> ` : "";
+    rows.push(`<tr><td style="padding:4px 8px; ${accent} vertical-align:top; white-space:nowrap; color:#6b7280; font-size:12px;">${e.time ? escHtml(e.time) : "全天"}</td>
+      <td style="padding:4px 6px; vertical-align:top; white-space:nowrap;"><span style="background-color:${bg}; color:${fg}; padding:1px 6px; border-radius:10px; font-size:11px;">${escHtml(e.cat)}</span></td>
+      <td style="padding:4px 8px; vertical-align:top;">${region}<span style="color:#1f2937; font-weight:${high ? "bold" : "normal"};">${escHtml(e.title)}</span>${note}</td></tr>`);
+  }
+  const fw = fedwatch
+    ? `<div style="font-size:12px; color:#4338ca; margin:0 0 6px 0;">FedWatch：${escHtml(fedwatch)}</div>`
+    : "";
+  const table = rows.length
+    ? `<table style="width:100%; border-collapse:collapse; font-size:13px; background-color:#ffffff; border:1px solid #e0f2fe; border-radius:6px;"><tbody>${rows.join("")}</tbody></table>`
+    : "";
+  return `<div style="margin-bottom:12px;">
+    <div style="font-weight:bold; color:#0369a1; font-size:14px; margin-bottom:4px;">📅 未來 7 天重要行事曆（台北時間）</div>
+    ${fw}
+    ${table}
   </div>`;
 }
 
@@ -1171,10 +1406,47 @@ function renderSectorFlows(sectors: SectorFlow[] | null | undefined): string {
   </div>`;
 }
 
+/** 首頁標的的外部圖表連結；key 對應 fetch-intl-market.ts 的 SYMBOLS。 */
+const YAHOO_QUOTE = "https://tw.stock.yahoo.com/quote/";
+const CHART_LINKS: Record<string, string> = {
+  taiex: "https://tw.stock.yahoo.com/quote/%5ETWII",
+  tpex: "https://tw.stock.yahoo.com/quote/%5ETWOII",
+  sp500: `${YAHOO_QUOTE}%5EGSPC`,
+  dji: `${YAHOO_QUOTE}%5EDJI`,
+  nasdaq: `${YAHOO_QUOTE}%5EIXIC`,
+  sox: `${YAHOO_QUOTE}%5ESOX`,
+  us10y: `${YAHOO_QUOTE}%5ETNX`,
+  wti: `${YAHOO_QUOTE}CL%3DF`,
+  dxy: `${YAHOO_QUOTE}DX-Y.NYB`,
+  nikkei: `${YAHOO_QUOTE}%5EN225`,
+  kospi: `${YAHOO_QUOTE}%5EKS11`,
+  hsi: `${YAHOO_QUOTE}%5EHSI`,
+  china_adr: `${YAHOO_QUOTE}PGJ`,
+  gold: `${YAHOO_QUOTE}GC%3DF`,
+  btc: `${YAHOO_QUOTE}BTC-USD`,
+  scfi: "https://en.sse.net.cn/indices/scfinew.jsp",
+  breadth: "https://www.twse.com.tw/zh/trading/historical/mi-index.html",
+  institutional: "https://www.wantgoo.com/stock/institutional-investors/three-trade-for-trading-amount",
+  margin: "https://www.wantgoo.com/stock/margin-trading/market-price/taiex",
+  foreignOptions: "https://www.taifex.com.tw/cht/3/callsAndPutsDate",
+};
+
 /** 同一套規則也供舊快照使用；缺少月線時明示資料缺。 */
 function renderMarketRegime(intl: IntlBlock | null | undefined): string {
   const indices = intl?.indices ?? [];
   const regime = computeMarketRegime(indices);
+  const MACRO_ROW_KEYS = new Set(["us10y", "wti", "dxy"]);
+
+  /** 計分說明：股市指數在月線上加分；殖利率／油價／美元反向（月線下或月線下彎加分、月線上且上彎扣分）。 */
+  function regimeScoreLine(regime: MarketRegime): string {
+    if (!regime.breakdown) return "";
+    const sign = (n: number) => `${n >= 0 ? "+" : "−"}${Math.abs(n).toFixed(1)}`;
+    const parts = [`基準 50`, `各項合計 ${sign(regime.itemTotal ?? 0)}`];
+    if (regime.bonus) parts.push(`美股四大全在月線上 +${regime.bonus}`);
+    const raw = 50 + (regime.itemTotal ?? 0) + (regime.bonus ?? 0);
+    const capNote = regime.capped ? `；因美股轉弱觸發紅燈上限，壓到 ${regime.score}` : "";
+    return `計分：${parts.join(" ＋ ")} ＝ ${Math.min(100, Math.max(0, raw)).toFixed(1)}${capNote}。權重以有資料的項目為分母；單項得分 = 50 × 權重 × 方向（利多 +1、利空 −1、中性 0）。股市指數月線上為利多；殖利率、油價、美元在月線下或月線下彎為利多，月線上且上彎為利空，月線上但走平為中性。`;
+  }
   const lights = {
     green: { color: "#16a34a", label: "綠燈 · 適合做多" },
     yellow: { color: "#d97706", label: "黃燈 · 謹慎、減碼或只做強勢" },
@@ -1182,6 +1454,7 @@ function renderMarketRegime(intl: IntlBlock | null | undefined): string {
   };
   const light = lights[regime.signal];
   const groups = [
+    { title: "台股大盤", items: [["taiex", "加權指數"], ["tpex", "櫃買指數"]] },
     { title: "美股四大", items: [["sp500", "標普500"], ["dji", "道瓊工業"], ["nasdaq", "那斯達克"], ["sox", "費城半導體"]] },
     { title: "殖利率／油價／美元（低於月線或月線下彎有利）", items: [["us10y", "美10年期殖利率"], ["wti", "西德州原油"], ["dxy", "美元指數"]] },
     { title: "日韓／恒生／中概", items: [["nikkei", "日經225"], ["kospi", "韓國KOSPI"], ["hsi", "恒生指數"], ["china_adr", "中概股(金龍)"]] },
@@ -1195,18 +1468,26 @@ function renderMarketRegime(intl: IntlBlock | null | undefined): string {
       const above = validMa && typeof i?.aboveMa20 === "boolean" ? i.aboveMa20 : undefined;
       const gap = typeof i?.ma20GapPct === "number" && Number.isFinite(i.ma20GapPct) ? i.ma20GapPct : undefined;
       const color = above === undefined ? "#6b7280" : above ? "#dc2626" : "#16a34a";
-      return `<tr><th scope="row" style="text-align:left;font-weight:normal;padding:5px 2px;">${escHtml(i?.name ?? name)}</th><td>${num(i?.close)}</td><td>${validMa ? num(i.ma20) : "資料缺"}</td><td style="color:${color};">${gap === undefined ? "資料缺" : `${gap > 0 ? "+" : ""}${gap.toFixed(2)}%`}</td><td style="color:${color};">${above === undefined ? "資料缺" : above ? "月線上" : "月線下"}</td></tr>`;
+      const item = regime.breakdown?.find((b) => b.key === key);
+      // 殖利率／油價／美元是反向指標：位置欄直接寫對股市的意義，顏色照意義（紅＝利多、綠＝利空）。
+      const macro = MACRO_ROW_KEYS.has(key);
+      const meaning = !item ? "" : item.direction > 0 ? "利多" : item.direction < 0 ? "利空" : "中性";
+      const meaningColor = !item ? "#6b7280" : item.direction > 0 ? "#dc2626" : item.direction < 0 ? "#16a34a" : "#6b7280";
+      const position = above === undefined ? "資料缺" : `${above ? "月線上" : "月線下"}${macro && meaning ? `・${meaning}` : ""}`;
+      const pts = item ? `${item.points > 0 ? "+" : ""}${item.points.toFixed(1)}` : "—";
+      return `<tr><th scope="row" style="text-align:left;font-weight:normal;padding:5px 2px;"><a href="${CHART_LINKS[key]}" target="_blank" rel="noopener" style="color:inherit;">${escHtml(i?.name ?? name)}</a></th><td>${num(i?.close)}</td><td>${validMa ? num(i.ma20) : "資料缺"}</td><td style="color:${macro ? "#334155" : color};">${gap === undefined ? "資料缺" : `${gap > 0 ? "+" : ""}${gap.toFixed(2)}%`}</td><td style="color:${macro ? meaningColor : color};">${position}</td><td>${item ? `${item.weightPct.toFixed(1)}%` : "—"}</td><td style="color:${meaningColor};">${pts}</td></tr>`;
     }).join("");
     return `<div style="margin-top:10px;font-size:12px;font-weight:bold;color:#475569;">${g.title}</div>
       <table style="width:100%;table-layout:fixed;border-collapse:collapse;font-size:11px;line-height:1.5;overflow-wrap:anywhere;text-align:right;">
-        <thead><tr><th scope="col" style="width:26%;text-align:left;">指數</th><th scope="col">收盤</th><th scope="col">月線</th><th scope="col">偏離%</th><th scope="col">位置</th></tr></thead><tbody>${rows}</tbody>
+        <thead><tr><th scope="col" style="width:22%;text-align:left;">指數</th><th scope="col">收盤</th><th scope="col">月線</th><th scope="col">偏離%</th><th scope="col" style="width:17%;">位置</th><th scope="col">權重</th><th scope="col">得分</th></tr></thead><tbody>${rows}</tbody>
       </table>`;
   }).join("");
-  return `<section class="market-regime" aria-label="國際多空燈號" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;margin-bottom:12px;color:#334155;min-width:0;">
-    <h3 style="margin:0 0 8px;font-size:16px;">國際多空燈號</h3>
+  return `<section class="market-regime" aria-label="台股與國際多空燈號" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:12px 14px;margin-bottom:12px;color:#334155;min-width:0;">
+    <h3 style="margin:0 0 8px;font-size:16px;">台股與國際多空燈號</h3>
     <div style="font-size:20px;font-weight:800;color:${light.color};"><span aria-hidden="true" style="display:inline-block;width:20px;height:20px;border-radius:50%;background:${light.color};vertical-align:middle;"></span> ${light.label} · ${regime.score} / 100</div>
     <p style="font-size:13px;line-height:1.7;margin:6px 0;">${escHtml(regime.conclusion)}</p>
     <div style="font-size:11px;color:#64748b;">燈號：綠＝可做多、黃＝謹慎、紅＝不宜；表格沿用紅漲綠跌。以各市場最近已收盤資料判定。</div>
+    <div style="font-size:11px;color:#64748b;line-height:1.6;margin-top:4px;">${escHtml(regimeScoreLine(regime))}</div>
     ${tables}
     <details style="font-size:12px;margin-top:10px;line-height:1.7;"><summary>逐項理由與資料缺漏</summary><ul style="padding-left:18px;">${regime.reasons.map((r) => `<li>${escHtml(r)}</li>`).join("")}</ul></details>
   </section>`;
@@ -1214,9 +1495,10 @@ function renderMarketRegime(intl: IntlBlock | null | undefined): string {
 
 function renderIntl(intl: IntlBlock | null | undefined): string {
   if (!intl) return "";
-  const { summary, indices, credit, events, movers, window, sectors } = intl;
+  const { summary, indices, credit, events, movers, window, sectors, calendar, fedwatch } = intl;
   if (
     !summary &&
+    (!calendar || calendar.length === 0) &&
     (!indices || indices.length === 0) &&
     (!credit || credit.length === 0) &&
     (!events || events.length === 0) &&
@@ -1267,6 +1549,7 @@ function renderIntl(intl: IntlBlock | null | undefined): string {
       <h3 style="margin-top:0; color:#0369a1;">🌐 國際情勢</h3>
       ${renderMarketRegime(intl)}
       ${renderIntlEvents(events, window)}
+      ${renderIntlCalendar(calendar, fedwatch)}
       ${renderIntlMovers(movers)}
       ${renderSectorFlows(sectors)}
       ${tableHtml}
@@ -1279,11 +1562,11 @@ function escHtml(s: string): string {
 }
 
 /**
- * 財經 KOL 觀點：只列「上次報告之後的新節目」，沒有新內容時整個分頁不出現。
+ * 財經 KOL 觀點：使用已完成內容快照，沒有新摘要時沿用最近歷史。
  * 標題與連結來自外部 RSS，一律 escape；insight 是 worker 寫的摘要，不是原文。
  */
 function renderKol(kol: KolBlock | null | undefined): string {
-  if (!kol || !kol.items || kol.items.length === 0) return "";
+  kol ??= { overview: "尚無可用 KOL 摘要。", items: [] };
   const stanceColor: Record<string, string> = { 偏多: "#dc2626", 偏空: "#16a34a", 中性: "#6b7280" };
   const opportunityColor: Record<string, string> = { 機會: "#dc2626", 觀察: "#d97706", 非機會: "#6b7280" };
   const cards = kol.items
@@ -1317,6 +1600,7 @@ function renderKol(kol: KolBlock | null | undefined): string {
     : "";
   return `<div style="background-color:#faf5ff; border:1px solid #e9d5ff; padding:15px; border-radius:8px; margin-bottom:20px;">
       <h3 style="margin-top:0; color:#6b21a8;">🎙️ KOL 觀點</h3>
+      <div style="font-size:12px; color:#6b7280; margin-bottom:10px;">最後更新 ${escHtml(kol.date || "尚無資料")}</div>
       ${overview}
       ${cards}
       <div style="font-size:11px; color:#9ca3af; margin-top:6px;">以上為節目／貼文內容的 AI 摘要，是他人觀點、不是事實；機會評估為 AI 評論，非投資建議；細節以原節目／貼文為準。</div>
@@ -1840,11 +2124,78 @@ function renderRrg(rrg: RrgBlock | null | undefined): string {
         勾選框控制是否畫在圖上，點族群名稱可展開成分股並連到 Yahoo 股市。
         下方文字結論不看圖也讀得懂（結論只針對台股族群）。
       </p>
+      ${renderStrengthTable(rrg.sectorStrength)}
       <table style="width:100%; border-collapse:collapse; margin-bottom:14px;"><tbody>${quadHtml}</tbody></table>
       ${regimeHtml}
       <div style="font-size:12px; color:#6b7280; font-weight:bold; margin-bottom:8px;">🔔 值得注意的異動（近 5 個交易日）</div>
       ${alertsHtml}
     </div>`;
+}
+
+const STRENGTH_TIER_META: Record<SectorStrengthRow["tier"], { color: string; bg: string; desc: string }> = {
+  主流: { color: "#dc2626", bg: "#fef2f2", desc: "中期強＋近 20 日贏大盤" },
+  轉強中: { color: "#2563eb", bg: "#eff6ff", desc: "中期仍弱，近 20 日已贏大盤" },
+  退潮: { color: "#d97706", bg: "#fffbeb", desc: "中期仍強，近 20 日已輸大盤" },
+  弱勢: { color: "#16a34a", bg: "#f0fdf4", desc: "中期弱＋近 20 日也輸大盤" },
+};
+const STRENGTH_TIER_ORDER: SectorStrengthRow["tier"][] = ["主流", "轉強中", "退潮", "弱勢"];
+const STRENGTH_DEFINITION =
+  "中期強 = 60 日相對強度在均值之上（RRG 右半邊）；連續天數 = 中期持續強於（或弱於）大盤的交易日數；百分點 = 近 20 日族群報酬減加權指數報酬。族群是固定籃子，跟每日漲跌幅榜分開。";
+const streakText = (r: SectorStrengthRow) => `${r.rs60 >= 100 ? "強" : "弱"} ${r.streakDays}${r.daysCapped ? "+" : ""} 日`;
+const relText = (n: number | null | undefined) =>
+  n == null ? "—" : `<span style="color:${upDown(n)}; font-weight:bold;">${n > 0 ? "+" : ""}${n.toFixed(1)}pp</span>`;
+
+/**
+ * 首頁「資金流向：主流與弱勢」卡片。漲跌幅前 100 名偏向波動大的小型股，穩定走強的族群
+ * （例：2026-10～11 的紡織、資安）常擠不進榜；這張卡片用固定籃子的中期相對強度補上這個盲點。
+ */
+function renderMoneyFlow(rrg: RrgBlock | null | undefined, link: string): string {
+  const rows = rrg?.sectorStrength;
+  if (!rows?.length) return "";
+  const cols = STRENGTH_TIER_ORDER.map((tier) => {
+    const m = STRENGTH_TIER_META[tier];
+    const list = rows.filter((r) => r.tier === tier);
+    // 弱勢只列最弱的 8 組，避免整張卡被弱勢族群淹沒
+    const shown = tier === "弱勢" ? list.slice(0, 8) : list;
+    const chips = shown.length
+      ? shown
+          .map(
+            (r) => `<span title="${escHtml(r.sector)}" style="display:inline-block; margin:0 4px 5px 0; padding:2px 7px; border:1px solid ${m.color}40; border-radius:6px; background:#fff; font-size:12px; white-space:nowrap;">
+              <strong style="color:#1f2937;">${escHtml(r.short)}</strong>
+              <span style="color:#6b7280;"> ${streakText(r)}</span> ${relText(r.ret20Rel)}</span>`,
+          )
+          .join("") + (list.length > shown.length ? `<span style="font-size:11px; color:#9ca3af;">…另 ${list.length - shown.length} 組</span>` : "")
+      : `<span style="font-size:12px; color:#9ca3af;">—</span>`;
+    return `<div style="margin-bottom:8px; padding:8px 10px; border-radius:8px; background:${m.bg};">
+        <div style="font-size:13px; font-weight:800; color:${m.color}; margin-bottom:5px;">${tier} <span style="font-weight:normal; font-size:11px; color:#6b7280;">${list.length} 組 · ${m.desc}</span></div>
+        <div>${chips}</div>
+      </div>`;
+  }).join("");
+  return `<div style="background:#fff; border:2px solid #c7d2fe; border-radius:10px; padding:12px 14px; margin-bottom:12px;">
+      <div style="margin-bottom:8px;"><span style="font-size:15px; font-weight:800; color:#111827;">🧭 資金流向：主流與弱勢</span>
+        <span style="font-size:11px; color:#9ca3af;"> 資料至 ${escHtml(rrg!.asOf)}</span>
+        ${link ? `<span style="float:right;">${link}</span>` : ""}</div>
+      ${cols}
+      <div style="font-size:11px; color:#9ca3af; line-height:1.6;">${STRENGTH_DEFINITION}</div>
+    </div>`;
+}
+
+/** 族群輪動分頁頂端的完整排行表（所有籃子）。 */
+function renderStrengthTable(rows: SectorStrengthRow[] | undefined): string {
+  if (!rows?.length) return "";
+  const th = (t: string, align = "right") => `<th style="padding:5px 6px; text-align:${align}; font-size:12px; color:#6b7280; border-bottom:1px solid #e5e7eb; white-space:nowrap;">${t}</th>`;
+  const td = (t: string, align = "right") => `<td style="padding:5px 6px; text-align:${align}; font-size:12px; border-bottom:1px solid #f3f4f6; white-space:nowrap;">${t}</td>`;
+  const body = rows
+    .map((r) => {
+      const m = STRENGTH_TIER_META[r.tier];
+      return `<tr>${td(`<span style="color:${m.color}; font-weight:bold;">${r.tier}</span>`, "left")}${td(escHtml(r.sector), "left")}${td(r.rs60.toFixed(1))}${td(streakText(r))}${td(relText(r.ret20Rel))}${td(relText(r.ret60Rel))}</tr>`;
+    })
+    .join("");
+  return `<div style="font-size:13px; font-weight:bold; color:#374151; margin-bottom:6px;">🧭 族群強弱排行（主流→弱勢）</div>
+    <div style="overflow-x:auto; margin-bottom:6px;"><table style="width:100%; border-collapse:collapse;">
+      <thead><tr>${th("分級", "left")}${th("族群", "left")}${th("60日相對強度")}${th("連續")}${th("近20日超額")}${th("近60日超額")}</tr></thead>
+      <tbody>${body}</tbody></table></div>
+    <p style="font-size:11px; color:#9ca3af; margin:0 0 14px;">${STRENGTH_DEFINITION}</p>`;
 }
 
 /** build-tdcc-divergence.ts 的輸出（data/tdcc-divergence-latest.json） */
@@ -2077,7 +2428,7 @@ function renderTdcc(d: DivergenceReport | null | undefined): string {
     </div>`;
 }
 
-// ---------- 終極選股池（build-stock-picks.ts 的輸出） ----------
+// ---------- 觀察名單（build-stock-picks.ts 的輸出） ----------
 
 interface PickSignal { label: string; detail: string; tone: "pos" | "neg" }
 interface PickEntry {
@@ -2106,7 +2457,7 @@ interface PicksReport {
 }
 
 /**
- * 終極選股池分頁：長線 10 檔＋短線 10 檔，各自一張理由表格。
+ * 觀察名單分頁：長線 10 檔＋短線 10 檔，各自一張理由表格。
  * 版面策略——20 檔全攤開會太擠，所以每張榜單先給「可一眼掃完」的表格
  * （代號/收盤/分數/型態/一句話理由），個股完整訊號與進出場計畫收進
  * 每檔一個 <details>，要看再點開。信件版沒有可靠的 <details> 支援，
@@ -2121,6 +2472,23 @@ function renderPickFutures(p: PickEntry): string {
 
 function renderPicks(picks: PicksReport | null): string {
   if (!picks || (!picks.long.length && !picks.short.length)) return "";
+
+  // 對應資料建置器的證據家族：營運、價格、產業、法人；觀察註記不加來源。
+  const sources = (p: PickEntry): number => new Set(p.signals.filter((s) => s.tone === "pos").flatMap((s) => {
+    if (/^營運|^營收/.test(s.label)) return ["營運"];
+    if (/^動能/.test(s.label)) return ["價格"];
+    if (/^產業趨勢|^族群趨勢/.test(s.label)) return ["產業"];
+    if (/^(外資|投信|法人合計)/.test(s.label)) return ["法人"];
+    return [];
+  })).size;
+  const ordered = (list: PickEntry[]) => [...list].sort((a, b) => sources(b) - sources(a) || a.code.localeCompare(b.code));
+  const tracking = readDataJson<{ byHorizon?: Record<string, { avgExcessPct: number; entryDates: number }> }>("data/stock-picks-backtest.json");
+  const trackingText = (["long", "short"] as const).map((kind) => `${kind === "long" ? "長線" : "短線"} ` + [5, 20].map((days) => {
+    const row = tracking?.byHorizon?.[`${kind}:T+${days}`];
+    return row && Number.isFinite(row.avgExcessPct) && Number.isFinite(row.entryDates)
+      ? `T+${days} 超額 ${row.avgExcessPct > 0 ? "+" : ""}${row.avgExcessPct.toFixed(2)}%（${row.entryDates} 個進場日）`
+      : `T+${days} 尚無追蹤數據`;
+  }).join("、")).join("；");
 
   const escapeTheme = (value: string): string => value.replace(/[&<>"']/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -2144,10 +2512,9 @@ function renderPicks(picks: PicksReport | null): string {
           .join("");
         const warn = p.signals.filter((s) => s.tone === "neg").map((s) => s.label).join("、");
         return `<tr style="border-top:1px solid #f1f5f9;">
-          <td style="padding:6px 8px; color:#9ca3af; text-align:center;">${p.rank}</td>
           <td style="padding:6px 8px; white-space:nowrap;"><a href="https://tw.stock.yahoo.com/quote/${p.code}" target="_blank" style="text-decoration:none;"><strong style="color:#1f2937;">${p.name}</strong> <span style="color:#9ca3af; font-size:12px;">${p.code}</span></a>${renderPickFutures(p)}</td>
           <td style="padding:6px 8px; text-align:right; white-space:nowrap;">${p.close}</td>
-          <td style="padding:6px 8px; text-align:center;"><span style="background:${accent}; color:#fff; border-radius:10px; padding:1px 8px; font-weight:bold; font-size:12px;">${p.score}</span></td>
+          <td style="padding:6px 8px; text-align:center;"><span style="color:#9ca3af; font-size:11px;">${p.score}</span></td>
           <td style="padding:6px 8px; white-space:nowrap; font-size:12px; color:#6b7280;">${p.type}</td>
           <td style="padding:6px 8px; font-size:12px; line-height:1.6; color:#4b5563;">${badges}${badges ? "<br>" : ""}${escHtml(p.reason)}${themeNote(p) ? `<br><span style="color:#0369a1;">${themeNote(p)}</span>` : ""}${warn ? `<br><span style="color:#b45309;">⚠ ${warn}</span>` : ""}</td>
         </tr>`;
@@ -2155,7 +2522,7 @@ function renderPicks(picks: PicksReport | null): string {
       .join("");
     return `<div style="overflow-x:auto;"><table style="border-collapse:collapse; width:100%; font-size:13px; min-width:560px;">
       <tr style="color:#6b7280; font-size:12px; text-align:left;">
-        <th style="padding:4px 8px;">#</th><th style="padding:4px 8px;">個股</th><th style="padding:4px 8px; text-align:right;">收盤</th><th style="padding:4px 8px;">分數</th><th style="padding:4px 8px;">型態</th><th style="padding:4px 8px;">入選理由</th>
+        <th style="padding:4px 8px;">個股</th><th style="padding:4px 8px; text-align:right;">收盤</th><th style="padding:4px 8px;">分數（未驗證）</th><th style="padding:4px 8px;">型態</th><th style="padding:4px 8px;">入選理由</th>
       </tr>${rows}</table></div>`;
   };
 
@@ -2170,7 +2537,7 @@ function renderPicks(picks: PicksReport | null): string {
           .map(([k, v]) => `<span style="display:inline-block; margin:0 12px 3px 0; white-space:nowrap;"><span style="color:#9ca3af;">${metricLabel[k] ?? k}</span> <strong style="color:#374151;">${v}</strong></span>`)
           .join("");
         return `<details style="border:1px solid #e5e7eb; border-radius:6px; margin-bottom:6px; background:#fff;">
-        <summary style="cursor:pointer; padding:8px 12px; font-size:13px; user-select:none;"><strong>${p.rank}. ${p.name}</strong> <a href="https://tw.stock.yahoo.com/quote/${p.code}" target="_blank" style="color:#9ca3af; text-decoration:none;">${p.code} ↗</a>${renderPickFutures(p)} · ${p.score} 分 · ${p.type} <span style="color:#9ca3af; font-size:12px;">— 點開看訊號明細與進出場</span></summary>
+        <summary style="cursor:pointer; padding:8px 12px; font-size:13px; user-select:none;"><strong>${p.name}</strong> <a href="https://tw.stock.yahoo.com/quote/${p.code}" target="_blank" style="color:#9ca3af; text-decoration:none;">${p.code} ↗</a>${renderPickFutures(p)} · ${p.type} <span style="color:#9ca3af; font-size:12px;">— 點開看訊號明細與進出場</span></summary>
         <div style="padding:4px 14px 12px; font-size:13px; line-height:1.7;">
           <ul style="margin:6px 0; padding-left:18px;">${sigRows}${themeNote(p) ? `<li style="color:#0369a1;">${themeNote(p)}</li>` : ""}</ul>
           <div style="background:#f8fafc; border-radius:6px; padding:8px 10px; margin:8px 0;">
@@ -2218,24 +2585,25 @@ function renderPicks(picks: PicksReport | null): string {
     <div style="border-top:1px solid #e2e8f0; margin-top:7px; padding-top:7px;"><strong>RRG 怎麼用：</strong>個股依所屬族群對應四象限；領先／改善可提供產業趨勢分，長線遇弱化會扣分。短線與當日族群訊號取較高分，不重複累加；RRG 是族群佐證，並非單獨的買進條件。</div>
   </div>`;
   return `<div style="background-color:#f8fafc; border:1px solid #e2e8f0; padding:15px; border-radius:8px; margin-bottom:20px;">
-    <h3 style="margin-top:0; color:#334155;">🏆 終極選股池（${picks.date}）</h3>
+    <h3 style="margin-top:0; color:#334155;">👀 觀察名單（${picks.date}）</h3>
+    <p style="font-size:12px; color:#64748b;">僅供觀察，非排名推薦。前瞻追蹤：${trackingText}。</p>
     <p style="font-size:13px; color:#4b5563; line-height:1.7; margin:0 0 10px;">
       長線榜先要求營收成長，再用 TTM 營收、毛利率、產業趨勢與法人確認；波段榜分開看價格、法人、族群與營運催化。
       集保與 CB+設質只作觀察或風險註記，不再單獨構成長線理由；同一檔可以同時出現在兩榜。
-      分數是排序用的相對值，不同天之間不可直接比大小。
+      依獨立訊號來源數排列，同來源不重複計數；分數尚未驗證排序效果，不同天不可直接比大小。
     </p>
     ${typeGuide}
     ${regime}
     ${themeOverview}
     ${listSection(
-      "🐢 長線研究 Top 10（3 個月～1 年）",
+      "🐢 長線觀察（3 個月～1 年）",
       "先看營運成長能否延續，再由毛利率、產業趨勢與法人確認。技術面管理建倉節奏；長期論點由營收品質與產業假設決定。",
-      picks.long, "#0d9488", "#99f6e4", "#f0fdfa",
+      ordered(picks.long), "#0d9488", "#99f6e4", "#f0fdfa",
     )}
     ${listSection(
-      "⚡ 波段動能 Top 10（2 週～3 個月）",
+      "⚡ 短線觀察（2 週～3 個月）",
       "看價格確認、法人、族群與營運催化；相同價格訊號只算一個證據家族。嚴設停損，催化未兌現或趨勢轉弱就走。",
-      picks.short, "#ea580c", "#fed7aa", "#fff7ed",
+      ordered(picks.short), "#ea580c", "#fed7aa", "#fff7ed",
     )}
     <p style="font-size:11px; color:#9ca3af; line-height:1.6; margin:4px 0 0;">
       資料基準：營收 ${basis.revenueMonth ?? "—"}、題材新聞 ${basis.themeRadarAsOf ?? "—"}（觀察）、集保 ${basis.tdccWeek ?? "—"}（週）、CB+設質 ${basis.cbAsOf ?? basis.cbWeek ?? "—"}（CB 日頻／設質月頻）、RRG ${basis.rrgAsOf ?? "—"}、價格序列 ${basis.priceHistoryDays ?? 0} 個交易日。
@@ -2288,6 +2656,7 @@ interface HomeInput {
   mo?: MarginOptionsReport | null;
   picks?: PicksReport | null;
   tdcc?: DivergenceReport | null;
+  taiexTrend?: TaiexTrend | null;
   /** 今天實際有輸出的分頁；不在裡面的分頁不給連結，免得點了落回首頁。 */
   tabs: string[];
 }
@@ -2295,6 +2664,163 @@ interface HomeInput {
 /** 台股慣例：紅漲綠跌。 */
 const upDown = (n: number) => (n > 0 ? "#dc2626" : n < 0 ? "#16a34a" : "#6b7280");
 const signed = (n: number, digits = 1) => `${n > 0 ? "+" : ""}${n.toFixed(digits)}`;
+
+/** scripts/research-holding-level.py 的輸出（data/holding-level-stats.json） */
+interface LevelStrategyStats {
+  from: string; to: string; cagr: number; mdd: number; sharpe: number | null; winRate: number | null;
+  payoff: number | null; trades: number; avgHoldDays: number | null; exposure: number; adjustments: number;
+}
+interface LevelForward { level: number; days: number; share?: number; fwd60Avg?: number; fwd60Win?: number; fwd60WorstDip?: number; fwd60P10Dip?: number }
+interface HoldingLevelStats {
+  split: string;
+  periods: Record<"train" | "valid", { level: LevelStrategyStats; legacy?: LevelStrategyStats; buyHold: LevelStrategyStats; forward: LevelForward[] }>;
+}
+
+/** 亮 k 個抱 k×25%：0 個空手。2026-11-10 試過「≤1 個半倉、≥2 個全倉」，回撤太深，改回這版 */
+const positionPct = (lv: number) => lv * 25;
+const positionName = (lv: number) => ["空手", "輕倉", "半倉", "七成五", "全倉"][lv];
+const LEVEL_COLORS = ["#64748b", "#7dd3fc", "#38bdf8", "#0284c7", "#075985"];
+
+/**
+ * 首頁最上方「抱股水位」：四個大盤條件亮 k 個抱 k×25%。
+ * 條件與成數事先固定；各水位之後的表現來自 scripts/research-holding-level.py，
+ * 2000～2021 與 2022～今分開列。利差、美債、融資、外資選擇權只當背景，不計入水位。
+ */
+function renderHoldingLevel(t: TaiexTrend | null | undefined, mo?: MarginOptionsReport | null): string {
+  if (!t || t.level === undefined || t.prevLevel === undefined) return "";
+  const lv = t.level;
+  const color = LEVEL_COLORS[lv];
+  const pct = (v: number | undefined, d = 2) => (v === undefined ? "–" : `${v > 0 ? "+" : ""}${v.toFixed(d)}%`);
+  const n0 = (v: number) => Math.round(v).toLocaleString();
+  const md = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8))}`;
+
+  const pos = positionPct(lv), prevPos = positionPct(t.prevLevel);
+  const move =
+    pos > prevPos ? `⬆️ 加碼到 ${pos}%（前一日亮 ${t.prevLevel}/4、${prevPos}%）`
+    : pos < prevPos ? `⬇️ 減碼到 ${pos}%（前一日亮 ${t.prevLevel}/4、${prevPos}%）`
+    : `➡️ 持平（${md(t.levelSince ?? t.tradingDate)} 起${t.lastDifferentLevel == null ? "" : `；之前亮 ${t.lastDifferentLevel}/4`}）`;
+  const gauge = [0, 1, 2, 3]
+    .map((k) => `<span style="display:inline-block; width:22px; height:10px; margin-right:3px; border-radius:2px; background:${k < lv ? color : "#e2e8f0"};"></span>`)
+    .join("");
+  const banner = `<div style="background:#f8fafc; border-left:6px solid ${color}; border-radius:6px; padding:14px 16px; margin-bottom:12px;">
+      <div style="font-size:22px; font-weight:800; color:#0f172a; line-height:1.4;">抱股水位 ${pos}%｜${positionName(lv)}</div>
+      <div style="margin:4px 0 2px;">${gauge}<span style="font-size:12px; color:#64748b;">亮 ${lv}/4</span></div>
+      <div style="font-size:13px; color:#64748b;">${t.tradingDate} 收盤｜加權指數</div>
+      <div style="font-size:14px; font-weight:bold; color:#334155; margin-top:6px;">${move}</div>
+    </div>`;
+
+  // 主數字：加權指數，以及離「再掉一級」還差多少
+  const toMa20 = (t.ma20 / t.close - 1) * 100;
+  const gap2060 = t.ma20 - t.ma60;
+  const distance: string[] = [];
+  distance.push(`${t.aboveMA20 ? "跌破" : "站回"}月線 ${n0(t.ma20)} 還差 ${Math.abs(toMa20).toFixed(1)}%`);
+  distance.push(t.ma20AboveMA60 ? `MA20 高於 MA60 ${n0(gap2060)} 點` : `MA20 低於 MA60 ${n0(-gap2060)} 點`);
+  const head = `<div style="margin-bottom:12px;">
+      <div style="font-size:15px; font-weight:800; color:#111827;">📈 加權指數</div>
+      <div style="font-size:30px; font-weight:800; color:#0f172a; line-height:1.3;">${t.close.toLocaleString()}</div>
+      <div style="font-size:13px; color:#374151; line-height:1.8;">昨日 ${pct(t.chg1d)}｜5 日 ${pct(t.chg5d)}｜20 日 ${pct(t.chg20d)}｜52 週高 ${t.high52w ? n0(t.high52w) : "–"}（${pct(t.fromHigh52w, 1)}）</div>
+      <div style="font-size:13px; color:#374151; line-height:1.8;">${distance.join("｜")}</div>
+    </div>`;
+
+  // 四個條件
+  const month = Number(t.tradingDate.slice(5, 7));
+  const seasonNote = t.strongSeason ? `5/1 起熄滅` : `${month === 10 ? "11/1" : "11 月"} 起亮`;
+  const conds = [
+    { on: t.aboveMA20, name: "收盤站上月線（MA20）", now: `乖離 ${pct(t.devMA20, 1)}，已連續 ${t.ma20StreakDays} 天${t.aboveMA20 ? "站上" : "跌破"}`, why: "月線規則：年化 9.5%、最大回撤 -24%（買進持有 -66%）。價值在躲大空頭。" },
+    { on: t.ma20AboveMA60, name: "MA20 在 MA60 之上", now: t.lastCrossDate ? `${md(t.lastCrossDate)} ${t.ma20AboveMA60 ? "黃金交叉" : "死亡交叉"}` : "半年內沒有交叉", why: "波段規則：一年約 2 次、持有中位數 45 天、一半以上抱超過 2 個月。" },
+    { on: t.ma60Rising, name: "季線（MA60）上揚", now: `MA60 ${n0(t.ma60)}，收盤${t.devMA60 >= 0 ? "高於" : "低於"} ${pct(t.devMA60, 1)}`, why: "季線比 5 個交易日前高，代表中期趨勢仍向上。" },
+    { on: t.strongSeason, name: "11～4 月（偏強季）", now: seasonNote, why: "25 年中有 19 年 11～4 月贏過 5～10 月，但 t=1.4，統計上還不夠。" },
+  ];
+  const condRows = conds
+    .map(
+      (c) => `<div style="padding:7px 0; border-top:1px solid #f1f5f9;">
+        <div style="font-size:14px; font-weight:bold; color:${c.on ? "#0f172a" : "#94a3b8"};">${c.on ? "🔵" : "⚪"} ${c.name}</div>
+        <div style="font-size:13px; color:#374151; padding-left:24px;">${c.now}</div>
+        <div style="font-size:12px; color:#64748b; padding-left:24px;">${c.why}</div>
+      </div>`,
+    )
+    .join("");
+  const condBlock = `<div style="margin-bottom:12px;">
+      <div style="font-size:15px; font-weight:800; color:#111827; margin-bottom:2px;">🧩 四個條件（亮 ${lv}/4；每亮一個抱 25%）</div>
+      ${condRows}
+    </div>`;
+
+  // 歷史：每個水位之後 60 個交易日
+  const stats = readDataJson<HoldingLevelStats>("data/holding-level-stats.json");
+  let history = "";
+  if (stats) {
+    const th = (s: string) => `<th style="padding:4px 6px; text-align:right; font-weight:bold; color:#475569; border-bottom:1px solid #e2e8f0; white-space:nowrap;">${s}</th>`;
+    const td = (s: string, bold = false) => `<td style="padding:4px 6px; text-align:right; white-space:nowrap;${bold ? " font-weight:bold;" : ""}">${s}</td>`;
+    const tr = stats.periods.train, va = stats.periods.valid;
+    const fwdRows = [4, 3, 2, 1, 0]
+      .map((k) => {
+        const a = tr.forward[k], b = va.forward[k];
+        const cur = k === lv;
+        const cell = (f: LevelForward) => (f.days ? `${td(pct(f.fwd60Avg, 1), cur)}${td(`${f.fwd60Win}%`, cur)}${td(pct(f.fwd60P10Dip, 1), cur)}` : td("–") + td("–") + td("–"));
+        return `<tr style="${cur ? "background:#e0f2fe;" : ""}"><td style="padding:4px 6px; white-space:nowrap;${cur ? " font-weight:bold;" : ""}">亮 ${k}/4（${positionPct(k)}%）${cur ? "（現在）" : ""}</td>${cell(a)}${cell(b)}</tr>`;
+      })
+      .join("");
+    const trainLabel = `${tr.level.from.slice(0, 4)}～${tr.level.to.slice(0, 4)}`;
+    const validLabel = `${va.level.from.slice(0, 4)}～${va.level.to.slice(0, 7)}`;
+    const fwdTable = `<div style="overflow-x:auto;"><table style="border-collapse:collapse; font-size:12px; color:#1f2937;">
+        <tr><th></th><th colspan="3" style="padding:4px 6px; color:#475569; border-bottom:1px solid #e2e8f0;">${trainLabel}</th><th colspan="3" style="padding:4px 6px; color:#475569; border-bottom:1px solid #e2e8f0;">${validLabel}</th></tr>
+        <tr><th style="padding:4px 6px; text-align:left; color:#475569; border-bottom:1px solid #e2e8f0;">水位</th>${th("60 日平均")}${th("上漲機率")}${th("最差 1 成跌幅")}${th("60 日平均")}${th("上漲機率")}${th("最差 1 成跌幅")}</tr>
+        ${fwdRows}
+      </table></div>`;
+    const sRow = (label: string, s: LevelStrategyStats | undefined) =>
+      s ? `<tr><td style="padding:4px 6px; white-space:nowrap;">${label}</td>${td(`${s.cagr}%`)}${td(`${s.mdd}%`)}${td(s.sharpe?.toFixed(2) ?? "–")}${td(`${s.exposure}%`)}${td(String(s.adjustments))}</tr>` : "";
+    const stratTable = `<div style="overflow-x:auto;"><table style="border-collapse:collapse; font-size:12px; color:#1f2937;">
+        <tr><th style="padding:4px 6px; text-align:left; color:#475569; border-bottom:1px solid #e2e8f0;"></th>${th("年化")}${th("最大回撤")}${th("夏普")}${th("平均部位")}${th("調整次數")}</tr>
+        ${sRow(`照水位 k×25% ${trainLabel}`, tr.legacy)}${sRow(`半倉保底 ${trainLabel}`, tr.level)}${sRow(`買進持有 ${trainLabel}`, tr.buyHold)}
+        ${sRow(`照水位 k×25% ${validLabel}`, va.legacy)}${sRow(`半倉保底 ${validLabel}`, va.level)}${sRow(`買進持有 ${validLabel}`, va.buyHold)}
+      </table></div>`;
+    history = `<div style="margin-bottom:12px;">
+        <div style="font-size:15px; font-weight:800; color:#111827; margin-bottom:4px;">📊 歷史上，這個水位之後 60 個交易日</div>
+        ${fwdTable}
+        <div style="font-size:12px; color:#64748b; line-height:1.7; margin-top:6px;">
+          <strong style="color:#334155;">怎麼讀：</strong>兩段都一致的只有「亮 0/4」那一列：0 個條件亮時，${trainLabel} 之後 60 日平均 ${pct(tr.forward[0].fwd60Avg, 1)}、最差 1 成跌超過 ${Math.abs(tr.forward[0].fwd60P10Dip ?? 0)}%。
+          燈越多不代表之後漲越多：${trainLabel} 亮 4/4 之後只有 ${pct(tr.forward[4].fwd60Avg, 1)}，${validLabel} 卻是 ${pct(va.forward[4].fwd60Avg, 1)}。燈號是在管回撤，不是在預測漲幅。
+        </div>
+        <div style="font-size:15px; font-weight:800; color:#111827; margin:10px 0 4px;">⚖️ 照水位調整部位 vs 買進持有</div>
+        ${stratTable}
+        <div style="font-size:12px; color:#64748b; line-height:1.7; margin-top:6px;">
+          <strong style="color:#334155;">取捨：</strong>k×25% 在大空頭會降到很低甚至空手，所以兩段期間最大回撤都最小、夏普最高；代價是多頭年份會落後買進持有。「半倉保底」（≤1 個半倉、≥2 個全倉）多頭跟得上，但大空頭（如 2008）回撤深很多。燈號少也不代表離反彈近。<br>
+          加權指數（不含息）、收盤當下調整、部位每變動 100% 扣 0.03%。
+          條件是看過 2000～2026 全期研究後挑的，所以 ${validLabel} 不是獨立的驗證，只能當參考。
+        </div>
+      </div>`;
+  }
+
+  // 背景觀察：不計入水位
+  const bg: string[] = [];
+  const bgRow = (name: string, value: string, note: string) =>
+    bg.push(`<div style="padding:6px 0; border-top:1px solid #f1f5f9; font-size:13px; line-height:1.6;"><strong>${name}</strong>　${value}<div style="font-size:12px; color:#64748b;">${note}</div></div>`);
+  type Credit = { series: { key: string; asOf: string; bps: number; chg1m: number; pctile1y: number }[] };
+  const hy = readDataJson<Credit>("data/credit-spreads-latest.json")?.series.find((x) => x.key === "hyOas");
+  if (hy) bgRow("美國高收益債利差", `${hy.bps}bp（一個月 ${hy.chg1m > 0 ? "+" : ""}${hy.chg1m}bp，一年百分位 ${hy.pctile1y}）`, `${hy.asOf}｜FRED 只開放近 3 年資料，無法長期回測`);
+  type Intl = { tradingDate: string; indices: { key: string; close: number; change: number }[] };
+  const intl = readDataJson<Intl>("data/intl-market-latest.json");
+  const tnx = intl?.indices.find((x) => x.key === "us10y");
+  if (tnx) bgRow("美 10 年期殖利率", `${tnx.close.toFixed(3)}%（${tnx.change > 0 ? "+" : ""}${(tnx.change * 100).toFixed(1)}bp）`, `${intl!.tradingDate}｜尚未對台股回測`);
+  const mg = mo?.margin;
+  if (mg) bgRow("融資（上市）", `${mg.twseAmount.toLocaleString()} 億（${mg.dAmount > 0 ? "+" : ""}${mg.dAmount.toFixed(1)} 億）${mg.maintenance === null ? "" : `，維持率 ${mg.maintenance.toFixed(0)}%`}`, "回測：融資 20 日減少之後 60 日反而偏弱，三個年代都一樣；不當擇時訊號");
+  const op = mo?.options;
+  if (op) {
+    const net = op.bull.lots - op.bear.lots;
+    bgRow("外資選擇權淨部位", `${net > 0 ? "偏多" : net < 0 ? "偏空" : "中性"} ${Math.abs(net).toLocaleString()} 口`, "回測：外資期貨／選擇權部位跟行情同步，沒有預測力");
+  }
+  const bgBlock = bg.length
+    ? `<div><div style="font-size:15px; font-weight:800; color:#111827; margin-bottom:2px;">🔭 背景觀察（不計入水位）</div>${bg.join("")}</div>`
+    : "";
+
+  return `${banner}<div style="background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:12px 14px; margin-bottom:12px;">
+      ${head}${condBlock}
+      <details>
+        <summary style="cursor:pointer; color:#2563eb; font-size:13px; margin-bottom:6px;">歷史對照與背景觀察（點開）</summary>
+        ${history}${bgBlock}
+      </details>
+    </div>`;
+}
 
 /**
  * 首頁「今日重點」：打開就看到今天的結論，一個畫面看完。
@@ -2305,6 +2831,13 @@ const signed = (n: number, digits = 1) => `${n > 0 ? "+" : ""}${n.toFixed(digits
  *
  * 跟報告其他部分一樣用 inline style；溫度計格子用 inline-block，窄螢幕自動折行。
  */
+function renderSummaryParagraphs(a: Analysis, style: string): string {
+  const paragraph = (text: string) => `<p style="${style}">${escHtml(text).replace(/\n/g, "<br>")}</p>`;
+  if (!a.marketSummary?.trim()) return paragraph(a.summary);
+  const heading = (text: string) => `<h4 style="font-size:13px; margin:8px 0 4px; color:#4f46e5;">${text}</h4>`;
+  return `${heading("市場總覽")}${paragraph(a.marketSummary)}${heading("產業與個股")}${paragraph(a.summary)}`;
+}
+
 function renderHome(h: HomeInput): string {
   const { a } = h;
   const tabHref = (label: string) => (h.tabs.includes(label) ? `#tab=${encodeURIComponent(label)}` : null);
@@ -2316,57 +2849,100 @@ function renderHome(h: HomeInput): string {
       ${inner}
     </div>`;
 
+  // 音訊晚於主報告完成，由瀏覽器讀取最新來源。
+  const audioDate = (a.date || a.timestamp || "").replace(/\//g, "-");
+  const audioPlayer = `<div id="daily-audio" hidden style="border:1px solid currentColor; border-radius:10px; padding:12px 14px; margin-bottom:12px;">
+    <div id="daily-audio-title" style="font-weight:bold; margin-bottom:8px;"></div>
+    <audio id="daily-audio-player" controls preload="none" style="width:100%;"></audio>
+    <a id="daily-audio-feed" href="podcast.xml" style="color:inherit;">Podcast 訂閱</a>
+  </div><script>
+  (function () {
+    var box = document.getElementById('daily-audio');
+    var player = document.getElementById('daily-audio-player');
+    var title = document.getElementById('daily-audio-title');
+    var date = ${JSON.stringify(audioDate).replace(/</g, "\\u003c")};
+    function load() {
+      Promise.all(['audio-latest.json', 'audio-status.json'].map(function(path) {
+        return fetch(path, {cache:'no-store'}).then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; });
+      })).then(function(results) {
+        var a = results[0], status = results[1];
+        if (!a || a.date !== date) {
+          title.textContent = status && status.date === date && status.state === 'running' ? '⏳ 語音版製作中'
+            : '今天沒有語音版';
+          player.hidden = true;
+          document.getElementById('daily-audio-feed').hidden = true; box.hidden = false; return;
+        }
+        if (a.date !== date || !a.url || !Number.isFinite(a.durationSec)) { box.hidden = true; return; }
+        var url = new URL(a.url);
+        if (url.protocol !== 'https:') throw new Error('audio URL');
+        title.textContent = '🎧 今日語音版（約 ' + Math.round(a.durationSec / 60) + ' 分鐘）';
+        if (player.getAttribute('src') !== a.url) player.src = a.url;
+        player.hidden = false; document.getElementById('daily-audio-feed').hidden = false; box.hidden = false;
+        player.onplay = function() {
+          if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') navigator.mediaSession.metadata = new MediaMetadata({title:date + ' 台股盤後語音版', artist:'台股盤後報告'});
+        };
+      }).catch(function() { box.hidden = true; });
+    }
+    load(); setInterval(load, 60000);
+  })();
+  </script>`;
+
   // 1. 盤後總結
   const summary = `<div style="background:#eef2ff; border:1px solid #c7d2fe; border-radius:10px; padding:12px 14px; margin-bottom:12px;">
       <div style="font-size:12px; font-weight:bold; color:#4f46e5; margin-bottom:4px;">📝 今天的結論 · ${a.timestamp}</div>
-      <p style="margin:0; font-size:14px; line-height:1.8; color:#1f2937;">${escHtml(a.summary).replace(/\n/g, "<br>")}</p>
+      ${renderSummaryParagraphs(a, "margin:0; font-size:14px; line-height:1.8; color:#1f2937;")}
     </div>`;
 
   // 2. 市場溫度計：每格一個數字＋一行補充。inline-block 讓寬螢幕排成一列、手機自動折行。
   const tiles: string[] = [];
-  const tile = (label: string, value: string, sub: string, color = "#111827") =>
-    tiles.push(`<div style="display:inline-block; vertical-align:top; box-sizing:border-box; width:132px; margin:0 4px 6px 0; padding:8px 9px; border:1px solid #e5e7eb; border-radius:8px; background:#f9fafb;">
-      <div style="font-size:11px; color:#6b7280;">${label}</div>
+  const tile = (label: string, value: string, sub: string, color = "#111827", href?: string) => {
+    const tag = href ? "a" : "div";
+    const linkAttrs = !href ? "" : href.startsWith("#") ? `href="${href}" ` : `href="${href}" target="_blank" rel="noopener" `;
+    tiles.push(`<${tag} ${linkAttrs}style="display:inline-block; text-decoration:none; vertical-align:top; box-sizing:border-box; width:132px; margin:0 4px 6px 0; padding:8px 9px; border:1px solid #e5e7eb; border-radius:8px; background:#f9fafb;">
+      <div style="font-size:11px; color:#6b7280;">${label}${href ? " ↗" : ""}</div>
       <div style="font-size:16px; font-weight:800; color:${color}; line-height:1.4; white-space:nowrap;">${value}</div>
       <div style="font-size:11px; color:#6b7280; line-height:1.4;">${sub}</div>
-    </div>`);
+    </${tag}>`);
+  };
   const m = h.market;
-  const idx = (name: string, x?: { close: number; change: number }) => {
+  const idx = (name: string, x: { close: number; change: number } | undefined, href: string) => {
     if (!x) return;
     const prev = x.close - x.change;
     const pct = prev ? (x.change / prev) * 100 : 0;
-    tile(name, x.close.toLocaleString(), `<span style="color:${upDown(x.change)}; font-weight:bold;">${signed(x.change, 2)}（${signed(pct, 2)}%）</span>`);
+    tile(name, x.close.toLocaleString(), `<span style="color:${upDown(x.change)}; font-weight:bold;">${signed(x.change, 2)}（${signed(pct, 2)}%）</span>`, undefined, href);
   };
-  idx("加權指數", m?.taiex);
-  idx("櫃買指數", m?.tpex);
+  idx("加權指數", m?.taiex, CHART_LINKS.taiex);
+  idx("櫃買指數", m?.tpex, CHART_LINKS.tpex);
   // 黃金、比特幣取自國際快照（美元計價，最近一根已收完的日 K）
   const intlIdx = readDataJson<{ indices: { key: string; close: number; change: number }[] }>("data/intl-market-latest.json")?.indices;
-  idx("黃金（美元）", intlIdx?.find((x) => x.key === "gold"));
-  idx("比特幣（美元）", intlIdx?.find((x) => x.key === "btc"));
+  idx("黃金（美元）", intlIdx?.find((x) => x.key === "gold"), CHART_LINKS.gold);
+  idx("比特幣（美元）", intlIdx?.find((x) => x.key === "btc"), CHART_LINKS.btc);
+  // SCFI 每週五公布，漲跌是週對週
+  idx("SCFI 運價（週）", intlIdx?.find((x) => x.key === "scfi"), CHART_LINKS.scfi);
   if (m?.breadth) {
     const b = m.breadth;
-    tile("上漲／下跌", `<span style="color:#dc2626;">${b.up}</span> / <span style="color:#16a34a;">${b.down}</span>`, `漲停 ${b.limitUp}／跌停 ${b.limitDown}`);
+    tile("上漲／下跌", `<span style="color:#dc2626;">${b.up}</span> / <span style="color:#16a34a;">${b.down}</span>`, `漲停 ${b.limitUp}／跌停 ${b.limitDown}`, undefined, CHART_LINKS.breadth);
   }
   if (m?.institutional) {
     const i = m.institutional;
-    tile("三大法人（上市）", `${signed(i.totalNet)} 億`, `外 ${signed(i.foreignNet)}／投 ${signed(i.trustNet)}／自 ${signed(i.dealerNet)}`, upDown(i.totalNet));
+    tile("三大法人（上市）", `${signed(i.totalNet)} 億`, `外 ${signed(i.foreignNet)}／投 ${signed(i.trustNet)}／自 ${signed(i.dealerNet)}`, upDown(i.totalNet), CHART_LINKS.institutional);
   }
   const mg = h.mo?.margin;
   if (mg) {
     const mt = mg.maintenance;
-    tile("融資餘額（上市）", `${mg.twseAmount.toLocaleString()} 億`, `<span style="color:${upDown(mg.dAmount)};">${signed(mg.dAmount)} 億</span>${mt === null ? "" : `　維持率 ${mt.toFixed(0)}%`}`);
+    tile("融資餘額（上市）", `${mg.twseAmount.toLocaleString()} 億`, `<span style="color:${upDown(mg.dAmount)};">${signed(mg.dAmount)} 億</span>${mt === null ? "" : `　維持率 ${mt.toFixed(0)}%`}`, undefined, CHART_LINKS.margin);
   }
   // 跟儀表板一樣只用當天快照；不從歷史序列回補，免得把好幾天前的數字當成今天的
   const retail = m?.microFuturesRetail ? { pct: m.microFuturesRetail.retailNetPct, date: m.microFuturesRetail.dataDate } : null;
   if (retail) {
     // 散戶是反指標：淨空（負值）對大盤偏多，所以顏色跟數字方向相反
-    tile("微台散戶淨多空", `${signed(retail.pct, 2)}%`, `${retail.pct < 0 ? "散戶偏空（反指標偏多）" : "散戶偏多（反指標偏空）"}<br>${retail.date}`, upDown(retail.pct));
+    tile("微台散戶淨多空", `${signed(retail.pct, 2)}%`, `${retail.pct < 0 ? "散戶偏空（反指標偏多）" : "散戶偏多（反指標偏空）"}<br>${retail.date}`, upDown(retail.pct), tabHref("📊 市場總覽") ?? undefined);
   }
   const op = h.mo?.options;
   if (op) {
     const net = op.bull.lots - op.bear.lots;
     const dNet = op.bull.dLots - op.bear.dLots;
-    tile("外資選擇權淨部位", `${net > 0 ? "偏多" : net < 0 ? "偏空" : "中性"} ${Math.abs(net).toLocaleString()} 口`, `日變化 ${dNet > 0 ? "+" : ""}${dNet.toLocaleString()} 口`, upDown(net));
+    tile("外資選擇權淨部位", `${net > 0 ? "偏多" : net < 0 ? "偏空" : "中性"} ${Math.abs(net).toLocaleString()} 口`, `日變化 ${dNet > 0 ? "+" : ""}${dNet.toLocaleString()} 口`, upDown(net), CHART_LINKS.foreignOptions);
   }
   const gauges = tiles.length ? card("🌡️ 市場溫度計", `<div style="margin-bottom:-6px;">${tiles.join("")}</div>`, more(tabHref("📊 市場總覽"), "儀表板")) : "";
 
@@ -2415,16 +2991,14 @@ function renderHome(h: HomeInput): string {
     </tr>`);
   };
   if (h.picks) {
-    const top = h.picks.long.slice(0, 3).map((p) => escHtml(p.name)).join("、");
-    row("🏆 選股池", `長線 ${h.picks.long.length}、波段 ${h.picks.short.length} 檔${top ? `；長線前三：${top}` : ""}`, tabHref("🏆 終極選股池"), h.picks.date, true);
+    row("👀 觀察名單", `長線 ${h.picks.long.length}、短線 ${h.picks.short.length} 檔`, tabHref("👀 觀察名單"), h.picks.date, true);
   }
-  type BrokerItem = { stockName: string; broker: string; triggered?: boolean; net?: number };
-  const bw = readDataJson<{ tradingDate: string; items: BrokerItem[] }>("data/broker-watch-latest.json");
+  const bw = readDataJson<BrokerReport>("data/broker-watch-latest.json");
   if (bw) {
-    const hit = bw.items.filter((i) => i.triggered);
+    const hit = triggeredPairs(withRecent5(bw).items);
     row(
       "🕵️ 贏家分點",
-      hit.length ? `觸發 ${hit.length} 組：${hit.slice(0, 4).map((i) => `${escHtml(i.stockName)}（${escHtml(i.broker)}）`).join("、")}${hit.length > 4 ? " 等" : ""}` : `今天沒有觸發（追蹤 ${bw.items.length} 組）`,
+      (hit.length ? `近 5 日觸發 ${hit.length} 組：${hit.slice(0, 4).map((i) => `${escHtml(i.stockName)}（${escHtml(i.broker)}）`).join("、")}${hit.length > 4 ? " 等" : ""}` : `近 5 日沒有觸發（追蹤 ${bw.items.length} 組）`) + `；<a href="broker-watch.html">查看全部分點</a>`,
       "broker-watch.html",
       bw.tradingDate,
       true,
@@ -2458,6 +3032,23 @@ function renderHome(h: HomeInput): string {
   if (cb) {
     row("🔐 設質CB", `事件觀察池 ${cb.candidates.length} 檔`, "cb-pledge.html", cb.isoWeek);
   }
+  const hedge = readDataJson<WatchSnapshot>("data/hedge-fund-watch-latest.json");
+  if (hedge) {
+    const watch = hedge.level ? hedge : summarizeWatch(hedge.momentum, hedge.cot);
+    const status = `${WATCH_LEVEL_LABELS[watch.level]}：${watch.lit.join("；") || watch.status}`;
+    row("🚨 避險基金警示", escHtml(status + (watch.incomplete ? "（資料不完整）" : "")), "hedge-fund-watch.html", escHtml(hedge.asOf));
+  }
+  const pb = readDataJson<{ tradingDate: string; regime: { ok: boolean } | null; signals: { name: string }[]; watch: unknown[]; positions: { open: unknown[] } }>("data/pullback-scan-latest.json");
+  if (pb) {
+    const sigText = pb.signals.length ? `今日觸發 ${pb.signals.length} 檔：${pb.signals.slice(0, 4).map((s) => escHtml(s.name)).join("、")}${pb.signals.length > 4 ? " 等" : ""}` : "今日沒有觸發";
+    const regText = pb.regime ? (pb.regime.ok ? "" : "（大盤在 EMA50 下，不進場）") : "";
+    row("🪃 回檔買進", `${sigText}${regText}；明日觀察 ${pb.watch.length} 檔、紙上部位 ${pb.positions.open.length} 檔（前瞻追蹤）`, "strong-tracking.html#pullback", pb.tradingDate, true);
+  }
+  const nh = readDataJson<{ tradingDate: string; signals: { name: string }[]; positions: { open: unknown[] } }>("data/new-high-scan-latest.json");
+  if (nh) {
+    const sigText = nh.signals.length ? `今日觸發 ${nh.signals.length} 檔：${nh.signals.slice(0, 4).map((s) => escHtml(s.name)).join("、")}${nh.signals.length > 4 ? " 等" : ""}` : "今日沒有觸發";
+    row("🚀 創新高", `${sigText}；紙上部位 ${nh.positions.open.length} 檔（前瞻追蹤）`, "strong-tracking.html#new-high", nh.tradingDate, true);
+  }
   const es = readDataJson<{ tradingDate: string; seasons: { quarter: string; filed: number; rows: { name: string; side: string | null; date: string }[] }[]; positions: { open: unknown[] } }>("data/earnings-scan-latest.json");
   const esq = es?.seasons.at(-1);
   if (es && esq) {
@@ -2479,11 +3070,11 @@ function renderHome(h: HomeInput): string {
       <strong style="color:#111827;">${title}</strong>　${escHtml(text)} ${more(href)}
     </div>`);
   };
-  line("🌐 國際", a.intl?.summary, tabHref("🌐 國際情勢"));
+  line("🌐 國際", a.intl?.summary, tabHref("📊 市場總覽"));
   line("🎙️ KOL", a.kol?.overview, tabHref("🎙️ KOL 觀點"));
   const context = ctx.length ? card("🧭 背景", `<div style="margin-top:-7px;">${ctx.join("")}</div>`) : "";
 
-  return `<div style="margin-bottom:20px;"><!--WORLD_MARKETS-->${renderMarketRegime(a.intl)}${summary}${gauges}${playbook}${lists}${context}</div>`;
+  return `<div style="margin-bottom:20px;">${audioPlayer}<!--WORLD_MARKETS-->${renderMarketRegime(a.intl)}${renderHoldingLevel(h.taiexTrend, h.mo)}${renderMoneyFlow(a.rrg, more(tabHref("🔄 族群輪動"), "族群輪動"))}${summary}${gauges}${playbook}${lists}${context}</div>`;
 }
 
 function sortGroupsByMemberCount(groups: CategoryGroup[]): CategoryGroup[] {
@@ -2497,7 +3088,7 @@ function sortGroupsByMemberCount(groups: CategoryGroup[]): CategoryGroup[] {
     .map(({ group }) => group);
 }
 
-function renderHtml(a: Analysis, stockMap: Record<string, StockMeta>, codeByName: Map<string, string>, market?: MarketBlock | null, retailHistory?: MarketHistoryEntry[], contrib?: IndexContribution | null, tdcc?: DivergenceReport | null, marginHistory?: MarginHistoryEntry[], mo?: MarginOptionsReport | null, picks?: PicksReport | null, sentiment?: SentimentHistory): string {
+function renderHtml(a: Analysis, stockMap: Record<string, StockMeta>, codeByName: Map<string, string>, market?: MarketBlock | null, retailHistory?: MarketHistoryEntry[], contrib?: IndexContribution | null, tdcc?: DivergenceReport | null, marginHistory?: MarginHistoryEntry[], mo?: MarginOptionsReport | null, picks?: PicksReport | null, sentiment?: SentimentHistory, taiexTrend?: TaiexTrend | null, foreignSpot?: ForeignSpotReport | null): string {
   const sortedGainers = sortGroupsByMemberCount(a.gainers);
   const gainersHtml = sortedGainers.map((g) => renderCategoryBlock(g, stockMap, codeByName, "gainer")).join("");
   const losersHtml = sortGroupsByMemberCount(a.losers)
@@ -2514,7 +3105,7 @@ function renderHtml(a: Analysis, stockMap: Record<string, StockMeta>, codeByName
       <p style="line-height: 1.7; margin-bottom: 0; color: #7c2d12;">${escHtml(a.playbook).replace(/\n/g, "<br>")}</p>
     </div>`
     : "";
-  const marketDashboardHtml = renderMarketDashboard(market, retailHistory, marginHistory, mo, sentiment);
+  const marketDashboardHtml = renderMarketDashboard(market, retailHistory, marginHistory, mo, sentiment, taiexTrend, foreignSpot);
   const intlHtml = renderIntl(a.intl);
   const kolHtml = renderKol(a.kol);
   const rrgHtml = renderRrg(a.rrg);
@@ -2525,7 +3116,7 @@ function renderHtml(a: Analysis, stockMap: Record<string, StockMeta>, codeByName
 
   const summaryHtml = `<div style="background-color: #f3f4f6; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
       <h3 style="margin-top: 0; color: #1f2937;">📝 盤後總結</h3>
-      <p style="line-height: 1.6; margin-bottom: 0;">${escHtml(a.summary).replace(/\n/g, "<br>")}</p>
+      ${renderSummaryParagraphs(a, "line-height: 1.6; margin-bottom: 0;")}
     </div>`;
 
   // 圖例／評分說明放在會用到它們的分頁**最上方的摺疊區塊**（<details>，預設收合）。
@@ -2546,16 +3137,15 @@ function renderHtml(a: Analysis, stockMap: Record<string, StockMeta>, codeByName
     // 長線策略併在操作建議下面：短線三分類＋長線主線，都是「我要怎麼做」。
     { label: "🎯 操作建議", html: playbookHtml + longTermStrategyHtml },
     // 盤後總結與市場儀表板都是整體市場觀點，合併成一個「市場總覽」tab。
-    { label: "📊 市場總覽", html: `${summaryHtml}${marketDashboardHtml}` },
+    { label: "📊 市場總覽", html: `${summaryHtml}${marketDashboardHtml}${intlHtml}` },
     // 指數貢獻：把當日指數漲跌拆回產業與個股，緊接在市場總覽之後回答「這幾點是誰推的」
     { label: "⚖️ 指數貢獻", html: contribHtml },
-    // 族群輪動：中期資金流向，放在市場總覽之後、國際情勢之前
+    // 族群輪動：中期資金流向，放在市場總覽之後
     { label: "🔄 族群輪動", html: rrgHtml },
     // 大戶籌碼：週資料（TDCC 每週五結算），與每日資料放在一起時要留意更新頻率不同
     { label: "🏦 大戶籌碼", html: tdccHtml },
-    // 終極選股池：全訊號統合後的最終結論，動線上排在操作建議之後（先看族群層級的結論，再看個股層級的收斂）
-    { label: "🏆 終極選股池", html: renderPicks(picks ?? null) },
-    { label: "🌐 國際情勢", html: intlHtml },
+    // 觀察名單：動線上排在操作建議之後，彙整個股訊號供追蹤
+    { label: "👀 觀察名單", html: renderPicks(picks ?? null) },
     { label: "🎙️ KOL 觀點", html: kolHtml },
   ].filter((s) => s.html && s.html.trim());
 
@@ -2571,7 +3161,7 @@ function renderHtml(a: Analysis, stockMap: Record<string, StockMeta>, codeByName
       <h1 style="margin:0; font-size:24px; line-height:1.35; color:#111827; font-weight:800;">📈 台股盤後資金流向與 AI 總結 <span style="display:inline-block; vertical-align:middle; font-size:14px; font-weight:bold; color:#4338ca; background:#eef2ff; border:1px solid #c7d2fe; border-radius:999px; padding:2px 10px; white-space:nowrap;">${a.timestamp}</span></h1>
     </div>`;
 
-  sections.unshift({ label: HOME_LABEL, html: renderHome({ a, market, mo, picks, tdcc, tabs: sections.map((s) => s.label) }) });
+  sections.unshift({ label: HOME_LABEL, html: renderHome({ a, market, mo, picks, tdcc, taiexTrend, tabs: sections.map((s) => s.label) }) });
 
   // 敘述文字裡提到的公司（盤後總結、族群故事、操作建議、KOL…）一律接上 Yahoo 連結；
   // 表格與 chip 本來就有連結，linkifyStocks 會跳過既有的 <a>。
@@ -2601,7 +3191,7 @@ function renderHtml(a: Analysis, stockMap: Record<string, StockMeta>, codeByName
     var labels=panels.map(function(p){return p.getAttribute('data-label');});
     var idxByLabel={};
     labels.forEach(function(l,i){idxByLabel[l]=i;});
-    var ALIASES=${JSON.stringify(TAB_ALIASES)};
+    var ALIASES=${JSON.stringify(TAB_ALIASES).replace(/[\u007f-\uffff]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"))};
     // 導覽列是全站共用的（lib/nav.ts），今天沒有輸出的分頁（例如沒有新 KOL 節目）就藏起來
     [].slice.call(nav.querySelectorAll('[data-tab]')).forEach(function(a){
       if(idxByLabel[a.getAttribute('data-tab')]===undefined)a.style.display='none';
@@ -2764,6 +3354,19 @@ async function main() {
     }
   }
 
+  // 大盤趨勢（build-taiex-trend.ts 的輸出）。交易日對不上就不顯示，避免秀舊的均線位置。
+  const taiexTrendPath = resolve(process.cwd(), "data/taiex-trend-latest.json");
+  let taiexTrend: TaiexTrend | null = null;
+  if (existsSync(taiexTrendPath)) {
+    try {
+      const parsed: TaiexTrend = JSON.parse(readFileSync(taiexTrendPath, "utf-8"));
+      if (parsed?.tradingDate === analysis.date || !analysis.date) taiexTrend = parsed;
+      else console.warn(`taiex-trend 交易日 ${parsed?.tradingDate} 與分析 ${analysis.date} 不符，略過`);
+    } catch {
+      console.warn("taiex-trend-latest.json 無法解析，略過");
+    }
+  }
+
   // 大戶籌碼背離（build-tdcc-divergence.ts 的輸出）。這是週資料，不做「當日新鮮度」
   // 檢查——同一份榜單本來就會連續出現好幾天，直到下週六 TDCC 更新。
   const tdccPath = resolve(process.cwd(), "data/tdcc-divergence-latest.json");
@@ -2776,20 +3379,35 @@ async function main() {
     }
   }
 
-  // 終極選股池（build-stock-picks.ts 的輸出）。交易日對不上代表是舊榜單，寧缺勿舊。
+  // 觀察名單（build-stock-picks.ts 的輸出）。交易日對不上代表是舊榜單，寧缺勿舊。
   const picksPath = resolve(process.cwd(), "data/stock-picks-latest.json");
   let picks: PicksReport | null = null;
   if (existsSync(picksPath)) {
     try {
       const parsed: PicksReport = JSON.parse(readFileSync(picksPath, "utf-8"));
       if (parsed.date === analysis.date || !analysis.date) picks = parsed;
-      else console.warn(`stock-picks 交易日 ${parsed.date} 與分析 ${analysis.date} 不符，終極選股池分頁略過`);
+      else console.warn(`stock-picks 交易日 ${parsed.date} 與分析 ${analysis.date} 不符，觀察名單分頁略過`);
     } catch {
       console.warn("stock-picks-latest.json 無法解析，略過");
     }
   }
 
-  const html = renderHtml(analysis, stockMap, codeByName, marketBlock, retailHistory, contrib, tdcc, marginHistory, marginOptions, picks, loadSentimentHistory());
+  let foreignSpot: ForeignSpotReport | null = null;
+  const foreignSpotPath = resolve(process.cwd(), "data/foreign-spot-signal-latest.json");
+  if (existsSync(foreignSpotPath)) {
+    try {
+      const parsed: ForeignSpotReport = JSON.parse(readFileSync(foreignSpotPath, "utf-8"));
+      if (parsed.tradingDate === analysis.date && !parsed.stale) {
+        // Validate rendering here too, so malformed snapshots cannot break the report.
+        renderForeignSpotSignal(parsed, analysis.date);
+        foreignSpot = parsed;
+      } else console.warn(`[warn] foreign-spot-signal 日期 ${parsed.tradingDate} 與分析日 ${analysis.date} 不符或 stale，略過`);
+    } catch {
+      console.warn("[warn] foreign-spot-signal-latest.json 解析失敗，略過");
+    }
+  }
+
+  const html = renderHtml(analysis, stockMap, codeByName, marketBlock, retailHistory, contrib, tdcc, marginHistory, marginOptions, picks, loadSentimentHistory(), taiexTrend, foreignSpot);
   const htmlOutPath = resolve(process.cwd(), "data/report-latest.html");
   writeFileSync(htmlOutPath, html, "utf-8");
   console.log(`Wrote HTML preview to ${htmlOutPath}（${(html.length / 1024).toFixed(0)}KB）`);

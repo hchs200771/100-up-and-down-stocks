@@ -205,9 +205,11 @@ test("main report broker summary uses recent5 instead of today's trigger and lin
   const ts = await import("typescript");
   const source = readFileSync(new URL("../scripts/send-report.ts", import.meta.url), "utf8");
   const ast = ts.createSourceFile("send-report.ts", source, ts.ScriptTarget.Latest, true);
-  const wanted = new Set(["renderHome", "escHtml"]);
+  const wanted = new Set(["renderHome", "renderSummaryParagraphs", "escHtml"]);
   const functions = ast.statements.filter((n) => ts.isFunctionDeclaration(n) && wanted.has(n.name?.text ?? ""));
-  const js = ts.transpileModule(functions.map((n) => n.getText(ast)).join("\n"), {
+  // renderHome 會讀模組層級的 CHART_LINKS（及其依賴的 YAHOO_QUOTE），一起抽出來才能單獨執行。
+  const links = ast.statements.filter((n) => ts.isVariableStatement(n) && /^const (YAHOO_QUOTE|CHART_LINKS)\b/.test(n.getText(ast)));
+  const js = ts.transpileModule([...links, ...functions].map((n) => n.getText(ast)).join("\n"), {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
   }).outputText;
   const pastHit = { ...pair("past-hit"), triggered: false, recent: [{ date: "2026-10-22", net: 100, close: 1 }] };

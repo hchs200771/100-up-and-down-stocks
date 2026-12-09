@@ -175,7 +175,9 @@ async function fetchMonth(month: string): Promise<RevenueSnapshot> {
     ["sii", "twse"],
     ["otc", "tpex"],
   ] as const) {
-    const html = await fetchBig5(`https://mopsov.twse.com.tw/nas/t21/${seg}/t21sc03_${y}_${m}_0.html`);
+    // 民國 99 年（2010）以前沒有 _0（國內公司）這一頁，只有不分國內外的 t21sc03_<年>_<月>.html
+    const base = `https://mopsov.twse.com.tw/nas/t21/${seg}/t21sc03_${y}_${m}`;
+    const html = await fetchBig5(`${base}_0.html`, y < 99 ? 1 : 3).catch(() => fetchBig5(`${base}.html`));
     const { publishedAt, rows } = parseT21(html, market);
     if (publishedAt > out.publishedAt) out.publishedAt = publishedAt;
     for (const [code, row] of rows) out.stocks[code] = row;

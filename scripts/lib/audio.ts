@@ -78,6 +78,8 @@ export function compact(value: any, limit = 8): any {
     .map(([k, v]) => [k, compact(v, limit)]));
   return value;
 }
+// 口播稿只是把已寫好的報告改寫成口語，用便宜的模型省 Codex 額度。
+const AUDIO_SCRIPT_MODEL = process.env.AUDIO_SCRIPT_MODEL || "gpt-6-luna";
 export async function writeScript(promptFile: string, input: unknown, output: string, min: number, max: number) {
   mkdirSync(dirname(output), { recursive: true, mode: 0o700 });
   const prompt = readFileSync(resolve(ROOT, promptFile), "utf8") + "\n僅使用以下資料：\n" + JSON.stringify(input);
@@ -85,7 +87,7 @@ export async function writeScript(promptFile: string, input: unknown, output: st
   // 不讀取工作區、不呼叫工具，持倉資料僅透過本次明確提供的輸入。
   for (let attempt = 0; attempt < 2; attempt++) {
     if (existsSync(output)) unlinkSync(output);
-    await command("codex", ["exec", "--skip-git-repo-check", "-s", "read-only", "-m", "gpt-6-luna", "-o", output,
+    await command("codex", ["exec", "--skip-git-repo-check", "-s", "read-only", "-m", AUDIO_SCRIPT_MODEL, "-o", output,
       prompt + (attempt ? `\n上次字數不合，務必寫 ${min} 到 ${max} 字元。` : "")], output + ".log");
     const script = readFileSync(output, "utf8").trim();
     if (script.length >= min && script.length <= max && !/https?:\/\/|```|^#{1,6} /m.test(script)) {

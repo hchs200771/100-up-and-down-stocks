@@ -1,19 +1,20 @@
 #!/usr/bin/env npx tsx
 /**
- * 法說會判讀：每天掃公開資訊觀測站的法人說明會一覽表，讀簡報與影音，判斷值不值得關注。
+ * 法說會判讀：每天掃公開資訊觀測站的法人說明會一覽表，讀簡報與法說整理或影音逐字稿。
  *
  * 資料源：公開資訊觀測站舊站（mopsov）。新站（mops.twse.com.tw）會擋非瀏覽器請求，舊站一般請求即可。
  * 1. 一覽表：POST ajax_t100sb02_1，上市 sii／上櫃 otc／興櫃 rotc 各一次，一次回一整個月，自己依日期篩。
  * 2. 簡報：POST server-java/FileDownLoad（沒有穩定的 GET 網址），優先中文檔，沒有才用英文檔。
  *    用 unpdf 抽文字；每頁平均字數太少的標成「簡報多為圖片」——圖表裡的數字抽不到。
- * 3. 影音：只處理直接的 .mp4（證交所 irconference 主機）。ffmpeg 直接從網址串流抽音軌、
- *    切成 20 分鐘的 mp3，丟 Groq whisper 轉文字（同 fetch-kol-feeds.ts 的 GROQ_API_KEY）。
- *    影片本身不落地；音檔轉完就刪，只留逐字稿。公司官網、YouTube 頁面之類的連結不轉。
- * 4. 判讀：每場一個 codex exec（預設 gpt-6.1-sol），簡報文字＋逐字稿＋月營收動能／當日漲跌，
+ * 3. 法說內容依序用財報狗本機快取、富果整理。都無且已過等待期時，才將支援的影音轉文字。
+ *    財報狗內容由 Claude 用使用者的 Chrome 擷取；用 list-statementdog-pending.ts 找候選，
+ *    確認頁面標題日期後以 save-statementdog.ts 存入快取。此流程不請求財報狗文章頁。
+ *    影音支援直接 MP4 與 YouTube，必要時以 ffmpeg 切成 20 分鐘音檔送 Groq Whisper。
+ * 4. 判讀：每場一個 codex exec（預設 gpt-6.2-sol），簡報文字＋法說整理或逐字稿＋月營收動能／當日漲跌，
  *    依 schemas/codex-investor-conf.schema.json 輸出重點與 1~5 分。
  *
- * 晚上開的場次常隔天才上傳簡報，所以預設看最近 3 天，已判讀過的直接沿用；
- * 之後才補上簡報或影音的，會重新判讀一次。
+ * 預設看最近 7 天，已判讀過的沿用；補上簡報或法說內容時重新判讀。
+ * 7 天窗口內晚到的財報狗快取會取代富果整理或影音逐字稿，並觸發重新判讀。
  *
  * 讀：data/market-latest.json（交易日、漲跌幅前 100）、data/revenue-momentum-latest.json
  * 寫：data/cache/investor-conf/ — 抽出的簡報文字與逐字稿（快取，不進版控；PDF 與音檔用完即刪）
@@ -21,32 +22,49 @@
  *     data/investor-conf-latest.json、data/investor-conf.html — 子頁 /investor-conf.html
  *
  * 用法：
- *   npx tsx scripts/fetch-investor-conferences.ts                       # 交易日往前 3 天
+ *   npx tsx scripts/fetch-investor-conferences.ts                       # 含交易日的最近 7 天
  *   npx tsx scripts/fetch-investor-conferences.ts --date 2026-10-01 --days 1
+ *   加 --render-only 只用歷史重產頁面；--backfill 每批 25 場補產業／方向／語氣後重產頁面
  *   加 --no-video 不轉影音、--no-llm 只抓不判讀、--redo 已判讀的也重做
  */
 import "dotenv/config";
+import { createHash } from "node:crypto";
 import { spawn } from "node:child_process";
-import { createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import ffmpegPath from "ffmpeg-static";
 import { extractText } from "unpdf";
 import { twDate, twIso } from "./lib/time";
 import { renderInvestorConfPage } from "./lib/investor-conf-page";
 import { fetchFugleArticle } from "./lib/investor-conf-fugle";
+import {
+  ARTICLE_WAIT_STATUS, LEGACY_ARTICLE_WAIT_STATUS, STATEMENTDOG_DESCRIPTION,
+  isArticleWaitStatus, readStatementdogCache,
+} from "./lib/investor-conf-statementdog";
 
 const ROOT = process.cwd();
 const WORK_DIR = resolve(ROOT, "data/cache/investor-conf");
 const HISTORY_DIR = resolve(ROOT, "data/investor-conf-history");
+const OVERVIEW_DIR = resolve(ROOT, "data/investor-conf-overview");
+const PAGE_DAYS = Math.max(1, Number(process.env.INVESTOR_CONF_PAGE_DAYS ?? 90));
+const MAX_EXTERNAL = Math.max(0, Number(process.env.INVESTOR_CONF_MAX_EXTERNAL ?? 15));
 const OUT_LATEST = resolve(ROOT, "data/investor-conf-latest.json");
 const OUT_HTML = resolve(ROOT, "data/investor-conf.html");
 const PROMPT_FILE = resolve(ROOT, "scripts/prompts/investor-conf-reader-codex.md");
 const SCHEMA_FILE = resolve(ROOT, "scripts/schemas/codex-investor-conf.schema.json");
-const MODEL = process.env.INVESTOR_CONF_MODEL ?? "gpt-6.1-sol";
+// 總覽與外部評論要跨場比較、上網查證，用最強模型；逐場判讀的輸入已是財報狗／富果整理，用較省額度的模型。
+const MODEL = process.env.INVESTOR_CONF_MODEL ?? "gpt-6.2-sol";
+const READ_MODEL = process.env.INVESTOR_CONF_READ_MODEL ?? "gpt-6.1-terra";
+// 設 1 時保留逐場 prompt（data/cache/investor-conf/prompts-keep/），供換模型時比對。
+const KEEP_PROMPTS = process.env.INVESTOR_CONF_KEEP_PROMPTS === "1";
 const EFFORT = process.env.INVESTOR_CONF_REASONING_EFFORT ?? "medium";
 const CONCURRENCY = Number(process.env.INVESTOR_CONF_CONCURRENCY ?? 3);
 const CODEX_TIMEOUT_MS = Number(process.env.INVESTOR_CONF_TIMEOUT_SECONDS ?? 600) * 1000;
 const MAX_VIDEOS = Number(process.env.INVESTOR_CONF_MAX_VIDEOS ?? 12); // Groq 免費額度有限，一次最多轉幾支，剩的下次轉
+const fugleWaitDays = Number(process.env.INVESTOR_CONF_FUGLE_WAIT_DAYS || 2);
+const FUGLE_WAIT_DAYS = Number.isSafeInteger(fugleWaitDays) && fugleWaitDays >= 0 ? fugleWaitDays : 2;
+const RECENT_DAYS = 7;
 const DECK_CHARS = 30_000;
 const TRANSCRIPT_CHARS = 40_000;
 const IMAGE_HEAVY_CHARS_PER_PAGE = 120;
@@ -66,7 +84,7 @@ const arg = (name: string) => {
   return i >= 0 ? process.argv[i + 1] : undefined;
 };
 const flag = (name: string) => process.argv.includes(name);
-const DAYS = Math.max(1, Number(arg("--days") ?? 7)); // 頁面保留最近一週：背景跑不完的，下次更新還看得到
+const DAYS = Math.max(1, Number(arg("--days") ?? RECENT_DAYS));
 const NO_VIDEO = flag("--no-video");
 const NO_LLM = flag("--no-llm");
 const REDO = flag("--redo");
@@ -90,6 +108,9 @@ export interface ConfRow {
 }
 
 export interface ConfAnalysis {
+  industry?: string;
+  subIndustry?: string;
+  direction?: "利多" | "利空" | "中性";
   headline: string;
   score: number;
   verdict: "重點關注" | "值得留意" | "一般" | "可略過";
@@ -103,12 +124,32 @@ export interface ConfAnalysis {
   evidence: string;
 }
 
+export interface ConfExternal {
+  summary: string;
+  vsExpectation: "優於預期" | "符合預期" | "低於預期" | "無資料";
+  reactions: string[];
+  sources: { title: string; url: string; date: string }[];
+  searchedAt: string;
+}
+
+export interface ConfOverview {
+  date: string;
+  from: string;
+  generatedAt: string;
+  model: string;
+  inputHash: string;
+  conclusion: string;
+  industries: { industry: string; view: "轉強" | "持平" | "轉弱" | "分歧"; companies: string[]; insight: string }[];
+}
+
 export interface ConfResult extends ConfRow {
   deck: { file: string; pages: number; chars: number; imageHeavy: boolean } | null;
-  transcript: { minutes: number; chars: number; source?: "fugle" | "video"; url?: string } | null; // 舊快取無 source 視為 video
+  transcript: { minutes: number; chars: number; source?: "statementdog" | "fugle" | "video"; url?: string } | null; // 舊快取無 source 視為 video
   videoStatus: string; // ok / 無影片 / 非直接影片連結 / 失敗原因
   context: { revenue: string | null; move: string | null };
   analysis: ConfAnalysis | null;
+  external?: ConfExternal;
+  externalError?: string;
   analysisError?: string;
   analyzedAt?: string;
   model?: string;
@@ -127,7 +168,11 @@ export interface InvestorConfLatest {
   model: string;
   run: { startedAt: string; finishedAt: string | null; newKeys: string[] };
   items: ConfResult[];
-  upcoming: ConfRow[];
+  upcoming: (ConfRow & { attention?: boolean; previous?: { date: string; score: number; tone: string } })[];
+  archive: ConfResult[];
+  overview: ConfOverview | null;
+  overviews: ConfOverview[];
+  pageDays: number;
 }
 
 const log = (msg: string) => console.log(`[investor-conf] ${msg}`);
@@ -273,7 +318,7 @@ function parseList(html: string, market: Market): ConfRow[] {
   return rows;
 }
 
-async function fetchList(months: string[]): Promise<ConfRow[]> {
+async function fetchList(months: string[], report = log): Promise<ConfRow[]> {
   const all: ConfRow[] = [];
   for (const ym of months) {
     const [y, m] = ym.split("-").map(Number);
@@ -282,7 +327,7 @@ async function fetchList(months: string[]): Promise<ConfRow[]> {
         encodeURIComponent: "1", step: "1", firstin: "1", off: "1", TYPEK: market, year: String(y - 1911), month: String(m).padStart(2, "0"), co_id: "",
       });
       const rows = parseList(await res.text(), market);
-      log(`一覽表 ${ym} ${MARKET_LABEL[market]}：${rows.length} 場`);
+      report(`一覽表 ${ym} ${MARKET_LABEL[market]}：${rows.length} 場`);
       all.push(...rows);
       await sleep(800);
     }
@@ -485,8 +530,22 @@ async function youtubeAudio(player: any, dest: string): Promise<void> {
   throw lastErr;
 }
 
-async function transcribe(row: ConfRow, claimVideo = () => true): Promise<{ meta: ConfResult["transcript"]; text: string; status: string }> {
+export async function transcribe(row: ConfRow, claimVideo = () => true, date = twDate()): Promise<{ meta: ConfResult["transcript"]; text: string; status: string }> {
   const cache = resolve(WORK_DIR, "transcripts", `${row.key}.json`);
+  // Groq 額度滿時保留抽好的音檔；採用第三方整理或完成轉錄後清掉。
+  const pending = resolve(WORK_DIR, "audio-pending", row.key);
+  const statementdog = row.date >= addDays(date, -(RECENT_DAYS - 1)) && row.date <= date
+    ? readStatementdogCache(row.code, row.date)
+    : null;
+  if (statementdog) {
+    const meta: NonNullable<ConfResult["transcript"]> = {
+      minutes: 0, chars: statementdog.text.replace(/\s/g, "").length, source: "statementdog", url: statementdog.url,
+    };
+    writeAtomic(cache, JSON.stringify({ meta, text: statementdog.text }));
+    rmSync(pending, { recursive: true, force: true });
+    log(`  財報狗整理 ${row.key}：${meta.chars} 字`);
+    return { meta, text: statementdog.text, status: "ok" };
+  }
   if (existsSync(cache)) {
     const saved = JSON.parse(readFileSync(cache, "utf8"));
     return { meta: saved.meta, text: saved.text, status: "ok" };
@@ -495,9 +554,16 @@ async function transcribe(row: ConfRow, claimVideo = () => true): Promise<{ meta
   if (fugle) {
     const meta: NonNullable<ConfResult["transcript"]> = { minutes: 0, chars: fugle.text.replace(/\s+/g, "").length, source: "fugle", url: fugle.url };
     writeFileSync(cache, JSON.stringify({ meta, text: fugle.text }));
+    rmSync(pending, { recursive: true, force: true });
     log(`  富果整理 ${row.key}：${meta.chars} 字`);
     return { meta, text: fugle.text, status: "ok" };
   }
+  const daysSince = (Date.parse(twDate()) - Date.parse(row.date)) / DAY_MS;
+  if (daysSince < FUGLE_WAIT_DAYS) {
+    log(`  ${row.key}：${ARTICLE_WAIT_STATUS}（${FUGLE_WAIT_DAYS} 天內不轉影音）`);
+    return { meta: null, text: "", status: ARTICLE_WAIT_STATUS };
+  }
+  log(`  財報狗與富果皆無 ${row.key}，改轉影音`);
   if (!row.videoUrl) return { meta: null, text: "", status: "無影片" };
   if (!canTranscribe(row.videoUrl)) return { meta: null, text: "", status: "影音在公司網頁，未轉" };
   if (NO_VIDEO) return { meta: null, text: "", status: "本次未轉" };
@@ -506,8 +572,6 @@ async function transcribe(row: ConfRow, claimVideo = () => true): Promise<{ meta
   if (groqExhausted && !LOCAL_CMD) return { meta: null, text: "", status: "Groq 額度已滿，下次轉" };
   const url = row.videoUrl.replace(/^http:\/\/irconference\./, "https://irconference.");
   const tmp = resolve(WORK_DIR, "audio-tmp", row.key); // 影片暫存，用完即刪
-  // 抽好的音檔（約 15MB／小時）。Groq 額度滿了就留到下次，不用再抓一次影片（大的超過 1GB）；轉完即刪
-  const pending = resolve(WORK_DIR, "audio-pending", row.key);
   const listParts = () => (existsSync(pending) ? readdirSync(pending).filter((f) => f.endsWith(".mp3")).sort() : []);
   let keepAudio = false;
   try {
@@ -600,14 +664,16 @@ function loadContext() {
 
 // ───────────── 5. Codex 判讀 ─────────────
 
-function runCodex(promptFile: string, outFile: string): Promise<void> {
+function runCodex(promptFile: string, outFile: string, schema = SCHEMA_FILE, search = false, effort = EFFORT, model = MODEL): Promise<void> {
   return new Promise((ok, fail) => {
     const p = spawn(
       "codex",
-      ["exec", "--ephemeral", "--color", "never", "--sandbox", "read-only", "-c", `model_reasoning_effort="${EFFORT}"`,
-        "--output-schema", SCHEMA_FILE, "-o", outFile, "-m", MODEL, "-C", ROOT, "-"],
+      [...(search ? ["--search"] : []), "exec", "--ephemeral", "--color", "never", "--sandbox", "read-only", "-c", `model_reasoning_effort="${effort}"`,
+        "--output-schema", schema, "-o", outFile, "-m", model, "-C", ROOT, "-"],
       { stdio: ["pipe", "ignore", "pipe"] },
     );
+    p.on("error", fail);
+    p.stdin.on("error", fail);
     let err = "";
     p.stderr.on("data", (d) => (err = (err + d).slice(-4000)));
     p.stdin.end(readFileSync(promptFile));
@@ -619,17 +685,20 @@ function runCodex(promptFile: string, outFile: string): Promise<void> {
   });
 }
 
-async function analyze(item: ConfResult, deckText: string, transcript: string): Promise<void> {
+async function analyze(item: ConfResult, deckText: string, transcript: string, previous?: ConfResult): Promise<boolean> {
   const tmp = resolve(WORK_DIR, "prompts");
   const promptFile = resolve(tmp, `${item.key}.md`);
   const outFile = resolve(tmp, `${item.key}.out.json`);
+  const source = item.transcript?.source;
+  const article = source === "statementdog" ? STATEMENTDOG_DESCRIPTION :
+    source === "fugle" ? "富果法說整理（第三方 AI 摘要，非逐字稿）" : "";
   const info = {
     公司: `${item.code} ${item.name}（${MARKET_LABEL[item.market]}）`,
     日期: `${item.date} ${item.time}`,
     地點: item.place,
     擇要訊息: item.summary,
     簡報: item.deck ? `${item.deck.file}，${item.deck.pages} 頁${item.deck.imageHeavy ? "，多為圖片、文字很少" : ""}` : "無",
-    影音: item.transcript?.source === "fugle" ? `富果法說整理（第三方 AI 摘要，非逐字稿）：${item.transcript.url}` : item.transcript ? `有逐字稿，約 ${item.transcript.minutes} 分鐘` : `無（${item.videoStatus}）`,
+    法說內容: article ? `${article}：${item.transcript?.url}` : item.transcript ? `有逐字稿，約 ${item.transcript.minutes} 分鐘` : `無（${item.videoStatus}）`,
     最新月營收: item.context.revenue ?? "無資料（興櫃或尚未公布）",
     當日股價: item.context.move ?? "不在最近交易日漲跌幅前 100",
   };
@@ -639,18 +708,19 @@ async function analyze(item: ConfResult, deckText: string, transcript: string): 
     [
       readFileSync(PROMPT_FILE, "utf8"),
       "## 基本資訊\n```json\n" + JSON.stringify(info, null, 1) + "\n```",
+      "## 上一次法說會判讀\n" + (previous?.analysis ? JSON.stringify({ date: previous.date, headline: previous.analysis.headline, guidance: previous.analysis.guidance, tone: previous.analysis.tone }) : "無"),
       `## 簡報文字\n<<<DECK\n${deckText ? clip(deckText, DECK_CHARS) : "（無）"}\nDECK>>>`,
-      `## ${item.transcript?.source === "fugle" ? `富果法說整理（第三方 AI 摘要，非逐字稿）\n來源：${item.transcript.url}` : "影音逐字稿"}\n<<<TRANSCRIPT\n${transcript ? clip(transcript, TRANSCRIPT_CHARS) : "（無）"}\nTRANSCRIPT>>>`,
+      `## ${article ? `${article}\n來源：${item.transcript?.url}` : "影音逐字稿"}\n<<<TRANSCRIPT\n${transcript ? clip(transcript, TRANSCRIPT_CHARS) : "（無）"}\nTRANSCRIPT>>>`,
     ].join("\n\n"),
   );
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
       rmSync(outFile, { force: true });
       const t0 = Date.now();
-      await runCodex(promptFile, outFile);
+      await runCodex(promptFile, outFile, SCHEMA_FILE, false, EFFORT, READ_MODEL);
       item.analysis = JSON.parse(readFileSync(outFile, "utf8"));
       item.analyzedAt = twIso();
-      item.model = MODEL;
+      item.model = READ_MODEL;
       delete item.analysisError;
       log(`  判讀 ${item.key} ${item.name}：${item.analysis!.score} 分 ${item.analysis!.verdict}（${Math.round((Date.now() - t0) / 1000)}s）`);
       break;
@@ -659,8 +729,15 @@ async function analyze(item: ConfResult, deckText: string, transcript: string): 
       log(`  [warn] 判讀 ${item.key} 第 ${attempt} 次失敗：${item.analysisError}`);
     }
   }
+  if (KEEP_PROMPTS) {
+    const keep = resolve(WORK_DIR, "prompts-keep");
+    mkdirSync(keep, { recursive: true });
+    copyFileSync(promptFile, resolve(keep, `${item.key}.md`));
+    if (item.analysis) writeFileSync(resolve(keep, `${item.key}.${READ_MODEL}.json`), JSON.stringify(item.analysis, null, 1));
+  }
   rmSync(promptFile, { force: true });
   rmSync(outFile, { force: true });
+  return !item.analysisError;
 }
 
 async function pool<T>(items: T[], n: number, fn: (x: T) => Promise<void>) {
@@ -672,7 +749,9 @@ async function pool<T>(items: T[], n: number, fn: (x: T) => Promise<void>) {
 
 // ───────────── main ─────────────
 
-const evidenceRank = (r: Pick<ConfResult, "deck" | "transcript">) => (r.deck ? 1 : 0) + (r.transcript ? 2 : 0);
+// 保留舊判讀的 0–3 等級；財報狗即使沒有簡報，也優先於富果或影音加簡報。
+export const evidenceRank = (r: Pick<ConfResult, "deck" | "transcript">) =>
+  (r.deck ? 1 : 0) + (r.transcript?.source === "statementdog" ? 4 : r.transcript ? 2 : 0);
 
 /** 同時最多 n 個；先呼叫的先跑（呼叫順序＝優先順序） */
 function limiter(n: number) {
@@ -691,13 +770,19 @@ function limiter(n: number) {
 }
 
 /** 一場法說會目前的狀態，以及還缺什麼（頁面上「下次更新會補上」的說明） */
-function refreshState(it: ConfResult, waitingDeck: boolean, retryFugle = true) {
+function refreshState(it: ConfResult, waitingDeck: boolean, retryArticles = true) {
   const missing: string[] = [];
   if (waitingDeck) missing.push("簡報還沒上傳");
   else if (!it.deck && it.deckStatus?.startsWith("下載失敗")) missing.push("簡報下載失敗，下次重試");
-  if (canTranscribe(it.videoUrl) && !it.transcript) missing.push(it.videoStatus === "處理中" || !it.videoStatus ? "影音轉文字中" : `影音：${it.videoStatus}`);
-  else if (!it.transcript && retryFugle) missing.push("等待富果整理");
+  if (!it.transcript && isArticleWaitStatus(it.videoStatus)) {
+    it.videoStatus = ARTICLE_WAIT_STATUS;
+    if (retryArticles) missing.push(ARTICLE_WAIT_STATUS);
+  } else if (canTranscribe(it.videoUrl) && !it.transcript) missing.push(it.videoStatus === "處理中" || !it.videoStatus ? "影音轉文字中" : `影音：${it.videoStatus}`);
+  else if (!it.transcript && retryArticles) missing.push(ARTICLE_WAIT_STATUS);
   if (!it.analysis) missing.unshift(it.analysisError ? "判讀失敗，下次重試" : "尚未判讀");
+  else if (it.transcript?.source === "statementdog" && evidenceRank(it) > (it.analyzedEvidence ?? 0)) {
+    missing.unshift("財報狗整理待重新判讀");
+  }
   it.state = !it.analysis ? "pending" : missing.length ? "partial" : "done";
   it.pendingNote = missing.join("；");
 }
@@ -723,6 +808,67 @@ function acquireLock(): boolean {
   return true;
 }
 
+/** 所有月份都讀入，跨月比較、封存頁面與補資料共用。 */
+function loadMonths<T>(dir: string): Map<string, Record<string, T>> {
+  return new Map((existsSync(dir) ? readdirSync(dir) : []).filter((f) => /^\d{4}-\d{2}\.json$/.test(f))
+    .map((f) => [f.slice(0, 7), readJson<Record<string, T>>(resolve(dir, f), {})]));
+}
+
+function rowsInWindow(list: ConfRow[], history: ConfRow[], from: string, date: string) {
+  const rows = new Map<string, ConfRow>();
+  for (const row of [...history, ...list]) {
+    if (row.date >= from && row.date <= date) rows.set(row.key, row);
+  }
+  return [...rows.values()].sort((a, b) => b.date.localeCompare(a.date) || a.code.localeCompare(b.code));
+}
+
+/** 只查公開資訊觀測站一覽表及本機歷史，不啟動法說判讀流程。 */
+export async function listRecentConferences(date = twDate()): Promise<ConfRow[]> {
+  const from = addDays(date, -(RECENT_DAYS - 1));
+  const months = [...new Set([from.slice(0, 7), date.slice(0, 7)])];
+  const history = loadMonths<ConfResult>(HISTORY_DIR);
+  const list = await fetchList(months, (msg) => console.error(`[investor-conf] ${msg}`)).catch((error) => {
+    console.error(`[investor-conf] 一覽表取得失敗，沿用歷史：${(error as Error).message}`);
+    return [];
+  });
+  return rowsInWindow(list, months.flatMap((ym) => Object.values(history.get(ym) ?? {})), from, date);
+}
+
+async function structured<T>(name: string, input: unknown, search = false, effort = EFFORT): Promise<T> {
+  const prompt = resolve(WORK_DIR, "prompts", `${name}.md`);
+  const out = resolve(WORK_DIR, "prompts", `${name}.out.json`);
+  try {
+    writeAtomic(prompt, readFileSync(resolve(ROOT, `scripts/prompts/investor-conf-${name}-codex.md`), "utf8") + "\n\n## 輸入資料\n" + JSON.stringify(input));
+    rmSync(out, { force: true });
+    await runCodex(prompt, out, resolve(ROOT, `scripts/schemas/codex-investor-conf-${name}.schema.json`), search, effort);
+    return JSON.parse(readFileSync(out, "utf8")) as T;
+  } finally {
+    rmSync(prompt, { force: true });
+    rmSync(out, { force: true });
+  }
+}
+
+async function buildOverview(date: string, all: ConfResult[]) {
+  const from = addDays(date, -6);
+  // 只送 score ≥ 4：全部場次（~290）會讓總覽撞 CODEX_TIMEOUT_MS
+  const rows = all.filter((x) => x.analysis && x.analysis.score >= 4 && x.date >= from && x.date <= date).sort((a, b) => a.key.localeCompare(b.key));
+  if (!rows.length) return;
+  const input = rows.map((x) => ({ key: x.key, analyzedAt: x.analyzedAt, code: x.code, name: x.name, date: x.date,
+    industry: x.analysis!.industry, subIndustry: x.analysis!.subIndustry, score: x.analysis!.score, direction: x.analysis!.direction, tone: x.analysis!.tone,
+    headline: x.analysis!.headline, guidance: x.analysis!.guidance, drivers: x.analysis!.drivers.slice(0, 2), risks: x.analysis!.risks.slice(0, 2) }));
+  const inputHash = createHash("sha256").update(JSON.stringify(input)).digest("hex");
+  const file = resolve(OVERVIEW_DIR, `${date.slice(0, 7)}.json`);
+  const saved = readJson<Record<string, ConfOverview>>(file, {});
+  if (saved[date]?.inputHash === inputHash) { log("產業總覽輸入未變，沿用既有結果"); return; }
+  try {
+    log(`產業總覽：${rows.length} 場`);
+    const result = await structured<Pick<ConfOverview, "conclusion" | "industries">>("overview", { date, from, items: input });
+    saved[date] = { ...result, date, from, generatedAt: twIso(), model: MODEL, inputHash };
+    mkdirSync(OVERVIEW_DIR, { recursive: true });
+    writeAtomic(file, JSON.stringify(saved, null, 1));
+  } catch (e) { log(`[warn] 產業總覽失敗：${(e as Error).message}`); }
+}
+
 async function main() {
   for (const d of ["decks", "transcripts", "prompts", "audio-tmp", "audio-pending"]) mkdirSync(resolve(WORK_DIR, d), { recursive: true });
   mkdirSync(HISTORY_DIR, { recursive: true });
@@ -734,41 +880,61 @@ async function main() {
   const deadline = Date.now() + MAX_MINUTES * 60_000;
   const expired = () => Date.now() > deadline;
   const ctx = loadContext();
-  const date = arg("--date") ?? ctx.tradingDate ?? twDate();
+  const date = (flag("--render-only") || flag("--backfill") ? ctx.tradingDate : arg("--date") ?? ctx.tradingDate) ?? twDate();
   const from = addDays(date, -(DAYS - 1));
   const until = addDays(date, UPCOMING_DAYS);
   const months = [...new Set([from, date, until].map((d) => d.slice(0, 7)))];
-  log(`日期 ${from} ~ ${date}，即將舉行看到 ${until}；判讀模型 ${MODEL}（${EFFORT}）；最多跑 ${MAX_MINUTES} 分鐘`);
+  log(`日期 ${from} ~ ${date}，即將舉行看到 ${until}；逐場判讀 ${READ_MODEL}、總覽 ${MODEL}（${EFFORT}）；最多跑 ${MAX_MINUTES} 分鐘`);
 
-  const list = await fetchList(months);
-  const histories = new Map<string, Record<string, ConfResult>>();
+  const histories = loadMonths<ConfResult>(HISTORY_DIR);
+  const allHistory = () => [...histories.values()].flatMap((h) => Object.values(h));
   const history = (ym: string) => {
-    if (!histories.has(ym)) histories.set(ym, readJson(resolve(HISTORY_DIR, `${ym}.json`), {}));
+    if (!histories.has(ym)) histories.set(ym, {});
     return histories.get(ym)!;
   };
-  // 讀入舊月份，讓離開回補窗口的「等待富果整理」也能收尾（含跨月）。
-  for (const file of readdirSync(HISTORY_DIR).filter((f) => /^\d{4}-\d{2}\.json$/.test(f))) history(file.slice(0, 7));
+  const renderOnly = flag("--render-only") || flag("--backfill");
+  if (flag("--backfill")) {
+    const missing = allHistory().filter((x) => x.analysis && !x.analysis.industry);
+    for (let i = 0; i < missing.length; i += 25) {
+      const batch = missing.slice(i, i + 25);
+      log(`補資料 ${i + 1}～${i + batch.length} / ${missing.length}`);
+      try {
+        const result = await structured<{ items: { key: string; industry: string; subIndustry: string; direction: NonNullable<ConfAnalysis["direction"]>; tone: ConfAnalysis["tone"] }[] }>("backfill",
+          batch.map((x) => ({ key: x.key, headline: x.analysis!.headline, reason: x.analysis!.reason, guidance: x.analysis!.guidance,
+            drivers: x.analysis!.drivers, risks: x.analysis!.risks, summary: x.summary, tone: x.analysis!.tone, evidence: x.analysis!.evidence })), false, "low");
+        // 整批驗證後才寫回，避免漏項或重複 key 造成靜默部分更新。
+        if (result.items.length !== batch.length || new Set(result.items.map((x) => x.key)).size !== batch.length || result.items.some((x) => !batch.some((b) => b.key === x.key))) throw new Error("補資料 key 不完整");
+        for (const row of result.items) {
+          const item = batch.find((x) => x.key === row.key)!;
+          Object.assign(item.analysis!, { industry: row.industry, subIndustry: row.subIndustry, direction: row.direction, tone: row.tone });
+        }
+        for (const [ym, h] of histories) writeAtomic(resolve(HISTORY_DIR, `${ym}.json`), JSON.stringify(h, null, 1));
+      } catch (e) { log(`[warn] 補資料失敗：${(e as Error).message}`); }
+    }
+    await buildOverview(date, allHistory());
+  }
+  const previousLatest = readJson<Partial<InvestorConfLatest>>(OUT_LATEST, {});
+  const list: ConfRow[] = renderOnly ? [...new Map([...allHistory(), ...(previousLatest.upcoming ?? [])].map((x) => [x.key, x])).values()] : await fetchList(months);
   // 一覽表的月份要補零（month=9 回「查無資料」，09 才有）；歷史仍保留，一覽表撈不到的場次從歷史補回視窗
   const fromList = new Set(list.map((r) => r.key));
-  const fromHistory: ConfRow[] = months
-    .flatMap((ym) => Object.values(history(ym)))
-    .filter((h) => !fromList.has(h.key) && h.date >= from && h.date <= date)
-    .map(({ key, code, name, market, date, time, place, summary, fileZh, fileEn, videoUrl, note }) => ({ key, code, name, market, date, time, place, summary, fileZh, fileEn, videoUrl, note }));
   // 新的日期先做：今天的法說會優先，舊的多半已經判讀過、只是在補影音
-  const inWindow = [...list.filter((r) => r.date >= from && r.date <= date), ...fromHistory]
-    .sort((a, b) => b.date.localeCompare(a.date) || a.code.localeCompare(b.code));
+  const inWindow = rowsInWindow(list, months.flatMap((ym) => Object.values(history(ym))), from, date);
   const upcoming = list.filter((r) => r.date > date && r.date <= until).sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
-  log(`期間內 ${inWindow.length} 場（其中 ${fromHistory.length} 場來自歷史）、未來 ${UPCOMING_DAYS} 天 ${upcoming.length} 場`);
+  log(`期間內 ${inWindow.length} 場（其中 ${inWindow.filter((r) => !fromList.has(r.key)).length} 場來自歷史）、未來 ${UPCOMING_DAYS} 天 ${upcoming.length} 場`);
 
   const newKeys: string[] = [];
   const items: ConfResult[] = inWindow.map((row) => {
     const prev = history(row.date.slice(0, 7))[row.key];
+    if (renderOnly && prev) return prev;
     if (!prev) newKeys.push(row.key);
+    const { key, code, name, market, date, time, place, summary, fileZh, fileEn, videoUrl, note } = row;
     const item: ConfResult = {
-      ...row,
+      key, code, name, market, date, time, place, summary, fileZh, fileEn, videoUrl, note,
+      external: prev?.external,
+      externalError: prev?.externalError,
       deck: prev?.deck ?? null,
       transcript: prev?.transcript ?? null,
-      videoStatus: prev?.transcript ? "ok" : row.videoUrl ? "處理中" : "無影片",
+      videoStatus: prev?.transcript ? "ok" : isArticleWaitStatus(prev?.videoStatus ?? "") ? ARTICLE_WAIT_STATUS : row.videoUrl ? "處理中" : "無影片",
       deckStatus: prev?.deck ? "ok" : undefined,
       context: { revenue: ctx.revMap.get(row.code) ?? null, move: ctx.moveMap.get(row.code) ?? null },
       analysis: prev?.analysis ?? null,
@@ -786,15 +952,35 @@ async function main() {
   const flush = () => {
     for (const it of items) history(it.date.slice(0, 7))[it.key] = it;
     // 離開回補窗口後，不再因等待第三方文章維持 partial。
-    for (const h of histories.values()) {
-      for (const it of Object.values(h)) if (it.date < from && it.pendingNote?.includes("等待富果整理")) refreshState(it, false, false);
+    for (const it of allHistory()) {
+      if (it.date < from && (it.pendingNote?.includes(ARTICLE_WAIT_STATUS) || it.pendingNote?.includes(LEGACY_ARTICLE_WAIT_STATUS))) {
+        refreshState(it, false, false);
+      }
     }
-    for (const [ym, h] of histories) writeAtomic(resolve(HISTORY_DIR, `${ym}.json`), JSON.stringify(h, null, 1));
+    if (!renderOnly) for (const [ym, h] of histories) writeAtomic(resolve(HISTORY_DIR, `${ym}.json`), JSON.stringify(h, null, 1));
     const sorted = [...items].sort((a, b) => (b.analysis?.score ?? 0) - (a.analysis?.score ?? 0) || b.date.localeCompare(a.date) || a.code.localeCompare(b.code));
-    const latest: InvestorConfLatest = { generatedAt: twIso(), date, from, model: MODEL, run: { startedAt, finishedAt, newKeys }, items: sorted, upcoming };
+    const pageFrom = addDays(date, -(PAGE_DAYS - 1));
+    const keys = new Set(items.map((x) => x.key));
+    const archive = allHistory().filter((x) => x.date >= pageFrom && x.date <= date && !keys.has(x.key));
+    const overviews = [...loadMonths<ConfOverview>(OVERVIEW_DIR).values()].flatMap((h) => Object.values(h))
+      .filter((x) => x.date >= pageFrom && x.date <= date).sort((a, b) => b.date.localeCompare(a.date));
+    const futures = readJson<{ stocks?: Record<string, unknown> }>(resolve(ROOT, "data/stock-futures-list.json"), {}).stocks ?? {};
+    const next = upcoming.map((u) => {
+      const prev = allHistory().filter((x) => x.code === u.code && x.date < u.date && x.analysis).sort((a, b) => b.date.localeCompare(a.date))[0];
+      return { ...u, attention: u.code in futures || (prev?.analysis?.score ?? 0) >= 4,
+        previous: prev?.analysis ? { date: prev.date, score: prev.analysis.score, tone: prev.analysis.tone } : undefined };
+    }).sort((a, b) => Number(b.attention) - Number(a.attention) || a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+    const latest: InvestorConfLatest = { generatedAt: twIso(), date, from, model: MODEL, run: { startedAt, finishedAt, newKeys }, items: sorted, upcoming: next,
+      archive, overviews, overview: overviews[0] ?? null, pageDays: PAGE_DAYS };
     writeAtomic(OUT_LATEST, JSON.stringify(latest, null, 1));
     writeAtomic(OUT_HTML, renderInvestorConfPage(latest));
   };
+  if (renderOnly) {
+    finishedAt = twIso();
+    flush();
+    log(`僅重產頁面：${items.length} 場近期、${allHistory().filter((x) => x.date >= addDays(date, -(PAGE_DAYS - 1)) && x.date < from).length} 場封存；HTML ${statSync(OUT_HTML).size} bytes`);
+    return;
+  }
   flush(); // 先出一版：清單與上次的判讀，讓主流程發佈時至少有今天的法說會名單
 
   // 每場各自一條：簡報 → 判讀 → 影音 → 重判。簡報（MOPS 很慢）、影音（Groq 限速）、codex 各有自己的併發上限。
@@ -812,8 +998,9 @@ async function main() {
     // 簡報還沒上傳、也沒有影音的，先等，不要只憑擇要訊息判讀；超過兩天還沒有才用擇要訊息
     if (NO_LLM || expired() || (!firstRedo && !improved) || (rank === 0 && waitingDeck)) return;
     redone.add(it.key);
-    await limitLLM(() => analyze(it, deckText, transcript));
-    if (it.analysis) {
+    const analyzed = await limitLLM(() => expired() ? Promise.resolve(false) : analyze(it, deckText, transcript,
+      allHistory().filter((x) => x.code === it.code && x.date < it.date && x.analysis).sort((a, b) => b.date.localeCompare(a.date))[0]));
+    if (analyzed) {
       it.analyzedEvidence = rank;
       analyzedCount++;
     }
@@ -824,7 +1011,7 @@ async function main() {
     const recent = row.date >= addDays(date, -1);
     const trP = limitVideo(() => expired()
       ? Promise.resolve({ meta: it.transcript, text: "", status: it.transcript ? "ok" : "超過執行時間，下次轉" })
-      : transcribe(row, () => videoSlots-- > 0));
+      : transcribe(row, () => videoSlots-- > 0, date));
     let trDone: Awaited<typeof trP> | null = null;
     void trP.then((t) => (trDone = t));
 
@@ -839,25 +1026,45 @@ async function main() {
       it.transcript = tr0.meta;
       it.videoStatus = tr0.status;
     }
-    await maybeAnalyze(it, deck.text, tr0?.text ?? "", waitingDeck);
+    if (tr0 || !it.transcript) await maybeAnalyze(it, deck.text, tr0?.text ?? "", waitingDeck);
     refreshState(it, waitingDeck);
     flush();
 
     const tr = await trP;
     it.transcript = tr.meta;
     it.videoStatus = tr.status;
-    if (tr.meta) await maybeAnalyze(it, deck.text, tr.text, waitingDeck);
+    if (!tr0 && tr.meta) await maybeAnalyze(it, deck.text, tr.text, waitingDeck);
     refreshState(it, waitingDeck);
     flush();
   }));
 
+  if (!NO_LLM) {
+    const candidates = items.filter((x) => x.analysis && (!x.external || REDO) &&
+      (x.analysis.score >= 4 || (x.analysis.score >= 3 && ["轉佳", "轉差"].includes(x.analysis.tone))))
+      .sort((a, b) => b.date.localeCompare(a.date) || a.code.localeCompare(b.code)).slice(0, MAX_EXTERNAL);
+    for (const it of candidates) {
+      if (expired()) break;
+      log(`外部評論 ${it.key} ${it.name}`);
+      try {
+        const result = await structured<Omit<ConfExternal, "searchedAt">>("external", { code: it.code, name: it.name, date: it.date,
+          headline: it.analysis!.headline, guidance: it.analysis!.guidance, keyNumbers: it.analysis!.keyNumbers }, true);
+        it.external = { ...result, searchedAt: twIso() };
+        delete it.externalError;
+      } catch (e) { it.externalError = (e as Error).message.slice(0, 200); log(`[warn] 外部評論 ${it.key}：${it.externalError}`); }
+      flush();
+    }
+    // 即使處理窗口已逾時，也完成一次七天內的產業彙整。
+    await buildOverview(date, allHistory());
+  }
   finishedAt = twIso();
   flush();
   const pending = items.filter((x) => x.state !== "done").length;
   log(`完成：${items.length} 場（這次新增 ${newKeys.length}），本次判讀 ${analyzedCount} 次，${items.filter((x) => (x.analysis?.score ?? 0) >= 4).length} 場 ≥ 4 分${pending ? `，${pending} 場還缺資料、下次補` : ""}${expired() ? "（已達執行時間上限）" : ""}`);
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}

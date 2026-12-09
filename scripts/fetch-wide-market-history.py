@@ -29,6 +29,7 @@ TIMEOUT_SECONDS = 45
 MAX_RESPONSE_BYTES = 32 * 1024 * 1024
 STOP_REQUESTS = threading.Event()
 STOP_REASON = ""
+REQUEST_DELAY = 0.0
 
 
 class DataError(Exception):
@@ -280,6 +281,7 @@ def fetch_source(source: str, date: str) -> tuple[list[dict[str, Any]] | None, s
         if STOP_REQUESTS.is_set():
             return None, f"not requested after {STOP_REASON}", False
         try:
+            time.sleep(REQUEST_DELAY)
             payload = request_json(url)
             rows = parser(payload, date)
             write_cache(source, date, rows)
@@ -311,10 +313,10 @@ def load_calendar(path: Path) -> list[str]:
     dates = set()
     for row in rows:
         date = normalize_date(row.get("date") if isinstance(row, dict) else None)
-        if date and "2019-01-01".replace("-", "") <= date <= "2026-12-31".replace("-", ""):
+        if date and "2005-01-01".replace("-", "") <= date <= "2026-12-31".replace("-", ""):
             dates.add(date)
     if not dates:
-        raise DataError("no 2019–2026 benchmark dates found")
+        raise DataError("no 2005–2026 benchmark dates found")
     return sorted(dates)
 
 
@@ -323,8 +325,12 @@ def main() -> int:
     parser.add_argument("--start", help="inclusive YYYY-MM-DD")
     parser.add_argument("--end", help="inclusive YYYY-MM-DD")
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--sources", default="twse,tpex", help="comma list; run twse and tpex as separate processes to respect each site's own rate limit")
+    parser.add_argument("--delay", type=float, default=0.0, help="seconds to wait before each request (TWSE throttles long backfills)")
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
     args = parser.parse_args()
+    global REQUEST_DELAY
+    REQUEST_DELAY = args.delay
     if args.workers < 1 or args.workers > 16:
         parser.error("--workers must be between 1 and 16")
     dates = load_calendar(args.input)
@@ -338,7 +344,8 @@ def main() -> int:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     errors: list[dict[str, str]] = []
     status: dict[str, dict[str, Any]] = {"twse": {"success": 0, "failed": 0, "cached": 0}, "tpex": {"success": 0, "failed": 0, "cached": 0}}
-    requested: list[tuple[str, str]] = [(source, date) for date in dates for source in ("twse", "tpex")]
+    sources = [x for x in args.sources.split(",") if x in ("twse", "tpex")]
+    requested: list[tuple[str, str]] = [(source, date) for date in dates for source in sources]
     completed = 0
     lock = threading.Lock()
 
@@ -377,7 +384,7 @@ def main() -> int:
         "requestStopReason": STOP_REASON or None,
         "errors": errors,
     }
-    (OUTPUT_DIR / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (OUTPUT_DIR / ("manifest.json" if len(sources) == 2 else f"manifest-{sources[0]}.json")).write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"dates": len(dates), "status": status, "stoppedAfter429": STOP_REQUESTS.is_set(), "errors": len(errors)}, ensure_ascii=False, indent=2))
     return 1 if errors else 0
 

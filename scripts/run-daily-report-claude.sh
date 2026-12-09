@@ -3,8 +3,11 @@ set -u
 
 # launchd 給的 PATH 很精簡，這裡補回 node / claude / codex 的常見安裝位置。
 # 不寫死家目錄與 node 版本：換一台機器後路徑就不存在，整條流程會在第一步找不到 node。
+# 最新 nvm 版本放最前面；其餘舊版 bin 接在最後當備援：codex 可能只裝在舊版底下
+# （2026-11-23 起法說會判讀 spawn codex 全部 ENOENT），但不能蓋過 ~/.local/bin 的 claude。
 _nvm_bin="$(ls -d "$HOME"/.nvm/versions/node/*/bin 2>/dev/null | sort -V | tail -1 || true)"
-export PATH="${_nvm_bin:+$_nvm_bin:}$HOME/.asdf/shims:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+_nvm_old_bins="$(ls -d "$HOME"/.nvm/versions/node/*/bin 2>/dev/null | sort -rV | tail -n +2 | paste -sd: - || true)"
+export PATH="${_nvm_bin:+$_nvm_bin:}$HOME/.asdf/shims:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin${_nvm_old_bins:+:$_nvm_old_bins}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 CONTROLLER_PROMPT="$PROJECT_DIR/scripts/prompts/group-task-controller.md"
@@ -126,6 +129,7 @@ timed() {
 # 整段（最慢的是 RRG 抓 245 檔）藏在 research 底下，不佔關鍵路徑。
 # 用空白分隔字串而不是陣列：macOS 內建 bash 3.2 對空陣列 + set -u 會炸。
 AUX_PIDS=""
+RRG_PID=""
 
 
 kill_tree() {
@@ -309,6 +313,20 @@ clear_dir_json() {
   mkdir -p "$target_dir"
 }
 
+# 與 Codex runner 相同：某一側 controller 輸出無法拆分時，用 deterministic 規則補齊該側。
+fallback_controller_side() {
+  local direction="$1"
+  local side codes
+  [ "$direction" = "gainer" ] && side="gainers" || side="losers"
+  codes="$(node -e 'const fs=require("fs"); const side=process.argv[1]; const market=JSON.parse(fs.readFileSync("data/market-latest.json","utf8")); process.stdout.write((market[side]||[]).map((stock)=>stock.code).join(","));' "$side")"
+  if [ -z "$codes" ]; then
+    log "[error] $direction fallback 找不到市場股票代號"
+    return 1
+  fi
+  log "[warn] $direction controller 無法使用，改用 deterministic fallback 補齊該側"
+  run_tsx scripts/generate-group-tasks-fallback.ts "$TASK_DIR" "$codes"
+}
+
 snapshot_tasks() {
   rm -rf "$TASK_SNAPSHOT_DIR"
   mkdir -p "$TASK_SNAPSHOT_DIR"
@@ -478,6 +496,11 @@ if stage_enabled fetch || ! aux_done_today; then
   timed world-markets run_tsx scripts/fetch-world-markets.ts \
     || log "[warn] fetch-world-markets.ts failed; 各國股市日線資料暫缺" &
   AUX_PIDS="$AUX_PIDS $!"
+  # 全市場研究資料（加權／報酬指數、除權息參考價、上市櫃日行情）：只給 research-*／backtest-* 用，
+  # 原本是一次性快照，停在 2026-09-30 沒人更新。每天增量補，失敗只 warn，隔天自動補齊。
+  timed wide-market-daily bash "$PROJECT_DIR/scripts/update-wide-market-daily.sh" \
+    || log "[warn] update-wide-market-daily.sh failed; 全市場研究資料今天沒更新，明天會補" &
+  AUX_PIDS="$AUX_PIDS $!"
   # 板塊熱圖：每天都要跑，因為 ETF 淨流量是靠自己累積的股數快照跨日相減算出來的，
   # 漏跑一天就少一筆基準（fetch-sector-flows.ts）。
   timed sector-flows run_tsx scripts/fetch-sector-flows.ts \
@@ -486,8 +509,14 @@ if stage_enabled fetch || ! aux_done_today; then
   timed tx-intraday run_tsx scripts/fetch-tx-intraday.ts \
     || log "[warn] 台指期分時收集失敗；不影響報告，30 天內補跑即可" &
   AUX_PIDS="$AUX_PIDS $!"
+  timed otc-intraday run_tsx scripts/fetch-otc-intraday.ts \
+    || log "[warn] 櫃買分時收集失敗；只能收當天，漏了就少一天，不影響報告" &
+  AUX_PIDS="$AUX_PIDS $!"
   timed credit-spreads run_tsx scripts/fetch-credit-spreads.ts \
     || log "[warn] fetch-credit-spreads.ts failed; 信用利差略過，不影響台股報告" &
+  AUX_PIDS="$AUX_PIDS $!"
+  timed hedge-fund-watch run_tsx scripts/fetch-hedge-fund-watch.ts \
+    || log "[warn] fetch-hedge-fund-watch.ts failed; 避險基金警示沿用上次結果" &
   AUX_PIDS="$AUX_PIDS $!"
   timed theme-radar run_tsx scripts/build-theme-radar.ts \
     || log "[warn] build-theme-radar.ts failed; 題材觀察欄位略過，不影響選股分數" &
@@ -513,7 +542,8 @@ if stage_enabled fetch || ! aux_done_today; then
     timed rrg-alerts run_tsx scripts/build-rrg-alerts.ts \
       || log "[warn] build-rrg-alerts.ts failed; RRG 警示略過"
   ) &
-  AUX_PIDS="$AUX_PIDS $!"
+  RRG_PID=$!
+  AUX_PIDS="$AUX_PIDS $RRG_PID"
 
   # 設質+CB：CB 行情日更，同一台北日內冪等；設質快照仍依官方月頻資料比較。
   timed cb-pledge run_tsx scripts/screen-cb-pledge.ts \
@@ -620,8 +650,22 @@ if stage_enabled classify; then
     wait "$GAINER_PID" || log "gainer controller exited non-zero"
     wait "$LOSER_PID" || log "loser controller exited non-zero"
     rm -f "$GAINER_PROMPT" "$LOSER_PROMPT"
-    [ -f "$GAINER_OUTPUT" ] && run_tsx scripts/split-codex-controller-output.ts "$GAINER_OUTPUT" "$TASK_DIR" gainer
-    [ -f "$LOSER_OUTPUT" ] && run_tsx scripts/split-codex-controller-output.ts "$LOSER_OUTPUT" "$TASK_DIR" loser
+    # 拆分失敗不能默默往下跑（2026-11-24 跌幅側整個變空，到 finalize 後才被擋）：
+    # 該側改走 deterministic fallback，連 fallback 都失敗就中止。
+    if [ -f "$GAINER_OUTPUT" ]; then
+      run_tsx scripts/split-codex-controller-output.ts "$GAINER_OUTPUT" "$TASK_DIR" gainer \
+        || fallback_controller_side gainer \
+        || { log "gainer controller 與 fallback 都失敗"; exit 1; }
+    else
+      fallback_controller_side gainer || { log "gainer controller 沒有輸出且 fallback 失敗"; exit 1; }
+    fi
+    if [ -f "$LOSER_OUTPUT" ]; then
+      run_tsx scripts/split-codex-controller-output.ts "$LOSER_OUTPUT" "$TASK_DIR" loser \
+        || fallback_controller_side loser \
+        || { log "loser controller 與 fallback 都失敗"; exit 1; }
+    else
+      fallback_controller_side loser || { log "loser controller 沒有輸出且 fallback 失敗"; exit 1; }
+    fi
   elif [ "$CONTROLLER_SPLIT" = "batch" ]; then
     CLAUDE_REPORT_TASK_DIR="$TASK_DIR" CLAUDE_CONTROLLER_MODEL="$CONTROLLER_MODEL" CLAUDE_REPORT_LOG_FILE="$LOG_FILE" \
       timed controller-batches bash "$CONTROLLER_BATCH_RUNNER" > >(tee -a "$LOG_FILE") 2>&1
@@ -779,6 +823,13 @@ if stage_enabled finalize; then
   # 先把 task + result 機械合併成單一骨架檔。finalizer prompt 已改成只讀這一份，
   # 不再逐一 Read 一百多個檔（每個 Read 都是一次 API round-trip）。骨架缺席的話
   # finalizer 會找不到任何族群資料，所以這裡直接當致命錯誤中止，不要放它產出半份報告。
+  # 族群強弱分級（tw-rrg-alerts.json 的 sectorStrength）要進骨架給 finalizer 寫「資金流向」，
+  # 所以 RRG 子行程必須在組骨架前結束。它通常早就藏在 research 底下跑完；從 finalize 斷點續跑時
+  # 沒有 PID，就直接用現有檔案（skeleton 會檢查 asOf 是否為當日）。
+  if [ -n "$RRG_PID" ]; then
+    log "等待 RRG 族群強弱完成（finalizer 要用）"
+    wait "$RRG_PID" 2>/dev/null || log "[warn] RRG 子行程非零結束；資金流向分級可能缺漏"
+  fi
   log "進度 3.9/5：組 analysis skeleton"
   if ! timed skeleton run_tsx scripts/build-analysis-skeleton.ts "$TASK_DIR" "$RESULT_DIR"; then
     log "build-analysis-skeleton.ts exited non-zero"

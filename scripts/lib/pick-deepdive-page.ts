@@ -1,0 +1,29 @@
+import { renderSubpageNav } from "./nav.ts";
+import type { DeepdiveItem, DeepdiveSnapshot } from "../run-pick-deepdive.ts";
+
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+const link = (url: string, label: string) => /^https?:\/\//i.test(url)
+  ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>` : esc(label);
+const list = (xs: string[]) => xs.length ? `<ul>${xs.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : '<p class="muted">無可核實項目</p>';
+const block = (title: string, text: string) => `<section><h3>${title}</h3><p>${esc(text)}</p></section>`;
+
+function card(item: DeepdiveItem): string {
+  const { pick: p, analysis: a } = item;
+  const header = `<header><h2>${esc(p.code)} ${esc(p.name)}</h2><span class="chip ${p.side}">${p.side === "long" ? "長線清單" : "短線清單"}</span><span class="chip">評分 ${p.score}</span><span class="chip">${a ? esc(a.horizonFit.kind) : item.status === "failed" ? "研究失敗" : "研究中"}</span></header>`;
+  if (!a) return `<article>${header}<p class="muted">${item.status === "failed" ? `本檔未完成：${esc(item.error)}` : "背景研究進行中；稍後重新整理查看。"}</p></article>`;
+  return `<article>${header}<p class="muted">${esc(a.horizonFit.reason)}</p>
+<h3>催化與來源</h3><div class="tablebox"><table><thead><tr><th>日期</th><th>事件</th><th>類型</th><th>來源</th></tr></thead><tbody>${a.catalysts.map((c) => `<tr><td>${esc(c.date || "日期不明")}</td><td>${esc(c.event)}</td><td>${esc(c.sourceType)}</td><td>${link(c.url, c.source)}</td></tr>`).join("")}</tbody></table></div>${a.catalysts.length ? "" : '<p class="muted">未找到可核實催化</p>'}
+<div class="cols">${block("短期（1–4 週）", a.shortTerm)}${block("長期（1–4 季）", a.longTerm)}</div>
+<div class="cols"><section><h3>已反映（研判）</h3>${list(a.pricedIn)}</section><section><h3>未反映（研判）</h3>${list(a.notPricedIn)}</section></div>
+${block("約 20 交易日波動帶", a.expectedRange.band)}<p>${esc(a.expectedRange.basis)}</p><p>${a.expectedRange.urls.map((url, i) => link(url, `波動資料 ${i + 1}`)).join(" · ")}</p>
+${block("方向與部位態度", a.positioning)}<h3>失效條件</h3>${list(a.invalidation)}${block("社群／YouTube 情緒", a.sentiment)}
+<details><summary>來源涵蓋與限制</summary>${list(a.sourceCoverage.map((s) => `${s.sourceType}：${s.status} — ${s.note}`))}</details></article>`;
+}
+
+export function renderPickDeepdivePage(data: DeepdiveSnapshot): string {
+  return `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>觀察名單深挖 · ${esc(data.date)}</title><style>
+:root{--bg:#f7f8fa;--card:#fff;--fg:#1a202c;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;--up:#c2410c;--down:#15803d;--chip:#eef2f7}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#171e2e;--fg:#e5eaf3;--muted:#8b98ad;--line:#28334a;--accent:#7aa2ff;--up:#ff8a5c;--down:#4ade80;--chip:#222c42}}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:var(--bg);color:var(--fg);font:14px/1.6 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}.wrap{max-width:960px;margin:auto}h1{font-size:20px}h2{font-size:17px;margin:0}h3{font-size:14px;margin:12px 0 4px}p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.muted,footer{color:var(--muted);font-size:13px}article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}header{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.chip{background:var(--chip);border-radius:99px;padding:1px 8px;font-size:12px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.cols section{min-width:0}ul{padding-left:20px;overflow-wrap:anywhere}.tablebox{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px}td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:8px}td{overflow-wrap:anywhere}details{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}summary{cursor:pointer;color:var(--muted)}footer{margin:20px 0}@media(max-width:600px){.cols{grid-template-columns:1fr;gap:0}body{padding:10px}}
+</style></head><body><main class="wrap">${renderSubpageNav("pick-deepdive.html")}<h1>觀察名單深挖</h1><p class="muted">交易日 ${esc(data.date)} · 更新 ${esc(data.generatedAt)} · 完成 ${data.items.filter((x) => x.status === "complete").length}/${data.items.length}</p><p class="muted">短線與長線清單合併依評分排序；歷史波動尺度不代表未來報酬。背景研究逐檔更新。</p>${data.items.length ? data.items.map(card).join("") : '<p class="muted">本交易日觀察名單無候選標的。</p>'}<footer>整理他人觀點與公開資訊，不是投資建議</footer></main></body></html>`;
+}

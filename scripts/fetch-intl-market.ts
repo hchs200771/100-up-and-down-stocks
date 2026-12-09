@@ -2,6 +2,7 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 
 import { computeMa20, computeMarketRegime, type Ma20Fields } from "./lib/market-regime";
+import { completedDailyBars, fetchChart, localDate } from "./lib/yahoo-chart";
 import { twIso } from "./lib/time";
 /**
  * 盤後國際市場快照。
@@ -32,6 +33,9 @@ interface IntlIndex extends Ma20Fields {
 
 // region 排序即為報告呈現順序。
 const SYMBOLS: { symbol: string; key: string; name: string; region: string; digits?: number }[] = [
+  { symbol: "^TWII", key: "taiex", name: "加權指數", region: "台股" },
+  // Yahoo 沒有櫃買指數，改抓櫃買中心月查詢（fetchTpexIndex），symbol 只是佔位。
+  { symbol: "^TWOII", key: "tpex", name: "櫃買指數", region: "台股" },
   { symbol: "^GSPC", key: "sp500", name: "標普500", region: "美股" },
   { symbol: "^DJI", key: "dji", name: "道瓊工業", region: "美股" },
   { symbol: "^IXIC", key: "nasdaq", name: "那斯達克", region: "美股" },
@@ -86,58 +90,6 @@ const MOVERS: { symbol: string; name: string; tag: string }[] = [
   { symbol: "QCOM", name: "高通", tag: "手機/消費" },
 ];
 
-const HOSTS = [
-  "https://query1.finance.yahoo.com",
-  "https://query2.finance.yahoo.com",
-];
-
-interface Chart {
-  meta: any;
-  timestamps: number[];
-  closes: (number | null)[];
-}
-
-async function fetchChart(symbol: string, query: string): Promise<Chart | null> {
-  const path = `/v8/finance/chart/${encodeURIComponent(symbol)}?${query}`;
-  for (const host of HOSTS) {
-    try {
-      const res = await fetch(host + path, {
-        headers: { "User-Agent": "Mozilla/5.0" },
-        signal: AbortSignal.timeout(10000),
-      });
-      if (!res.ok) continue;
-      const json = await res.json();
-      const result = json?.chart?.result?.[0];
-      if (!result?.meta) continue;
-      return {
-        meta: result.meta,
-        timestamps: Array.isArray(result.timestamp) ? result.timestamp : [],
-        closes: Array.isArray(result.indicators?.quote?.[0]?.close) ? result.indicators.quote[0].close : [],
-      };
-    } catch (e) {
-      // try next host
-      console.warn(`[warn] Yahoo chart ${symbol} via ${host} failed: ${(e as Error).message}`);
-    }
-  }
-  return null;
-}
-
-// 用各標的交易所時區把 epoch 轉成當地日期字串（YYYY-MM-DD），判斷某根 K 屬於哪一天。
-function localDate(epochSec: number, gmtoffsetSec: number): string {
-  return new Date((epochSec + gmtoffsetSec) * 1000).toISOString().slice(0, 10);
-}
-
-// 日 K 陣列轉成 {當地日期, 收盤, epoch}，保留資料源給 null 的那幾根（c 為 null），依日期遞增。
-// null 的那幾根不能直接丟掉：丟掉之後看起來像連續兩個交易日，會把兩天漲跌算成一天。
-function dailyBars(chart: Chart, off: number): { d: string; c: number | null; t: number }[] {
-  const bars = chart.timestamps.map((t, i) => {
-    const c = chart.closes[i];
-    return { d: localDate(t, off), c: typeof c === "number" && isFinite(c) ? c : null, t };
-  });
-  bars.sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
-  return bars;
-}
-
 /**
  * 補回日 K 為 null 的那個交易日收盤。
  *
@@ -177,35 +129,8 @@ async function fetchOne(symbol: string): Promise<({ close: number; prevClose: nu
   // 三個月供 20 根有效收盤與 5 根前月線使用，並留連假與缺值餘裕。
   const chart = await fetchChart(symbol, "interval=1d&range=3mo");
   if (!chart) return null;
+  const { bars, off, epoch, isLive } = completedDailyBars(chart);
   const meta = chart.meta;
-  const off = typeof meta.gmtoffset === "number" ? meta.gmtoffset : 0;
-
-  const reg = meta?.currentTradingPeriod?.regular;
-  const nowSec = Date.now() / 1000;
-  const isLive =
-    reg &&
-    typeof reg.start === "number" &&
-    typeof reg.end === "number" &&
-    nowSec >= reg.start &&
-    nowSec < reg.end;
-
-  let bars = dailyBars(chart, off);
-  const epoch = typeof meta.regularMarketTime === "number" ? meta.regularMarketTime : null;
-
-  if (isLive) {
-    const today = localDate(nowSec, off);
-    bars = bars.filter((b) => b.d < today);
-  } else if (epoch !== null) {
-    const lastSession = localDate(epoch, off);
-    bars = bars.filter((b) => b.d <= lastSession);
-    // 剛收完那天，日 K 陣列可能還沒補上（日經實測落後一天），也可能只有一個 close 為 null
-    // 的佔位。兩種情況都用 regularMarketPrice 補；只看陣列最後一根會被 null 佔位擋住。
-    const price = Number(meta.regularMarketPrice);
-    if (isFinite(price) && !bars.some((b) => b.d === lastSession && b.c !== null)) {
-      bars = bars.filter((b) => b.d !== lastSession);
-      bars.push({ d: lastSession, c: price, t: epoch });
-    }
-  }
 
   // 最後一根有收盤的 K 就是「剛結束的交易日」
   let li = bars.length - 1;
@@ -276,6 +201,37 @@ async function fetchCbcUsdTwd(): Promise<{ close: number; prevClose: number; epo
 }
 
 /**
+ * 櫃買中心「櫃買指數(月查詢)」：一次一個月，抓最近 3 個月才夠算 MA20 與 5 日前的月線斜率。
+ */
+async function fetchTpexIndex(): Promise<({ close: number; prevClose: number; epoch: number | null } & Ma20Fields) | null> {
+  try {
+    const now = new Date(Date.now() + 8 * 3600_000);
+    const closes: { d: string; c: number }[] = [];
+    for (let back = 2; back >= 0; back--) {
+      const m = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - back, 1));
+      const date = `${m.getUTCFullYear()}/${pad(m.getUTCMonth() + 1)}/01`;
+      const res = await fetch(`https://www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=${encodeURIComponent(date)}&response=json`, {
+        headers: { "User-Agent": "Mozilla/5.0" },
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!res.ok) continue;
+      const json = (await res.json()) as { tables?: { data?: string[][] }[] };
+      for (const row of json.tables?.[0]?.data ?? []) {
+        const c = Number(String(row[4]).replace(/,/g, ""));
+        if (row[0] && Number.isFinite(c) && c > 0) closes.push({ d: row[0], c });
+      }
+    }
+    closes.sort((a, b) => a.d.localeCompare(b.d));
+    if (closes.length < 2) return null;
+    const series = closes.map((x) => x.c);
+    return { close: series[series.length - 1], prevClose: series[series.length - 2], epoch: null, ...computeMa20(series) };
+  } catch (e) {
+    console.warn(`[warn] TPEx index fetch failed: ${(e as Error).message}`);
+    return null;
+  }
+}
+
+/**
  * 上海航運交易所 SCFI 綜合指數：每週五公布，一次給本期與上期，週資料不夠算 MA20。
  */
 async function fetchScfi(): Promise<{ close: number; prevClose: number; epoch: number | null } | null> {
@@ -318,7 +274,8 @@ async function main() {
           console.warn("[warn] 央行收盤匯率抓取失敗，改用 Yahoo TWD=X 國際盤報價");
         }
       }
-      if (s.key === "scfi") r = await fetchScfi();
+      if (s.key === "tpex") r = await fetchTpexIndex();
+      else if (s.key === "scfi") r = await fetchScfi();
       else if (!r) r = await fetchOne(s.symbol);
       if (!r) {
         console.warn(`[warn] intl fetch failed: ${s.symbol} (${s.name})`);

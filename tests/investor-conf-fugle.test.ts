@@ -57,7 +57,7 @@ const item = (): ConfResult => ({
 const render = (x: ConfResult) => renderInvestorConfPage({
   generatedAt: "2026-11-12T00:00:00Z", date: x.date, from: x.date, model: "fixture",
   run: { startedAt: "2026-11-12T00:00:00Z", finishedAt: null, newKeys: [] },
-  items: [x], upcoming: [],
+  items: [x], upcoming: [], archive: [], overview: null, overviews: [], pageDays: 90,
 } satisfies InvestorConfLatest);
 
 test("頁面已判讀及待判讀場次都顯示富果原文連結，舊快取仍標為影音", () => {

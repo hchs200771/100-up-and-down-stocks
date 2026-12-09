@@ -10,7 +10,7 @@
  * 偵測六類事件（依重要性排序）：
  *   1. 領先→弱化      主流見頂，最可操作的警訊
  *   2. 動能轉折       仍在領先象限但動能連續下滑 —— 比象限跨越更早的預警
- *   3. 改善→領先      新主流확立
+ *   3. 改善→領先      新主流確立
  *   4. 落後→改善      落底翻揚
  *   5. 視窗背離       60日領先但20日已弱化（獲利了結）／60日落後但20日改善（可能打底）
  *   6. 榜單背離       RRG 位階與「今日是否在漲跌幅前100名」矛盾
@@ -38,6 +38,72 @@ const quadOf = (p: Pt) =>
   : p[0] < 100 && p[1] >= 100 ? '改善'
   : p[0] < 100 ? '落後'
   : '弱化';
+
+// ── 族群強弱分級 ──────────────────────────────────────────────────────────
+// 象限異動只活 LOOKBACK 天，看完就消失；分級是常駐的「現在誰是主流、誰是弱勢」。
+// 中期腿 = 60 日 RS-Ratio ≥100（相對大盤的強度在 60 日均值之上，即 RRG 圖右半邊）；
+// 短線腿 = 近 20 日族群報酬 − 加權指數報酬 ≥0（真的有贏大盤）：
+//   主流    中期強＋近 20 日贏大盤
+//   轉強中  中期仍弱，但近 20 日已贏大盤
+//   退潮    中期仍強，但近 20 日已輸大盤
+//   弱勢    中期弱＋近 20 日也輸大盤
+// 排序：主流／轉強中／退潮依 60 日 RS 由高到低；弱勢由低到高（最弱的在最前面）。
+export const STRENGTH_TIERS = ['主流', '轉強中', '退潮', '弱勢'] as const;
+export type StrengthTier = (typeof STRENGTH_TIERS)[number];
+export type SectorStrengthRow = {
+  sector: string;
+  short: string;
+  tier: StrengthTier;
+  rs60: number;
+  mom60: number;
+  rs20: number;
+  mom20: number;
+  quadrant60: string;
+  quadrant20: string;
+  /** 60 日 RS 連續停在 100 同一側（今天在上面就是連續跑贏、在下面就是連續落後）的交易日數 */
+  streakDays: number;
+  /** 序列長度不夠、實際天數可能更長 */
+  daysCapped: boolean;
+  /** 近 20 日族群報酬 − 加權指數報酬（百分點） */
+  ret20Rel: number | null;
+  ret60Rel: number | null;
+};
+
+function buildSectorStrength(series: any[]): SectorStrengthRow[] {
+  const rows: SectorStrengthRow[] = [];
+  for (const s of series) {
+    const main = (s.tf[MAIN_W] ?? []).filter(Boolean) as Pt[];
+    const fast = (s.tf[FAST_W] ?? []).filter(Boolean) as Pt[];
+    if (!main.length || !fast.length) continue;
+    const m = main[main.length - 1];
+    const f = fast[fast.length - 1];
+    const above = m[0] >= 100;
+    let streak = 0;
+    for (let i = main.length - 1; i >= 0 && (main[i][0] >= 100) === above; i--) streak++;
+    const qFast = quadOf(f);
+    let tier: StrengthTier;
+    // 短線腿用「近 20 日實際超額報酬」而不是 20 日 RS-Ratio：RS-Ratio 是相對自身均值的 z 分數，
+    // 近 20 日輸大盤 8pp 的族群只要最近幾天反彈也會 ≥100，拿來當「跑贏大盤」會誤導。
+    const ret20 = typeof s.ret20Rel === 'number' ? s.ret20Rel : null;
+    const shortStrong = ret20 != null ? ret20 >= 0 : f[0] >= 100;
+    if (above) tier = shortStrong ? '主流' : '退潮';
+    else tier = shortStrong ? '轉強中' : '弱勢';
+    rows.push({
+      sector: s.ticker,
+      short: s.short || s.ticker,
+      tier,
+      rs60: m[0], mom60: m[1], rs20: f[0], mom20: f[1],
+      quadrant60: quadOf(m), quadrant20: qFast,
+      streakDays: streak,
+      daysCapped: streak === main.length,
+      ret20Rel: typeof s.ret20Rel === 'number' ? s.ret20Rel : null,
+      ret60Rel: typeof s.ret60Rel === 'number' ? s.ret60Rel : null,
+    });
+  }
+  const tierRank = (t: StrengthTier) => STRENGTH_TIERS.indexOf(t);
+  return rows.sort((a, b) =>
+    tierRank(a.tier) - tierRank(b.tier) || (a.tier === '弱勢' ? a.rs60 - b.rs60 : b.rs60 - a.rs60));
+}
 
 function main() {
   const dataPath = path.join(ROOT, 'data', 'tw-rrg-data.json');
@@ -129,10 +195,18 @@ function main() {
           rs: now[0], mom: now[1],
         });
       }
-      if ((qNow === '落後' || qNow === '弱化') && qFast === '改善') {
+      // 「弱化」= RS 仍 ≥100（仍強於大盤、只是動能放緩），不能跟「落後」一起當成位階弱。
+      if (qNow === '落後' && qFast === '改善') {
         alerts.push({
           kind: '中期弱短線強', sector: s.ticker, severity: 'low',
-          detail: `60 日仍在「${qNow}」，20 日已翻上「改善」。可能是落底，也可能只是跌深反彈——空頭市場中跌得比大盤少就會被算成改善，需搭配籌碼確認。`,
+          detail: `60 日仍在「落後」，20 日已翻上「改善」。可能是落底，也可能只是跌深反彈——空頭市場中跌得比大盤少就會被算成改善，需搭配籌碼確認。`,
+          rs: now[0], mom: now[1],
+        });
+      }
+      if (qNow === '弱化' && qFast === '領先') {
+        alerts.push({
+          kind: '強勢族群再發動', sector: s.ticker, severity: 'medium',
+          detail: `60 日在「弱化」（仍強於大盤、動能放緩），20 日已重回「領先」。強勢族群整理後重新發動，中期主流地位延續。`,
           rs: now[0], mom: now[1],
         });
       }
@@ -149,10 +223,17 @@ function main() {
         rs: now[0], mom: now[1],
       });
     }
-    if ((qNow === '落後' || qNow === '弱化') && nUp >= 2 && nUp > nDn) {
+    if (qNow === '落後' && nUp >= 2 && nUp > nDn) {
       alerts.push({
         kind: '位階弱但今日轉強', sector: s.ticker, severity: 'low',
-        detail: `RRG 中期仍在「${qNow}」，但今日有 ${nUp} 檔成分股衝上漲幅前 100 名。屬弱勢族群中的逆勢反彈，未獲中期趨勢背書。`,
+        detail: `RRG 中期仍在「落後」，但今日有 ${nUp} 檔成分股衝上漲幅前 100 名。屬弱勢族群中的逆勢反彈，未獲中期趨勢背書。`,
+        rs: now[0], mom: now[1],
+      });
+    }
+    if (qNow === '弱化' && nUp >= 2 && nUp > nDn) {
+      alerts.push({
+        kind: '強勢族群今日再攻', sector: s.ticker, severity: 'medium',
+        detail: `60 日仍強於大盤（「弱化」= 相對強度 ≥100、只是動能放緩），今日有 ${nUp} 檔成分股衝上漲幅前 100 名。整理中的強勢族群重新有買盤，留意是否再回「領先」。`,
         rs: now[0], mom: now[1],
       });
     }
@@ -195,6 +276,8 @@ function main() {
   }
   const finalAlerts = kept.slice(0, 10);
 
+  const sectorStrength = buildSectorStrength(uni.series);
+
   const out = {
     asOf,
     mainWindow: Number(MAIN_W),
@@ -204,6 +287,7 @@ function main() {
     quadrants,
     regime,
     alerts: finalAlerts,
+    sectorStrength,
   };
   fs.writeFileSync(path.join(ROOT, 'data', 'tw-rrg-alerts.json'), JSON.stringify(out, null, 2));
 
@@ -214,6 +298,11 @@ function main() {
   if (regime.length) {
     console.log('\n── 市場狀態（收斂自多族群同時觸發）──');
     for (const r of regime) console.log(`  ${r.kind}（${r.sectors.length} 個族群）：${r.note}`);
+  }
+  console.log('\n── 族群強弱分級（主流／轉強中／退潮／弱勢）──');
+  for (const tier of STRENGTH_TIERS) {
+    const rows = sectorStrength.filter((r) => r.tier === tier);
+    console.log(`  ${tier}(${rows.length}): ${rows.map((r) => `${r.short}[RS${r.rs60.toFixed(1)}｜${r.rs60 >= 100 ? "強" : "弱"}${r.streakDays}${r.daysCapped ? '+' : ''}日｜20日${r.ret20Rel ?? '—'}pp]`).join('、') || '—'}`);
   }
   console.log('\n── 個別族群異動 ──');
   for (const a of finalAlerts) {

@@ -44,7 +44,12 @@ data/broker-scan/
 
 # 每日重抓/重算即可得的衍生產物（data/site/ 下的發佈副本仍追蹤）
 data/intl-market-latest.json
+data/world-markets-latest.json
 data/credit-spreads-latest.json
 data/group-timeline.json
 data/tw-rrg-data.json
 data/tw-rrg-alerts.json
+
+# 語音：音訊不進 git；持倉僅留本機
+data/audio-private/
+data/tmp/audio/

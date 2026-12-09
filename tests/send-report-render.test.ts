@@ -283,21 +283,48 @@ test("renderCategoryBadges: no badges for high confidence with no stage", () => 
 
 // Compile the actual render functions without executing the report script or touching data/.
 // Keep these checks tied to production code rather than copying the new renderer here.
-async function actualHomeRenderer() {
+async function actualHomeRenderer(hedgeSnapshot: unknown = null) {
   const { readFileSync } = await import("node:fs");
   const { runInNewContext } = await import("node:vm");
   const ts = await import("typescript");
   const { computeMarketRegime } = await import("../scripts/lib/market-regime.ts");
+  const { WATCH_LEVEL_LABELS, summarizeWatch } = await import("../scripts/lib/hedge-fund-watch.ts");
   const source = readFileSync(new URL("../scripts/send-report.ts", import.meta.url), "utf8");
   const ast = ts.createSourceFile("send-report.ts", source, ts.ScriptTarget.Latest, true);
-  const wanted = new Set(["renderHome", "renderMarketRegime", "escHtml"]);
+  const wanted = new Set(["renderHome", "renderSummaryParagraphs", "renderMarketRegime", "escHtml"]);
   const functions = ast.statements.filter((node) => ts.isFunctionDeclaration(node) && wanted.has(node.name?.text ?? ""));
   assert.equal(functions.length, wanted.size);
-  const js = ts.transpileModule(functions.map((node) => node.getText(ast)).join("\n"), {
+  // renderHome 會讀模組層級的 CHART_LINKS（及其依賴的 YAHOO_QUOTE），一起抽出來才能單獨執行。
+  const links = ast.statements.filter((node) => ts.isVariableStatement(node) && /^const (YAHOO_QUOTE|CHART_LINKS)\b/.test(node.getText(ast)));
+  const js = ts.transpileModule([...links, ...functions].map((node) => node.getText(ast)).join("\n"), {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
   }).outputText;
-  return runInNewContext(`${js}\nrenderHome`, { computeMarketRegime, readDataJson: () => null });
+  return runInNewContext(`${js}\nrenderHome`, {
+    computeMarketRegime, WATCH_LEVEL_LABELS, summarizeWatch, renderHoldingLevel: () => "",
+    readDataJson: (path: string) => path === "data/hedge-fund-watch-latest.json" ? hedgeSnapshot : null,
+  });
 }
+
+test("actual renderHome: hedge fund row prefixes each level and separates the reasons", async () => {
+  const { JSDOM } = await import("jsdom");
+  const date = "2026-11-20";
+  const cases = [
+    { level: "red", lit: ["MTUM/SPY 11/20 新亮燈", "標普 500 槓桿基金極端偏多"], expected: "紅燈：MTUM/SPY 11/20 新亮燈；標普 500 槓桿基金極端偏多" },
+    { level: "yellow", lit: ["MTUM/SPY 警戒期至 2027-02-19"], expected: "黃燈：MTUM/SPY 警戒期至 2027-02-19（資料不完整）", incomplete: true },
+    { level: "green", status: "平靜", lit: [], expected: "綠燈：平靜" },
+  ];
+  for (const { expected, ...snapshot } of cases) {
+    const renderHome = await actualHomeRenderer({ ...snapshot, asOf: date });
+    const dom = new JSDOM(renderHome({ a: { date, summary: "摘要" }, tabs: [] }));
+    try {
+      const row = dom.window.document.querySelector('a[href="hedge-fund-watch.html"]')?.closest("tr");
+      assert.equal(row?.cells[1].textContent, expected);
+      assert.equal(row?.cells[2].textContent, date);
+    } finally {
+      dom.window.close();
+    }
+  }
+});
 
 test("actual renderHome: international signal precedes daily figures and supports legacy data", async () => {
   const renderHome = await actualHomeRenderer();
@@ -318,4 +345,246 @@ test("actual renderHome: signal renders even without intl", async () => {
   const html = renderHome({ a: { timestamp: "2026-10-15", summary: "摘要" }, tabs: [] });
   assert.ok(html.includes("國際多空燈號"));
   assert.ok(html.includes("黃燈"));
+});
+
+test("actual renderHome: audio status distinguishes running, failed and not started", async () => {
+  const { JSDOM } = await import("jsdom");
+  const renderHome = await actualHomeRenderer();
+  const date = "2026-11-03";
+  const message = '<img src=x onerror="alert(1)">';
+  for (const [status, expected] of [
+    [{ date, state: "running" }, "⏳ 語音版製作中"],
+    [{ date, state: "failed", message }, "⚠️ 語音版失敗：" + message],
+    [{ date: "2026-11-02", state: "running" }, "語音版尚未啟動"],
+    [null, "語音版尚未啟動"],
+  ] as const) {
+    const dom = new JSDOM(renderHome({ a: { date, summary: "摘要" }, tabs: [] }), {
+      url: "https://example.org/", runScripts: "outside-only",
+    });
+    try {
+      let pollMs = 0;
+      Object.assign(dom.window, {
+        fetch: async (path: string, options: { cache: string }) => {
+          assert.equal(options.cache, "no-store");
+          const value = path === "audio-status.json" ? status : { date: "2026-11-02" };
+          return { ok: value !== null, json: async () => value };
+        },
+        setInterval: (_load: unknown, ms: number) => { pollMs = ms; },
+      });
+      dom.window.eval(dom.window.document.querySelector("script")!.textContent!);
+      await new Promise((r) => setTimeout(r, 0));
+      const doc = dom.window.document;
+      assert.equal(doc.querySelector("#daily-audio")!.hidden, false);
+      assert.equal(doc.querySelector("#daily-audio-title")!.textContent, expected);
+      assert.equal(doc.querySelector("#daily-audio-title img"), null);
+      assert.equal(doc.querySelector("audio")!.hidden, true);
+      assert.equal(doc.querySelector("#daily-audio-feed")!.hidden, true);
+      assert.equal(pollMs, 60000);
+    } finally { dom.window.close(); }
+  }
+});
+
+test("foreign spot production card: fresh snapshot, states, recent trades and stale suppression", async () => {
+  const { renderForeignSpotSignal } = await import("../scripts/lib/foreign-spot-card");
+  const { calculateForeignSpotSignal, RULE } = await import("../scripts/fetch-foreign-spot-signal");
+  const { readFileSync } = await import("node:fs");
+  const data = JSON.parse(readFileSync(new URL("../data/backtest/foreign-spot-shock/daily.json", import.meta.url), "utf8"));
+  const report = { ...calculateForeignSpotSignal(data), generatedAt: "2026-11-10T00:00:00Z", requestedTradingDate: "2026-11-05", stale: false, rule: RULE };
+  const html = renderForeignSpotSignal(report, report.tradingDate);
+  assert.ok(html.includes("外資大買大賣訊號"));
+  assert.ok(html.includes("回測僅 13 筆，前向追蹤中"));
+  assert.ok(html.includes("距觸發還差"));
+  assert.ok(html.includes("實盤（模擬）：尚無完成交易"));
+  assert.equal((html.match(/<td[^>]*>回測<\/td>/g) ?? []).length, 5);
+  assert.ok(!html.includes("NaN"));
+  assert.equal(renderForeignSpotSignal(null, report.tradingDate), "");
+  assert.equal(renderForeignSpotSignal(report, "2026-11-10"), "");
+  assert.equal(renderForeignSpotSignal({ ...report, stale: true }, report.tradingDate), "");
+  const holding = renderForeignSpotSignal({ ...report, position: { status: "pending-exit", entryDate: "2026-11-04", entryPrice: 100, holdingDays: 1, returnPct: -3, sellStreak: 2, stopPrice: 97, reason: "<連賣>" } }, report.tradingDate);
+  assert.ok(holding.includes("待出場")); assert.ok(holding.includes("停損價 97.00")); assert.ok(holding.includes("&lt;連賣&gt;"));
+});
+
+async function actualRetailRenderer() {
+  const { readFileSync } = await import("node:fs");
+  const { runInNewContext } = await import("node:vm");
+  const ts = await import("typescript");
+  const source = readFileSync(new URL("../scripts/send-report.ts", import.meta.url), "utf8");
+  const ast = ts.createSourceFile("send-report.ts", source, ts.ScriptTarget.Latest, true);
+  const fn = ast.statements.find(node => ts.isFunctionDeclaration(node) && node.name?.text === "renderRetailTrend")!;
+  const js = ts.transpileModule(fn.getText(ast).replace(/^export /, ""), {
+    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
+  }).outputText;
+  return runInNewContext(`${js}\nrenderRetailTrend`);
+}
+
+test("retail trend: 80-day window, persistent month ticks, extrema, toggles and hover date", async () => {
+  const { JSDOM } = await import("jsdom");
+  const render = await actualRetailRenderer();
+  const history = Array.from({ length: 100 }, (_, i) => ({
+    date: new Date(Date.UTC(2026, 7, i + 1)).toISOString().slice(0, 10),
+    retailNetLots: (i - 50) * 100, retailNetPct: null,
+    taiexClose: i === 20 ? 25001 : i === 99 ? 28123 : 26000 + i,
+  }));
+  const dom = new JSDOM(render(history), { runScripts: "outside-only" });
+  try {
+    const doc: Document = dom.window.document;
+    const payload = JSON.parse(doc.querySelector('.rt-data')!.textContent!);
+    assert.equal(payload.d.length, 80);
+    assert.equal(payload.d[0], "08-21");
+    assert.equal(payload.g.bw, 4);
+    assert.match(doc.querySelector('.rt-root')!.textContent!, /近80日/);
+    const months = doc.querySelector('.rt-months')!.innerHTML;
+    assert.deepEqual(Array.from(doc.querySelectorAll('.rt-months text'), el => el.textContent), ["8月", "9月", "10月", "11月"]);
+    const checkLine = () => {
+      const line = doc.querySelector('.rt-taiex polyline')!;
+      assert.equal(line.getAttribute('stroke-width'), '2.6');
+      assert.equal(doc.querySelectorAll('.rt-taiex circle').length, 2);
+      const labels = Array.from(doc.querySelectorAll('.rt-taiex text')).filter(el => /^[高低] /.test(el.textContent!));
+      assert.equal(labels.length, 2);
+      assert.ok(labels.some(el => el.textContent === '高 28,123（11/08）' && el.getAttribute('text-anchor') === 'end'));
+      assert.ok(labels.some(el => el.textContent === '低 25,001（08/21）' && el.getAttribute('text-anchor') === 'start'));
+    };
+    checkLine();
+    assert.equal(doc.querySelector('.rt-legend line')!.getAttribute('stroke-width'), '2.6');
+    const script = Array.from(doc.querySelectorAll('script')).find(el => !el.type)!;
+    Object.defineProperty(doc, 'currentScript', { value: script, configurable: true });
+    dom.window.eval(script.textContent!);
+    checkLine();
+    const toggle = doc.querySelector<HTMLInputElement>('[data-k="t"]')!;
+    toggle.checked = false;
+    toggle.dispatchEvent(new dom.window.Event('change'));
+    assert.equal(doc.querySelectorAll('.rt-taiex circle').length, 0);
+    assert.equal(doc.querySelector('.rt-months')!.innerHTML, months);
+    toggle.checked = true;
+    toggle.dispatchEvent(new dom.window.Event('change'));
+    checkLine();
+    const svg = doc.querySelector<SVGSVGElement>('.rt-svg')!;
+    svg.getBoundingClientRect = () => ({ left: 0, width: 560, top: 0, height: 220 } as DOMRect);
+    svg.dispatchEvent(new dom.window.MouseEvent('mousemove', { clientX: 506 }));
+    const date = doc.querySelector<HTMLElement>('.rt-tip div')!;
+    assert.equal(date.textContent, '11/08（週日）');
+    assert.equal(date.style.fontSize, '12px');
+    assert.equal(date.style.fontWeight, 'bold');
+    assert.equal(doc.querySelector('.rt-date')!.textContent, '11/08');
+    assert.equal(doc.querySelector<SVGGElement>('.rt-hover')!.style.display, '');
+    svg.dispatchEvent(new dom.window.MouseEvent('mouseleave'));
+    assert.equal(doc.querySelector<SVGGElement>('.rt-hover')!.style.display, 'none');
+  } finally { dom.window.close(); }
+});
+
+test("retail trend: skips crowded first month and handles missing TAIEX", async () => {
+  const { JSDOM } = await import("jsdom");
+  const render = await actualRetailRenderer();
+  const history = Array.from({ length: 80 }, (_, i) => ({
+    date: new Date(Date.UTC(2026, 7, i + 31)).toISOString().slice(0, 10),
+    retailNetLots: 100, taiexClose: null,
+  }));
+  const dom = new JSDOM(render(history));
+  try {
+    assert.equal(dom.window.document.querySelector('.rt-months text')!.textContent, '9月');
+    assert.equal(dom.window.document.querySelectorAll('.rt-taiex circle').length, 0);
+    assert.ok(!dom.window.document.querySelector('svg')!.outerHTML.includes('NaN'));
+  } finally { dom.window.close(); }
+});
+
+// Exercise the real section assembly, summary markup, linkification and hash routing.
+async function actualSummaryReport(picksHtml = "") {
+  const { readFileSync } = await import("node:fs");
+  const { runInNewContext } = await import("node:vm");
+  const ts = await import("typescript");
+  const nav = await import("../scripts/lib/nav.ts");
+  const { linkifyStocks } = await import("../scripts/lib/stock-links.ts");
+  const source = readFileSync(new URL("../scripts/send-report.ts", import.meta.url), "utf8");
+  const ast = ts.createSourceFile("send-report.ts", source, ts.ScriptTarget.Latest, true);
+  const wanted = new Set(["renderHtml", "renderHome", "renderSummaryParagraphs", "escHtml"]);
+  const nodes = ast.statements.filter(node =>
+    ts.isFunctionDeclaration(node) && wanted.has(node.name?.text ?? "") ||
+    ts.isVariableStatement(node) && /^const (YAHOO_QUOTE|CHART_LINKS)\b/.test(node.getText(ast)));
+  const js = ts.transpileModule(nodes.map(node => node.getText(ast)).join("\n"), {
+    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
+  }).outputText;
+  const blank = () => "";
+  return runInNewContext(`${js}\nrenderHtml`, {
+    ...nav, linkifyStocks, FONT_STACK: "sans-serif", WEB_CSS: "",
+    sortGroupsByMemberCount: (groups: unknown[]) => groups,
+    renderCategoryBlock: blank, renderMarketDashboard: () => '<div id="dashboard">市場儀表板</div>',
+    renderIntl: (intl: { summary: string }) => intl ? `<h3>🌐 國際情勢</h3><p>${intl.summary}</p>` : "",
+    renderKol: blank, renderRrg: blank, renderIndexContribution: blank, renderTdcc: blank,
+    renderLegend: blank, renderScoringRubric: blank, renderPicks: () => picksHtml,
+    renderMarketRegime: blank, renderHoldingLevel: blank, readDataJson: () => null,
+  });
+}
+
+function reportPanel(doc: Document, label: string): HTMLElement | undefined {
+  return Array.from(doc.querySelectorAll<HTMLElement>('.tabpanel')).find(el => el.getAttribute('data-label') === label);
+}
+
+test("two-part summaries render in home and market overview with company links and escaping", async () => {
+  const { JSDOM } = await import("jsdom");
+  const render = await actualSummaryReport();
+  const dom = new JSDOM(render({ date: "2026-11-09", summary: '台積電主線\n<script>', marketSummary: '市場量能與台積電', gainers: [], losers: [] }, {}, new Map()));
+  try {
+    for (const label of ["🏠 總覽", "📊 市場總覽"]) {
+      const panel = reportPanel(dom.window.document, label)!;
+      assert.deepEqual(Array.from(panel.querySelectorAll('h4'), el => el.textContent), ["市場總覽", "產業與個股"]);
+      assert.ok(panel.textContent!.indexOf('市場量能') < panel.textContent!.indexOf('台積電主線'));
+      assert.ok(panel.innerHTML.includes('&lt;script&gt;'));
+      const summaries = Array.from(panel.querySelectorAll('h4 + p'));
+      assert.equal(summaries.length, 2);
+      assert.ok(summaries.every(p => p.querySelector('a[href*="/2330"]')));
+    }
+  } finally { dom.window.close(); }
+});
+
+test("legacy summary preserves single paragraph and exact styles without new headings", async () => {
+  const { JSDOM } = await import("jsdom");
+  const render = await actualSummaryReport();
+  for (const marketSummary of [undefined, "", "  "]) {
+    const dom = new JSDOM(render({ summary: '舊摘要\n第二行', marketSummary, gainers: [], losers: [] }, {}, new Map()));
+    try {
+      const home = reportPanel(dom.window.document, "🏠 總覽")!;
+      const market = reportPanel(dom.window.document, "📊 市場總覽")!;
+      assert.equal(home.querySelectorAll('h4').length, 0);
+      assert.equal(market.querySelectorAll('h4').length, 0);
+      assert.ok(home.innerHTML.includes('<p style="margin:0; font-size:14px; line-height:1.8; color:#1f2937;">舊摘要<br>第二行</p>'));
+      assert.ok(market.innerHTML.includes('<p style="line-height: 1.6; margin-bottom: 0;">舊摘要<br>第二行</p>'));
+    } finally { dom.window.close(); }
+  }
+});
+
+test("international content follows dashboard in market tab and old hashes still activate it", async () => {
+  const { JSDOM } = await import("jsdom");
+  const render = await actualSummaryReport();
+  const html = render({ summary: '摘要', gainers: [], losers: [], intl: { summary: '國際測試內容' } }, {}, new Map());
+  const dom = new JSDOM(html, { url: `https://example.org/#tab=${encodeURIComponent('🌐 國際情勢')}`, runScripts: "outside-only" });
+  try {
+    const doc: Document = dom.window.document;
+    // Run only the tab router; audio polling is covered separately.
+    dom.window.eval(doc.scripts[doc.scripts.length - 1].textContent!);
+    assert.equal(reportPanel(doc, "🌐 國際情勢"), undefined);
+    assert.equal(doc.querySelector('[data-tab="🌐 國際情勢"]'), null);
+    const market = reportPanel(doc, "📊 市場總覽")!;
+    assert.ok(market.innerHTML.indexOf('市場儀表板') < market.innerHTML.indexOf('國際測試內容'));
+    assert.ok(market.innerHTML.includes('<h3>🌐 國際情勢</h3>'));
+    assert.equal(market.style.display, '');
+    assert.equal(reportPanel(doc, "🏠 總覽")!.style.display, 'none');
+    const intlLine = Array.from(reportPanel(doc, "🏠 總覽")!.querySelectorAll('div')).find(el => el.textContent?.includes('🌐 國際') && el.textContent?.includes('國際測試內容') && el.querySelectorAll('a').length === 1);
+    const intlLink = intlLine?.querySelector('a');
+    assert.equal(intlLink?.getAttribute('href'), '#tab=' + encodeURIComponent('📊 市場總覽'));
+  } finally { dom.window.close(); }
+});
+
+
+test("舊選股池 hash 轉入觀察名單，頁面只呈現新名稱", async () => {
+  const { JSDOM } = await import("jsdom");
+  const render = await actualSummaryReport("<p>觀察名單內容</p>");
+  const html = render({ summary: "摘要", gainers: [], losers: [] }, {}, new Map());
+  const dom = new JSDOM(html, { url: `https://example.org/#tab=${encodeURIComponent("🏆 終極選股池")}`, runScripts: "outside-only" });
+  try {
+    const doc = dom.window.document;
+    dom.window.eval(doc.scripts[doc.scripts.length - 1].textContent!);
+    assert.equal(reportPanel(doc, "👀 觀察名單")!.style.display, "");
+    assert.equal(reportPanel(doc, "🏠 總覽")!.style.display, "none");
+    assert.ok(!html.includes("終極選股池"));
+  } finally { dom.window.close(); }
 });

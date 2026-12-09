@@ -3,6 +3,7 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import ts from "typescript";
+import { completedDailyBars } from "../scripts/lib/yahoo-chart.ts";
 import { computeMa20, computeMarketRegime, type MarketRegimeIndex } from "../scripts/lib/market-regime.ts";
 
 test("MA20 uses the last 20 finite closes and exposes four-decimal precision", () => {
@@ -31,7 +32,7 @@ test("market regime handles no data and reports every missing expected key", () 
   const result = computeMarketRegime();
   assert.equal(result.score, 50);
   assert.equal(result.signal, "yellow");
-  assert.equal(result.missing.length, 11);
+  assert.equal(result.missing.length, 13); // 含加權、櫃買
   assert.match(result.conclusion, /資料/);
   assert.ok(result.reasons.every((reason) => reason.includes("資料缺")));
 });
@@ -64,7 +65,7 @@ test("macro scoring favors below or falling indicators and caps stressed tech wi
   const result = computeMarketRegime(indices);
   assert.equal(result.signal, "red");
   assert.ok(result.score <= 39);
-  assert.match(result.reasons[4], /月線上彎/);
+  assert.match(result.reasons.find((reason) => reason.includes("殖利率"))!, /月線上彎/);
 });
 
 test("regional equity strength is favorable and macro slopes use their separate rule", () => {
@@ -80,14 +81,18 @@ test("regional equity strength is favorable and macro slopes use their separate 
 
 test("fetchOne excludes today's live spike and appends the official price after close", async () => {
   const source = ts.createSourceFile("fetch-intl-market.ts", readFileSync(new URL("../scripts/fetch-intl-market.ts", import.meta.url), "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
-  const wanted = new Set(["localDate", "dailyBars", "fetchOne"]);
-  const declarations = source.statements.filter((node): node is ts.FunctionDeclaration => ts.isFunctionDeclaration(node) && !!node.name && wanted.has(node.name.text));
-  assert.equal(declarations.length, wanted.size);
-  const extracted = declarations.map((node) => node.getFullText(source)).join("\n");
+  const declaration = source.statements.find((node) => ts.isFunctionDeclaration(node) && node.name?.text === "fetchOne");
+  assert.ok(declaration);
+  const extracted = declaration.getFullText(source);
   const js = ts.transpileModule(`${extracted}\nfetchOne`, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText;
   const now = Date.parse("2026-03-30T12:00:00Z");
-  const FixedDate = class extends Date { static now() { return now; } };
-  const env = vm.createContext({ Date: FixedDate, console: { warn() {} }, fetchChart: async () => fixture, computeMa20, fillGapClose: async () => { throw new Error("fillGapClose should not run"); } });
+  const env = vm.createContext({
+    console: { warn() {} },
+    fetchChart: async () => fixture,
+    completedDailyBars: (chart: Parameters<typeof completedDailyBars>[0]) => completedDailyBars(chart, now / 1000),
+    computeMa20,
+    fillGapClose: async () => { throw new Error("fillGapClose should not run"); },
+  });
   const fetchOne = vm.runInContext(js, env) as (symbol: string) => Promise<{ close: number; ma20?: number } | null>;
   const day = 86_400;
   const today = now / 1000;

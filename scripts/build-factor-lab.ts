@@ -15,6 +15,16 @@ function fail(msg: string): never {
   throw new Error(`[factor-lab] ${msg}`);
 }
 
+function validateContent(content: Record<string, unknown>, at: string) {
+  for (const k of ["stats", "findings", "charts"])
+    if (content[k] !== undefined && !Array.isArray(content[k])) fail(`${at} ${k} 必須是陣列`);
+  for (const s of (content.stats ?? []) as Record<string, unknown>[])
+    if (typeof s?.label !== "string" || typeof s?.value !== "string") fail(`${at} stats 每項需要 label 與 value 字串`);
+  if (((content.findings ?? []) as unknown[]).some((x) => typeof x !== "string")) fail(`${at} findings 必須全是字串`);
+  for (const c of (content.charts ?? []) as Record<string, unknown>[])
+    if (typeof c?.file !== "string" || typeof c?.caption !== "string") fail(`${at} charts 每項需要 file 與 caption`);
+}
+
 function validate(list: unknown): FactorExperiment[] {
   if (!Array.isArray(list)) fail("experiments.json 必須是陣列");
   const ids = new Set<string>();
@@ -27,19 +37,22 @@ function validate(list: unknown): FactorExperiment[] {
     if (ids.has(e.id as string)) fail(`${at} id 重複`);
     ids.add(e.id as string);
     if (!VERDICTS.includes(e.verdict as string)) fail(`${at} verdict 必須是 ${VERDICTS.join("/")}`);
-    for (const k of ["stats", "findings", "caveats", "nextIdeas", "charts"])
+    validateContent(e, at);
+    for (const k of ["caveats", "nextIdeas", "sections"])
       if (e[k] !== undefined && !Array.isArray(e[k])) fail(`${at} ${k} 必須是陣列`);
-    for (const s of (e.stats ?? []) as Record<string, unknown>[])
-      if (typeof s?.label !== "string" || typeof s?.value !== "string") fail(`${at} stats 每項需要 label 與 value 字串`);
-    for (const k of ["findings", "caveats", "nextIdeas"])
+    for (const k of ["caveats", "nextIdeas"])
       if (((e[k] ?? []) as unknown[]).some((x) => typeof x !== "string")) fail(`${at} ${k} 必須全是字串`);
+    for (const [j, part] of ((e.sections ?? []) as Record<string, unknown>[]).entries()) {
+      const partAt = `${at} sections[${j}]`;
+      if (typeof part?.title !== "string" || !part.title.trim()) fail(`${partAt} 缺少文字欄位 title`);
+      if (part.intro !== undefined && typeof part.intro !== "string") fail(`${partAt} intro 必須是字串`);
+      validateContent(part, partAt);
+    }
     if (e.category !== undefined && typeof e.category !== "string") fail(`${at} category 必須是字串`);
     const src = e.source as Record<string, unknown> | undefined;
     if (!src || typeof src !== "object") fail(`${at} 缺少 source`);
     if (!src.script && !src.doc) fail(`${at} source 至少要有 script 或 doc`);
     for (const k of ["script", "results", "doc"]) if (src[k] !== undefined && typeof src[k] !== "string") fail(`${at} source.${k} 必須是字串`);
-    for (const c of (e.charts ?? []) as Record<string, unknown>[])
-      if (typeof c?.file !== "string" || typeof c?.caption !== "string") fail(`${at} charts 每項需要 file 與 caption`);
   }
   return list as FactorExperiment[];
 }
@@ -47,10 +60,9 @@ function validate(list: unknown): FactorExperiment[] {
 function main() {
   const out = path.resolve(process.argv[2] ?? path.join(ROOT, "data/factor-lab.html"));
   const experiments = validate(JSON.parse(fs.readFileSync(path.join(LAB, "experiments.json"), "utf8")));
-  for (const e of experiments) e.charts ??= [];
   const svgs = new Map<string, string>();
   for (const e of experiments)
-    for (const c of e.charts) {
+    for (const c of [...(e.charts ?? []), ...(e.sections ?? []).flatMap((part) => part.charts ?? [])]) {
       const file = path.join(LAB, "charts", e.id, c.file);
       if (!fs.existsSync(file)) fail(`${e.id}: 找不到圖檔 ${path.relative(ROOT, file)}`);
       svgs.set(`${e.id}/${c.file}`, fs.readFileSync(file, "utf8"));

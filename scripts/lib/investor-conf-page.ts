@@ -1,14 +1,26 @@
 /**
  * /investor-conf.html — 法說會判讀子頁。資料由 scripts/fetch-investor-conferences.ts 準備好，這裡只負責排版。
- * 內容是一段段文字，不適合表格，所以每場一張卡片；樣式沿用 target-price-page.ts 的 CSS 變數。
+ * 必看場次完整顯示，其餘收合；樣式沿用 target-price-page.ts 的 CSS 變數。
  * 網站公開：只放判讀摘要，不放簡報全文與逐字稿。
  */
+import { INDUSTRY_GROUPS } from "./investor-conf-industries";
 import { fmtTw } from "./time";
 import { renderSubpageNav } from "./nav";
 import { yahooUrl } from "./stock-links";
+import {
+  ARTICLE_WAIT_STATUS, LEGACY_ARTICLE_WAIT_STATUS, STATEMENTDOG_DESCRIPTION, isArticleWaitStatus,
+} from "./investor-conf-statementdog";
 import type { ConfResult, InvestorConfLatest } from "../fetch-investor-conferences";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const industryGroups = new Set<string>(INDUSTRY_GROUPS);
+const industryGroup = (x: ConfResult) => industryGroups.has(x.analysis?.industry ?? "") ? x.analysis!.industry! : "未分類";
+const industryLabel = (x: ConfResult) => [industryGroup(x), x.analysis?.subIndustry].filter(Boolean).join(" · ");
+// 影音沒轉完或失敗時，網頁只寫固定文字；原始原因留在 videoStatus 與 log，不公開
+const VIDEO_SHOWN = new Set(["處理中", "影音在公司網頁，未轉"]);
+const videoText = (status: string) => VIDEO_SHOWN.has(status) ? status : "今天有遇到狀況無法完成";
+const publicNote = (note: string) => note.replaceAll(LEGACY_ARTICLE_WAIT_STATUS, ARTICLE_WAIT_STATUS)
+  .replace(/影音：([^；]*)/g, (_, s: string) => isArticleWaitStatus(s) ? ARTICLE_WAIT_STATUS : `影音：${videoText(s)}`);
 const MARKET: Record<string, string> = { sii: "上市", otc: "上櫃", rotc: "興櫃" };
 const WEEKDAY = "日一二三四五六";
 const mmdd = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}（${WEEKDAY[new Date(`${d}T00:00:00Z`).getUTCDay()]}）`;
@@ -16,24 +28,39 @@ const stockLink = (code: string, text: string) => `<a href="${yahooUrl(code)}" t
 const list = (title: string, xs: string[], cls = "") =>
   xs.length ? `<div class="blk ${cls}"><div class="bt">${title}</div><ul>${xs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
 
+/** 訊號只由規則衍生，舊資料先從理由補方向。 */
+export function confSignal(x: ConfResult): string {
+  const a = x.analysis;
+  if (!a) return "待判讀";
+  const direction = a.direction ?? (a.reason.includes("利空") ? "利空" : a.reason.includes("利多") ? "利多" : "中性");
+  if (direction === "利多" && a.score >= 4 && a.tone === "轉佳") return "優先研究";
+  if ((direction === "利空" && a.score >= 4) || (a.tone === "轉差" && a.score >= 3)) return "利空警訊";
+  if (direction === "利多" && a.score >= 4) return "利多留意";
+  return "一般";
+}
+const badge = (x: ConfResult) => `<span class="signal ${confSignal(x) === "利空警訊" ? "bear" : ["優先研究", "利多留意"].includes(confSignal(x)) ? "bull" : ""}">${confSignal(x)}</span>`;
 const safeUrl = (url: string) => /^https?:\/\//i.test(url) ? esc(url) : "";
 
 function card(x: ConfResult, isNew: boolean): string {
   const a = x.analysis;
   const score = a?.score ?? 0;
+  const source = x.transcript?.source;
+  const article = source === "statementdog" ? "財報狗整理" : source === "fugle" ? "富果整理" : "";
+  const articleUrl = x.transcript?.url ? safeUrl(x.transcript.url) : "";
   const sources = [
     x.deck ? `簡報 ${x.deck.pages} 頁${x.deck.imageHeavy ? "（多為圖片）" : ""}` : x.deckStatus === "尚未上傳" ? "簡報尚未上傳" : "無簡報",
-    x.transcript?.source === "fugle" ? "" : x.transcript ? `影音 ${x.transcript.minutes} 分鐘` : x.videoStatus === "無影片" ? "" : `影音：${x.videoStatus}`,
+    article || x.videoStatus === "無影片" || isArticleWaitStatus(x.videoStatus) ? "" :
+      x.transcript ? `影音 ${x.transcript.minutes} 分鐘` : `影音：${videoText(x.videoStatus)}`,
   ].filter(Boolean);
   const sourceHtml = sources.map((s) => `<span class="chip">${esc(s)}</span>`).join(" ") +
-    (x.transcript?.source === "fugle" ? ` <span class="chip">${x.transcript.url && safeUrl(x.transcript.url) ? `<a href="${safeUrl(x.transcript.url)}" target="_blank" rel="noopener noreferrer">富果整理</a>` : "富果整理"}</span>` : "");
+    (article ? ` <span class="chip"${source === "statementdog" ? ` title="${STATEMENTDOG_DESCRIPTION}"` : ""}>${articleUrl ? `<a href="${articleUrl}" target="_blank" rel="noopener noreferrer">${article}</a>` : article}</span>` : "");
   const head = `<div class="ch">
 <span class="score s${score}">${a ? score : "–"}</span>
-<div class="who"><div class="nm">${stockLink(x.code, `${x.code} ${x.name}`)}${isNew ? ' <span class="new">新</span>' : ""} <span class="chip">${MARKET[x.market]}</span>${a ? ` <span class="verdict v${score}">${esc(a.verdict)}</span>` : ""}${a && a.tone !== "無法判斷" ? ` <span class="chip tone-${a.tone}">語氣${esc(a.tone)}</span>` : ""}</div>
+<div class="who"><div class="nm">${stockLink(x.code, `${x.code} ${x.name}`)}${badge(x)} <span class="chip">${esc(industryLabel(x))}</span>${isNew ? ' <span class="new">新</span>' : ""} <span class="chip">${MARKET[x.market]}</span>${a ? ` <span class="verdict v${score}">${esc(a.verdict)}</span>` : ""}${a && a.tone !== "無法判斷" ? ` <span class="chip tone-${a.tone}">語氣${esc(a.tone)}</span>` : ""}</div>
 <div class="meta">${mmdd(x.date)} ${esc(x.time)} · ${esc(x.place)}</div></div></div>`;
   if (!a) {
     return `<article class="conf" data-s="0" data-m="${x.market}" data-d="${x.date}" data-n="${isNew ? 1 : 0}" data-st="pending">${head}
-<p class="hl none">${esc(x.pendingNote || "尚未判讀")}，下次更新會補上</p>
+<p class="hl none">${esc(publicNote(x.pendingNote || "尚未判讀"))}，下次更新會補上</p>
 <p class="sum">${esc(x.summary)}</p><div class="src">${sourceHtml}</div></article>`;
   }
   const nums = a.keyNumbers.length
@@ -43,49 +70,44 @@ function card(x: ConfResult, isNew: boolean): string {
 <p class="hl">${esc(a.headline)}</p>
 <p class="reason">${esc(a.reason)}</p>
 ${nums}
+${x.external ? `<div class="external"><b>外部評論 · ${esc(x.external.vsExpectation)}</b><p>${esc(x.external.summary)}</p>${list("市場反應", x.external.reactions)}<div class="src">${x.external.sources.filter((s) => safeUrl(s.url)).map((s) => `<a href="${safeUrl(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}${s.date ? `（${esc(s.date)}）` : ""}</a>`).join(" · ")}</div><p class="note">搜尋：${esc(fmtTw(x.external.searchedAt))}</p></div>` : x.externalError ? '<p class="note">外部評論暫未取得</p>' : ""}
 <details${score >= 4 ? " open" : ""}><summary>展望、動能與風險</summary>
 <div class="blk"><div class="bt">展望</div><p>${esc(a.guidance)}</p></div>
 ${list("成長動能", a.drivers, "up")}${list("風險／警訊", a.risks, "dn")}${list("問答與口頭補充", a.qaHighlights)}
 <div class="blk"><div class="bt">公告擇要訊息</div><p class="sum">${esc(x.summary)}</p></div>
 ${x.context.revenue || x.context.move ? `<div class="blk"><div class="bt">市場脈絡</div><p class="sum">${[x.context.revenue, x.context.move].filter(Boolean).map((s) => esc(s!)).join("<br>")}</p></div>` : ""}
 </details>
-<div class="src">${sourceHtml}${x.state === "partial" && x.pendingNote ? ` <span class="chip warnc">待補：${esc(x.pendingNote)}，補上後會重新判讀</span>` : ""}</div>
+<div class="src">${sourceHtml}${x.state === "partial" && x.pendingNote ? ` <span class="chip warnc">待補：${esc(publicNote(x.pendingNote))}，補上後會重新判讀</span>` : ""}</div>
 </article>`;
 }
 
 export function renderInvestorConfPage(r: InvestorConfLatest): string {
-  const items = r.items;
-  const newSet = new Set(r.run?.newKeys ?? []);
-  const counts = {
-    all: items.length,
-    hot: items.filter((x) => (x.analysis?.score ?? 0) >= 4).length,
-    done: items.filter((x) => x.state === "done").length,
-    partial: items.filter((x) => x.state === "partial").length,
-    pending: items.filter((x) => x.state === "pending").length,
-    fresh: newSet.size,
-  };
-  const range = r.from === r.date ? mmdd(r.date) : `${mmdd(r.from)} ～ ${mmdd(r.date)}`;
+  const pageDays = r.pageDays ?? 90;
+  const items = [...new Map([...r.items, ...(r.archive ?? [])].map((x) => [x.key, x])).values()]
+    .sort((a, b) => b.date.localeCompare(a.date) || (b.analysis?.score ?? 0) - (a.analysis?.score ?? 0) || a.code.localeCompare(b.code));
   const dates = [...new Set(items.map((x) => x.date))].sort().reverse();
-  const names = (xs: ConfResult[]) => xs.map((x) => `${x.code} ${x.name}`).join("、");
-  const freshItems = items.filter((x) => newSet.has(x.key));
-  const waiting = items.filter((x) => x.state !== "done");
-  const running = r.run && !r.run.finishedAt;
-  const banner = `<div class="run${running ? " live" : ""}">
-<div class="rt">${running ? "⏳ 背景仍在處理中" : "✅ 這次更新已處理完"}<span class="rtime">（${esc(fmtTw(r.generatedAt))}）</span></div>
-<p><b>這次新增 ${counts.fresh} 場</b>${freshItems.length ? `：${esc(names(freshItems))}` : ""}</p>
-<p><b>已完整判讀 ${counts.done} 場</b>；已判讀但還在等資料 ${counts.partial} 場；還沒判讀 ${counts.pending} 場。</p>
-${waiting.length ? `<p class="note">還沒完成的：${esc(names(waiting))}。法說會判讀在每日報告背景執行、不等它跑完，這些會在下次更新時補上（頁面保留最近 7 天）。</p>` : ""}
-</div>`;
-
-  return `<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>法說會判讀</title>
-<meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="88">🎤</text></svg>')}">
-<style>
+  const industryCounts = new Map<string, number>();
+  for (const x of items) {
+    const group = industryGroup(x);
+    industryCounts.set(group, (industryCounts.get(group) ?? 0) + 1);
+  }
+  const industries = [...INDUSTRY_GROUPS, "未分類"].filter((group) => industryCounts.has(group));
+  const newSet = new Set(r.run?.newKeys ?? []);
+  const overviews = [...(r.overviews ?? []), ...(r.overview ? [r.overview] : [])];
+  const overviewDates = [...new Map(overviews.map((x) => [x.date, x])).values()].sort((a, b) => b.date.localeCompare(a.date));
+  const overviewHtml = overviewDates.map((o, i) => `<div class="overview-day" data-date="${esc(o.date)}"${i ? " hidden" : ""}>
+<p class="conclusion">${esc(o.conclusion)}</p><p class="note">${esc(o.from)} ～ ${esc(o.date)} · ${esc(fmtTw(o.generatedAt))}</p>
+<div class="tablebox"><table><thead><tr><th>產業</th><th>看法</th><th>公司</th><th>產業觀察</th></tr></thead><tbody>${o.industries.map((x) => `<tr><td class="nw">${esc(x.industry)}</td><td class="nw ${x.view === "轉強" ? "tone-轉佳" : x.view === "轉弱" ? "tone-轉差" : ""}">${esc(x.view)}</td><td>${x.companies.map(esc).join("、")}</td><td>${esc(x.insight)}</td></tr>`).join("")}</tbody></table></div></div>`).join("");
+  const entry = (x: ConfResult) => {
+    const signal = confSignal(x);
+    const attrs = `class="entry" data-s="${x.analysis?.score ?? 0}" data-m="${x.market}" data-d="${esc(x.date)}" data-tone="${esc(x.analysis?.tone ?? "")}" data-signal="${signal}" data-industry="${esc(industryGroup(x))}" data-search="${esc(`${x.code} ${x.name}`.toLowerCase())}"`;
+    const content = card(x, newSet.has(x.key));
+    return ["優先研究", "利多留意", "利空警訊"].includes(signal) ? `<div ${attrs}>${content}</div>` :
+      `<details ${attrs}><summary class="compact"><span class="chip">${x.analysis?.score ?? "–"} 分</span><span class="tone-${esc(x.analysis?.tone ?? "")}">${esc(x.analysis?.tone ?? "待判讀")}</span><b>${esc(x.code)} ${esc(x.name)}</b><span class="chip">${esc(industryLabel(x))}</span><span class="compact-hl">${esc(x.analysis?.headline || publicNote(x.pendingNote || "") || "尚未判讀")}</span></summary>${content}</details>`;
+  };
+  const hot = items.filter((x) => ["優先研究", "利多留意", "利空警訊"].includes(confSignal(x)));
+  const other = items.filter((x) => !hot.includes(x));
+  return `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>法說會判讀</title><style>
 :root{--bg:#f7f8fa;--card:#fff;--fg:#1a202c;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;--up:#c2410c;--down:#15803d;--chip:#eef2f7;--warn:#b45309}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#171e2e;--fg:#e5eaf3;--muted:#8b98ad;--line:#28334a;--accent:#7aa2ff;--up:#ff8a5c;--down:#4ade80;--chip:#222c42;--warn:#fbbf24}}
 *{box-sizing:border-box}
@@ -156,48 +178,45 @@ article.conf[data-st="pending"]{opacity:.75}
 .run .rtime{color:var(--muted);font-weight:400;font-size:12.5px}
 .run p{margin:3px 0}
 @media (max-width:640px){body{padding:12px}article.conf{padding:12px}}
-</style>
-</head>
-<body><div class="wrap">
+[hidden]{display:none!important}
+.wrap{min-width:0}body{overflow-wrap:anywhere}.filters{position:sticky;top:0;z-index:5;margin-top:20px;padding:10px;box-shadow:0 2px 8px #0001}.filters input,.filters select{max-width:100%;min-width:0}.filters input[type=search]{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px;font:inherit;width:160px}.tones{display:flex;flex-wrap:wrap;gap:4px}.tones button{border:1px solid var(--line);background:var(--chip);color:var(--fg);border-radius:99px;padding:4px 9px;cursor:pointer}.tones button[aria-pressed=true]{background:var(--accent);color:var(--card)}
+.signal{border-radius:5px;padding:1px 7px;font-size:12px;background:var(--chip)}.signal.bull{background:var(--up);color:var(--bg);font-weight:700}.signal.bear{background:var(--down);color:var(--bg);font-weight:700}.conclusion{font-size:16px;font-weight:600;background:var(--card);border-left:4px solid var(--accent);padding:14px;margin:8px 0}.external{border-left:3px solid var(--accent);background:var(--chip);padding:10px;margin:10px 0}.external p{margin:4px 0}.entry{min-width:0}.entry>article{margin:8px 0}.entry>summary.compact{display:flex;align-items:center;gap:8px;list-style:revert;padding:10px;color:var(--fg);font-weight:400}.entry>summary.compact::before{content:'▸';color:var(--muted)}.entry[open]>summary.compact::before{content:'▾'}.entry>summary.compact b{flex:none}.compact-hl{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}.entry:is(details){background:var(--card);border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:0}.entry>article{border:0}.run{font-size:12px;color:var(--muted);padding:8px 12px}.count{flex-basis:100%;margin:0}.tablebox{max-width:100%}.src a{overflow-wrap:anywhere}
+@media(max-width:640px){.filters{gap:6px;font-size:12px}.filters label{max-width:100%}.entry>summary.compact{flex-wrap:wrap;gap:4px 6px}.compact-hl{flex-basis:100%}.tablebox{width:100%}.signal{white-space:nowrap}}
+</style></head><body><div class="wrap">
 ${renderSubpageNav("investor-conf.html")}
-<h1>🎤 法說會判讀</h1>
-<p class="sub">${range}（最近 7 天）公開資訊觀測站公告的法說會，AI 讀過簡報與影音後，依「有沒有可能影響股價的新資訊」給 1～5 分。更新：${esc(fmtTw(r.generatedAt))}</p>
-<div class="cards">
-<div class="card"><span class="cname">法說會</span><span class="cdesc">最近 7 天上市、上櫃、興櫃合計</span><b>${counts.all}</b></div>
-<div class="card total"><span class="cname">值得關注</span><span class="cdesc">4 分以上（重點關注／值得留意）</span><b>${counts.hot}</b></div>
-<div class="card"><span class="cname">這次新增</span><span class="cdesc">上次更新之後才出現在公告的</span><b>${counts.fresh}</b></div>
-<div class="card"><span class="cname">待補</span><span class="cdesc">還沒判讀，或在等簡報上傳／影音轉文字</span><b>${counts.partial + counts.pending}</b></div>
-</div>
-<details class="howto"><summary>資料怎麼來、分數怎麼看、限制</summary><div class="body">
-<p><b>來源</b>：公開資訊觀測站「法人說明會一覽表」。簡報抽出文字；證交所有錄影的，把語音轉成逐字稿，問答內容也會讀到。再加上月營收動能和當日漲跌幅，由 AI（${esc(r.model)}）判讀。</p>
-<p><b>分數</b>：5＝重點關注、4＝值得留意、3＝一般、1～2＝可略過。看的是「有沒有市場可能還沒反映的新資訊」，利空也算值得留意，理由裡會寫是利多還是利空。</p>
-<p><b>限制</b>：簡報裡做成圖片的數字抽不到（標「多為圖片」的要自己看原檔）；逐字稿是語音辨識，專有名詞可能有錯字；證交所錄影與 YouTube 會轉，放在公司官網頁面的不會。晚上的場次常隔天才上傳簡報，影音轉文字也有每日額度，所以判讀在背景慢慢做、每天補一些，補到新資料就重新判讀。原始簡報請到公開資訊觀測站的法說會一覽表下載。這不是投資建議。</p>
-</div></details>
-${banner}
+<h1>🎤 法說會判讀</h1><p class="sub">保留 ${pageDays} 天，從個股法說看產業現況，以訊號挑出值得深入研究的場次。更新：${esc(fmtTw(r.generatedAt))}</p>
+<h2>產業總覽</h2><div id="overviews">${overviewHtml || '<p class="note">尚無產業總覽；完成判讀後產生。</p>'}</div>
 <div class="filters">
-<label><span class="fl">分數</span><select id="fS"><option value="0">全部</option><option value="3">≥ 3</option><option value="4">≥ 4</option></select></label>
-<label><span class="fl">日期</span><select id="fD"><option value="">全部</option>${dates.map((d) => `<option value="${d}">${mmdd(d)}</option>`).join("")}</select></label>
-<label><span class="fl">市場</span><select id="fM"><option value="">全部</option><option value="sii">上市</option><option value="otc">上櫃</option><option value="rotc">興櫃</option></select></label>
-<label><input type="checkbox" id="fN"><span class="fl">只看這次新增</span></label>
-</div>
-<div class="count" id="count"></div>
-<div id="list">${items.map((x) => card(x, newSet.has(x.key))).join("\n") || '<p class="note">這段期間沒有法說會。</p>'}</div>
-<h2>接下來 7 天</h2>
-${r.upcoming.length
-    ? `<div class="tablebox"><table><thead><tr><th>日期</th><th>時間</th><th>公司</th><th>市場</th><th>擇要訊息</th></tr></thead><tbody>${r.upcoming
-        .map((u) => `<tr><td class="nw">${mmdd(u.date)}</td><td class="nw">${esc(u.time)}</td><td class="nw">${stockLink(u.code, `${u.code} ${u.name}`)}</td><td class="nw">${MARKET[u.market]}</td><td class="s">${esc(u.summary.length > 90 ? `${u.summary.slice(0, 90)}…` : u.summary)}</td></tr>`)
-        .join("")}</tbody></table></div>`
-    : '<p class="note">目前還沒有公告。</p>'}
-</div>
-<script>
+<label>日期 <select id="fD">${dates.map((d) => `<option value="${d}">${mmdd(d)}（${items.filter((x) => x.date === d).length} 場）</option>`).join("")}<option value="week">最近 7 天</option><option value="">全部 ${pageDays} 天</option></select></label>
+<div class="tones" aria-label="語氣">${["全部", "轉佳", "持平", "轉差"].map((v, i) => `<button type="button" data-tone="${i ? v : ""}" aria-pressed="${!i}">${v}</button>`).join("")}</div>
+<label>訊號 <select id="fSignal"><option value="">全部</option>${["優先研究", "利多留意", "利空警訊"].map((x) => `<option>${x}</option>`).join("")}</select></label>
+<label>分數 <select id="fS"><option value="0">全部</option><option value="3">≥3</option><option value="4">≥4</option></select></label>
+<label>產業 <select id="fI"><option value="">全部</option>${industries.map((x) => `<option value="${esc(x)}">${esc(x)}（${industryCounts.get(x)} 場）</option>`).join("")}</select></label>
+<label>市場 <select id="fM"><option value="">全部</option><option value="sii">上市</option><option value="otc">上櫃</option><option value="rotc">興櫃</option></select></label>
+<label>搜尋 <input type="search" id="fQ" placeholder="代號或名稱"></label><div class="count" id="count" role="status"></div></div>
+<h2>今日必看</h2><div id="hot">${hot.map(entry).join("\n")}</div><p id="hotEmpty" class="note" hidden>目前篩選範圍內沒有必看場次。</p>
+<h2>其他場次</h2><div id="other">${other.map(entry).join("\n")}</div><p id="otherEmpty" class="note" hidden>目前篩選範圍內沒有其他場次。</p>
+<h2>接下來 7 天</h2>${r.upcoming.length ? `<div class="tablebox"><table><thead><tr><th>日期／時間</th><th>公司</th><th>市場</th><th>上一場 日期／分數／語氣</th><th>擇要訊息</th></tr></thead><tbody>${r.upcoming.map((u) => `<tr><td class="nw">${mmdd(u.date)} ${esc(u.time)}</td><td class="nw">${u.attention ? '<span class="chip warnc">注意</span> ' : ""}${stockLink(u.code, `${u.code} ${u.name}`)}</td><td>${MARKET[u.market]}</td><td>${u.previous ? `${esc(u.previous.date)}／${u.previous.score} 分／${esc(u.previous.tone)}` : "無"}</td><td>${esc(u.summary)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="note">目前還沒有公告。</p>'}
+<details class="howto"><summary>資料、訊號規則與限制</summary><div class="body">
+<p>AI（${esc(r.model)}）判讀公開資訊觀測站的法說會簡報，法說內容依序採用財報狗整理、富果整理或影音逐字稿。處理窗口維持 7 天，頁面保留 ${pageDays} 天。分數衡量新資訊的重要程度，利空也可能高分。</p>
+<p>優先研究：利多、≥4 分且語氣轉佳。利多留意：其餘利多且≥4 分。利空警訊：利空且≥4 分，或語氣轉差且≥3 分；訊號重疊時優先列為利空警訊。其餘為一般或待判讀。紅漲綠跌；研究訊號不代表進場建議。</p>
+<p>重要場次另外搜尋法說後新聞、法人評論與市場反應；外部評論列出實際來源，無資料就不推測市場預期。產業總覽彙整最近 7 天已判讀場次，切換日期時優先顯示該日，沒有就沿用最近一天。</p>
+<p>「注意」代表有個股期貨或上一場≥4 分。圖像簡報可能抽不到數字，語音辨識可能出錯；新資料補齊後重新判讀。請核對原始資料，這不是投資建議。</p>
+</div></details>
+<div class="run">${r.run?.finishedAt ? "本次處理已結束" : "背景處理中"} · 近期 ${r.items.length} 場／封存 ${r.archive?.length ?? 0} 場 · 近期待補 ${r.items.filter((x) => x.state !== "done").length} 場</div>
+</div><script>
 const $=id=>document.getElementById(id);
-function apply(){const s=+$('fS').value,m=$('fM').value,d=$('fD').value,nw=$('fN').checked;let n=0;const all=document.querySelectorAll('article.conf');
-all.forEach(a=>{const ok=+a.dataset.s>=s&&(!m||a.dataset.m===m)&&(!d||a.dataset.d===d)&&(!nw||a.dataset.n==='1');a.hidden=!ok;if(ok)n++;});
-$('count').textContent='顯示 '+n+' / '+all.length+' 場';}
-['fS','fM','fD','fN'].forEach(id=>$(id).addEventListener('change',apply));
-apply();
-</script>
-</body>
-</html>
-`;
+let tone='';
+const weekFrom=${JSON.stringify(new Date(Date.parse(`${r.date}T00:00:00Z`) - 6 * 86400000).toISOString().slice(0, 10))};
+function apply(){
+ const d=$('fD').value,s=+$('fS').value,m=$('fM').value,i=$('fI').value,signal=$('fSignal').value,q=$('fQ').value.trim().toLowerCase();
+ let n=0,hot=0,other=0;const tones={'轉佳':0,'持平':0,'轉差':0};const all=document.querySelectorAll('.entry');
+ all.forEach(a=>{const x=a.dataset;const ok=+x.s>=s&&(!m||x.m===m)&&(!i||x.industry===i)&&(!signal||x.signal===signal)&&(!tone||x.tone===tone)&&(!q||x.search.includes(q))&&(!d||(d==='week'?x.d>=weekFrom:x.d===d));a.hidden=!ok;if(ok){n++;if(x.tone in tones)tones[x.tone]++;if(a.parentElement.id==='hot')hot++;else other++;}});
+ $('count').textContent='顯示 '+n+' / '+all.length+' 場 · 轉佳 '+tones['轉佳']+'、持平 '+tones['持平']+'、轉差 '+tones['轉差'];
+ $('hotEmpty').hidden=hot>0;$('otherEmpty').hidden=other>0;
+ const views=[...document.querySelectorAll('.overview-day')];const chosen=views.find(v=>v.dataset.date===d)||views[0];views.forEach(v=>v.hidden=v!==chosen);
+}
+['fS','fD','fM','fI','fSignal'].forEach(id=>$(id).addEventListener('change',apply));$('fQ').addEventListener('input',apply);
+document.querySelectorAll('.tones button').forEach(b=>b.addEventListener('click',()=>{tone=b.dataset.tone;document.querySelectorAll('.tones button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));apply();}));apply();
+</script></body></html>`;
 }

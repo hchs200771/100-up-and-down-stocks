@@ -22,6 +22,9 @@ const intlBriefPath = resolve(cwd, "data/tmp/intl-brief.txt");
 const intlEventsPath = resolve(cwd, "data/tmp/intl-events.json");
 const creditPath = resolve(cwd, "data/credit-spreads-latest.json");
 const sectorPath = resolve(cwd, "data/sector-flows-latest.json");
+// 未來 7 天行事曆的快取：worker 某天失敗時沿用上次抓到的，過濾掉已過的仍然有用。
+const calendarCachePath = resolve(cwd, "data/macro-calendar-latest.json");
+const CALENDAR_DAYS = 7;
 
 /**
  * worker 產物（intl-brief / intl-events）只在本次有重寫時才可用。Codex 流程沒有國際 worker，
@@ -50,6 +53,38 @@ const toTWPhrase = OpenCC.Converter({ from: "cn", to: "twp" });
  */
 function toTW(text: string): string {
   return toTWPhrase(text).replace(/臺/g, "台");
+}
+
+/**
+ * 未來 7 天總經行事曆：只留「現在之後、7 天之內」的項目，由近到遠排。
+ * 每次都以執行當下為起點，所以週二跑時週一已公布的數據自然消失；週五晚上跑就等於預告下週。
+ * 沒有時間的全天事件（休市）以當天 23:59 判斷，當天仍會顯示。
+ */
+function upcomingWindow(items: any[]): any[] {
+  const now = Date.now();
+  const end = now + CALENDAR_DAYS * 86400 * 1000;
+  return items
+    .map((e: any) => {
+      const date = String(e?.date ?? "").trim();
+      const time = String(e?.time ?? "").trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+      const hhmm = /^\d{2}:\d{2}$/.test(time) ? time : "";
+      const at = Date.parse(`${date}T${hhmm || "23:59"}:00+08:00`);
+      if (!Number.isFinite(at)) return null;
+      return {
+        at,
+        date,
+        time: hhmm,
+        region: toTW(String(e?.region ?? "")),
+        cat: String(e?.cat ?? "").trim(),
+        title: toTW(String(e?.title ?? "")),
+        level: toTW(String(e?.level ?? "")),
+        note: toTW(String(e?.note ?? "")),
+      };
+    })
+    .filter((e: any) => e && e.title && e.at >= now && e.at <= end)
+    .sort((a: any, b: any) => a.at - b.at)
+    .map(({ at, ...e }: any) => e);
 }
 
 function main() {
@@ -85,6 +120,8 @@ function main() {
   // 為準，這裡只把 worker 的「為什麼動」用 symbol join 回去，避免 worker 憑印象寫錯價格。
   let events: any[] = [];
   let window = "";
+  let rawUpcoming: any[] | null = null;
+  let fedwatch = "";
   if (isFresh(intlEventsPath)) {
     try {
       const raw = JSON.parse(readFileSync(intlEventsPath, "utf8"));
@@ -99,6 +136,8 @@ function main() {
         })).filter((e: any) => e.title);
       }
       if (typeof raw?.window === "string") window = toTW(raw.window);
+      if (Array.isArray(raw?.upcoming)) rawUpcoming = raw.upcoming;
+      if (typeof raw?.fedwatch === "string") fedwatch = toTW(raw.fedwatch.trim());
       const notes = new Map<string, any>();
       if (Array.isArray(raw?.moverNotes)) {
         for (const n of raw.moverNotes) {
@@ -113,6 +152,25 @@ function main() {
       console.warn("attach-intl: intl-events.json unreadable");
     }
   }
+
+  // 本次 worker 有寫行事曆就更新快取；沒有就沿用上次的快取（過濾後只剩還沒發生的）。
+  if (rawUpcoming && rawUpcoming.length > 0) {
+    writeFileSync(
+      calendarCachePath,
+      `${JSON.stringify({ updatedAt: new Date().toISOString(), fedwatch, upcoming: rawUpcoming }, null, 2)}\n`,
+      "utf8",
+    );
+  } else if (existsSync(calendarCachePath)) {
+    try {
+      const cached = JSON.parse(readFileSync(calendarCachePath, "utf8"));
+      if (Array.isArray(cached?.upcoming)) rawUpcoming = cached.upcoming;
+      if (!fedwatch && typeof cached?.fedwatch === "string") fedwatch = toTW(cached.fedwatch);
+      console.warn("attach-intl: 本次沒有行事曆，沿用 macro-calendar-latest.json 快取");
+    } catch {
+      console.warn("attach-intl: macro-calendar-latest.json unreadable");
+    }
+  }
+  const calendar = upcomingWindow(rawUpcoming ?? []);
 
   // 美股板塊資金流向（fetch-sector-flows.ts）：純數字，不經 worker，缺了就不掛。
   let sectors: unknown[] = [];
@@ -131,16 +189,16 @@ function main() {
     if (txt) summary = toTW(txt);
   }
 
-  if (!summary && indices.length === 0 && credit.length === 0 && events.length === 0 && movers.length === 0 && sectors.length === 0) {
+  if (!summary && indices.length === 0 && credit.length === 0 && events.length === 0 && movers.length === 0 && sectors.length === 0 && calendar.length === 0) {
     console.log("attach-intl: no intl data (no numbers, no brief), leaving analysis untouched");
     return;
   }
 
   const analysis = JSON.parse(readFileSync(analysisPath, "utf8"));
-  analysis.intl = { summary, window, events, indices, regime: computeMarketRegime(indices), credit, movers, sectors };
+  analysis.intl = { summary, window, events, calendar, fedwatch, indices, regime: computeMarketRegime(indices), credit, movers, sectors };
   writeFileSync(analysisPath, `${JSON.stringify(analysis, null, 2)}\n`, "utf8");
   console.log(
-    `attach-intl: merged intl into analysis-latest.json (${indices.length} idx, ${credit.length} credit, ${events.length} events, ${movers.length} movers, ${sectors.length} sectors, brief ${summary ? "set" : "EMPTY"})`,
+    `attach-intl: merged intl into analysis-latest.json (${indices.length} idx, ${credit.length} credit, ${events.length} events, ${movers.length} movers, ${sectors.length} sectors, ${calendar.length} upcoming, brief ${summary ? "set" : "EMPTY"})`,
   );
 }
 

@@ -1,6 +1,8 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 
+import { pathToFileURL } from "node:url";
+
 import { twIso } from "./lib/time";
 /**
  * 信用利差快照（判斷「資金是不是在緊縮」）。
@@ -108,7 +110,20 @@ function build(s: (typeof SERIES)[number], points: Point[]): CreditSeries | null
   };
 }
 
+/** Align by date; HY is in percentage points from FRED, persisted as bps. */
+export function mergeCreditHistory(hy: Point[], sp500: Point[]): { date: string; hyOas: number; sp500?: number }[] {
+  const stocks = new Map(sp500.filter(p => Number.isFinite(p.value)).map(p => [p.date, p.value]));
+  return hy.filter(p => Number.isFinite(p.value))
+    .sort((a, b) => a.date.localeCompare(b.date)).slice(-300)
+    .map(p => ({ date: p.date, hyOas: toBps(p.value),
+      ...(stocks.has(p.date) ? { sp500: stocks.get(p.date)! } : {}) }));
+}
+
 async function main() {
+  const sp500Promise = fetchSeries("SP500").catch(e => {
+    console.warn(`[warn] SP500 fetch failed — ${(e as Error).message}`);
+    return [] as Point[];
+  });
   const results = await Promise.all(
     SERIES.map(async (s) => {
       try {
@@ -116,7 +131,7 @@ async function main() {
         if (s.key === "hyOas" && points.length) {
           const historyPath = resolve(process.cwd(), "data/credit-spread-history.json");
           mkdirSync(dirname(historyPath), { recursive: true });
-          writeFileSync(historyPath, JSON.stringify(points.slice(-300).map(p => ({ date: p.date, hyOas: toBps(p.value) })), null, 2) + "\n", "utf-8");
+          writeFileSync(historyPath, JSON.stringify(mergeCreditHistory(points, await sp500Promise), null, 2) + "\n", "utf-8");
         }
         return build(s, points);
       } catch (e) {
@@ -146,4 +161,4 @@ async function main() {
   }
 }
 
-main();
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) main();

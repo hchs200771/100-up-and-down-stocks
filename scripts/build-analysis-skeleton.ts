@@ -263,6 +263,41 @@ function pickStory(
   return { story: "", storySource: "none", needsRewrite: true, confidence: "low" };
 }
 
+/**
+ * 固定籃子的族群強弱分級（build-rrg-alerts.ts 的 sectorStrength），給 finalizer 寫「資金流向」。
+ * 只收資料日落在交易日前 4 個日曆日內的版本（RRG 抓的是 Yahoo，偶爾晚一天）；過期或缺檔就略過。
+ */
+function loadSectorStrength(tradingDate: string) {
+  const p = resolve("data/tw-rrg-alerts.json");
+  if (!existsSync(p)) return null;
+  try {
+    const raw = JSON.parse(readFileSync(p, "utf8"));
+    const rows = raw?.sectorStrength;
+    if (!Array.isArray(rows) || !rows.length || typeof raw.asOf !== "string") return null;
+    const lagDays = (Date.parse(tradingDate) - Date.parse(raw.asOf)) / 86_400_000;
+    if (!(lagDays >= 0 && lagDays <= 4)) {
+      console.warn(`sectorStrength asOf ${raw.asOf} 與交易日 ${tradingDate} 不符，略過資金流向分級`);
+      return null;
+    }
+    return {
+      asOf: raw.asOf,
+      rows: rows.map((r: any) => ({
+        sector: r.sector,
+        short: r.short,
+        tier: r.tier,
+        rs60: +Number(r.rs60).toFixed(1),
+        streakDays: r.streakDays,
+        daysCapped: r.daysCapped,
+        ret20Rel: r.ret20Rel,
+        ret60Rel: r.ret60Rel,
+      })),
+    };
+  } catch {
+    console.warn("tw-rrg-alerts.json unreadable, 略過資金流向分級");
+    return null;
+  }
+}
+
 function main() {
   if (!existsSync(MARKET_PATH)) throw new Error(`market-latest.json not found: ${MARKET_PATH}`);
   const market = JSON.parse(readFileSync(MARKET_PATH, "utf8"));
@@ -337,11 +372,14 @@ function main() {
     });
   }
 
+  const sectorStrength = loadSectorStrength(market.tradingDate);
   const out = {
     timestamp: market.timestamp,
     date: market.tradingDate,
     gainers,
     losers,
+    ...(sectorStrength ? { sectorStrength } : {}),
+    marketSummary: "",
     summary: "",
     longTermStrategy: "",
   };

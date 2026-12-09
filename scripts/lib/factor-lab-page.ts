@@ -8,6 +8,13 @@ import { renderSubpageNav } from "./nav";
 export type Verdict = "不成立" | "有條件" | "成立";
 export interface FactorStat { label: string; value: string; tone?: "neg" | "pos" | ""; note?: string }
 export interface FactorChart { file: string; caption: string }
+export interface FactorSection {
+  title: string;
+  intro?: string;
+  stats?: FactorStat[];
+  findings?: string[];
+  charts?: FactorChart[];
+}
 export interface FactorExperiment {
   id: string;
   date: string;
@@ -24,6 +31,7 @@ export interface FactorExperiment {
   nextIdeas?: string[];
   source: { script?: string; results?: string; doc?: string };
   charts?: FactorChart[];
+  sections?: FactorSection[];
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -63,6 +71,15 @@ const tag = (c?: string) => (c ? `<span class="tag">${esc(c)}</span>` : "");
 export function renderFactorLabPage(input: FactorExperiment[], svgs: Map<string, string> | Record<string, string>): string {
   const experiments = [...input].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   const getSvg = (key: string) => (svgs instanceof Map ? svgs.get(key) : svgs[key]) ?? "";
+  const renderStats = (stats: FactorStat[]) => stats
+    .map((s) => {
+      const cls = s.tone === "neg" ? " neg" : s.tone === "pos" ? " pos" : "";
+      return `<div class="card"><span class="cname">${esc(s.label)}</span><b class="${cls.trim()}">${esc(s.value)}</b>${s.note ? `<span class="cdesc">${md(s.note)}</span>` : ""}</div>`;
+    })
+    .join("");
+  const renderCharts = (id: string, charts: FactorChart[]) => charts
+    .map((c) => `<figure class="chart"><figcaption>${md(c.caption)}</figcaption>${svgInline(getSvg(`${id}/${c.file}`), plain(c.caption))}</figure>`)
+    .join("");
   const latest = experiments.map((e) => e.date).sort().at(-1) ?? "—";
 
   const index = experiments
@@ -71,19 +88,18 @@ export function renderFactorLabPage(input: FactorExperiment[], svgs: Map<string,
 
   const section = (e: FactorExperiment) => {
     const findings = e.findings ?? [], caveats = e.caveats ?? [], nextIdeas = e.nextIdeas ?? [];
-    const stats = (e.stats ?? [])
-      .map((s) => {
-        const cls = s.tone === "neg" ? " neg" : s.tone === "pos" ? " pos" : "";
-        return `<div class="card"><span class="cname">${esc(s.label)}</span><b class="${cls.trim()}">${esc(s.value)}</b>${s.note ? `<span class="cdesc">${md(s.note)}</span>` : ""}</div>`;
-      })
-      .join("");
-    const charts = (e.charts ?? [])
-      .map((c) => `<figure class="chart"><figcaption>${md(c.caption)}</figcaption>${svgInline(getSvg(`${e.id}/${c.file}`), plain(c.caption))}</figure>`)
-      .join("");
+    const stats = renderStats(e.stats ?? []);
+    const charts = renderCharts(e.id, e.charts ?? []);
+    const parts = (e.sections ?? []).map((part) => `<section class="part"><h3>${esc(part.title)}</h3>
+${part.intro ? `<p class="part-intro">${md(part.intro)}</p>` : ""}
+${part.stats?.length ? `<p class="part-label">重點數字</p><div class="cards">${renderStats(part.stats)}</div>` : ""}
+${part.findings?.length ? `<p class="part-label">發現</p>${renderFindings(part.findings)}` : ""}
+${part.charts?.length ? `<p class="part-label">圖表</p>${renderCharts(e.id, part.charts)}` : ""}</section>`).join("");
     const body = `
 ${stats ? `<h3>重點數字</h3><div class="cards">${stats}</div>` : ""}
 ${findings.length ? `<h3>發現</h3>${renderFindings(findings)}` : ""}
 ${charts ? `<h3>圖表</h3>${charts}` : ""}
+${parts}
 ${caveats.length ? `<h3>限制與注意</h3><div class="caveats prose">${list(caveats)}</div>` : ""}
 ${nextIdeas.length ? `<h3>下一步</h3><div class="prose">${list(nextIdeas)}</div>` : ""}
 <details class="howto"><summary>方法與資料</summary><div class="body">
@@ -92,7 +108,7 @@ ${e.source.script ? `<p><b>腳本</b>：<code>${esc(e.source.script)}</code></p>
 ${e.source.results ? `<p><b>結果檔</b>：<code>${esc(e.source.results)}</code></p>` : ""}
 ${e.source.doc ? `<p><b>文件</b>：<a href="${esc(DOC_BASE + e.source.doc.replace(/^\/+/, ""))}" target="_blank" rel="noopener"><code>${esc(e.source.doc)}</code></a></p>` : ""}
 </div></details>`;
-    const hasBody = Boolean(stats || findings.length || charts || caveats.length || nextIdeas.length);
+    const hasBody = Boolean(stats || findings.length || charts || parts || caveats.length || nextIdeas.length);
     const bodyId = `${e.id}-body`;
     const toggle = hasBody ? `<button type="button" class="experiment-toggle" aria-expanded="false" aria-controls="${esc(bodyId)}"><span>展開</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : "";
     const head = `<div class="experiment-head"><div class="head-row"><div class="article-title"><h2>${esc(e.title)}</h2><p class="meta"><span class="d">${esc(e.date)}</span>${e.category ? ` · ${tag(e.category)}` : ""}</p></div>${toggle}</div>
@@ -170,6 +186,10 @@ ul.idx .pill{margin-right:8px}
 section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0;min-width:0}
 .question{margin:12px 0}
 .eyebrow{color:var(--muted);font-size:12px;letter-spacing:.08em;font-weight:700;margin:0 0 6px}
+section.part{background:none;border:0;border-radius:0;padding:0;margin:8px 0 0}
+section.part>h3{font-size:18px;margin-top:28px}
+.part-label{color:var(--muted);font-size:13px;letter-spacing:.08em;font-weight:700;margin:14px 0 8px}
+.part-intro{color:var(--muted);margin:0 0 8px}
 .q{font-size:15.5px;font-weight:600;margin:0}
 .verdict-callout{border-left:4px solid currentColor;border-radius:4px 10px 10px 4px;padding:18px 20px;background:var(--chip);background:color-mix(in srgb,currentColor 9%,var(--card))}
 .verdict-word{font-size:16px;font-weight:800;line-height:1.5;margin:0 0 4px}

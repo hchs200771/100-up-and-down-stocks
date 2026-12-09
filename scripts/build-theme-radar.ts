@@ -2,7 +2,8 @@
 /** 手動擷取 RSS 並保存當日題材快照。歷史快照首次寫入後不覆蓋。 */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { scoreThemes, type ThemeArticle, type ThemeDefinition } from "./lib/theme-radar";
+import { scoreThemes, type ThemeArticle } from "./lib/theme-radar";
+import { mergeThemes, tagArticles, type ThemeAliases, type ThemeTags } from "./lib/theme-tagger";
 import { parseThemeFeed } from "./lib/theme-feed";
 import { renderThemePage } from "./lib/theme-page";
 import { twIso } from "./lib/time";
@@ -10,13 +11,14 @@ import { twIso } from "./lib/time";
 const root = process.cwd();
 const config = JSON.parse(readFileSync(resolve(root, "config/theme-radar.json"), "utf8")) as {
   feeds: Array<{ name: string; url: string }>;
-  themes: ThemeDefinition[];
 };
 const market = JSON.parse(readFileSync(resolve(root, "data/market-latest.json"), "utf8")) as { tradingDate: string };
 const date = market.tradingDate;
 if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("market-latest.json 缺少有效交易日");
 
 const articlePath = resolve(root, "data/theme-radar/articles.json");
+const tagPath = resolve(root, "data/theme-radar/tags.json");
+const aliasPath = resolve(root, "data/theme-radar/aliases.json");
 const latestPath = resolve(root, "data/theme-radar/latest.json");
 const historyPath = resolve(root, `data/theme-radar/history/${date}.json`);
 const previous: ThemeArticle[] = existsSync(articlePath)
@@ -51,19 +53,26 @@ async function main() {
   const byId = new Map(previous.map((article) => [article.id, article]));
   for (const article of incoming) if (!byId.has(article.id)) byId.set(article.id, article);
   const articles = [...byId.values()].sort((a, b) => a.publishedAt.localeCompare(b.publishedAt));
-  const signals = scoreThemes(articles, config.themes, date);
-  // 來源缺漏會扭曲題材提及占比；保留原始分數，但這次不發加速訊號。
-  if (warnings.length) for (const signal of signals) signal.accelerating = false;
-  const output = { date, generatedAt: twIso(), completedWeeks: 16,
+  const cached: ThemeTags = existsSync(tagPath) ? JSON.parse(readFileSync(tagPath, "utf8")) : {};
+  const tagged = await tagArticles(articles, cached);
+  const cachedAliases: ThemeAliases = existsSync(aliasPath) ? JSON.parse(readFileSync(aliasPath, "utf8")) : {};
+  const merged = await mergeThemes(tagged.tags, cachedAliases);
+  const signals = scoreThemes(articles, tagged.tags, date, warnings, merged.aliases);
+  warnings.push(...tagged.warnings, ...merged.warnings);
+  for (const warning of [...tagged.warnings, ...merged.warnings]) console.warn(`[theme-radar] ${warning}`);
+  const output = { date, generatedAt: twIso(),
     articles: articles.length, warnings, signals };
   mkdirSync(resolve(root, "data/theme-radar/history"), { recursive: true });
+  writeFileSync(tagPath, `${JSON.stringify(tagged.tags)}\n`);
+  writeFileSync(aliasPath, `${JSON.stringify(merged.aliases, null, 2)}\n`);
   writeFileSync(articlePath, `${JSON.stringify(articles)}\n`);
   if (!existsSync(historyPath)) writeFileSync(historyPath, `${JSON.stringify(output, null, 2)}\n`);
-  writeFileSync(latestPath, readFileSync(historyPath));
+  // 同日重跑可補上新標籤；歷史快照仍保留首次寫入內容。
+  writeFileSync(latestPath, `${JSON.stringify(output, null, 2)}\n`);
   const latest = JSON.parse(readFileSync(latestPath, "utf8")) as typeof output;
   writeFileSync(resolve(root, "data/theme-radar.html"), renderThemePage({
     ...latest, generatedAt: twIso(), articles: articles.length,
-  }, articles, config.themes));
+  }, articles, tagged.tags, merged.aliases));
   console.log(`[theme-radar] ${date}: ${signals.filter((signal) => signal.accelerating).length} 個加速題材；歷史文章 ${articles.length} 篇`);
 }
 

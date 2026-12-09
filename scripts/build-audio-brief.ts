@@ -5,6 +5,21 @@ import { DATA, ROOT, readJson, validDate, saveJson, running, locked, compact, wr
 
 const REPO = "hchs200771/100-up-and-down-stocks";
 const TAG = "audio-brief";
+// 僅送當日小快照；信用利差保留月比較的日期，不把歷史陣列送進口播。
+export function marketExtracts(date: string, breadth: any, credit: any, foreign: any) {
+  const latestBreadth = Array.isArray(breadth) ? breadth.at(-1) : null;
+  const latestCredit = Array.isArray(credit) ? credit.at(-1) : null;
+  const priorCredit = Array.isArray(credit) ? credit.at(-22) : null;
+  return {
+    breadth: latestBreadth?.date === date ? { date, pctAboveMa60: latestBreadth.pctAboveMa60, n: latestBreadth.n } : null,
+    creditSpread: latestCredit?.date === date ? {
+      date, hyOas: latestCredit.hyOas,
+      monthAgo: priorCredit && { date: priorCredit.date, hyOas: priorCredit.hyOas },
+    } : null,
+    foreignSpot: foreign?.tradingDate === date && !foreign.stale ? { date, today: foreign.today } : null,
+  };
+}
+
 export async function main() {
   const index = process.argv.indexOf("--date");
   const date = validDate(index >= 0 ? process.argv[index + 1] : readJson("analysis-latest.json")?.date);
@@ -44,10 +59,16 @@ export async function main() {
         catalysts: a.catalysts?.slice(-3),
       });
       const input = compact({ date,
-        analysis: { date, summary: analysis.summary, gainers: analysis.gainers?.slice(0, 5), losers: analysis.losers?.slice(0, 5), intl: { summary: analysis.intl?.summary, window: analysis.intl?.window, events: analysis.intl?.events?.slice(0, 4) }, kol: analysis.kol },
+        analysis: { date, marketSummary: analysis.marketSummary, summary: analysis.summary, gainers: analysis.gainers?.slice(0, 5), losers: analysis.losers?.slice(0, 5), intl: { summary: analysis.intl?.summary, window: analysis.intl?.window, events: analysis.intl?.events?.slice(0, 4) }, kol: analysis.kol },
         picks: picks && { date, basis: picks.basis, regimeNotes: picks.regimeNotes, long: picks.long?.slice(0, 5).map((p: any) => ({ name: p.name, reason: p.reason, plan: p.plan })), short: picks.short?.slice(0, 5).map((p: any) => ({ name: p.name, reason: p.reason, plan: p.plan })) },
         deepdive: deep && { date, items: deep.items?.slice(0, 5).map((i: any) => ({ name: i.pick?.name, status: i.status, analysis: briefAnalysis(i.analysis) })) },
         conferences: conf && { date, overview: conf.overview, items: conf.items?.filter((i: any) => i.date <= date && i.analysis).slice(0, 8).map((i: any) => ({ date: i.date, name: i.name, analysis: briefAnalysis(i.analysis) })) },
+        market: dated("market-latest.json")?.market,
+        margin: (() => {
+          const latest = readJson("margin-history.json")?.at(-1);
+          return latest?.date === date ? { date, marginAmount: latest.marginAmount, maintenance: latest.maintenance } : null;
+        })(),
+        ...marketExtracts(date, readJson("breadth-history.json"), readJson("credit-spread-history.json"), readJson("foreign-spot-signal-latest.json")),
         international: dated("intl-market-latest.json"),
       }, 8);
       const script = await writeScript("scripts/prompts/audio-brief-writer.md", input, resolve(DATA, `tmp/audio/script-${date}.txt`), 2800, 4000);

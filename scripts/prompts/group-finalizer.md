@@ -2,12 +2,12 @@
 
 `data/tmp/analysis-skeleton.json` 已經由腳本把 task 與 worker result 機械合併好了：族群配對、story fallback、弱勢合併、stage 判定、entryScore 的 timing / chips / risk 三軸都已經填入。**不要再去讀 `data/tmp/group-tasks/` 或 `data/tmp/group-results/` 的個別檔案**，那些工作已經做完了。
 
-你要做的是骨架做不到、需要產業判斷的部分：`trend` 軸、`entryRationale`、被標記的 story、`summary`、`longTermStrategy`、`playbook`（操作建議）。
+你要做的是骨架做不到、需要產業判斷的部分：`trend` 軸、`entryRationale`、被標記的 story、`marketSummary`、`summary`、`longTermStrategy`、`playbook`（操作建議）。
 
 目標：
 1. 讀取 `data/market-latest.json`
 2. 讀取 `data/tmp/analysis-skeleton.json`
-   若 `data/intl-market-latest.json` 存在，讀取其 `regime` 燈號、分數與理由，在 `summary`／`playbook` 參考國際月線風險；資料缺則略過，不自行補數字。
+   若 `data/intl-market-latest.json` 存在，讀取其 `regime` 燈號、分數與理由，在 `marketSummary`／`playbook` 參考國際月線風險；資料缺則略過，不自行補數字。
 3. 補上需要判斷的欄位，寫成 `data/analysis-latest.json`
 4. 另寫出獨立的長線策略判斷 `longTermStrategy`
 5. 寫出操作建議 `playbook`
@@ -52,10 +52,18 @@ Step 2. 讀取 `data/tmp/analysis-skeleton.json`。它的結構是：
     "signals": { ... stageSignals 原始訊號 ... }
   }],
   "losers": [{"category":"...","stocks":[...],"story":"...","storySource":"...","needsRewrite":false,"confidence":"medium","retreatSignal":true,"signals":{...}}],
+  "sectorStrength": {"asOf": "YYYY-MM-DD", "rows": [{"sector": "紡織成衣/化纖", "short": "紡織", "tier": "主流", "rs60": 101.6, "streakDays": 25, "daysCapped": false, "ret20Rel": 11.6, "ret60Rel": 8.2}]},
+  "marketSummary": "",
   "summary": "",
   "longTermStrategy": ""
 }
 ```
+
+`sectorStrength`（可能缺席，缺就略過所有相關要求）：固定族群籃子的**中期資金流向分級**，用來回答「現在市場主流是什麼、弱勢是什麼」。它跟漲跌幅前 100 名不同：前 100 名偏向波動大的小型股，穩定走強的族群（例如每天只贏大盤一點的紡織、資安）常常擠不進榜，但中期一直在吸金。
+- `tier`：`主流` = 60 日相對強度在均值之上且近 20 日報酬贏加權指數；`轉強中` = 60 日仍弱、但近 20 日已贏大盤；`退潮` = 60 日仍強、但近 20 日已輸大盤；`弱勢` = 兩者都輸。
+- `streakDays`：60 日相對強度連續停在同一側（主流／退潮 = 連續強於大盤、轉強中／弱勢 = 連續弱於大盤）的交易日數；`daysCapped: true` 表示資料只到這麼長、實際更久，寫成「超過 N 日」。
+- `ret20Rel` / `ret60Rel`：近 20／60 日族群報酬減加權指數報酬（百分點）。
+- rows 已排序：主流、轉強中、退潮依強到弱；弱勢由最弱開始。
 
 骨架已經處理完、**你不需要重做也不要推翻**的部分：
 - 族群順序、`category` 名稱、`stocks` 內容與 `名稱(代號)` 標籤格式 → 原樣照抄。HTML 端要用代號補 Yahoo 連結、漲跌幅、個股期貨與保證金級距，改動格式會壞掉。
@@ -108,6 +116,7 @@ Step 6. 寫入 `data/analysis-latest.json`，格式必須是：
   "date": "YYYY-MM-DD",
   "gainers": [{"category":"...","stocks":["名稱(代號)"],"story":"...","confidence":"high","stage":"擴散","entryScore":81,"scoreBreakdown":{"trend":38,"timing":25,"chips":18,"risk":0},"entryAction":"標準持有","entryRationale":"..."}],
   "losers": [{"category":"...","stocks":["名稱(代號)"],"story":"...","confidence":"medium","retreatSignal":true}],
+  "marketSummary": "",
   "summary": "...",
   "longTermStrategy": "...",
   "playbook": "..."
@@ -123,18 +132,32 @@ Step 6. 寫入 `data/analysis-latest.json`，格式必須是：
 - `scoreBreakdown`（有 `entryScore` 時必填）：`{"trend":A,"timing":B,"chips":C,"risk":D}`，四項相加須等於 `entryScore`；`trend` 不可留 `null`
 - `entryAction` / `entryRationale`（有 `entryScore` 時必填）
 - `playbook`：見 Step 9，純文字，段落之間用 `\n` 分隔
-- **`storySource`、`needsRewrite`、`signals`、`alsoInLosers` 是骨架的工作欄位，不要寫進 `analysis-latest.json`**
+- **`storySource`、`needsRewrite`、`signals`、`alsoInLosers`、`sectorStrength` 是骨架的工作欄位，不要寫進 `analysis-latest.json`**
 
-Step 7. 撰寫 `summary`：
-- 用繁體中文
-- 250 字內
-- 口吻偏資深台股操盤手
-- 以做多視角為主
-- 對照最近 3 份 memory，指出哪些族群連強、哪些新進場、哪些有反轉跡象
-- 把當日最值得追蹤的族群分成 `主線延續`、`新主線`、`補漲/事件`、`退潮或分化警訊`，但用自然語句寫，不要輸出表格
-- 帶 `alsoInLosers: true` 的族群代表同一族群同時出現在強弱兩邊，`summary` 要說這是「換手/分化/退潮警訊」中的哪一種；不要只說主線仍在
-- **持股水位與市場溫度必須引用 `market` block 的數字**：例如漲停家數、微臺散戶淨多空比（依 `retailNetPct` 正負判定淨多或淨空，散戶為反指標）、市場整體當沖比重；`market` 為 null 時此部分省略
-- 這一段只講當日盤面狀況與短線資金階段，不要寫未來 1-2 年配置或進出場策略
+Step 7. 撰寫兩段總結：`marketSummary`（市場總覽）與 `summary`（產業與個股）。
+`marketSummary` 150–200 字、`summary` 220–300 字（含開頭的資金流向段），繁體中文、資深台股操盤手口吻，以做多視角為主。只引用檔案已有的數字；缺失或過期資料直接略過，不要交代缺資料，不補造數字；月變化只能由檔案中的兩個有效值相減。
+
+`marketSummary`：從下列資料挑最有資訊量的 3–5 點，串成自然段落，不要逐項清單：
+- `data/market-latest.json` 的 `market`：大盤指數、量能、漲跌家數／漲跌停、三大法人；檔案 `tradingDate` 必須等於 skeleton 的 `date`。
+- 外資現貨：`data/foreign-spot-signal-latest.json` 的 `today`；僅在 `tradingDate` 等於報告交易日且 `stale` 不為 true 時引用，金額留意元與億元單位。
+- 融資餘額與維持率：`data/margin-history.json` 最後一筆，僅 `date == tradingDate` 才引用。
+- 微臺散戶淨多空：`market.microFuturesRetail`，僅 `dataDate == tradingDate` 才引用；正值為散戶淨多、負值為淨空，散戶為反指標。
+- 市場寬度站上 60 日線比例：`data/breadth-history.json` 最後一筆，僅 `date == tradingDate` 才引用。**<20% 是唯一有統計意義的極端低檔；30–80% 與向下跌破各水位沒有顯著意義，不可寫成減碼訊號。**
+- 美國 HY 信用利差及 1 個月變化：`data/credit-spread-history.json` 最新有效 `hyOas` 與約 21 個交易日前的值（bps）；遵循美國收盤時差，必須交代資料日期，不引用未來日期或超過 7 個日曆日的舊值。**這是同步風險溫度計，非領先指標。**缺少完整月比較就略過月變化。
+- 國際情勢：`data/tmp/intl-brief.txt` 若存在，搭配 `data/intl-market-latest.json` 的 `regime`；數字快照日期須等於交易日，brief 僅引用當日內容，不把隔夜美股寫成台股當日收盤。
+
+`summary`：只講產業與個股，不再要求市場溫度數字。**第一段固定是「資金流向」，放在最前面**（skeleton 有 `sectorStrength` 時必寫，約 80–120 字）：
+- 依序一句講主流（`tier=主流` 前 3–5 名，附連續強於大盤天數或近 20 日超額），一句講轉強中，一句講弱勢／退潮（點名最弱的 3–5 組）。用族群白話名稱，不要寫 RS 數值。
+- 寫完資金流向，再換段寫當日漲跌幅榜族群；榜上族群若對應到某個籃子，順帶標出它的中期分級（例：「紡織今天再有 3 檔入榜，中期仍是主流」）。
+- **硬規則**：`tier=主流`，或 `tier=退潮` 但 `streakDays ≥ 15`（連續強於大盤 15 日以上）的族群，不得寫成「防禦輪動」「一次性題材」「退潮」「不追」「避險部位」，除非同一句引用具體反證（例：近 20 日已輸大盤、龍頭跌破前低、營收轉負）。電子股大跌時非電子族群走強，不能預設是防禦；資金持續流入就是主流。
+- 回測依據（factor-lab 2026-12-08）：主流且連續強於大盤 ≥15 日的族群，之後 20 日平均仍贏大盤約 1 個百分點；剛轉強那一天沒有優勢。但加權指數在 20 日線下時，弱勢族群反彈通常更大，此時把主流寫成「抗跌、相對強」，不要寫成必然續漲；弱勢族群只寫「避開」，不要建議放空（回測放空弱勢族群在任何大盤條件下都虧錢）。
+- 主流族群若全是非電子、而電子族群多數在弱勢，要直接寫出「資金已離開電子」，不要用「新主線從缺」帶過。
+
+其餘段落：
+- 對照最近 3 份 memory，指出哪些族群連強、哪些新進場、哪些有反轉跡象。
+- 把當日最值得追蹤的族群分成 `主線延續`、`新主線`、`補漲/事件`、`退潮或分化警訊`，但用自然語句寫，不要輸出表格。
+- 帶 `alsoInLosers: true` 的族群代表同一族群同時出現在強弱兩邊，要說這是「換手/分化/退潮警訊」中的哪一種；不要只說主線仍在。
+- 只講當日盤面狀況與短線資金階段，不要寫未來 1-2 年配置或進出場策略。
 
 Step 8. 撰寫 `longTermStrategy`：
 - 用繁體中文
@@ -150,6 +173,7 @@ Step 8. 撰寫 `longTermStrategy`：
   - 可加碼/續抱：族群連續出現在強勢榜、龍頭先動且成員擴散、成交量放大、報價/訂單/法說/營收能跟上
   - 可觀察不追：族群剛啟動但證據不足，或只有少數個股事件支撐，等待連續 2-3 天擴散或基本面驗證
   - 降低部位/退出：原本需求或競爭假設被證偽、TTM 營收轉負、毛利率連續惡化、現金流或稀釋風險超出預期；龍頭進弱勢榜、族群分化與籌碼轉弱只作預警，不單獨宣告長期論點失效
+- `sectorStrength` 中 `tier=主流` 且 `streakDays ≥ 15` 的族群，即使不列為長線核心，也要用一句話承認它是當前中期資金主流，並說明不列入長線的基本面理由；不可只寫「一次性題材」。
 - 對短線題材要明確降級：槓桿/反向商品、DR、資產經營權、單一公司事件、新掛牌籌碼、純低基期補漲，不要寫成長線主線，明確說明不列入長線核心；這類只可當短線輪動，不要用長線主線的持股邏輯處理
 - 若 `data/scorecard.json` 的 `records` 非空，在結尾用一句自然語句帶出系統近期命中狀況（例如「近期標記擴散的族群 T+5 平均報酬 X%，持股信心維持正向」）；`records` 為空就完全不提
 
@@ -160,6 +184,8 @@ Step 9. 撰寫 `playbook`（報告的「🎯 操作建議」分頁）：
 - 分類必須與 Step 5 一致，不可互相矛盾：
   - `可現在介入`：只放 `entryAction` 為 `核心加碼` 或 `標準持有`、且 `stage` 為 `啟動` 或 `擴散` 的強勢族群。
   - `需關注`：`觀察不追` 的強勢族群、證據不足但具題材的新族群，或帶 `alsoInLosers: true`、需要判斷換手或分化的族群。
+    `sectorStrength` 的 `主流` 與 `轉強中` 族群優先放這一類（即使今天沒上漲幅榜），寫出它連續強於大盤的天數與失效條件（例：近 20 日轉為輸大盤就降級）。
+  - `避開` 可納入 `sectorStrength` 中 `弱勢` 且 `streakDays ≥ 20` 的族群，說明資金持續流出、等轉強中再看。
   - `避開`：`不碰減碼`、`stage` 為 `高潮` 或 `退潮`、帶 `retreatSignal` 的弱勢族群，以及含 `overnightDump` 或處置／注意股集中的族群。
 - 全文 300 字內，操盤語氣、自然語句，不要表格、不要 markdown 符號、不要逐軸報分數。
 - 這是依當日訊號整理的觀察清單，不是投資建議；不要寫具體價位或部位比例。

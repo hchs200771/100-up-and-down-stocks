@@ -32,16 +32,35 @@ if (output.direction !== expectedDirection || !Array.isArray(output.groups) || o
 const source = market[expectedDirection === "gainer" ? "gainers" : "losers"] as Member[];
 const sourceByCode = new Map(source.map((item) => [String(item.code), item]));
 const seen = new Set<string>();
+const duplicates: string[] = [];
+const unexpected: string[] = [];
 for (const group of output.groups) {
   if (!group.category?.trim() || !group.preliminaryStory?.trim() || !Array.isArray(group.members)) {
     throw new Error(`invalid group in ${inputPath}`);
   }
-  for (const member of group.members) {
+  // Controller 偶爾把同一檔放進兩個族群（2026-11-06 的 3354）。整側丟掉改走
+  // deterministic fallback 代價太大：保留第一次出現的歸類，後面的重複直接移除。
+  // 不在這一側名單的代號（2026-11-24 跌幅側混進漲幅股 3605）同理：移除那一檔，不丟整側。
+  group.members = group.members.filter((member) => {
     const code = String(member.code);
-    if (!sourceByCode.has(code)) throw new Error(`unexpected ${expectedDirection} code: ${code}`);
-    if (seen.has(code)) throw new Error(`duplicate ${expectedDirection} code: ${code}`);
+    if (!sourceByCode.has(code)) {
+      unexpected.push(code);
+      return false;
+    }
+    if (seen.has(code)) {
+      duplicates.push(code);
+      return false;
+    }
     seen.add(code);
-  }
+    return true;
+  });
+}
+output.groups = output.groups.filter((group) => group.members.length > 0);
+if (unexpected.length) {
+  console.warn(`[warn] controller put codes outside the ${expectedDirection} list; dropped: ${unexpected.join(",")}`);
+}
+if (duplicates.length) {
+  console.warn(`controller duplicated ${expectedDirection} codes; kept first group only: ${duplicates.join(",")}`);
 }
 const missing = [...sourceByCode.keys()].filter((code) => !seen.has(code));
 

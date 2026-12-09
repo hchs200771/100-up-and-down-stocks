@@ -448,7 +448,17 @@ async function main() {
       }
       tf[String(w)] = pts;
     }
-    return { ticker: b.canonical, label: `${b.canonical} (${b.n})`, short: b.short, tf, members: b.members };
+    // 近 N 日「族群報酬 − 加權指數報酬」（百分點），給 build-rrg-alerts 的主流／弱勢排行用。
+    // RS-Ratio 是 z 分數不好直觀理解，這個數字才能回答「這段時間贏大盤幾 %」。
+    const relRet = (n: number) => {
+      const i = dates.length - 1;
+      if (i - n < 0) return null;
+      return +((sec[i] / sec[i - n] - bench[i] / bench[i - n]) * 100).toFixed(2);
+    };
+    return {
+      ticker: b.canonical, label: `${b.canonical} (${b.n})`, short: b.short, tf, members: b.members,
+      ret20Rel: relRet(20), ret60Rel: relRet(60),
+    };
   });
 
   // 台股族群一定要排在最前面：前端預設取第一個 key，這是每日報告的主角。

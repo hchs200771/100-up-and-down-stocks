@@ -73,6 +73,7 @@ fi
 [ -f "$PROJECT_DIR/data/tw-rrg-alerts.json" ] && cp "$PROJECT_DIR/data/tw-rrg-alerts.json" "$SITE_DIR/tw-rrg-alerts.json"
 # 董監設質+CB 事件池子頁（scripts/screen-cb-pledge.ts 產出；CB 日更、設質月更）
 [ -f "$PROJECT_DIR/data/cb-pledge.html" ] && cp "$PROJECT_DIR/data/cb-pledge.html" "$SITE_DIR/cb-pledge.html"
+[ -f "$PROJECT_DIR/data/hedge-fund-watch.html" ] && cp "$PROJECT_DIR/data/hedge-fund-watch.html" "$SITE_DIR/hedge-fund-watch.html"
 # 月營收動能名單子頁（scripts/build-revenue-momentum.ts 產出，每日更新——
 # 每月 1~10 號公司陸續公布，名單會天天長大）
 [ -f "$PROJECT_DIR/data/revenue.html" ] && cp "$PROJECT_DIR/data/revenue.html" "$SITE_DIR/revenue.html"
@@ -127,6 +128,7 @@ node --import tsx "$SCRIPT_DIR/sync-site-nav.ts" "$SITE_DIR"
 # 月營收 100 多個月；*-latest.json 與子頁 HTML 每次都會重產，不在這裡（網站副本在 data/site）。
 HISTORY_PATHS=(
   data/tx-intraday-history
+  data/otc-intraday-history
   data/target-price-history
   data/investor-conf-history
   data/investor-conf-overview

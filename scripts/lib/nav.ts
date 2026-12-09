@@ -10,15 +10,15 @@
  */
 /** 網頁版的分頁順序。這是唯一的排序來源：分頁列、面板順序、總覽卡片全部吃它。 */
 export const READ_ORDER = [
-  "🌐 國際情勢",
-  "🎙️ KOL 觀點",
   "📊 市場總覽",
+  // 族群資金流向（主流／弱勢）緊接市場總覽：先知道錢在哪，再看當日漲跌幅榜
+  "🔄 族群輪動",
+  "🎙️ KOL 觀點",
   "⚖️ 指數貢獻",
   "🔥 上漲族群",
-  "🔄 族群輪動",
   "🏦 大戶籌碼",
   "🎯 操作建議",
-  "🏆 終極選股池",
+  "👀 觀察名單",
 ];
 
 /** 不在 READ_ORDER 動線上、但確實是分頁的（主頁會把它們排在最後）。 */
@@ -26,24 +26,24 @@ export const EXTRA_TABS = ["🧊 下跌族群"];
 
 /** 子頁：獨立 HTML，不是 index 的分頁，所以用 <a> 而不是分頁鈕。 */
 export const SUBPAGES: { file: string; label: string }[] = [
+  { file: "hedge-fund-watch.html", label: "🚨 避險基金警示" },
   { file: "cb-pledge.html", label: "🔐 設質+CB" },
   { file: "revenue.html", label: "📈 月營收" },
-  { file: "revenue-picks.html", label: "🧮 營收配置" },
   { file: "themes.html", label: "📡 題材雷達" },
   { file: "broker-watch.html", label: "🕵️ 贏家分點" },
   { file: "revenue-decline.html", label: "📉 營收衰退" },
-  { file: "revenue-industry.html", label: "🏭 營收族群" },
   { file: "target-price.html", label: "🎯 目標價" },
   { file: "investor-conf.html", label: "🎤 法說會" },
-  // 私人頁：內容加密（scripts/build-private-pages.ts），要密碼才看得到
+  { file: "strong-tracking.html", label: "💪 強勢追蹤" },
   { file: "earnings-scan.html", label: "🧾 財報選股" },
+  { file: "pick-deepdive.html", label: "🔬 選股深挖" },
+  // 私人頁：內容加密（scripts/build-private-pages.ts），要密碼才看得到
   { file: "review.html", label: "🔒 交易檢討" },
   { file: "factor-lab.html", label: "🧪 因子驗證" },
 ];
 
 /** 太長的標籤在分頁列上用短名。只影響顯示，內部 label 不變。 */
 const SHORT: Record<string, string> = {
-  終極選股池: "選股池",
   "設質+CB": "設質CB",
 };
 
@@ -62,6 +62,9 @@ export const HOME_LABEL = "🏠 總覽";
  * 主頁照這張表轉到新位置，而不是落回首頁。
  */
 export const TAB_ALIASES: Record<string, string> = {
+  "🏆 終極選股池": "👀 觀察名單",
+  "🌐 國際情勢": "📊 市場總覽",
+  "國際情勢": "📊 市場總覽",
   "🧭 長線策略": "🎯 操作建議",
 };
 
@@ -74,27 +77,27 @@ type NavItem = { tab: string } | { file: string };
  * SUBPAGES 新增子頁卻忘了放進這裡時，會自動補到「個股」最後，不會從導覽消失。
  */
 export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
-  { title: "大盤", items: [{ tab: "📊 市場總覽" }, { tab: "⚖️ 指數貢獻" }, { tab: "🌐 國際情勢" }, { tab: "🎙️ KOL 觀點" }] },
+  { title: "大盤", items: [{ tab: "📊 市場總覽" }, { tab: "⚖️ 指數貢獻" }, { tab: "🎙️ KOL 觀點" }, { file: "hedge-fund-watch.html" }] },
   {
     title: "族群",
-    items: [{ tab: "🔥 上漲族群" }, { tab: "🧊 下跌族群" }, { tab: "🔄 族群輪動" }, { file: "themes.html" }, { file: "revenue-industry.html" }],
+    items: [{ tab: "🔥 上漲族群" }, { tab: "🧊 下跌族群" }, { tab: "🔄 族群輪動" }, { file: "themes.html" }],
   },
   {
     title: "個股",
     items: [
-      { tab: "🏆 終極選股池" },
+      { tab: "👀 觀察名單" },
+      { file: "pick-deepdive.html" },
       { tab: "🏦 大戶籌碼" },
       { file: "broker-watch.html" },
       { file: "target-price.html" },
       { file: "investor-conf.html" },
       { file: "earnings-scan.html" },
       { file: "revenue.html" },
-      { file: "revenue-picks.html" },
       { file: "revenue-decline.html" },
       { file: "cb-pledge.html" },
     ],
   },
-  { title: "策略", items: [{ tab: "🎯 操作建議" }, { file: "review.html" }, { file: "factor-lab.html" }] },
+  { title: "策略", items: [{ tab: "🎯 操作建議" }, { file: "strong-tracking.html" }, { file: "review.html" }, { file: "factor-lab.html" }] },
 ];
 
 function groupsWithLeftovers(): typeof NAV_GROUPS {

@@ -1,0 +1,84 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "industry",
+          "subIndustry",
+          "direction",
+          "tone"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "industry": {
+            "type": "string",
+            "enum": [
+              "IC設計",
+              "晶圓製造與記憶體",
+              "半導體封測",
+              "半導體設備",
+              "半導體材料與化學",
+              "PCB與載板",
+              "被動元件與連接器",
+              "光學與光通訊",
+              "網通",
+              "AI伺服器與電腦硬體",
+              "面板與顯示",
+              "電源與散熱",
+              "手機與消費電子",
+              "軟體與資訊服務",
+              "機械與自動化",
+              "汽車與零組件",
+              "綠能與儲能",
+              "重電與電線電纜",
+              "鋼鐵與金屬",
+              "塑化與化工",
+              "紡織與製鞋",
+              "食品",
+              "生技新藥",
+              "醫材與醫療服務",
+              "營建與資產",
+              "金融",
+              "航運與物流",
+              "觀光餐飲與零售",
+              "航太與軍工",
+              "其他傳產"
+            ]
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "利多",
+              "利空",
+              "中性"
+            ]
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "轉佳",
+              "持平",
+              "轉差",
+              "無法判斷"
+            ]
+          },
+          "subIndustry": {
+            "type": "string"
+          }
+        }
+      },
+      "maxItems": 25
+    }
+  }
+}

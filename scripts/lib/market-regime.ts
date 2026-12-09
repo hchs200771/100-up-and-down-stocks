@@ -3,9 +3,12 @@ export type MarketRegimeColor = "green" | "yellow" | "red";
 
 // 指數權重與燈號門檻集中管理，方便調整市場判讀規則。
 const US_KEYS = ["sp500", "nasdaq", "dji", "sox"] as const;
-const EQUITY_KEYS = new Set<string>([...US_KEYS, "nikkei", "kospi", "hsi", "china_adr"]);
+const TW_KEYS = ["taiex", "tpex"] as const;
+const EQUITY_KEYS = new Set<string>([...TW_KEYS, ...US_KEYS, "nikkei", "kospi", "hsi", "china_adr"]);
 const MACRO_KEYS = new Set(["us10y", "wti", "dxy"]);
+// 使用者以台股交易為主：台股合計 28 > 美股合計 24 > 其他。
 const WEIGHTS: Readonly<Record<string, number>> = {
+  taiex: 14, tpex: 14,
   sp500: 6, nasdaq: 6, dji: 6, sox: 6,
   us10y: 3, wti: 3, dxy: 1,
   nikkei: 1, kospi: 1, hsi: 1, china_adr: 1,
@@ -37,6 +40,21 @@ export interface MarketRegime {
   conclusion: string;
   reasons: string[];
   missing: string[];
+  /** 逐項計分：權重占比（%，以有資料的項目為分母）與本次貢獻分數（相對基準 50 分）。 */
+  breakdown?: MarketRegimeItem[];
+  /** 加總說明：基準 50 ＋ 逐項合計 ＋ 美股全在月線上加分，再套用紅燈上限。 */
+  base?: number;
+  itemTotal?: number;
+  bonus?: number;
+  capped?: boolean;
+}
+
+export interface MarketRegimeItem {
+  key: string;
+  weightPct: number;
+  /** 1 = 對股市有利、-1 = 不利、0 = 中性 */
+  direction: number;
+  points: number;
 }
 
 const finite = (n: unknown): n is number => typeof n === "number" && Number.isFinite(n);
@@ -63,6 +81,7 @@ export function computeMa20(closes: readonly (number | null | undefined)[]): MA2
 }
 
 const NAMES: Readonly<Record<string, string>> = {
+  taiex: "加權指數", tpex: "櫃買指數",
   sp500: "S&P 500", nasdaq: "那斯達克", dji: "道瓊", sox: "費半",
   us10y: "美國 10 年債殖利率", wti: "WTI 原油", dxy: "美元指數",
   nikkei: "日經", kospi: "韓國 KOSPI", hsi: "恆生", china_adr: "中國 ADR",
@@ -91,12 +110,12 @@ export function computeMarketRegime(indices: readonly MarketRegimeIndex[] = []):
   const expected = Object.keys(WEIGHTS);
   const missing = expected.filter((key) => !usable(byKey.get(key)));
   let weighted = 0;
-  let availableWeight = 0;
+  const availableWeight = expected.reduce((sum, key) => sum + (usable(byKey.get(key)) ? WEIGHTS[key] : 0), 0);
+  const breakdown: MarketRegimeItem[] = [];
   for (const key of expected) {
     const index = byKey.get(key);
     if (!usable(index)) continue;
     const weight = WEIGHTS[key];
-    availableWeight += weight;
     const isAbove = above(index);
     let direction: number;
     if (EQUITY_KEYS.has(key)) direction = isAbove ? 1 : -1;
@@ -106,16 +125,25 @@ export function computeMarketRegime(indices: readonly MarketRegimeIndex[] = []):
       else direction = 0;
     } else direction = 0;
     weighted += direction * weight;
+    breakdown.push({
+      key,
+      weightPct: Number((weight / availableWeight * 100).toFixed(1)),
+      direction,
+      points: Number((50 * direction * weight / availableWeight).toFixed(2)),
+    });
   }
-  let score = availableWeight ? 50 + 50 * weighted / availableWeight : 50;
-  if (US_KEYS.every((key) => usable(byKey.get(key)) && above(byKey.get(key)!))) score += US_BREADTH_BONUS;
+  const itemTotal = availableWeight ? 50 * weighted / availableWeight : 0;
+  let score = 50 + itemTotal;
+  const bonus = US_KEYS.every((key) => usable(byKey.get(key)) && above(byKey.get(key)!)) ? US_BREADTH_BONUS : 0;
+  score += bonus;
   score = Math.max(0, Math.min(100, score));
 
   const usBelow = US_KEYS.filter((key) => usable(byKey.get(key)) && !above(byKey.get(key))).length;
   const allUsBelow = usBelow === US_KEYS.length;
   const soxNasdaqBelow = ["sox", "nasdaq"].every((key) => usable(byKey.get(key)) && !above(byKey.get(key)!));
   const bondNegative = usable(byKey.get("us10y")) && above(byKey.get("us10y")!) && byKey.get("us10y")!.ma20Slope === "up";
-  if (allUsBelow || (soxNasdaqBelow && bondNegative)) score = Math.min(score, RED_SCORE_CAP);
+  const capped = (allUsBelow || (soxNasdaqBelow && bondNegative)) && score > RED_SCORE_CAP;
+  if (capped) score = RED_SCORE_CAP;
   let color: MarketRegimeColor = score >= GREEN_THRESHOLD ? "green" : score >= YELLOW_THRESHOLD ? "yellow" : "red";
   if ((usBelow >= 2 || missing.some((key) => US_KEYS.includes(key as typeof US_KEYS[number]))) && color === "green") color = "yellow";
 
@@ -124,5 +152,8 @@ export function computeMarketRegime(indices: readonly MarketRegimeIndex[] = []):
   const caution = usBelow > 0 ? "注意：部分美股指數位於月線下。" : "";
   const missingNote = missing.length ? `缺少資料：${missing.map((key) => NAMES[key]).join("、")}。` : "";
   const conclusion = `${label}；${caution}${missingNote}`;
-  return { score: Number(score.toFixed(2)), signal: color, conclusion, reasons, missing };
+  return {
+    score: Number(score.toFixed(2)), signal: color, conclusion, reasons, missing,
+    breakdown, base: 50, itemTotal: Number(itemTotal.toFixed(2)), bonus, capped,
+  };
 }
