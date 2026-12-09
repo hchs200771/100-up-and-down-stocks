@@ -1,0 +1,59 @@
+{
+ "tradingDate": "2026-12-09",
+ "universe": {
+  "candidates": 48,
+  "priced": 48
+ },
+ "signals": [
+  {
+   "code": "6690",
+   "name": "安碁資訊",
+   "market": "tpex",
+   "close": 312,
+   "chg": 5.76,
+   "prevHigh": 308.5,
+   "prevHighDate": "2026-12-07",
+   "gap": 2,
+   "stop": 306.69,
+   "risk": 1.7,
+   "ma20": 224.35,
+   "money20": 552,
+   "limitUp": false,
+   "dup": false
+  },
+  {
+   "code": "6782",
+   "name": "視陽",
+   "market": "twse",
+   "close": 337.5,
+   "chg": 3.21,
+   "prevHigh": 333,
+   "prevHighDate": "2026-12-01",
+   "gap": 6,
+   "stop": 325.17,
+   "risk": 3.65,
+   "ma20": 299.9,
+   "money20": 253,
+   "limitUp": false,
+   "dup": true
+  }
+ ],
+ "others": [
+  {
+   "code": "6957",
+   "name": "裕慶-KY",
+   "market": "twse",
+   "close": 528,
+   "chg": 10,
+   "prevHigh": 520,
+   "prevHighDate": "2026-10-20",
+   "gap": 35,
+   "stop": 477.52,
+   "risk": 9.56,
+   "ma20": 420.38,
+   "money20": 226,
+   "limitUp": true,
+   "dup": false
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "tradingDate": "2026-12-09",
+ "regime": {
+  "close": 38633.2890625,
+  "ema50": 42460.99,
+  "ok": false
+ },
+ "universe": {
+  "listed": 250,
+  "liquid": 197,
+  "minFutVolume": 50,
+  "priced": 197
+ },
+ "signals": [],
+ "watch": [
+  {
+   "code": "3691",
+   "name": "碩禾",
+   "market": "tpex",
+   "close": 128.5,
+   "futVol": 734,
+   "margin": "40.50%",
+   "adr": 8.5,
+   "mom": 30,
+   "pullback": 5.2,
+   "near": [
+    {
+     "name": "EMA9",
+     "price": 125.44,
+     "dist": 2.4
+    }
+   ]
+  },
+  {
+   "code": "5457",
+   "name": "宣德",
+   "market": "tpex",
+   "close": 28.4,
+   "futVol": 133,
+   "margin": "16.20%",
+   "adr": 10.1,
+   "mom": 46,
+   "pullback": 13.1,
+   "near": [
+    {
+     "name": "EMA21",
+     "price": 27.62,
+     "dist": 2.8
+    }
+   ]
+  }
+ ]
+}
