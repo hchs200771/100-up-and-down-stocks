@@ -1,6 +1,6 @@
 {
   "date": "2026-12-10",
-  "generatedAt": "2026-12-10T14:22:43.693Z",
+  "generatedAt": "2026-12-10T14:24:30.276Z",
   "items": [
     {
       "pick": {
@@ -70,8 +70,103 @@
         },
         "side": "short"
       },
-      "status": "pending",
-      "analysis": null,
+      "status": "complete",
+      "analysis": {
+        "catalysts": [
+          {
+            "date": "2026-10-28",
+            "event": "MoneyDJ 轉述公司法說：第四季營收預估季增低個位數百分比、毛利率維持 30% 後段；公司預期 2027 年光接收元件（PD）放量，雷射產品仍須完成測試與認證。這些是當時展望，並非已實現結果。",
+            "sourceType": "新聞",
+            "source": "MoneyDJ 理財網",
+            "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=6b77657b-ddc6-4935-9b71-31dc7126cb74"
+          },
+          {
+            "date": "2026-12-08",
+            "event": "媒體報導 10 月自結 EPS 為 2 元，並整理 11 月營收約 21.04 億元；第四季前兩個月營收合計約 41.61 億元。文章據此計算，12 月營收約 16.98 億元可使第四季營收大致追平第三季，這是媒體計算而非公司財測。",
+            "sourceType": "新聞",
+            "source": "口袋學堂",
+            "url": "https://www.pocket.tw/school/articles/article-mxe6pmn4/"
+          },
+          {
+            "date": "2026-11-06",
+            "event": "影片摘要肯定第三季本業改善，同時關注存貨、轉投資收益與光通訊放量時程；僅取得公開摘要，未觀看影片或取得逐字稿。",
+            "sourceType": "YouTube",
+            "source": "價值股雷達",
+            "url": "https://www.youtube.com/watch?v=hAz6oU8KYy8"
+          },
+          {
+            "date": "2026-12-04",
+            "event": "PTT 11 月營收討論串中，有網友看好光接收元件成長；這是個人看法，不能視為公司對未來獲利的保證。",
+            "sourceType": "社群",
+            "source": "PTT Stock",
+            "url": "https://www.ptt.cc/bbs/Stock/M.1796368782.A.EF2.html"
+          }
+        ],
+        "shortTerm": "1–4 週觀察重點是市場如何消化 10 月自結獲利與 11 月營收，以及注意交易資訊後的籌碼變化。11 月營收約 21.04 億元，但沒有揭露各產品單月貢獻；推論若後續接單或營收維持，可能支撐基本面預期，反之容易引發獲利了結。來源：https://www.pocket.tw/school/articles/article-mxe6pmn4/ 。輸入收盤 565 元已高於所列 MA20 約 500 元，不能同時描述為「等站回 MA20」；獨立行情也顯示 12 月 10 日收盤高於 20 日均線，惟是否量價轉強仍需另行確認。來源：https://lzb-stock.olaskinau.com/stock/3105 。",
+        "longTerm": "1–4 季觀察衛星與航太需求、PD 產能放量，以及第四季營收與毛利率是否符合公司 10 月法說展望。推論若高毛利產品組合與稼動率持續改善，可能支持獲利；若手機需求疲弱、客戶認證延誤或產品組合不如預期，則可能壓縮成長。公司當時將雷射產品大規模放量預期放在 2028 年，不能把它當成未來四季已確定的獲利。來源：https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=6b77657b-ddc6-4935-9b71-31dc7126cb74 。",
+        "expectedRange": {
+          "band": "資料不足，無法估算",
+          "basis": "已取得 2026-11-12 至 2026-12-10 的 21 個每日收盤價，可計算 20 筆簡單日報酬；樣本標準差約 8.24%，乘以 √20 約為 36.9%。但來源明示價格未還原權息，且未能獨立確認取樣期間是否有除權息或分割，因此不把此數字列為有效的約 20 交易日統計變動帶。若取得已還原價格或確認期間無相關事件，仍只能把 ±1σ 視為歷史波動尺度，不能視為目標或保證。",
+          "urls": [
+            "https://lzb-stock.olaskinau.com/stock/3105"
+          ]
+        },
+        "pricedIn": [
+          "可觀察事實：2026-11-12 收盤 517 元，12-10 收盤 565 元，近 20 個交易日上漲 9.28%；同期 12-03 收盤 612 元，之後回落。推論：市場可能已反映部分成長預期，但無法由漲跌量化反映程度。https://lzb-stock.olaskinau.com/stock/3105",
+          "可觀察事實：12-09 收盤 561 元，資料商列近四季本益比約 53.2 倍；高估值顯示市場願意為未來獲利付出較高價格，但無法單憑本益比證明特定催化已完全反映。https://stockapy.com/stock/3105/"
+        ],
+        "notPricedIn": [
+          "無法判定 PD 放量速度、衛星訂單或第四季毛利率是否尚未反映；公司 10 月的展望已公開，實際成果與市場原先預期的差距才可能帶來新反應。https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=6b77657b-ddc6-4935-9b71-31dc7126cb74",
+          "輸入所列投信買超、外資賣超、大戶變動及 Z 分數未取得同期間、同定義的獨立完整驗證，不能據此宣稱籌碼利多或風險尚未反映。"
+        ],
+        "horizonFit": {
+          "kind": "短線",
+          "reason": "基本面有成長線索，但近期價格劇烈波動、估值偏高且產品放量仍待驗證，較適合作為有明確失效條件的短線觀察候選。"
+        },
+        "positioning": "中立、觀察：營收與法說展望提供成長線索，但注意交易資訊、近期大幅漲跌及估值使追價風險偏高；輸入的收盤價已在 MA20 上方，原進場條件需要重新定義。非個人化投資建議。",
+        "invalidation": [
+          "若後續收盤跌破移動中的 20 日均線，則短線觀察條件轉弱；2026-12-10 的參考均線約為 500.07 元，並非未來固定不變的價位。https://lzb-stock.olaskinau.com/stock/3105",
+          "檢查 2026 年 12 月營收公告：若 12 月營收低於約 16.98 億元，依已公布的前兩月數字推算，第四季營收將低於第三季，與公司預估的季增方向不符。此門檻為約數，實際以公告精確數字為準；未取得公司已公告的發布日期。https://www.pocket.tw/school/articles/article-mxe6pmn4/"
+        ],
+        "sentiment": "可取得的 PTT 摘要有看多光接收元件的意見，YouTube 摘要則對成長與估值並陳；樣本有限，未觀看影片，無法代表整體市場熱度或方向。",
+        "sourceCoverage": [
+          {
+            "sourceType": "公告",
+            "status": "無法存取",
+            "note": "以「3105 穩懋 2026 12 月營收 法說」及公司 IR 查詢；找到第三方轉載的 12 月 7 日注意交易資訊，但未取得可核實的 MOPS 或公司 IR 該則公告原文直連，因此未將轉載頁列為公司公告催化。"
+          },
+          {
+            "sourceType": "新聞",
+            "status": "找到",
+            "note": "查詢「穩懋 3105 2026 12月 營收 股價 法說 新聞」，找到口袋學堂營收整理與 MoneyDJ 10 月法說報導；均區分媒體轉述與公司展望。"
+          },
+          {
+            "sourceType": "YouTube",
+            "status": "找到",
+            "note": "查詢「3105 穩懋 2026 12 10 股價 營收 法說」找到價值股雷達 11 月影片；僅取得標題及公開摘要，未觀看、未取得逐字稿。"
+          },
+          {
+            "sourceType": "Threads",
+            "status": "查無結果",
+            "note": "查詢 site:threads.com 及 site:threads.net 搭配「穩懋 3105」；未找到可核實且符合截止日的公開貼文，不代表沒有討論。"
+          },
+          {
+            "sourceType": "PTT",
+            "status": "找到",
+            "note": "查詢 site:ptt.cc「穩懋 3105」及 2026 年 12 月內容，找到 12 月 4 日營收討論串與留言搜尋摘要；文章頁直接開啟失敗，判讀僅限搜尋可見內容。"
+          },
+          {
+            "sourceType": "Dcard",
+            "status": "查無結果",
+            "note": "查詢 site:dcard.tw「穩懋 3105」及 2026 年 12 月，未找到符合條件的可核實公開結果；不代表沒有討論。"
+          },
+          {
+            "sourceType": "Mobile01",
+            "status": "查無結果",
+            "note": "查詢 site:mobile01.com「穩懋 3105 股票」及 2026 年內容，未找到符合條件的可核實公開結果；不代表沒有討論。"
+          }
+        ]
+      },
       "error": ""
     },
     {
@@ -137,8 +232,104 @@
         },
         "side": "long"
       },
-      "status": "pending",
-      "analysis": null,
+      "status": "complete",
+      "analysis": {
+        "catalysts": [
+          {
+            "date": "2026-12-04",
+            "event": "Yahoo 股市轉載營收公告：11 月合併營收約 21.04 億元、年增約 29.85%。",
+            "sourceType": "新聞",
+            "source": "Yahoo 股市",
+            "url": "https://tw.stock.yahoo.com/news/%E5%85%AC%E5%91%8A-%E7%A9%A9%E6%87%8B-2026%E5%B9%B411%E6%9C%88%E5%90%88%E4%BD%B5%E7%87%9F%E6%94%B621-04%E5%84%84%E5%85%83-%E5%B9%B4%E5%A2%9E29-065409140.html"
+          },
+          {
+            "date": "2026-12-07",
+            "event": "公司因有價證券近期多次達注意交易資訊標準，公告相關財務資訊；10 月自結每股盈餘 2.00 元。此連結為公告內容轉載。",
+            "sourceType": "公告",
+            "source": "穩懋公告，十方資訊轉載",
+            "url": "https://www.tenmz.com/stocks/3105/announcements/1151207-1"
+          },
+          {
+            "date": "2026-10-28",
+            "event": "法說逐字稿記載，公司第三季營收 58.59 億元、合併毛利率 37.4%，毛利率較前季增加 9.2 個百分點；公司指出航太衛星及光通應用對銷售組合有正向挹注。",
+            "sourceType": "公告",
+            "source": "穩懋法說會，財報狗逐字稿",
+            "url": "https://statementdog.com/analysis/3105/earnings-calls/270"
+          },
+          {
+            "date": "2026-10-28",
+            "event": "媒體轉述公司第四季展望：營收預估季增低個位數百分比、毛利率維持高 30% 區間；手機淡季與記憶體缺貨可能干擾需求。",
+            "sourceType": "新聞",
+            "source": "MoneyDJ",
+            "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=6b77657b-ddc6-4935-9b71-31dc7126cb74"
+          }
+        ],
+        "shortTerm": "1–4 週觀察 11 月營收與 10 月自結獲利公布後的價格消化：營收年增約 29.85%，10 月自結 EPS 為 2 元，具基本面支撐，但注意交易公告及大幅日內波動提高追價風險。12 月 10 日收 565 元、當日高低為 602／555 元；若買盤持續消化賣壓，股價可能回穩，反之可能續震，此為推論。來源：https://tw.stock.yahoo.com/news/%E5%85%AC%E5%91%8A-%E7%A9%A9%E6%87%8B-2026%E5%B9%B411%E6%9C%88%E5%90%88%E4%BD%B5%E7%87%9F%E6%94%B621-04%E5%84%84%E5%85%83-%E5%B9%B4%E5%A2%9E29-065409140.html 、https://www.tenmz.com/stocks/3105/announcements/1151207-1 、https://stock.luvai.net/stock/3105",
+        "longTerm": "1–4 季關注航太衛星與光通應用能否持續改善產品組合及毛利率；這是成長傳導的推論，不等於公司保證。第三季毛利率季增 9.2 個百分點已獲法說資料支持，但手機需求、記憶體缺貨與第四季毛利率能否維持高檔仍是風險；第三季獲利亦有業外貢獻，不能全數外推為本業成長。來源：https://statementdog.com/analysis/3105/earnings-calls/270 、https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=6b77657b-ddc6-4935-9b71-31dc7126cb74",
+        "expectedRange": {
+          "band": "資料不足，無法估算",
+          "basis": "未取得截至 2026-12-10、至少 21 筆可核對除權息及分割調整的連續每日收盤價，因此無法計算至少 20 個每日報酬的樣本標準差 σ，也不能可靠估計 ±σ×√20。參考資料顯示 2026-09-10 至 2026-12-09 的 60 筆原始日價格中，收盤最低 381 元、最高 615 元；這只是歷史極值，不是未來 20 交易日的統計預期區間。",
+          "urls": [
+            "https://stock.luvai.net/stock/3105"
+          ]
+        },
+        "pricedIn": [
+          "可觀察事實：12 月 8 日在 10 月自結獲利公布後股價漲停；12 月 10 日收 565 元。推論：部分獲利改善消息可能已被市場交易，但無法量化反映程度。https://ctinews.com/news/items/dynyM3p8nZ 、https://stock.luvai.net/stock/3105",
+          "可觀察事實：截至 12 月 9 日，三大法人連 3 日合計賣超 6,148 張，當日公布本益比為 53.23 倍；同期外資偏賣、投信偏買，與輸入的投信買超訊號並不等於法人一致看多。估值已包含多少成長預期無法直接判定。https://stock.luvai.net/stock/3105"
+        ],
+        "notPricedIn": [
+          "光通及衛星應用未來成長能否超出市場預期，缺乏可比的完整共識與價格分解，無法判定是否尚未反映。公司已在第三季法說說明相關應用帶來正向挹注：https://statementdog.com/analysis/3105/earnings-calls/270",
+          "輸入稱 11 月營收年增約 30%、連 12 月年增，以及第三季毛利率季增 9.2 個百分點，資料大致支持；但輸入的集保 200 張級距增幅、投信買超期間與 Z 值未能獨立核實，不能據此判定籌碼利多尚未反映。https://finlab.finance/stocks/3105 、https://statementdog.com/analysis/3105/earnings-calls/270"
+        ],
+        "horizonFit": {
+          "kind": "長線",
+          "reason": "營運與產品組合改善值得跨季追蹤，但近期注意交易、法人方向分歧及高波動使短線確認不足。"
+        },
+        "positioning": "中立偏多、先觀察：營運改善有資料支持，但估值與波動使追價的容錯空間有限；等待後續財報及價格確認。非個人化投資建議。",
+        "invalidation": [
+          "價格觀察：12 月 10 日當日低點為 555 元；若後續收盤跌破此價，代表跌破該日觀察低點，短線轉弱論點應重評，但它不是經驗證的長期支撐。https://stock.luvai.net/stock/3105",
+          "基本面觀察：待 2026 年第四季業績公布後，若營收未達公司所述季增低個位數，或毛利率明顯低於高 30% 區間，應重評產品組合改善能否延續；此為對 2026 年第四季結果的檢驗，並非已公告的發表日期。https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=6b77657b-ddc6-4935-9b71-31dc7126cb74",
+          "輸入計畫中的 MA20 500 元低於 MA60 510 元，並不構成短中期均線多頭排列；兩個數值及 612 元突破位未能獨立核實，暫不當作已確認的交易觸發價。"
+        ],
+        "sentiment": "搜尋樣本有限：近期 YouTube 摘要聚焦毛利率與光通訊，PTT 營收討論有質疑漲幅的聲音，Mobile01 有涉及違約交割的轉載；不足以判斷整體社群熱度或方向，也不能據此認定過熱。",
+        "sourceCoverage": [
+          {
+            "sourceType": "公告",
+            "status": "找到",
+            "note": "查詢「3105 穩懋 2026 11 月營收 法說」及公司 IR；取得 10 月 28 日法說逐字稿與 12 月 7 日重大訊息轉載，未取得該重訊的 MOPS 個別原始頁面。"
+          },
+          {
+            "sourceType": "新聞",
+            "status": "找到",
+            "note": "查詢「3105 穩懋 2026 12 10 營收 股價」與 11 月營收，找到 MoneyDJ 法說報導及 Yahoo 股市 12 月 4 日營收公告轉載。"
+          },
+          {
+            "sourceType": "YouTube",
+            "status": "找到",
+            "note": "查詢「site:youtube.com 穩懋 3105 2026 12」，找到近期影片 https://www.youtube.com/watch?v=hAz6oU8KYy8；僅取得標題及摘要，未觀看影片、未取得逐字稿，搜尋結果未提供可確定的具體發布日期或頻道名稱。"
+          },
+          {
+            "sourceType": "Threads",
+            "status": "查無結果",
+            "note": "查詢「site:threads.com 穩懋 3105 2026 股價」及 threads.net 相近條件，未找到可核實的相關貼文；搜尋索引與登入限制不代表沒有討論。"
+          },
+          {
+            "sourceType": "PTT",
+            "status": "找到",
+            "note": "查詢「site:ptt.cc 穩懋 3105 2026」，找到 12 月 4 日營收討論 https://www.ptt.cc/bbs/Stock/M.1796368782.A.EF2.html；取得搜尋摘要，但開啟文章時工具回報無法存取，未完整檢視留言。"
+          },
+          {
+            "sourceType": "Dcard",
+            "status": "找到",
+            "note": "查詢「site:dcard.tw 穩懋 3105 股票 2026」，找到列入穩懋的產業市占清單 https://www.dcard.tw/f/stock/p/262134940；搜尋摘要未提供可核實的發布日期，無法確認為近期個股討論。"
+          },
+          {
+            "sourceType": "Mobile01",
+            "status": "找到",
+            "note": "查詢「site:mobile01.com 穩懋 3105 股票 2026」，找到 11 月 19 日涉及穩懋違約交割資訊的文章 https://www.mobile01.com/topicdetail.php?f=291&t=7317163；屬多股新聞轉載，不能代表該股討論熱度。"
+          }
+        ]
+      },
       "error": ""
     },
     {
@@ -194,8 +385,104 @@
         },
         "side": "short"
       },
-      "status": "pending",
-      "analysis": null,
+      "status": "complete",
+      "analysis": {
+        "catalysts": [
+          {
+            "date": "2026-11-26",
+            "event": "自由財經報導，信驊董事會決議預計買回 100 張庫藏股，買回區間為每股 6,200 至 12,800 元；這是媒體轉述，實際執行情形仍待公司公告確認。",
+            "sourceType": "新聞",
+            "source": "自由財經",
+            "url": "https://ec.ltn.com.tw/article/breakingnews/5654458"
+          },
+          {
+            "date": "2026-12-04",
+            "event": "MoneyDJ 轉述公司月營收資料：11 月營收 21.07 億元、年增 150.69%；增長原因為伺服器晶片營收較去年同期成長。",
+            "sourceType": "新聞",
+            "source": "MoneyDJ 理財網",
+            "url": "https://m.moneydj.com/f1a.aspx?a=4125E46B-FACC-424E-A0BD-079F4E6792DA"
+          },
+          {
+            "date": "2026-12-04",
+            "event": "富程環球整理第三季財報與展望：毛利率較前季下降，並整理第四季營收約 66 至 68 億元的預估；數字與歸因為第三方整理，非此次直接取得的公司公告原文。",
+            "sourceType": "研究報告",
+            "source": "富程環球",
+            "url": "https://www.richjourney.com.tw/earnings/2026q3/5274"
+          },
+          {
+            "date": "2026-11-26",
+            "event": "PTT 發文者轉貼庫藏股新聞，並認為可能是跟隨公司做多的時機；這是個人意見，非公司承諾股價走勢。",
+            "sourceType": "社群",
+            "source": "PTT Stock 板",
+            "url": "https://www.ptt.cc/bbs/Stock/M.1795688633.A.7D8.html"
+          }
+        ],
+        "shortTerm": "1 至 4 週：11 月營收創高及庫藏股計畫可能支持跌深後的買盤，但公告已有時間消化，且實際買回數量尚待查證。12 月 7 日曾單日下跌 9.72%，短線仍可能劇烈震盪。依輸入資料，12 月 10 日收盤 11,915 元已高於 MA20 10,314 元，因此原計畫「等站回 MA20」的價格條件已成立；是否量價轉強仍須另行確認，不能視為完整進場訊號。前述支撐與風險傳導均為推論。https://m.moneydj.com/f1a.aspx?a=4125E46B-FACC-424E-A0BD-079F4E6792DA https://ec.ltn.com.tw/article/breakingnews/5654458 https://stock.luvai.net/stock/5274/history",
+        "longTerm": "1 至 4 季：伺服器晶片營收成長有助支持獲利，但營收成長能否轉成每股獲利，仍取決於供應、成本與毛利率。第三方整理顯示第三季毛利率季減，若成本壓力持續，即使營收增加也可能壓抑獲利；這是推論，不是公司保證。第四季營收預估為第三方整理，應待實際財報核對。https://m.moneydj.com/f1a.aspx?a=4125E46B-FACC-424E-A0BD-079F4E6792DA https://www.richjourney.com.tw/earnings/2026q3/5274",
+        "expectedRange": {
+          "band": "約 −30.2% 至 +30.2%",
+          "basis": "以股譯列示的信驊原始每日收盤價，取 2026-11-12 至 2026-12-10 共 21 個收盤價，計算 2026-11-13 至 2026-12-10 的 20 筆簡單日報酬；樣本標準差約 6.76%，乘以 √20 約為 30.2%。樣本期間未跨越來源列示的 2026-06-26 除息及 2026-07-07 除權，因此本次不需跨事件還原。此帶僅為歷史 ±1σ 波動尺度，非目標價或保證；漲跌停、跳空、波動變化與報酬非常態都會使實際結果偏離。",
+          "urls": [
+            "https://stock.luvai.net/stock/5274/history",
+            "https://www.skis.com.tw/Doc/Report/insights/insights_20261204_143900.pdf"
+          ]
+        },
+        "pricedIn": [
+          "可觀察事實：11 月營收於 12 月 4 日見報後，股價由當日收盤 12,135 元至 12 月 10 日收盤 11,915 元，約跌 1.8%，中間亦有大幅波動。推論：市場已有機會反映該月營收，無法據此量化已反映程度。https://m.moneydj.com/f1a.aspx?a=4125E46B-FACC-424E-A0BD-079F4E6792DA https://stock.luvai.net/stock/5274/history",
+          "可觀察事實：11 月 26 日收盤 9,380 元，12 月 10 日收 11,915 元，上漲約 27.0%；同日媒體報導庫藏股計畫。推論：反彈可能已部分反映買回預期，但不能把全部漲幅歸因於庫藏股。https://ec.ltn.com.tw/article/breakingnews/5654458 https://stock.luvai.net/stock/5274/history"
+        ],
+        "notPricedIn": [
+          "無法判定第四季營收及毛利率結果是否已充分反映：富程環球於 12 月 4 日整理第四季營收預估 66 至 68 億元，第三季毛利率則季減；目前缺少截至交易日可核實的完整市場預期與實際第四季結果。https://www.richjourney.com.tw/earnings/2026q3/5274",
+          "無法判定庫藏股最終執行量是否已反映：11 月 26 日報導為計畫買回 100 張，未取得截至 12 月 10 日的公司實際買回進度原文。https://ec.ltn.com.tw/article/breakingnews/5654458"
+        ],
+        "horizonFit": {
+          "kind": "短線",
+          "reason": "營收與庫藏股提供可追蹤事件，但短線波動大，且長期獲利成長與毛利率仍須更多資料驗證。"
+        },
+        "positioning": "中立觀察：反彈和營收有支撐，但波動及毛利率壓力使追價風險高；待量價與後續公告確認再評估。非個人化投資建議。",
+        "invalidation": [
+          "以輸入資料的 2026-12-10 MA20 參考值 10,314 元作觀察：若後續收盤跌破當日重新計算的 MA20，短線轉強判斷轉弱；10,314 元不是未來固定不變的均線。歷史收盤價來源：https://stock.luvai.net/stock/5274/history",
+          "依公司投資人問答所述月營收申報時程，追蹤最遲 2027-01-10 的 2026 年 12 月營收公告；若未能使第四季合計達第三方整理預估下緣 66 億元，則第四季營收達該預估的判斷失效。申報期限適用細節與實際公告日仍應向公司或主管機關確認。https://www.aspeedtech.com/tw/investor_faq/ https://www.richjourney.com.tw/earnings/2026q3/5274"
+        ],
+        "sentiment": "可取得的近期 PTT 樣本同時出現庫藏股偏多看法與跌破萬元的擔憂；YouTube 搜尋僅找到較早影片，未取得近期逐字稿，樣本有限，無法判定整體熱度或市場情緒。",
+        "sourceCoverage": [
+          {
+            "sourceType": "公告",
+            "status": "找到",
+            "note": "以「site:aspeedtech.com 2026 11 revenue 5274」及庫藏股關鍵字查詢，找到公司投資人問答與股東專欄；股溜列出 11 月 18 日活動簡報連結，但 MOPS PDF 無法存取，未直接取得當期營收或庫藏股公告原文。"
+          },
+          {
+            "sourceType": "新聞",
+            "status": "找到",
+            "note": "查詢「信驊 5274 2026 11月營收 12月 2026」，找到 MoneyDJ 營收報導及自由財經庫藏股報導，均依媒體原文標示為轉述。"
+          },
+          {
+            "sourceType": "YouTube",
+            "status": "找到",
+            "note": "查詢「site:youtube.com/watch 信驊 2026 12 4 股王 營收」找到較早影片，例如 2026-09-08 的《57股市同學會》；未找到可核實的近 30 日專題，僅查標題與摘要，未觀看影片或取得逐字稿。https://www.youtube.com/watch?v=84cqLE2WEV4"
+          },
+          {
+            "sourceType": "Threads",
+            "status": "查無結果",
+            "note": "查詢「site:threads.com 信驊 5274 2026 12 股價」及 threads.net 同類關鍵字，未取得可核實的相關貼文；索引與登入限制使搜尋不完整。"
+          },
+          {
+            "sourceType": "PTT",
+            "status": "找到",
+            "note": "查詢「site:ptt.cc/bbs/Stock 信驊 2026 12 5274」，搜尋摘要找到 11 月 26 日庫藏股討論及 11 月 17 日跌破萬元討論；個別頁面開啟失敗，判斷限於可見搜尋摘要。"
+          },
+          {
+            "sourceType": "Dcard",
+            "status": "找到",
+            "note": "查詢「site:dcard.tw 信驊 股王 2026 11 庫藏股」，找到含信驊的 2026 年 4 月族群清單，但未找到近 30 日可核實的單股討論；舊文不能代表近期情緒。https://www.dcard.tw/f/stock/p/261322573"
+          },
+          {
+            "sourceType": "Mobile01",
+            "status": "找到",
+            "note": "查詢「site:mobile01.com 信驊 股王 2026 11 股票」，找到較早討論串及 2026 年 1 月留言，未找到近 30 日可核實的討論；舊文不能代表近期情緒。https://www.mobile01.com/topicdetail.php?f=291&t=7198595"
+          }
+        ]
+      },
       "error": ""
     },
     {
@@ -246,8 +533,97 @@
         },
         "side": "long"
       },
-      "status": "pending",
-      "analysis": null,
+      "status": "complete",
+      "analysis": {
+        "catalysts": [
+          {
+            "date": "2026-12-04",
+            "event": "公司法說簡報指出，第三季獲利受 VLCC 與資產處分利益帶動；11 月交付的三艘油輪提供合約租金。公司亦引用研究估計，2027 年海岬型船供給將增加，長航線貨載需求能否吸收新增運力仍有不確定性。",
+            "sourceType": "公告",
+            "source": "新興航運法人說明會簡報",
+            "url": "https://doc.twse.com.tw/nas/STR/260520261203M001.pdf"
+          },
+          {
+            "date": "2026-12-07",
+            "event": "永豐投顧估計三艘新購入油輪每年營收約 4.1 億元，並提醒 2027 年 VLCC 貢獻可能縮水；這是研究機構預估，並非公司財測。",
+            "sourceType": "研究報告",
+            "source": "永豐投顧；永豐金證券整理",
+            "url": "https://www.sinotrade.com.tw/richclub/StockNavigator/-1207%E6%B3%95%E4%BA%BA%E7%84%A6%E9%BB%9E-%E5%B8%82%E5%A0%B4%E6%9C%80%E6%96%B0%E5%80%8B%E8%82%A1%E5%8B%95%E6%85%8B-%E6%96%B0%E8%88%88--2605-TT--6b16084bddca4c00f09d64a5"
+          },
+          {
+            "date": "2026-12-10",
+            "event": "新聞轉述 11 月營收為 8.58442 億元、年增 78.01%；報導所載公司備註將成長歸因於運價維持高檔。",
+            "sourceType": "新聞",
+            "source": "玉山證券即時新聞",
+            "url": "https://m.esunsec.com.tw/news/instant-detail.aspx?id=%7BDEB0C850-F71B-4C88-9BDB-8B77181CE41F%7D"
+          }
+        ],
+        "shortTerm": "1–4 週：12 月 10 日公布的 11 月營收年增 78.01%，若市場認為運價與租金收入可持續，可能支撐股價；但這項資訊已公開，實際反應仍待觀察。法說指出公司收益取決於租約、營運天數及實際分配，市場運價不能直接等同公司收益，運價回落或利多不漲均可能壓抑股價，以上方向屬推論。來源：https://m.esunsec.com.tw/news/instant-detail.aspx?id=%7BDEB0C850-F71B-4C88-9BDB-8B77181CE41F%7D ；https://doc.twse.com.tw/nas/STR/260520261203M001.pdf",
+        "longTerm": "1–4 季：三艘新油輪的合約租金可提供較穩定的收入基礎；若長航線礦產需求成長足以吸收新增運力，散裝船租金可能受惠。反之，交船增加、貨流不如預期或 VLCC 收益下降可能壓縮獲利。公司簡報顯示前三季 EPS 亦包含船舶處分利益，不能直接把近四季獲利視為可持續水準；上述傳導與方向為推論，研究機構對 2027 年油輪貢獻縮水的說法亦屬預估。來源：https://doc.twse.com.tw/nas/STR/260520261203M001.pdf ；https://www.sinotrade.com.tw/richclub/StockNavigator/-1207%E6%B3%95%E4%BA%BA%E7%84%A6%E9%BB%9E-%E5%B8%82%E5%A0%B4%E6%9C%80%E6%96%B0%E5%80%8B%E8%82%A1%E5%8B%95%E6%85%8B-%E6%96%B0%E8%88%88--2605-TT--6b16084bddca4c00f09d64a5",
+        "expectedRange": {
+          "band": "約 −15.2% 至 +15.2%",
+          "basis": "以聚財網 2026-11-12 至 12-09 的 20 個每日收盤價，加上輸入提供但尚未獨立核實的 12-10 收盤價 31.30 元，共計 21 個收盤價、20 個日報酬觀察值。日報酬以當日收盤價除以前一交易日收盤價減一計算；樣本標準差約 3.41%，乘以 √20 約為 15.2%。這是條件式歷史波動尺度，並非目標價或保證區間。所用網頁為未標示還原處理的收盤價，取樣期間除權息或資本變動尚未獨立核實；若存在此類事件，或 12-10 輸入價格有誤，估算需重算。樣本短，且 √20 假設波動尺度可跨日延伸，遇跳空與波動聚集時可能失準。",
+          "urls": [
+            "https://stock.wearn.com/cdata.asp?kind=2605"
+          ]
+        },
+        "pricedIn": [
+          "可觀察事實：2026-12-09 收盤 31.00 元，資料網站統計近 20 日下跌 5.20%；同日近四季本益比約 5.34 倍。推論：營運改善未必已被市場充分給予較高估值，但無法從跌幅或低本益比證明利多反映程度；近四季獲利含處分利益亦限制估值比較。https://signova.tw/stock/2605 ；https://doc.twse.com.tw/nas/STR/260520261203M001.pdf",
+          "可觀察事實：截至 2026-12-09，近一月法人合計買超約 516 張，但當日賣超約 135 張。推論：有部分資金曾進場，但單靠法人流向無法判定利多已反映多少。https://www.peicheng.com.tw/asp/stockquery/2605.htm"
+        ],
+        "notPricedIn": [
+          "無法判定三艘新油輪的後續租金貢獻是否尚未反映：公司已在 12 月法說揭露交船與合約現金流，永豐投顧亦於 12 月 7 日提出估計，兩者均已是公開資訊。https://doc.twse.com.tw/nas/STR/260520261203M001.pdf ；https://www.sinotrade.com.tw/richclub/StockNavigator/-1207%E6%B3%95%E4%BA%BA%E7%84%A6%E9%BB%9E-%E5%B8%82%E5%A0%B4%E6%9C%80%E6%96%B0%E5%80%8B%E8%82%A1%E5%8B%95%E6%85%8B-%E6%96%B0%E8%88%88--2605-TT--6b16084bddca4c00f09d64a5",
+          "無法判定 2027 年新增運力與 VLCC 收益風險是否已充分反映；公司與研究機構均已公開提及相關風險。https://doc.twse.com.tw/nas/STR/260520261203M001.pdf"
+        ],
+        "horizonFit": {
+          "kind": "長線",
+          "reason": "合約租金與散裝需求可供跨季追蹤，但價格尚未確認且獲利含處分利益，現階段較適合長線觀察而非直接視為買進結論。"
+        },
+        "positioning": "中立、觀察：營收成長已獲新聞數字支持，惟油輪與散裝船均影響獲利，不能只憑散裝族群訊號判斷；且輸入收盤價 31.30 元已低於輸入 MA60 的 33.94 元。原計畫稱「跌破 MA60 且兩日無法站回先減碼」，與在 MA20 附近先建倉存在衝突；因未核實前兩日各自的 MA60，不能斷言完整兩日條件已成立。輸入的 12 月 10 日收盤價及均線尚待獨立核實。非個人化投資建議。",
+        "invalidation": [
+          "輸入提供的 2026-12-10 收盤 31.30 元低於 MA60 33.94 元；若核對每日均線後確認跌破且連續兩個交易日無法站回，原技術減碼條件即成立。價位來自輸入，尚未獨立核實。",
+          "2026-11-20 的歷史收盤價為 28.70 元；若後續收盤跌破，可視為近期低收盤價失守的技術警訊，並非已驗證的支撐價。https://stock.wearn.com/cdata.asp?kind=2605",
+          "公司法說列有 Wah Shan 海岬型船租約預計於 2026 年 12 月完成；追蹤公司後續揭露，若續租條件顯著轉弱或停租，需重評散裝租金假設。租約到期日不等於公司承諾於該日公告續約。https://doc.twse.com.tw/nas/STR/260520261203M001.pdf"
+        ],
+        "sentiment": "搜尋可見 YouTube 討論長抱回撤，PTT 曾有油輪利多與股價不漲的不同看法；可取得樣本有限且多非近 30 日，無法判斷整體熱度或市場情緒，亦無充分依據標示過熱。",
+        "sourceCoverage": [
+          {
+            "sourceType": "公告",
+            "status": "找到",
+            "note": "搜尋「2605 新興 2026 法說」並取得公司 12 月法說原始簡報；未獨立取得 11 月營收的 MOPS 原始申報頁。"
+          },
+          {
+            "sourceType": "新聞",
+            "status": "找到",
+            "note": "搜尋「2605 新興 2026 11月 營收」找到 12 月 10 日玉山證券即時新聞；營收與公司備註採新聞轉述。"
+          },
+          {
+            "sourceType": "YouTube",
+            "status": "找到",
+            "note": "搜尋「2605 新興 股票 YouTube」找到約三個月前的長期回測影片；僅取得搜尋標題與摘要，影片未觀看、未取得逐字稿，確切發布日與頻道未核實。https://www.youtube.com/watch?v=9_35qFeSCIw"
+          },
+          {
+            "sourceType": "Threads",
+            "status": "查無結果",
+            "note": "搜尋「site:threads.com 2605 新興 航運」及相關詞，未取得可核實的相關貼文；搜尋索引與登入限制可能使結果不完整。"
+          },
+          {
+            "sourceType": "PTT",
+            "status": "找到",
+            "note": "搜尋「site:ptt.cc 2605 新興 航運」找到 2026 年 3 月討論股價未隨運價上漲的文章；非近 30 日樣本，不能代表目前市場意見。https://www.ptt.cc/bbs/Stock/M.1772608736.A.DE8.html"
+          },
+          {
+            "sourceType": "Dcard",
+            "status": "找到",
+            "note": "搜尋「site:dcard.tw 2605 新興 航運」找到 5 月 20 日的股期貼文；搜尋摘要未清楚提供年份，無法可靠判定近期性，未採為催化。https://www.dcard.tw/f/money/p/258858574"
+          },
+          {
+            "sourceType": "Mobile01",
+            "status": "找到",
+            "note": "搜尋「site:mobile01.com 2605 新興 航運」找到散裝航運舊討論，搜尋結果顯示約兩年前發布；未取得近 30 日可核實的新興討論，不能推論近期無討論。https://www.mobile01.com/topicdetail.php?f=793&t=7023213"
+          }
+        ]
+      },
       "error": ""
     },
     {
@@ -308,8 +684,104 @@
         },
         "side": "short"
       },
-      "status": "pending",
-      "analysis": null,
+      "status": "complete",
+      "analysis": {
+        "catalysts": [
+          {
+            "date": "2026-12-03",
+            "event": "股溜資料顯示，11 月營收於當日公布，為 197.79 億元、年增 21.02%；這是資料平台整理，非已核對的公司公告原文。另一媒體記載公布日為 12 月 4 日，日期存在差異。",
+            "sourceType": "新聞",
+            "source": "股溜產業平台",
+            "url": "https://guliu.tw/s/2352/fin"
+          },
+          {
+            "date": "2026-11-09",
+            "event": "MoneyDJ 轉述法說：公司估第四季營收與第三季相當，獲利尚無法預估；前三季高附加價值事業占營收 53%。2027 年成長動能屬公司展望，並非已實現成果。",
+            "sourceType": "新聞",
+            "source": "MoneyDJ",
+            "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=ad356dcd-09ad-4fcb-8f7d-9df816a81e21"
+          },
+          {
+            "date": "2026-11-06",
+            "event": "明基醫院集團公告控股股東佳世達前三季財務資料摘錄；其中醫療服務部門營運利益較去年同期下降。",
+            "sourceType": "公告",
+            "source": "明基醫院集團／香港交易所",
+            "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1106/2026110601777_c.pdf"
+          },
+          {
+            "date": "",
+            "event": "影片標題指出高值事業占比與本業獲利問題；確切發布日期未確認，未觀看影片，也未取得逐字稿，僅依搜尋結果的標題與摘要。",
+            "sourceType": "YouTube",
+            "source": "YouTube 影片，頻道名稱未確認",
+            "url": "https://www.youtube.com/watch?v=npDFwfOmiLs"
+          }
+        ],
+        "shortTerm": "未來 1–4 週，11 月營收年增 21.02% 及連五個月年增，可能支撐營運改善預期；但公布日期在資料來源間有一天差異，且營收不等於獲利，屬偏多推論而非保證。公司先前估第四季營收與第三季相當，但未預估獲利，若後續揭露顯示成本或產品組合惡化，股價可能承壓。https://guliu.tw/s/2352/fin https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=ad356dcd-09ad-4fcb-8f7d-9df816a81e21 輸入計畫要求「等站回 MA20 25.57」，但 12 月 10 日收盤 26.70 元已高於該均線；當日成交量也較前日增加，是否持續站穩仍待觀察。https://stock.wearn.com/cdata.asp?kind=2352",
+        "longTerm": "未來 1–4 季，智能方案、網通及醫療的成長若能轉化為母公司獲利，可能支持評價；這是依公司展望所作推論。風險是傳統資訊事業需求放緩、醫院二期尚未達營運規模，以及子公司持股比例使合併營收成長未必同比反映於母公司淨利。https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=ad356dcd-09ad-4fcb-8f7d-9df816a81e21 https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1106/2026110601777_c.pdf",
+        "expectedRange": {
+          "band": "約 ±18.7%",
+          "basis": "以聚財網及 MyMoney 列示的佳世達每日收盤價計算：2026-11-12 至 2026-12-10 共 21 個收盤價，形成 11-13 至 12-10 共 20 筆日報酬；日報酬以當日收盤價除以前日收盤價減一，樣本標準差約 4.19%，乘以 √20 約 18.7%。使用未還原收盤價，未能獨立確認取樣期間是否有除權息或分割；若有，結果可能失真。樣本短且包含大幅波動，這只是約 20 交易日的歷史波動尺度，不是機率保證或目標價。",
+          "urls": [
+            "https://stock.wearn.com/cdata.asp?kind=2352",
+            "https://money.tend.tw/Stock/Details/2352"
+          ]
+        },
+        "pricedIn": [
+          "可觀察事實：2026-12-10 收 26.70 元，較 12-09 的 25.60 元上漲約 4.30%；但較 11-12 的 27.50 元仍下跌約 2.9%。推論：市場可能已部分交易近期營收及籌碼改善，但無法量化反映程度。https://stock.wearn.com/cdata.asp?kind=2352",
+          "可觀察事實：12-08 至 12-10 外資分別買超 986、219、3,916 張，12-10 法人合計買超 4,016 張。推論：近期買盤已反映在當日成交及股價中，但不能證明買盤原因或後續持續性。https://histock.tw/stock/chips.aspx?no=2352"
+        ],
+        "notPricedIn": [
+          "公司對 2027 年智能方案、網通及醫療動能的展望已有公開報導；缺少同期市場一致預估與估值比較，無法判定未來成長是否尚未反映。https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=ad356dcd-09ad-4fcb-8f7d-9df816a81e21",
+          "第四季獲利當時尚無公司預估；缺少市場獲利預期及後續結果，無法判定獲利改善或成本風險是否已反映。https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=ad356dcd-09ad-4fcb-8f7d-9df816a81e21"
+        ],
+        "horizonFit": {
+          "kind": "短線",
+          "reason": "營收與短線買盤提供觀察條件，但股價仍低於輸入的 60 日均線，長線獲利改善尚待驗證。"
+        },
+        "positioning": "中立偏多、以觀察為主：12 月 10 日已站上輸入的 20 日均線並放量，但仍低於輸入的 60 日均線 28.04 元；可觀察後續是否守穩，而非假設落底已確認。非個人化投資建議。",
+        "invalidation": [
+          "以輸入資料截至 2026-12-10 的 MA20 25.57 元作固定觀察基準：後續若收盤跌破，短線站回均線的判斷轉弱；實際移動均線每日會變動。https://money.tend.tw/Stock/Details/2352",
+          "2026-12-10 收盤 26.70 元低於輸入的 MA60 28.04 元；若後續反彈持續無法站上當時更新後的 60 日均線，中期趨勢轉強仍未獲確認。https://money.tend.tw/Stock/Details/2352"
+        ],
+        "sentiment": "可取得的樣本中，PTT 有較早的看多與質疑並存，Dcard 有個別偏多意見，YouTube 標題則關注轉型與本業獲利；樣本有限且部分內容較舊，無法判定近期整體熱度或市場民意。",
+        "sourceCoverage": [
+          {
+            "sourceType": "公告",
+            "status": "找到",
+            "note": "查詢「2352 佳世達 2026 11 營收 法說」找到明基醫院集團在港交所發布的佳世達前三季財務摘錄，也找到佳世達公司第二季法說簡報；未取得 11 月營收的公司公告原文。"
+          },
+          {
+            "sourceType": "新聞",
+            "status": "找到",
+            "note": "查詢「佳世達 2352 2026 11月 法說 利潤 轉型」找到 MoneyDJ 11 月 9 日法說報導；營收資料平台與媒體對 11 月營收公布日的記載不同。"
+          },
+          {
+            "sourceType": "YouTube",
+            "status": "找到",
+            "note": "查詢「2352 佳世達 site:youtube.com 法說 2026」找到相關影片；僅取得搜尋標題與摘要，未觀看且未取得逐字稿，無法確認其中一支影片的確切發布日。"
+          },
+          {
+            "sourceType": "Threads",
+            "status": "查無結果",
+            "note": "查詢「site:threads.com 佳世達 2352 2026 股票」及「site:threads.net 佳世達 2352 股 2026」，未找到可核實且符合時點的貼文；搜尋未涵蓋所有貼文。"
+          },
+          {
+            "sourceType": "PTT",
+            "status": "找到",
+            "note": "查詢「site:ptt.cc/bbs/Stock 佳世達 2352 2026」找到 2026-01-14 個股文章及留言，但距交易日較久，不能代表近期情緒。"
+          },
+          {
+            "sourceType": "Dcard",
+            "status": "找到",
+            "note": "查詢「site:dcard.tw/f/stock 佳世達 2352 2026」找到含個股意見的文章；頁面內容可能持續新增，無法確認該段意見的具體發布時間，因此未作當日催化。"
+          },
+          {
+            "sourceType": "Mobile01",
+            "status": "查無結果",
+            "note": "查詢「site:mobile01.com 佳世達 2352 股價 2026」及「site:mobile01.com 佳世達 2352 股票」，未找到可核實且符合時點的相關討論；不代表站內沒有討論或風險。"
+          }
+        ]
+      },
       "error": ""
     }
   ]
