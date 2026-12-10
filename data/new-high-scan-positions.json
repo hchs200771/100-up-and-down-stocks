@@ -314,10 +314,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 181.5,
-  "lastDate": "2026-12-09",
-  "ret": 15.75,
-  "held": 30
+  "lastClose": 183,
+  "lastDate": "2026-12-10",
+  "ret": 16.71,
+  "held": 31
  },
  {
   "code": "6925",
@@ -574,10 +574,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 337.5,
-  "lastDate": "2026-12-09",
-  "ret": 8.1,
-  "held": 9
+  "lastClose": 340.5,
+  "lastDate": "2026-12-10",
+  "ret": 9.06,
+  "held": 10
  },
  {
   "code": "6199",
@@ -594,10 +594,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 181.5,
-  "lastDate": "2026-12-09",
-  "ret": 3.41,
-  "held": 6
+  "lastClose": 183,
+  "lastDate": "2026-12-10",
+  "ret": 4.27,
+  "held": 7
  },
  {
   "code": "2597",
@@ -614,10 +614,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 201,
-  "lastDate": "2026-12-09",
-  "ret": -0.1,
-  "held": 6
+  "lastClose": 207.5,
+  "lastDate": "2026-12-10",
+  "ret": 3.15,
+  "held": 7
  },
  {
   "code": "6870",
@@ -634,10 +634,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 647,
-  "lastDate": "2026-12-09",
-  "ret": 16.82,
-  "held": 6
+  "lastClose": 632,
+  "lastDate": "2026-12-10",
+  "ret": 14.1,
+  "held": 7
  },
  {
   "code": "2453",
@@ -714,10 +714,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 122.5,
-  "lastDate": "2026-12-09",
-  "ret": 6.86,
-  "held": 3
+  "lastClose": 124.5,
+  "lastDate": "2026-12-10",
+  "ret": 8.61,
+  "held": 4
  },
  {
   "code": "6150",
@@ -819,13 +819,63 @@
   "risk": 1.7,
   "gap": 2,
   "ma20": {
+   "status": "closed",
+   "exitDate": "2026-12-10",
+   "exit": 303.5,
+   "reason": "stop",
+   "ret": -3.32,
+   "held": 1
+  },
+  "d60": {
+   "status": "closed",
+   "exitDate": "2026-12-10",
+   "exit": 303.5,
+   "reason": "stop",
+   "ret": -3.32,
+   "held": 1
+  },
+  "lastClose": 325,
+  "lastDate": "2026-12-10",
+  "ret": 3.57,
+  "held": 1
+ },
+ {
+  "code": "4105",
+  "name": "東洋",
+  "market": "tpex",
+  "date": "2026-12-10",
+  "entry": 84.8,
+  "stop": 80.82,
+  "risk": 4.69,
+  "gap": 18,
+  "ma20": {
    "status": "open"
   },
   "d60": {
    "status": "open"
   },
-  "lastClose": 312,
-  "lastDate": "2026-12-09",
+  "lastClose": 84.8,
+  "lastDate": "2026-12-10",
+  "ret": -0.6,
+  "held": 0
+ },
+ {
+  "code": "8272",
+  "name": "全景軟體",
+  "market": "tpex",
+  "date": "2026-12-10",
+  "entry": 125,
+  "stop": 108.39,
+  "risk": 13.29,
+  "gap": 18,
+  "ma20": {
+   "status": "open"
+  },
+  "d60": {
+   "status": "open"
+  },
+  "lastClose": 125,
+  "lastDate": "2026-12-10",
   "ret": -0.6,
   "held": 0
  }

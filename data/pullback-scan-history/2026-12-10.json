@@ -1,0 +1,35 @@
+{
+ "tradingDate": "2026-12-10",
+ "regime": {
+  "close": 38880.12109375,
+  "ema50": 42320.58,
+  "ok": false
+ },
+ "universe": {
+  "listed": 250,
+  "liquid": 199,
+  "minFutVolume": 50,
+  "priced": 199
+ },
+ "signals": [],
+ "watch": [
+  {
+   "code": "5457",
+   "name": "宣德",
+   "market": "tpex",
+   "close": 28.2,
+   "futVol": 135,
+   "margin": "16.20%",
+   "adr": 10,
+   "mom": 45,
+   "pullback": 13.8,
+   "near": [
+    {
+     "name": "EMA21",
+     "price": 27.68,
+     "dist": 1.9
+    }
+   ]
+  }
+ ]
+}
