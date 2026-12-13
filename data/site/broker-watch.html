@@ -57,7 +57,9 @@ details.howto .body{padding:0 16px 12px;border-top:1px solid var(--line)}
 details.howto li{margin:3px 0}
 .ma-toggle{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin:8px 0 0}
 .watch-lists:not(.show-all) .stock-group[data-ma="0"]{display:none}
-.watch-lists.show-all .empty{display:none}
+.watch-lists.fut-only .stock-group[data-fut="0"]{display:none}
+.filters{display:flex;flex-wrap:wrap;gap:0 18px}
+.chip.fut{color:var(--accent)}
 .chip.nil{color:var(--muted)}
 </style>
 </head>
@@ -116,16 +118,17 @@ showCurrent();
 <li>觸發條件：截至報告交易日（含當日）的最近 5 個交易日，任一天買超／賣超依方向達到門檻；雙向採絕對值。未設門檻不觸發，無交易日補零。觸發分點依最近一次觸發方向分成多方（買超）、空方（賣超）兩區，區內依股票分組，每個分點一列；股票依組內最近觸發日期遞減，同日依組內最佳地緣（地緣、同生活圈、其餘），再依該日最大觸發張數絕對值遞減排序。組內依最近觸發日期、地緣、該次張數絕對值排序。</li>
 <li>資料來源：富邦 e01 券商分點進出（約 45 個交易日滾動），每天累積存檔，時間越久歷史越長。</li>
 <li>10 日線 = 近 10 個交易日收盤平均（未還原），報告日收盤在其上為「線上」。</li>
-<li>20 日線 = 近 20 個交易日收盤平均（未還原，截至報告日含當日）；收盤高於為上、低於為下、相等為持平，不足 20 日標示「資料不足」。觸發清單預設只顯示多方且收盤在 20 日線上、空方且收盤在 20 日線下的股票；勾選「顯示全部分點」看完整清單。僅整理籌碼與均線位置，不代表獲利機率，也不代表可借券或可放空。</li>
+<li>20 日線 = 近 20 個交易日收盤平均（未還原，截至報告日含當日）；收盤高於為上、低於為下、相等為持平，不足 20 日標示「資料不足」。觸發清單預設只顯示多方且收盤在 20 日線上、空方且收盤在 20 日線下的股票；勾選「顯示全部分點」看完整清單；「只看有個股期貨」只留期交所有掛個股期貨的股票（名單 data/stock-futures-list.json），兩個篩選可同時使用。僅整理籌碼與均線位置，不代表獲利機率，也不代表可借券或可放空。</li>
 <li>分點不代表特定人，僅作籌碼參考；點分點名稱可到 e01 看完整走勢。</li>
 </ul></div>
 </details>
 <div class="watch-lists">
-<label class="ma-toggle"><input type="checkbox" id="show-all-groups"> 顯示全部分點（關閉時只看：多方且收盤在 20 日線上、空方且收盤在 20 日線下）</label>
-<h2 class="side-title pos">多方：最近觸發為買超（<span class="cnt" data-all="16" data-ma="4">4</span> 組）</h2>
-<p class="muted empty" hidden>今日無收盤在 20 日線上的多方分點</p>
-<section class="stock-groups side-pos" aria-label="近五日多方：最近觸發為買超"><article class="stock-group" data-ma="1">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/3702.TW" target="_blank" rel="noopener">大聯大 3702</a></h2><span class="chip ma10 neg" title="收盤 79.8／10 日均 80">10日線下 -0.3%</span><span class="chip ma20 pos" title="收盤 79.8／20 日均 79.34（未還原）">20日線上 +0.6%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=3702" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3702&amp;BHID=7000&amp;b=7000" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
+<div class="filters"><label class="ma-toggle"><input type="checkbox" id="show-all-groups"> 顯示全部分點（關閉時只看：多方且收盤在 20 日線上、空方且收盤在 20 日線下）</label>
+<label class="ma-toggle"><input type="checkbox" id="futures-only"> 只看有個股期貨</label></div>
+<h2 class="side-title pos">多方：最近觸發為買超（<span class="cnt">4</span> 組）</h2>
+<p class="muted empty" hidden>目前篩選條件下沒有多方分點</p>
+<section class="stock-groups side-pos" aria-label="近五日多方：最近觸發為買超"><article class="stock-group" data-ma="1" data-fut="1" data-n="1">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/3702.TW" target="_blank" rel="noopener">大聯大 3702</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 79.8／10 日均 80">10日線下 -0.3%</span><span class="chip ma20 pos" title="收盤 79.8／20 日均 79.34（未還原）">20日線上 +0.6%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=3702" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3702&amp;BHID=7000&amp;b=7000" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3702&amp;BHID=7000&amp;b=7000" target="_blank" rel="noopener">兆豐證券</a> <span class="broker-type muted">總公司</span></div>
 <div class="row-main">
@@ -154,8 +157,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="0">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2356.TW" target="_blank" rel="noopener">英業達 2356</a></h2><span class="chip ma10 neg" title="收盤 39.95／10 日均 41.34">10日線下 -3.4%</span><span class="chip ma20 neg" title="收盤 39.95／20 日均 41.27（未還原）">20日線下 -3.2%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2356" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2356&amp;BHID=8880&amp;b=8880" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="0" data-fut="1" data-n="1">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2356.TW" target="_blank" rel="noopener">英業達 2356</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 39.95／10 日均 41.34">10日線下 -3.4%</span><span class="chip ma20 neg" title="收盤 39.95／20 日均 41.27（未還原）">20日線下 -3.2%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2356" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2356&amp;BHID=8880&amp;b=8880" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2356&amp;BHID=8880&amp;b=8880" target="_blank" rel="noopener">國泰證券</a> <span class="broker-type muted">總公司</span></div>
 <div class="row-main">
@@ -184,8 +187,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="0">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/6505.TW" target="_blank" rel="noopener">台塑化 6505</a></h2><span class="chip ma10 neg" title="收盤 77.5／10 日均 85.48">10日線下 -9.3%</span><span class="chip ma20 neg" title="收盤 77.5／20 日均 85.17（未還原）">20日線下 -9.0%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=6505" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=6505&amp;BHID=6160&amp;b=6164" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="0" data-fut="1" data-n="1">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/6505.TW" target="_blank" rel="noopener">台塑化 6505</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 77.5／10 日均 85.48">10日線下 -9.3%</span><span class="chip ma20 neg" title="收盤 77.5／20 日均 85.17（未還原）">20日線下 -9.0%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=6505" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=6505&amp;BHID=6160&amp;b=6164" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=6505&amp;BHID=6160&amp;b=6164" target="_blank" rel="noopener">中國信託-文心</a> <span class="broker-type muted">分點</span></div>
 <div class="row-main">
@@ -214,8 +217,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="0">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/3661.TW" target="_blank" rel="noopener">世芯-KY 3661</a></h2><span class="chip ma10 neg" title="收盤 3765／10 日均 4074">10日線下 -7.6%</span><span class="chip ma20 neg" title="收盤 3765／20 日均 3859.75（未還原）">20日線下 -2.5%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=3661" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3661&amp;BHID=9A00&amp;b=0039004100380031" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="0" data-fut="1" data-n="1">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/3661.TW" target="_blank" rel="noopener">世芯-KY 3661</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 3765／10 日均 4074">10日線下 -7.6%</span><span class="chip ma20 neg" title="收盤 3765／20 日均 3859.75（未還原）">20日線下 -2.5%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=3661" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3661&amp;BHID=9A00&amp;b=0039004100380031" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3661&amp;BHID=9A00&amp;b=0039004100380031" target="_blank" rel="noopener">永豐金-匯立</a> <span class="broker-type muted">分點</span></div>
 <div class="row-main">
@@ -244,8 +247,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="0">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2486.TW" target="_blank" rel="noopener">一詮 2486</a></h2><span class="chip ma10 neg" title="收盤 126.5／10 日均 142.9">10日線下 -11.5%</span><span class="chip ma20 neg" title="收盤 126.5／20 日均 137.32（未還原）">20日線下 -7.9%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2486" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2486&amp;BHID=7000&amp;b=0037003000300053" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="0" data-fut="1" data-n="1">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2486.TW" target="_blank" rel="noopener">一詮 2486</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 126.5／10 日均 142.9">10日線下 -11.5%</span><span class="chip ma20 neg" title="收盤 126.5／20 日均 137.32（未還原）">20日線下 -7.9%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2486" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2486&amp;BHID=7000&amp;b=0037003000300053" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2486&amp;BHID=7000&amp;b=0037003000300053" target="_blank" rel="noopener">兆豐-大同</a> <span class="broker-type muted">分點</span></div>
 <div class="row-main">
@@ -274,8 +277,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="0">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/9904.TW" target="_blank" rel="noopener">寶成 9904</a></h2><span class="chip ma10 neg" title="收盤 24.35／10 日均 24.71">10日線下 -1.5%</span><span class="chip ma20 neg" title="收盤 24.35／20 日均 24.99（未還原）">20日線下 -2.6%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=9904" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=9904&amp;BHID=5850&amp;b=5855" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="0" data-fut="1" data-n="1">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/9904.TW" target="_blank" rel="noopener">寶成 9904</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 24.35／10 日均 24.71">10日線下 -1.5%</span><span class="chip ma20 neg" title="收盤 24.35／20 日均 24.99（未還原）">20日線下 -2.6%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=9904" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=9904&amp;BHID=5850&amp;b=5855" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=9904&amp;BHID=5850&amp;b=5855" target="_blank" rel="noopener">統一-台南</a> <span class="broker-type muted">分點</span></div>
 <div class="row-main">
@@ -304,8 +307,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="1">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/3529.TWO" target="_blank" rel="noopener">力旺 3529</a></h2><span class="chip ma10 pos" title="收盤 3095／10 日均 2666">10日線上 +16.1%</span><span class="chip ma20 pos" title="收盤 3095／20 日均 2329.75（未還原）">20日線上 +32.8%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=3529" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3529&amp;BHID=9600&amp;b=0039003600310046" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="1" data-fut="1" data-n="1">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/3529.TWO" target="_blank" rel="noopener">力旺 3529</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 pos" title="收盤 3095／10 日均 2666">10日線上 +16.1%</span><span class="chip ma20 pos" title="收盤 3095／20 日均 2329.75（未還原）">20日線上 +32.8%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=3529" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3529&amp;BHID=9600&amp;b=0039003600310046" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3529&amp;BHID=9600&amp;b=0039003600310046" target="_blank" rel="noopener">富邦-公益</a> <span class="broker-type muted">分點</span></div>
 <div class="row-main">
@@ -334,8 +337,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="0">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2049.TW" target="_blank" rel="noopener">上銀 2049</a></h2><span class="chip ma10 neg" title="收盤 287.5／10 日均 304.5">10日線下 -5.6%</span><span class="chip ma20 neg" title="收盤 287.5／20 日均 287.9（未還原）">20日線下 -0.1%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2049" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2049&amp;BHID=8840&amp;b=0038003800340045" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="0" data-fut="1" data-n="1">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2049.TW" target="_blank" rel="noopener">上銀 2049</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 287.5／10 日均 304.5">10日線下 -5.6%</span><span class="chip ma20 neg" title="收盤 287.5／20 日均 287.9（未還原）">20日線下 -0.1%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2049" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2049&amp;BHID=8840&amp;b=0038003800340045" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2049&amp;BHID=8840&amp;b=0038003800340045" target="_blank" rel="noopener">玉山-城中</a> <span class="broker-type muted">分點</span></div>
 <div class="row-main">
@@ -364,8 +367,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="1">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/3653.TW" target="_blank" rel="noopener">健策 3653</a></h2><span class="chip ma10 neg" title="收盤 4720／10 日均 5011.5">10日線下 -5.8%</span><span class="chip ma20 pos" title="收盤 4720／20 日均 4651.5（未還原）">20日線上 +1.5%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=3653" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3653&amp;BHID=7000&amp;b=7000" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="1" data-fut="1" data-n="1">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/3653.TW" target="_blank" rel="noopener">健策 3653</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 4720／10 日均 5011.5">10日線下 -5.8%</span><span class="chip ma20 pos" title="收盤 4720／20 日均 4651.5（未還原）">20日線上 +1.5%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=3653" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3653&amp;BHID=7000&amp;b=7000" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3653&amp;BHID=7000&amp;b=7000" target="_blank" rel="noopener">兆豐證券</a> <span class="broker-type muted">總公司</span></div>
 <div class="row-main">
@@ -394,8 +397,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="0">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/6223.TWO" target="_blank" rel="noopener">旺矽 6223</a></h2><span class="chip ma10 neg" title="收盤 3980／10 日均 4479">10日線下 -11.1%</span><span class="chip ma20 neg" title="收盤 3980／20 日均 4240（未還原）">20日線下 -6.1%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=6223" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=6223&amp;BHID=7000&amp;b=7000" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="0" data-fut="1" data-n="1">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/6223.TWO" target="_blank" rel="noopener">旺矽 6223</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 3980／10 日均 4479">10日線下 -11.1%</span><span class="chip ma20 neg" title="收盤 3980／20 日均 4240（未還原）">20日線下 -6.1%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=6223" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=6223&amp;BHID=7000&amp;b=7000" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=6223&amp;BHID=7000&amp;b=7000" target="_blank" rel="noopener">兆豐證券</a> <span class="broker-type muted">總公司</span></div>
 <div class="row-main">
@@ -424,8 +427,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="0">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2404.TW" target="_blank" rel="noopener">漢唐 2404</a></h2><span class="chip ma10 neg" title="收盤 880／10 日均 963.3">10日線下 -8.6%</span><span class="chip ma20 neg" title="收盤 880／20 日均 932.3（未還原）">20日線下 -5.6%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2404" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2404&amp;BHID=6160&amp;b=6167" target="_blank" rel="noopener">中國信託-松江 分點進出明細 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2404&amp;BHID=9B00&amp;b=0039004200320030" target="_blank" rel="noopener">台新-台北 分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="0" data-fut="1" data-n="2">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2404.TW" target="_blank" rel="noopener">漢唐 2404</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 880／10 日均 963.3">10日線下 -8.6%</span><span class="chip ma20 neg" title="收盤 880／20 日均 932.3（未還原）">20日線下 -5.6%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2404" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2404&amp;BHID=6160&amp;b=6167" target="_blank" rel="noopener">中國信託-松江 分點進出明細 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2404&amp;BHID=9B00&amp;b=0039004200320030" target="_blank" rel="noopener">台新-台北 分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2404&amp;BHID=6160&amp;b=6167" target="_blank" rel="noopener">中國信託-松江</a> <span class="broker-type muted">分點</span></div>
 <div class="row-main">
@@ -481,8 +484,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="0">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2379.TW" target="_blank" rel="noopener">瑞昱 2379</a></h2><span class="chip ma10 neg" title="收盤 643／10 日均 706.4">10日線下 -9.0%</span><span class="chip ma20 neg" title="收盤 643／20 日均 708.45（未還原）">20日線下 -9.2%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2379" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2379&amp;BHID=8840&amp;b=8840" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="0" data-fut="1" data-n="1">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2379.TW" target="_blank" rel="noopener">瑞昱 2379</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 643／10 日均 706.4">10日線下 -9.0%</span><span class="chip ma20 neg" title="收盤 643／20 日均 708.45（未還原）">20日線下 -9.2%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2379" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2379&amp;BHID=8840&amp;b=8840" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2379&amp;BHID=8840&amp;b=8840" target="_blank" rel="noopener">玉山證券</a> <span class="broker-type muted">總公司</span></div>
 <div class="row-main">
@@ -511,8 +514,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="0">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/3008.TW" target="_blank" rel="noopener">大立光 3008</a></h2><span class="chip ma10 neg" title="收盤 3895／10 日均 4362">10日線下 -10.7%</span><span class="chip ma20 neg" title="收盤 3895／20 日均 4263（未還原）">20日線下 -8.6%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=3008" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3008&amp;BHID=9B00&amp;b=0039004200300030" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="0" data-fut="1" data-n="1">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/3008.TW" target="_blank" rel="noopener">大立光 3008</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 3895／10 日均 4362">10日線下 -10.7%</span><span class="chip ma20 neg" title="收盤 3895／20 日均 4263（未還原）">20日線下 -8.6%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=3008" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3008&amp;BHID=9B00&amp;b=0039004200300030" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3008&amp;BHID=9B00&amp;b=0039004200300030" target="_blank" rel="noopener">台新</a> <span class="broker-type muted">總公司</span></div>
 <div class="row-main">
@@ -541,7 +544,7 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="1">
+<article class="stock-group" data-ma="1" data-fut="0" data-n="1">
 <header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/3594.TWO" target="_blank" rel="noopener">磐儀 3594</a></h2><span class="chip ma10 pos" title="收盤 41.9／10 日均 40.27">10日線上 +4.0%</span><span class="chip ma20 pos" title="收盤 41.9／20 日均 39.22（未還原）">20日線上 +6.8%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=3594" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3594&amp;BHID=9B00&amp;b=0039004200320042" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3594&amp;BHID=9B00&amp;b=0039004200320042" target="_blank" rel="noopener">台新-永和</a> <span class="broker-type muted">分點</span></div>
@@ -571,8 +574,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="0">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/9945.TW" target="_blank" rel="noopener">潤泰新 9945</a></h2><span class="chip ma10 neg" title="收盤 24.9／10 日均 25.57">10日線下 -2.6%</span><span class="chip ma20 neg" title="收盤 24.9／20 日均 25.97（未還原）">20日線下 -4.1%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=9945" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=9945&amp;BHID=9600&amp;b=9647" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="0" data-fut="1" data-n="1">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/9945.TW" target="_blank" rel="noopener">潤泰新 9945</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 24.9／10 日均 25.57">10日線下 -2.6%</span><span class="chip ma20 neg" title="收盤 24.9／20 日均 25.97（未還原）">20日線下 -4.1%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=9945" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=9945&amp;BHID=9600&amp;b=9647" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=9945&amp;BHID=9600&amp;b=9647" target="_blank" rel="noopener">富邦-新竹</a> <span class="broker-type muted">分點</span></div>
 <div class="row-main">
@@ -601,10 +604,10 @@ showCurrent();
 </svg>
 </div>
 </article></section>
-<h2 class="side-title neg">空方：最近觸發為賣超（<span class="cnt" data-all="19" data-ma="17">17</span> 組）</h2>
-<p class="muted empty" hidden>今日無收盤在 20 日線下的空方分點</p>
-<section class="stock-groups side-neg" aria-label="近五日空方：最近觸發為賣超"><article class="stock-group" data-ma="1">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2317.TW" target="_blank" rel="noopener">鴻海 2317</a></h2><span class="chip ma10 neg" title="收盤 206／10 日均 219.45">10日線下 -6.1%</span><span class="chip ma20 neg" title="收盤 206／20 日均 217.9（未還原）">20日線下 -5.5%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2317" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2317&amp;BHID=9100&amp;b=0039003100380048" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
+<h2 class="side-title neg">空方：最近觸發為賣超（<span class="cnt">17</span> 組）</h2>
+<p class="muted empty" hidden>目前篩選條件下沒有空方分點</p>
+<section class="stock-groups side-neg" aria-label="近五日空方：最近觸發為賣超"><article class="stock-group" data-ma="1" data-fut="1" data-n="1">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2317.TW" target="_blank" rel="noopener">鴻海 2317</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 206／10 日均 219.45">10日線下 -6.1%</span><span class="chip ma20 neg" title="收盤 206／20 日均 217.9（未還原）">20日線下 -5.5%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2317" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2317&amp;BHID=9100&amp;b=0039003100380048" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2317&amp;BHID=9100&amp;b=0039003100380048" target="_blank" rel="noopener">群益金鼎-中山</a> <span class="broker-type muted">分點</span></div>
 <div class="row-main">
@@ -633,8 +636,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="1">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/3665.TW" target="_blank" rel="noopener">貿聯-KY 3665</a></h2><span class="chip ma10 neg" title="收盤 1295／10 日均 1591.5">10日線下 -18.6%</span><span class="chip ma20 neg" title="收盤 1295／20 日均 1559.25（未還原）">20日線下 -16.9%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=3665" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3665&amp;BHID=9200&amp;b=9216" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="1" data-fut="1" data-n="1">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/3665.TW" target="_blank" rel="noopener">貿聯-KY 3665</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 1295／10 日均 1591.5">10日線下 -18.6%</span><span class="chip ma20 neg" title="收盤 1295／20 日均 1559.25（未還原）">20日線下 -16.9%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=3665" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3665&amp;BHID=9200&amp;b=9216" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3665&amp;BHID=9200&amp;b=9216" target="_blank" rel="noopener">凱基-信義</a> <span class="broker-type muted">分點</span></div>
 <div class="row-main">
@@ -663,7 +666,7 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="1">
+<article class="stock-group" data-ma="1" data-fut="0" data-n="1">
 <header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/3141.TWO" target="_blank" rel="noopener">晶宏 3141</a></h2><span class="chip ma10 neg" title="收盤 58.7／10 日均 61.78">10日線下 -5.0%</span><span class="chip ma20 neg" title="收盤 58.7／20 日均 63.75（未還原）">20日線下 -7.9%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=3141" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3141&amp;BHID=9200&amp;b=0039003200310053" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3141&amp;BHID=9200&amp;b=0039003200310053" target="_blank" rel="noopener">凱基-新莊</a> <span class="broker-type muted">分點</span></div>
@@ -693,8 +696,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="1">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/3293.TWO" target="_blank" rel="noopener">鈊象 3293</a></h2><span class="chip ma10 neg" title="收盤 785／10 日均 810.2">10日線下 -3.1%</span><span class="chip ma20 neg" title="收盤 785／20 日均 794.65（未還原）">20日線下 -1.2%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=3293" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3293&amp;BHID=9100&amp;b=9100" target="_blank" rel="noopener">群益金鼎 分點進出明細 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3293&amp;BHID=7000&amp;b=7000" target="_blank" rel="noopener">兆豐證券 分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="1" data-fut="1" data-n="2">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/3293.TWO" target="_blank" rel="noopener">鈊象 3293</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 785／10 日均 810.2">10日線下 -3.1%</span><span class="chip ma20 neg" title="收盤 785／20 日均 794.65（未還原）">20日線下 -1.2%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=3293" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3293&amp;BHID=9100&amp;b=9100" target="_blank" rel="noopener">群益金鼎 分點進出明細 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3293&amp;BHID=7000&amp;b=7000" target="_blank" rel="noopener">兆豐證券 分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3293&amp;BHID=9100&amp;b=9100" target="_blank" rel="noopener">群益金鼎</a> <span class="broker-type muted">總公司</span></div>
 <div class="row-main">
@@ -750,8 +753,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="1">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/5269.TW" target="_blank" rel="noopener">祥碩 5269</a></h2><span class="chip ma10 neg" title="收盤 1025／10 日均 1135">10日線下 -9.7%</span><span class="chip ma20 neg" title="收盤 1025／20 日均 1123.25（未還原）">20日線下 -8.7%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=5269" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=5269&amp;BHID=7000&amp;b=7000" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="1" data-fut="1" data-n="1">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/5269.TW" target="_blank" rel="noopener">祥碩 5269</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 1025／10 日均 1135">10日線下 -9.7%</span><span class="chip ma20 neg" title="收盤 1025／20 日均 1123.25（未還原）">20日線下 -8.7%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=5269" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=5269&amp;BHID=7000&amp;b=7000" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=5269&amp;BHID=7000&amp;b=7000" target="_blank" rel="noopener">兆豐證券</a> <span class="broker-type muted">總公司</span></div>
 <div class="row-main">
@@ -780,8 +783,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="1">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2368.TW" target="_blank" rel="noopener">金像電 2368</a></h2><span class="chip ma10 neg" title="收盤 648／10 日均 843.6">10日線下 -23.2%</span><span class="chip ma20 neg" title="收盤 648／20 日均 852.35（未還原）">20日線下 -24.0%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2368" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2368&amp;BHID=9200&amp;b=0039003200300046" target="_blank" rel="noopener">凱基-站前 分點進出明細 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2368&amp;BHID=8450&amp;b=8450" target="_blank" rel="noopener">康和 分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="1" data-fut="1" data-n="2">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2368.TW" target="_blank" rel="noopener">金像電 2368</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 648／10 日均 843.6">10日線下 -23.2%</span><span class="chip ma20 neg" title="收盤 648／20 日均 852.35（未還原）">20日線下 -24.0%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2368" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2368&amp;BHID=9200&amp;b=0039003200300046" target="_blank" rel="noopener">凱基-站前 分點進出明細 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2368&amp;BHID=8450&amp;b=8450" target="_blank" rel="noopener">康和 分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2368&amp;BHID=9200&amp;b=0039003200300046" target="_blank" rel="noopener">凱基-站前</a> <span class="broker-type muted">分點</span></div>
 <div class="row-main">
@@ -837,8 +840,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="1">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/8046.TW" target="_blank" rel="noopener">南電 8046</a></h2><span class="chip ma10 neg" title="收盤 553／10 日均 696.3">10日線下 -20.6%</span><span class="chip ma20 neg" title="收盤 553／20 日均 712.65（未還原）">20日線下 -22.4%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=8046" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=8046&amp;BHID=8450&amp;b=8450" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="1" data-fut="1" data-n="1">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/8046.TW" target="_blank" rel="noopener">南電 8046</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 553／10 日均 696.3">10日線下 -20.6%</span><span class="chip ma20 neg" title="收盤 553／20 日均 712.65（未還原）">20日線下 -22.4%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=8046" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=8046&amp;BHID=8450&amp;b=8450" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=8046&amp;BHID=8450&amp;b=8450" target="_blank" rel="noopener">康和</a> <span class="broker-type muted">總公司</span></div>
 <div class="row-main">
@@ -867,8 +870,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="1">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2376.TW" target="_blank" rel="noopener">技嘉 2376</a></h2><span class="chip ma10 neg" title="收盤 226／10 日均 253.05">10日線下 -10.7%</span><span class="chip ma20 neg" title="收盤 226／20 日均 260.3（未還原）">20日線下 -13.2%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2376" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2376&amp;BHID=1260&amp;b=1260" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="1" data-fut="1" data-n="1">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2376.TW" target="_blank" rel="noopener">技嘉 2376</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 226／10 日均 253.05">10日線下 -10.7%</span><span class="chip ma20 neg" title="收盤 226／20 日均 260.3（未還原）">20日線下 -13.2%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2376" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2376&amp;BHID=1260&amp;b=1260" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2376&amp;BHID=1260&amp;b=1260" target="_blank" rel="noopener">宏遠證券</a> <span class="broker-type muted">總公司</span></div>
 <div class="row-main">
@@ -897,8 +900,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="1">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/6669.TW" target="_blank" rel="noopener">緯穎 6669</a></h2><span class="chip ma10 neg" title="收盤 1400／10 日均 1545">10日線下 -9.4%</span><span class="chip ma20 neg" title="收盤 1400／20 日均 1509（未還原）">20日線下 -7.2%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=6669" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=6669&amp;BHID=1020&amp;b=1020" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="1" data-fut="1" data-n="1">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/6669.TW" target="_blank" rel="noopener">緯穎 6669</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 1400／10 日均 1545">10日線下 -9.4%</span><span class="chip ma20 neg" title="收盤 1400／20 日均 1509（未還原）">20日線下 -7.2%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=6669" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=6669&amp;BHID=1020&amp;b=1020" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=6669&amp;BHID=1020&amp;b=1020" target="_blank" rel="noopener">合庫證券</a> <span class="broker-type muted">總公司</span></div>
 <div class="row-main">
@@ -927,8 +930,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="1">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2360.TW" target="_blank" rel="noopener">致茂 2360</a></h2><span class="chip ma10 neg" title="收盤 1010／10 日均 1191">10日線下 -15.2%</span><span class="chip ma20 neg" title="收盤 1010／20 日均 1125.95（未還原）">20日線下 -10.3%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2360" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2360&amp;BHID=9600&amp;b=9600" target="_blank" rel="noopener">富邦證券 分點進出明細 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2360&amp;BHID=1360&amp;b=1360" target="_blank" rel="noopener">港商麥格理 分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="1" data-fut="1" data-n="2">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2360.TW" target="_blank" rel="noopener">致茂 2360</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 1010／10 日均 1191">10日線下 -15.2%</span><span class="chip ma20 neg" title="收盤 1010／20 日均 1125.95（未還原）">20日線下 -10.3%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2360" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2360&amp;BHID=9600&amp;b=9600" target="_blank" rel="noopener">富邦證券 分點進出明細 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2360&amp;BHID=1360&amp;b=1360" target="_blank" rel="noopener">港商麥格理 分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2360&amp;BHID=9600&amp;b=9600" target="_blank" rel="noopener">富邦證券</a> <span class="broker-type muted">總公司</span></div>
 <div class="row-main">
@@ -984,8 +987,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="1">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2603.TW" target="_blank" rel="noopener">長榮 2603</a></h2><span class="chip ma10 neg" title="收盤 251.5／10 日均 259.4">10日線下 -3.0%</span><span class="chip ma20 neg" title="收盤 251.5／20 日均 254.6（未還原）">20日線下 -1.2%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2603" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2603&amp;BHID=9A00&amp;b=0039004100390055" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="1" data-fut="1" data-n="1">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2603.TW" target="_blank" rel="noopener">長榮 2603</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 251.5／10 日均 259.4">10日線下 -3.0%</span><span class="chip ma20 neg" title="收盤 251.5／20 日均 254.6（未還原）">20日線下 -1.2%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2603" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2603&amp;BHID=9A00&amp;b=0039004100390055" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2603&amp;BHID=9A00&amp;b=0039004100390055" target="_blank" rel="noopener">永豐金-中正</a> <span class="broker-type muted">分點</span></div>
 <div class="row-main">
@@ -1014,8 +1017,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="1">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/3532.TW" target="_blank" rel="noopener">台勝科 3532</a></h2><span class="chip ma10 neg" title="收盤 171／10 日均 197.85">10日線下 -13.6%</span><span class="chip ma20 neg" title="收盤 171／20 日均 200.07（未還原）">20日線下 -14.5%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=3532" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3532&amp;BHID=7000&amp;b=7000" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="1" data-fut="1" data-n="1">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/3532.TW" target="_blank" rel="noopener">台勝科 3532</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 171／10 日均 197.85">10日線下 -13.6%</span><span class="chip ma20 neg" title="收盤 171／20 日均 200.07（未還原）">20日線下 -14.5%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=3532" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3532&amp;BHID=7000&amp;b=7000" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3532&amp;BHID=7000&amp;b=7000" target="_blank" rel="noopener">兆豐證券</a> <span class="broker-type muted">總公司</span></div>
 <div class="row-main">
@@ -1044,8 +1047,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="1">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2383.TW" target="_blank" rel="noopener">台光電 2383</a></h2><span class="chip ma10 neg" title="收盤 3590／10 日均 4084">10日線下 -12.1%</span><span class="chip ma20 neg" title="收盤 3590／20 日均 3733.75（未還原）">20日線下 -3.9%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2383" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2383&amp;BHID=8450&amp;b=8450" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="1" data-fut="1" data-n="1">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2383.TW" target="_blank" rel="noopener">台光電 2383</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 3590／10 日均 4084">10日線下 -12.1%</span><span class="chip ma20 neg" title="收盤 3590／20 日均 3733.75（未還原）">20日線下 -3.9%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2383" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2383&amp;BHID=8450&amp;b=8450" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2383&amp;BHID=8450&amp;b=8450" target="_blank" rel="noopener">康和</a> <span class="broker-type muted">總公司</span></div>
 <div class="row-main">
@@ -1074,8 +1077,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="0">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/3529.TWO" target="_blank" rel="noopener">力旺 3529</a></h2><span class="chip ma10 pos" title="收盤 3095／10 日均 2666">10日線上 +16.1%</span><span class="chip ma20 pos" title="收盤 3095／20 日均 2329.75（未還原）">20日線上 +32.8%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=3529" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3529&amp;BHID=9800&amp;b=0039003800390050" target="_blank" rel="noopener">元大-敦南 分點進出明細 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3529&amp;BHID=1020&amp;b=1020" target="_blank" rel="noopener">合庫證券 分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="0" data-fut="1" data-n="2">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/3529.TWO" target="_blank" rel="noopener">力旺 3529</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 pos" title="收盤 3095／10 日均 2666">10日線上 +16.1%</span><span class="chip ma20 pos" title="收盤 3095／20 日均 2329.75（未還原）">20日線上 +32.8%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=3529" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3529&amp;BHID=9800&amp;b=0039003800390050" target="_blank" rel="noopener">元大-敦南 分點進出明細 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3529&amp;BHID=1020&amp;b=1020" target="_blank" rel="noopener">合庫證券 分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=3529&amp;BHID=9800&amp;b=0039003800390050" target="_blank" rel="noopener">元大-敦南</a> <span class="broker-type muted">分點</span></div>
 <div class="row-main">
@@ -1131,8 +1134,8 @@ showCurrent();
 </svg>
 </div>
 </article>
-<article class="stock-group" data-ma="1">
-<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2454.TW" target="_blank" rel="noopener">聯發科 2454</a></h2><span class="chip ma10 neg" title="收盤 3485／10 日均 3831">10日線下 -9.0%</span><span class="chip ma20 neg" title="收盤 3485／20 日均 3786（未還原）">20日線下 -8.0%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2454" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2454&amp;BHID=9B00&amp;b=0039004200320035" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
+<article class="stock-group" data-ma="1" data-fut="1" data-n="1">
+<header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2454.TW" target="_blank" rel="noopener">聯發科 2454</a></h2><span class="chip fut">個股期貨</span><span class="chip ma10 neg" title="收盤 3485／10 日均 3831">10日線下 -9.0%</span><span class="chip ma20 neg" title="收盤 3485／20 日均 3786（未還原）">20日線下 -8.0%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2454" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2454&amp;BHID=9B00&amp;b=0039004200320035" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
 <div class="watch-row">
 <div class="broker"><a href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2454&amp;BHID=9B00&amp;b=0039004200320035" target="_blank" rel="noopener">台新-五權西</a> <span class="broker-type muted">分點</span></div>
 <div class="row-main">
@@ -4673,11 +4676,22 @@ showCurrent();
   });
   const lists = document.querySelector('.watch-lists');
   const showAll = document.getElementById('show-all-groups');
-  if (lists && showAll) {
-    showAll.addEventListener('change', () => {
+  const futOnly = document.getElementById('futures-only');
+  if (lists && showAll && futOnly) {
+    const apply = () => {
       lists.classList.toggle('show-all', showAll.checked);
-      lists.querySelectorAll('.cnt').forEach((c) => { c.textContent = showAll.checked ? c.dataset.all : c.dataset.ma; });
-    });
+      lists.classList.toggle('fut-only', futOnly.checked);
+      lists.querySelectorAll('.stock-groups').forEach((box) => {
+        let n = 0;
+        box.querySelectorAll('.stock-group').forEach((g) => {
+          if ((showAll.checked || g.dataset.ma === '1') && (!futOnly.checked || g.dataset.fut === '1')) n += Number(g.dataset.n);
+        });
+        box.previousElementSibling.hidden = n > 0;
+        box.previousElementSibling.previousElementSibling.querySelector('.cnt').textContent = String(n);
+      });
+    };
+    showAll.addEventListener('change', apply);
+    futOnly.addEventListener('change', apply);
   }
   window.addEventListener('scroll', () => { pinned = null; hide(); }, true);
 })();
