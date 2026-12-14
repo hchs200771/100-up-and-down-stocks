@@ -314,10 +314,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 183,
-  "lastDate": "2026-12-11",
-  "ret": 16.71,
-  "held": 32
+  "lastClose": 183.5,
+  "lastDate": "2026-12-14",
+  "ret": 17.03,
+  "held": 33
  },
  {
   "code": "6925",
@@ -574,10 +574,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 337.5,
-  "lastDate": "2026-12-11",
-  "ret": 8.1,
-  "held": 11
+  "lastClose": 343,
+  "lastDate": "2026-12-14",
+  "ret": 9.87,
+  "held": 12
  },
  {
   "code": "6199",
@@ -594,10 +594,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 183,
-  "lastDate": "2026-12-11",
-  "ret": 4.27,
-  "held": 8
+  "lastClose": 183.5,
+  "lastDate": "2026-12-14",
+  "ret": 4.56,
+  "held": 9
  },
  {
   "code": "2597",
@@ -609,15 +609,25 @@
   "risk": 5.59,
   "gap": 3,
   "ma20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-14",
+   "exit": 188.81,
+   "reason": "stop",
+   "ret": -6.19,
+   "held": 9
   },
   "d60": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-14",
+   "exit": 188.81,
+   "reason": "stop",
+   "ret": -6.19,
+   "held": 9
   },
-  "lastClose": 202,
-  "lastDate": "2026-12-11",
-  "ret": 0.4,
-  "held": 8
+  "lastClose": 195,
+  "lastDate": "2026-12-14",
+  "ret": -3.1,
+  "held": 9
  },
  {
   "code": "6870",
@@ -634,10 +644,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 569,
-  "lastDate": "2026-12-11",
-  "ret": 2.67,
-  "held": 8
+  "lastClose": 590,
+  "lastDate": "2026-12-14",
+  "ret": 6.48,
+  "held": 9
  },
  {
   "code": "2453",
@@ -714,10 +724,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 124.5,
-  "lastDate": "2026-12-11",
-  "ret": 8.61,
-  "held": 5
+  "lastClose": 127.5,
+  "lastDate": "2026-12-14",
+  "ret": 11.24,
+  "held": 6
  },
  {
   "code": "6150",
@@ -854,10 +864,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 84.5,
-  "lastDate": "2026-12-11",
-  "ret": -0.95,
-  "held": 1
+  "lastClose": 87.6,
+  "lastDate": "2026-12-14",
+  "ret": 2.7,
+  "held": 2
  },
  {
   "code": "8272",
@@ -874,9 +884,9 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 125.5,
-  "lastDate": "2026-12-11",
-  "ret": -0.2,
-  "held": 1
+  "lastClose": 138,
+  "lastDate": "2026-12-14",
+  "ret": 9.8,
+  "held": 2
  }
 ]
