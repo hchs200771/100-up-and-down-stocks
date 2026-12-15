@@ -17,6 +17,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { prepareBars, pullbackSignal, leaderAt, supportsAt, ema, SCAN_OPTS, type Bars } from "./lib/pullback-signal";
+import { fetchStockFuturesMap, type StockFutures } from "./lib/stock-futures";
 
 const ROOT = process.cwd();
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36";
@@ -41,7 +42,7 @@ async function mapPool<T, R>(items: T[], limit: number, fn: (item: T) => Promise
 }
 
 // ---------- 1. 期貨標的清單 ----------
-interface FutStock { sym: string; name: string; market: "twse" | "tpex" }
+interface FutStock { sym: string; name: string; market: "twse" | "tpex"; small?: boolean }
 async function fetchFuturesList(): Promise<Record<string, FutStock>> {
   const res = await fetch("https://www.taifex.com.tw/cht/2/stockLists", { headers: { "User-Agent": UA } });
   if (!res.ok) throw new Error(`stockLists HTTP ${res.status}`);
@@ -54,6 +55,13 @@ async function fetchFuturesList(): Promise<Record<string, FutStock>> {
     if (market) out[m[2]] = { sym: m[1], name: m[3], market };
   }
   if (Object.keys(out).length < 150) throw new Error(`stockLists 只解析到 ${Object.keys(out).length} 檔，版面可能改了`);
+  // 小型合約旗標：保證金 API 的「小型」前綴；抓不到只警告，清單照用（small 未知）
+  try {
+    const futMap = await fetchStockFuturesMap();
+    for (const [code, info] of Object.entries(out)) if (futMap[code]?.small) info.small = true;
+  } catch (e) {
+    console.warn(`[pullback-scan][warn] 小型期貨清單抓取失敗（${(e as Error).message}），這次不標小型`);
+  }
   return out;
 }
 
@@ -148,7 +156,7 @@ function updatePosition(p: Position, s: Series): void {
 
 // ---------- main ----------
 async function main() {
-  const market = readJson<{ tradingDate: string; closeMap: Record<string, number>; stockMap: Record<string, { futures?: { level: string; margin: string } }> }>("data/market-latest.json");
+  const market = readJson<{ tradingDate: string; closeMap: Record<string, number>; stockMap: Record<string, { futures?: StockFutures }> }>("data/market-latest.json");
   if (!market?.tradingDate) throw new Error("data/market-latest.json 沒有 tradingDate");
   const tradingDate = market.tradingDate;
   const warnings: string[] = [];
@@ -204,7 +212,7 @@ async function main() {
   for (const code of universe) {
     const s = series.get(code); if (!s || stale.includes(code) || young.includes(code)) continue;
     const b = s.bars, t = s.dates.length - 1, info = list[code], fut = market.stockMap[code]?.futures;
-    const base = { code, name: info.name, market: info.market, close: s.raw.close[t], futVol: Math.round(vol?.get(code)?.avg ?? 0), margin: fut?.margin ?? null, adr: +(b.adr[t] * 100).toFixed(1) };
+    const base = { code, name: info.name, market: info.market, close: s.raw.close[t], futVol: Math.round(vol?.get(code)?.avg ?? 0), margin: fut?.margin ?? null, small: fut?.small ?? info.small ?? false, adr: +(b.adr[t] * 100).toFixed(1) };
     const sig = pullbackSignal(b, t, SCAN_OPTS);
     if (sig) {
       const k = s.raw.close[t] / b.close[t], stop = +(sig.stop * k).toFixed(2);

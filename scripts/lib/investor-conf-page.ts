@@ -196,12 +196,12 @@ ${renderSubpageNav("investor-conf.html")}
 <label>搜尋 <input type="search" id="fQ" placeholder="代號或名稱"></label><div class="count" id="count" role="status"></div></div>
 <h2>今日必看</h2><div id="hot">${hot.map(entry).join("\n")}</div><p id="hotEmpty" class="note" hidden>目前篩選範圍內沒有必看場次。</p>
 <h2>其他場次</h2><div id="other">${other.map(entry).join("\n")}</div><p id="otherEmpty" class="note" hidden>目前篩選範圍內沒有其他場次。</p>
-<h2>接下來 7 天</h2>${r.upcoming.length ? `<div class="tablebox"><table><thead><tr><th>日期／時間</th><th>公司</th><th>市場</th><th>上一場 日期／分數／語氣</th><th>擇要訊息</th></tr></thead><tbody>${r.upcoming.map((u) => `<tr><td class="nw">${mmdd(u.date)} ${esc(u.time)}</td><td class="nw">${u.attention ? '<span class="chip warnc">注意</span> ' : ""}${stockLink(u.code, `${u.code} ${u.name}`)}</td><td>${MARKET[u.market]}</td><td>${u.previous ? `${esc(u.previous.date)}／${u.previous.score} 分／${esc(u.previous.tone)}` : "無"}</td><td>${esc(u.summary)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="note">目前還沒有公告。</p>'}
+<h2>接下來 7 天</h2>${r.upcoming.length ? `<div class="tablebox"><table><thead><tr><th>日期／時間</th><th>公司</th><th>市場</th><th>上一場 日期／分數／語氣</th><th>擇要訊息</th></tr></thead><tbody>${r.upcoming.map((u) => `<tr><td class="nw">${mmdd(u.date)} ${esc(u.time)}</td><td class="nw">${u.attention ? '<span class="chip warnc">注意</span> ' : ""}${u.futuresSmall ? '<span class="chip">小型期貨</span> ' : ""}${stockLink(u.code, `${u.code} ${u.name}`)}</td><td>${MARKET[u.market]}</td><td>${u.previous ? `${esc(u.previous.date)}／${u.previous.score} 分／${esc(u.previous.tone)}` : "無"}</td><td>${esc(u.summary)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="note">目前還沒有公告。</p>'}
 <details class="howto"><summary>資料、訊號規則與限制</summary><div class="body">
 <p>AI（${esc(r.model)}）判讀公開資訊觀測站的法說會簡報，法說內容依序採用財報狗整理、富果整理或影音逐字稿。處理窗口維持 7 天，頁面保留 ${pageDays} 天。分數衡量新資訊的重要程度，利空也可能高分。</p>
 <p>優先研究：利多、≥4 分且語氣轉佳。利多留意：其餘利多且≥4 分。利空警訊：利空且≥4 分，或語氣轉差且≥3 分；訊號重疊時優先列為利空警訊。其餘為一般或待判讀。紅漲綠跌；研究訊號不代表進場建議。</p>
 <p>重要場次另外搜尋法說後新聞、法人評論與市場反應；外部評論列出實際來源，無資料就不推測市場預期。產業總覽彙整最近 7 天已判讀場次，切換日期時優先顯示該日，沒有就沿用最近一天。</p>
-<p>「注意」代表有個股期貨或上一場≥4 分。圖像簡報可能抽不到數字，語音辨識可能出錯；新資料補齊後重新判讀。請核對原始資料，這不是投資建議。</p>
+<p>「注意」代表有個股期貨或上一場≥4 分；「小型期貨」代表另有小型個股期貨（100 股）。圖像簡報可能抽不到數字，語音辨識可能出錯；新資料補齊後重新判讀。請核對原始資料，這不是投資建議。</p>
 </div></details>
 <div class="run">${r.run?.finishedAt ? "本次處理已結束" : "背景處理中"} · 近期 ${r.items.length} 場／封存 ${r.archive?.length ?? 0} 場 · 近期待補 ${r.items.filter((x) => x.state !== "done").length} 場</div>
 </div><script>

@@ -29,6 +29,7 @@
  * 用法：npx tsx scripts/build-revenue-decline.ts
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { futuresLabel, type StockFutures } from "./lib/stock-futures";
 import { resolve } from "node:path";
 import { twIso, twDate, fmtTw } from "./lib/time";
 import { renderSubpageNav } from "./lib/nav";
@@ -55,7 +56,7 @@ const latestMonth = allMonths[allMonths.length - 1];
 const completeMonth = lastCompleteMonth(snaps);
 
 // ---------- 市場資料（期貨、成交額、收盤） ----------
-const market = new Map<string, { futures: { level: string; margin: string } | null; amount: number | null; close: number | null }>();
+const market = new Map<string, { futures: StockFutures | null; amount: number | null; close: number | null }>();
 let marketDate: string | null = null;
 {
   const mp = resolve(ROOT, "data/market-latest.json");
@@ -121,7 +122,7 @@ interface Entry {
   marginYoy: number | null;
   turnover: number | null;
   close: number | null;
-  futures: { level: string; margin: string } | null;
+  futures: StockFutures | null;
   firstSeen: string;
   fresh: boolean;
 }
@@ -237,7 +238,7 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const COL_HELP: Record<string, string> = {
   c: "股票代號，點了開雅虎股市",
   n: "公司名稱，點了開雅虎股市",
-  fu: "有沒有個股期貨，以及期交所公告的原始保證金比例（級距 1 = 13.5%、級距 2 = 16.2%、級距 3 = 20.25%）。跟漲跌 100 名單同一來源。有期貨就能直接用期貨放空或避險，不受融券張數、平盤以下與強制回補限制",
+  fu: "有沒有個股期貨（標「小型」代表另有小型期貨 100 股），以及期交所公告的原始保證金比例（級距 1 = 13.5%、級距 2 = 16.2%、級距 3 = 20.25%）。跟漲跌 100 名單同一來源。有期貨就能直接用期貨放空或避險，不受融券張數、平盤以下與強制回補限制",
   ind: "公開資訊觀測站的產業分類",
   y: "單月營收年增率。名單門檻是 ≤ −20%",
   y3: "近 3 個月營收合計，跟去年同期 3 個月合計比的年增率。比單月穩定，不受單月出貨時點影響",
@@ -259,7 +260,7 @@ function renderHtml(r: typeof result): string {
       y: e.yoy, y3: e.yoy3m, st: e.declineStreak, ms: e.momDeclineStreak, r60: e.r60, gm: e.marginYoy, gmq: e.marginQuarter,
       r: e.rev, to: e.turnover, px: e.close, f: e.firstSeen, nw: e.fresh ? 1 : 0,
       fu: e.futures ? parseFloat(e.futures.margin) : null,
-      fut: e.futures ? [e.futures.level, e.futures.margin].filter(Boolean).join(" ") : null,
+      fut: e.futures ? futuresLabel(e.futures) : null,
     })),
   }));
   const inds = [...new Set(r.lists.flatMap((l) => l.entries.map((e) => e.industry)))].sort();

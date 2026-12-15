@@ -60,7 +60,7 @@ ${r.warnings.map((w: string) => `<p class="note">⚠️ ${esc(w)}</p>`).join("")
 <details class="howto"><summary>規則、回測結果與限制</summary><div class="body">
 <p><b>觸發條件（收盤判斷）</b>：近 20 日平均振幅（ADR）≥ 3%；EMA9 > EMA21 > EMA50 且 EMA21 上升；1、3、6 個月任一段漲 ≥ 30%；近 10 日最高收盤比今天高 ≥ 5%（先有回檔）；今天盤中碰到前一日 EMA9、EMA21 或半年低點起算的 AVWAP（1% 內）並收在它之上；紅 K 收在當日上半部；沒收漲停；停損（今天低點下 0.5%）距離 1%～5%。同一檔 5 天內只算一次。</p>
 <p><b>出場</b>：盤中跌破停損就出（跳空就以開盤價）；收盤跌破 EMA21 就以收盤價出場；最多抱 60 個交易日。</p>
-<p><b>部位</b>：每筆最多虧帳戶 0.5%。口數 = 帳戶 × 0.5% ÷ 每口風險，單檔名目金額不超過帳戶 35%。一口 = 2,000 股；有小型個股期貨（100 股）的，可用 1/20 口數來做。</p>
+<p><b>部位</b>：每筆最多虧帳戶 0.5%。口數 = 帳戶 × 0.5% ÷ 每口風險，單檔名目金額不超過帳戶 35%。一口 = 2,000 股；標「小型」的有小型個股期貨（100 股），可用 1/20 口數來做。</p>
 <p><b>回測（2019-07～2026-09，個股期貨標的，單邊成本 0.08%）</b>：1,170 筆，勝率 20.9%，平均 +0.49R，8 年中 7 年為正，2022 年 −0.78R。帳戶模擬（每筆 0.5%、加盤勢濾網）年化 15.8%、最大回撤 26%；同期加權報酬指數 27.1%、最大回撤 29%。<b>單獨操作沒贏大盤</b>，所以先追蹤。</p>
 <p><b>限制</b>：期貨標的用現在的名單回測，有倖存者偏誤；回測沒有期貨成交量門檻；個股期貨實際滑價可能更大；他本人用 5 分鐘線抓盤中進場、停損更緊，這裡只能用日線。</p>
 <p>原始規則來源：Martin Luk 在 X（@martinlukkt）與訪談。這不是投資建議。</p>
@@ -86,8 +86,8 @@ let eq=0;try{eq=+localStorage.getItem('pbEq')||0}catch(e){}
 $('eq').value=eq||'';
 function lots(r){if(!eq)return '<span class="none">—</span>';const n=Math.floor(eq*0.005/r.riskPerContract),cap=Math.floor(eq*0.35/(r.close*2000));const v=Math.min(n,cap);return v>0?v+' 口':'<span class="none">不到 1 口</span>';}
 function render(){
-  $('sig').innerHTML=tbl(['代號','名稱','收盤','停損','停損距離','每口風險','建議口數','觸及支撐','動能','ADR','期貨日均量','保證金'],D.signals.map(r=>'<tr><td>'+yi(r,r.code)+'</td><td>'+yi(r,r.name)+(r.dup?' <span class="chip">5日內重複</span>':'')+'</td><td>'+r.close+'</td><td>'+r.stop+'</td><td>'+r.risk+'%</td><td>'+r.riskPerContract.toLocaleString()+'</td><td>'+lots(r)+'</td><td>'+r.supports.map(s=>'<span class="chip">'+s+'</span>').join('')+'</td><td>+'+r.mom+'%</td><td>'+r.adr+'%</td><td>'+r.futVol.toLocaleString()+'</td><td>'+(r.margin??'—')+'</td></tr>'));
-  $('watch').innerHTML=tbl(['代號','名稱','收盤','回檔','下方支撐（價位／距離）','動能','ADR','期貨日均量'],D.watch.map(r=>'<tr><td>'+yi(r,r.code)+'</td><td>'+yi(r,r.name)+'</td><td>'+r.close+'</td><td>−'+r.pullback+'%</td><td>'+r.near.map(n=>'<span class="chip">'+n.name+' '+n.price+'（−'+n.dist+'%）</span>').join('')+'</td><td>+'+r.mom+'%</td><td>'+r.adr+'%</td><td>'+r.futVol.toLocaleString()+'</td></tr>'));
+  $('sig').innerHTML=tbl(['代號','名稱','收盤','停損','停損距離','每口風險','建議口數','觸及支撐','動能','ADR','期貨日均量','保證金'],D.signals.map(r=>'<tr><td>'+yi(r,r.code)+'</td><td>'+yi(r,r.name)+(r.small?' <span class="chip">小型</span>':'')+(r.dup?' <span class="chip">5日內重複</span>':'')+'</td><td>'+r.close+'</td><td>'+r.stop+'</td><td>'+r.risk+'%</td><td>'+r.riskPerContract.toLocaleString()+'</td><td>'+lots(r)+'</td><td>'+r.supports.map(s=>'<span class="chip">'+s+'</span>').join('')+'</td><td>+'+r.mom+'%</td><td>'+r.adr+'%</td><td>'+r.futVol.toLocaleString()+'</td><td>'+(r.margin??'—')+(r.small?' · 小型':'')+'</td></tr>'));
+  $('watch').innerHTML=tbl(['代號','名稱','收盤','回檔','下方支撐（價位／距離）','動能','ADR','期貨日均量'],D.watch.map(r=>'<tr><td>'+yi(r,r.code)+'</td><td>'+yi(r,r.name)+(r.small?' <span class="chip">小型</span>':'')+'</td><td>'+r.close+'</td><td>−'+r.pullback+'%</td><td>'+r.near.map(n=>'<span class="chip">'+n.name+' '+n.price+'（−'+n.dist+'%）</span>').join('')+'</td><td>+'+r.mom+'%</td><td>'+r.adr+'%</td><td>'+r.futVol.toLocaleString()+'</td></tr>'));
   $('open').innerHTML=tbl(['代號','名稱','進場日','進場價','停損','最新收盤','目前 R','持有天數'],D.open.map(p=>'<tr><td>'+yi(p,p.code)+'</td><td>'+yi(p,p.name)+'</td><td>'+p.date+'</td><td>'+p.entry+'</td><td>'+p.stop+'</td><td>'+(p.lastClose??'—')+'</td><td>'+rr(p.r)+'</td><td>'+(p.held??0)+'</td></tr>'));
   $('closed').innerHTML=tbl(['代號','名稱','進場日','進場價','出場日','出場價','原因','R','持有天數'],D.closed.map(p=>'<tr><td>'+yi(p,p.code)+'</td><td>'+yi(p,p.name)+'</td><td>'+p.date+'</td><td>'+p.entry+'</td><td>'+p.exitDate+'</td><td>'+p.exit+'</td><td>'+REASON[p.exitReason]+'</td><td>'+rr(p.r)+'</td><td>'+p.held+'</td></tr>'));
 }

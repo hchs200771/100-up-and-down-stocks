@@ -3,6 +3,7 @@ import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { computeInstitutionalStrength, type InstitutionalStrength } from "./institutional-strength.ts";
 import { fetchTpexInstiOpenapi, fetchTpexQuotesOpenapi } from "./lib/tpex-openapi.ts";
+import { parseStockFuturesMargining, type StockFutures } from "./lib/stock-futures.ts";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -15,7 +16,7 @@ interface Stock {
   close: number;
   amount: string;
   volume?: number;
-  futures?: { level: string; margin: string };
+  futures?: StockFutures;
   chips?: { foreignNet: number; trustNet: number; dealerNet: number; totalNet: number; foreignRatio?: number; trustRatio?: number; foreignBuyStreak?: number; trustBuyStreak?: number; strength?: InstitutionalStrength };
   dayTradeRatio?: number;
   flags?: { attention?: boolean; disposition?: boolean; lowLiquidity?: boolean };
@@ -447,17 +448,8 @@ async function main() {
     }),
   ]);
 
-  const futuresMap: Record<string, { level: string; margin: string }> = {};
-  if (Array.isArray(futuresData)) {
-    for (const f of futuresData) {
-      if (f.UnderlyingSecurityCode) {
-        futuresMap[f.UnderlyingSecurityCode] = {
-          level: f.GroupLevel,
-          margin: f.InitialMarginRate,
-        };
-      }
-    }
-  }
+  // 合併標準型＋小型合約（small 旗標），不要用代號覆寫掉小型區別
+  const futuresMap = parseStockFuturesMargining(futuresData);
 
   const twseStocks = processTwseData(twseData);
   const tpexStocks = processTpexData(tpexData);
@@ -806,7 +798,7 @@ async function main() {
     if (stock.chips) stock.chips.strength = strengthMap.get(stock.code);
   }
 
-  const stockMap: Record<string, { name: string; pct: string; amount?: number; futures?: { level: string; margin: string }; chips?: Stock["chips"]; flags?: Stock["flags"]; dayTradeRatio?: number }> = {};
+  const stockMap: Record<string, { name: string; pct: string; amount?: number; futures?: StockFutures; chips?: Stock["chips"]; flags?: Stock["flags"]; dayTradeRatio?: number }> = {};
   for (const s of allStocksEnriched) {
     const sign = s.pct > 0 ? "+" : "";
     stockMap[s.code] = {

@@ -12,6 +12,7 @@
  * 用法：npx tsx scripts/build-revenue-picks.ts
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import type { StockFutures } from "./lib/stock-futures";
 import { resolve } from "node:path";
 import { renderSubpageNav } from "./lib/nav";
 
@@ -26,7 +27,7 @@ interface Stock {
   industry: string;
   tier: Tier;
   close: number;
-  futures: { level: string; margin: string } | null;
+  futures: StockFutures | null;
   yoy: number;
   momStreak: number;
   position: { r20: number | null; r60: number | null; devMA20: number | null; devMA60: number | null; devMA240: number | null; pctFrom52wHigh: number | null };
@@ -63,7 +64,7 @@ const pct = (v: number | null | undefined, d = 0) =>
   v == null ? '<span class="none">—</span>' : `<span class="${v < 0 ? "neg" : "pos"}">${v > 0 ? "+" : ""}${(v * 100).toFixed(d)}%</span>`;
 const num = (v: number | null | undefined, d = 1) => (v == null ? '<span class="none">—</span>' : v.toLocaleString("zh-TW", { maximumFractionDigits: d }));
 const yahoo = (s: Stock) => `<a href="https://tw.stock.yahoo.com/quote/${s.code}" target="_blank" rel="noopener">${s.code} ${esc(s.name)}</a>`;
-const futTag = (s: Stock) => (s.futures ? `<span class="tag fut">期 ${esc(s.futures.margin)}</span>` : "");
+const futTag = (s: Stock) => (s.futures ? `<span class="tag fut">期 ${esc(s.futures.margin)}${s.futures.small ? " · 小型" : ""}</span>` : "");
 
 function allocTable(picks: Stock[]): string {
   const rows = picks

@@ -43,6 +43,7 @@
  *   npx tsx scripts/build-revenue-momentum.ts --month 2026-05   # 指定月份（回測用）
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { futuresLabel, type StockFutures } from "./lib/stock-futures";
 import { resolve } from "node:path";
 import { twIso, twDate, fmtTw } from "./lib/time";
 import { renderSubpageNav } from "./lib/nav";
@@ -103,7 +104,7 @@ if (existsSync(phDir)) {
 
 // ---------- 個股期貨（只做附註） ----------
 // 跟漲跌 100 名單同一來源：fetch-market-data.ts 從期交所抓的保證金級距，存在 market-latest 的 stockMap。
-const futuresMap = new Map<string, { level: string; margin: string }>();
+const futuresMap = new Map<string, StockFutures>();
 {
   const mp = resolve(ROOT, "data/market-latest.json");
   if (existsSync(mp)) {
@@ -171,7 +172,7 @@ interface Entry {
   fresh: boolean;
   price: { close: number | null; ma20: number | null; aboveMa20: boolean | null; r20: number | null };
   /** 有個股期貨才有值；margin 是原始保證金比例 */
-  futures: { level: string; margin: string } | null;
+  futures: StockFutures | null;
 }
 
 const calc = createFactorCalc(snaps, target);
@@ -343,7 +344,7 @@ const COL_HELP: Record<string, string> = {
   gq: "毛利率比上一季增減，單位 pp（百分點）。營收在成長但這欄是負的，代表「賣得多但賺得薄」——實測這批的表現只有毛利率同時成長那批的一半",
   ttm: "近 12 個月營收合計，跟前 12 個月合計比的年增率。比「今年累計」好用：不會在每年 1 月歸零重來，而且任何 12 個月都剛好含一次農曆年，不受過年落點影響",
   cu: "今年 1 月到本月的累計營收年增率（YTD）。⚠️ 1 月時「累計」就等於「當月」，所以每年 1 月這欄跟 YoY 完全相同、沒有額外資訊。新聞上引用的通常是這個數字",
-  fu: "有沒有個股期貨，以及期交所公告的原始保證金比例（級距 1 = 13.5%、級距 2 = 16.2%、級距 3 = 20.25%；被調整保證金的個股會只顯示比例）。跟漲跌 100 名單同一來源。想做多空對沖或用期貨替代現股時看這欄",
+  fu: "有沒有個股期貨（標「小型」代表另有小型期貨 100 股），以及期交所公告的原始保證金比例（級距 1 = 13.5%、級距 2 = 16.2%、級距 3 = 20.25%；被調整保證金的個股會只顯示比例）。跟漲跌 100 名單同一來源。想做多空對沖或用期貨替代現股時看這欄",
   px: "最近一個交易日的收盤價。「站上月線」勾選看的是它是否高於最近 20 個交易日的平均收盤",
   ma: "收盤價是否站上 20 日均線。✗ 代表過去一個月偏弱",
   r20: "最近 20 根 K 棒（約一個月）的報酬率。跟「站上月線」高度重疊，篩選建議用月線勾選（見說明 ③）；這欄留著看漲了多少",
@@ -371,7 +372,7 @@ function renderHtml(o: typeof out): string {
     mk: e.allTimeHigh ? 3 : e.highMonths === 24 ? 2 : e.sameMonthHigh ? 1 : 0,
     px: e.price.close, ma: e.price.aboveMa20 === null ? null : e.price.aboveMa20 ? 1 : 0, r20: e.price.r20,
     // 期貨欄的排序值＝保證金比例（沒期貨為 null 排最後）；顯示用 fut 文字
-    fu: e.futures ? parseFloat(e.futures.margin) : null, fut: e.futures ? [e.futures.level, e.futures.margin].filter(Boolean).join(" ") : null,
+    fu: e.futures ? parseFloat(e.futures.margin) : null, fut: e.futures ? futuresLabel(e.futures) : null,
   }));
   const inds = [...new Set(o.entries.map((e) => e.industry))].sort();
   // 1 月的門檻是平移過的，卡片與下拉都必須顯示實際值，不能寫死 20%

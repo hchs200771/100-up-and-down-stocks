@@ -8,6 +8,7 @@ import { dirname, resolve } from "node:path";
 import { significantInstitutionalBuys, type InstitutionalStrength } from "./institutional-strength.ts";
 import { HOME_LABEL, READ_ORDER, TAB_ALIASES, renderSiteNav } from "./lib/nav";
 import { linkifyStocks, yahooUrl } from "./lib/stock-links";
+import { futuresLabel, type StockFutures } from "./lib/stock-futures";
 
 // 中文字型堆疊：先吃各平台的系統黑體（蘋方／思源／正黑），最後才退回 sans-serif。
 // 原本只寫 sans-serif，Windows/Android 常掉到細明體或簡中字型，數字與中文粗細也不一致。
@@ -80,7 +81,7 @@ interface CategoryGroup {
 
 interface StockMeta {
   pct: string | number;
-  futures?: { level: string; margin: string };
+  futures?: StockFutures;
   chips?: { foreignNet: number; trustNet: number; dealerNet: number; totalNet: number; foreignRatio?: number; trustRatio?: number; foreignBuyStreak?: number; trustBuyStreak?: number; strength?: InstitutionalStrength };
   dayTradeRatio?: number;
   flags?: { attention?: boolean; disposition?: boolean; lowLiquidity?: boolean };
@@ -344,7 +345,7 @@ function resolveStock(stockStr: string, stockMap: Record<string, StockMeta>, cod
 
 function renderFuturesBadge(meta?: StockMeta): string {
   if (!meta?.futures) return "";
-  const label = [meta.futures.level, meta.futures.margin].filter(Boolean).join(" ");
+  const label = futuresLabel(meta.futures);
   return `<span style="font-size: 12px; background-color: #e0e7ff; color: #4338ca; padding: 2px 4px; border-radius: 4px; margin-left: 4px;">期貨(${label})</span>`;
 }
 
@@ -1132,7 +1133,7 @@ function renderLegend(): string {
   return `<div style="background-color: #f8fafc; border: 1px solid #e2e8f0; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
   <h3 style="margin-top: 0; color: #334155; font-size: 16px;">🔖 圖例說明</h3>
   <div style="font-size: 13px; line-height: 1.7;">
-    ${item(`<span style="background-color: #e0e7ff; color: #4338ca; padding: 1px 4px; border-radius: 4px; white-space: nowrap; font-size: 11px;">期貨(級距N XX%)</span>`, "個股有期貨合約；級距=保證金級距，%=原始保證金率")}
+    ${item(`<span style="background-color: #e0e7ff; color: #4338ca; padding: 1px 4px; border-radius: 4px; white-space: nowrap; font-size: 11px;">期貨(級距N XX% · 小型)</span>`, "個股有期貨合約；級距=保證金級距，%=原始保證金率；標「小型」代表另有小型期貨（100 股，標準型 2,000 股）")}
     ${item(`<span style="color: #dc2626; font-size: 11px;">外本比 +X%</span> / <span style="color: #16a34a; font-size: 11px;">外本比 −X%</span>`, "外資買賣超佔已發行股數比例（+買超紅、−賣超綠；顯示門檻 ≥ 0.2%）")}
     ${item(`<span style="color: #dc2626; font-size: 11px;">投本比 +X%</span> / <span style="color: #16a34a; font-size: 11px;">投本比 −X%</span>`, "投信買賣超佔已發行股數比例（與外本比同義，投信版；顯示門檻 ≥ 0.1%）")}
     ${item(`<span style="background-color: #fee2e2; color: #991b1b; padding: 1px 4px; border-radius: 4px; font-size: 10px;">外資連買N日</span> / <span style="background-color: #fee2e2; color: #991b1b; padding: 1px 4px; border-radius: 4px; font-size: 10px;">投信連買N日</span>`, "法人連續 ≥ 3 日淨買，吸籌訊號（含今日，今日若非淨買則不顯示）")}
@@ -2452,7 +2453,7 @@ interface PickEntry {
   score: number;
   type: string;
   sector: string | null;
-  futures: { level: string; margin: string } | null;
+  futures: StockFutures | null;
   reason: string;
   signals: PickSignal[];
   themeRadar?: Array<{ id: string; name: string; ratio: number; z: number; recentMentions: number }>;
@@ -2479,7 +2480,7 @@ interface PicksReport {
 /** 與 renderFuturesBadge 同一種呈現，讓選股池和漲跌 100 名單看起來一致 */
 function renderPickFutures(p: PickEntry): string {
   if (!p.futures) return "";
-  const label = [p.futures.level, p.futures.margin].filter(Boolean).join(" ");
+  const label = futuresLabel(p.futures);
   return `<span style="font-size:11px; background-color:#e0e7ff; color:#4338ca; padding:1px 5px; border-radius:4px; margin-left:4px; white-space:nowrap;">期貨(${label})</span>`;
 }
 
@@ -3011,7 +3012,7 @@ function renderHome(h: HomeInput): string {
     const hit = triggeredPairs(withRecent5(bw).items);
     row(
       "🕵️ 贏家分點",
-      (hit.length ? `近 5 日觸發 ${hit.length} 組：${hit.slice(0, 4).map((i) => `${escHtml(i.stockName)}（${escHtml(i.broker)}）`).join("、")}${hit.length > 4 ? " 等" : ""}` : `近 5 日沒有觸發（追蹤 ${bw.items.length} 組）`) + `；<a href="broker-watch.html">查看全部分點</a>`,
+      (hit.length ? `近 5 日觸發 ${hit.length} 組：${hit.slice(0, 4).map((i) => `${escHtml(i.stockName)}${i.futures ? `（期貨${i.futures.small ? "·小型" : ""}）` : ""}（${escHtml(i.broker)}）`).join("、")}${hit.length > 4 ? " 等" : ""}` : `近 5 日沒有觸發（追蹤 ${bw.items.length} 組）`) + `；<a href="broker-watch.html">查看全部分點</a>`,
       "broker-watch.html",
       bw.tradingDate,
       true,

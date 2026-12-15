@@ -20,6 +20,7 @@
  *     同一檔可以同時適合長期研究與短期交易，兩張榜不互斥。
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
+import type { StockFutures } from "./lib/stock-futures";
 import { resolve } from "node:path";
 import { significantInstitutionalBuys, STRENGTH_DEFAULTS } from "./institutional-strength.ts";
 
@@ -236,7 +237,7 @@ interface Feat {
   chips: any | null;
   flags: { attention?: boolean; disposition?: boolean; lowLiquidity?: boolean };
   dayTrade: number | null;
-  futures: { level: string; margin: string } | null;
+  futures: StockFutures | null;
   tdcc: TdccSig | null;
   cb: CbSig | null;
   rev: RevSig | null;
@@ -519,7 +520,7 @@ interface PickOut {
   type: string;
   sector: string | null;
   /** 有個股期貨才有值；margin 是保證金級距，與漲跌 100 名單同一來源 */
-  futures: { level: string; margin: string } | null;
+  futures: StockFutures | null;
   reason: string;
   signals: Signal[];
   /** 題材新聞觀察欄位；尚未驗證增益，不參與分數或候選資格。 */

@@ -168,7 +168,7 @@ export interface InvestorConfLatest {
   model: string;
   run: { startedAt: string; finishedAt: string | null; newKeys: string[] };
   items: ConfResult[];
-  upcoming: (ConfRow & { attention?: boolean; previous?: { date: string; score: number; tone: string } })[];
+  upcoming: (ConfRow & { attention?: boolean; futuresSmall?: boolean; previous?: { date: string; score: number; tone: string } })[];
   archive: ConfResult[];
   overview: ConfOverview | null;
   overviews: ConfOverview[];
@@ -964,10 +964,10 @@ async function main() {
     const archive = allHistory().filter((x) => x.date >= pageFrom && x.date <= date && !keys.has(x.key));
     const overviews = [...loadMonths<ConfOverview>(OVERVIEW_DIR).values()].flatMap((h) => Object.values(h))
       .filter((x) => x.date >= pageFrom && x.date <= date).sort((a, b) => b.date.localeCompare(a.date));
-    const futures = readJson<{ stocks?: Record<string, unknown> }>(resolve(ROOT, "data/stock-futures-list.json"), {}).stocks ?? {};
+    const futures = readJson<{ stocks?: Record<string, { small?: boolean }> }>(resolve(ROOT, "data/stock-futures-list.json"), {}).stocks ?? {};
     const next = upcoming.map((u) => {
       const prev = allHistory().filter((x) => x.code === u.code && x.date < u.date && x.analysis).sort((a, b) => b.date.localeCompare(a.date))[0];
-      return { ...u, attention: u.code in futures || (prev?.analysis?.score ?? 0) >= 4,
+      return { ...u, attention: u.code in futures || (prev?.analysis?.score ?? 0) >= 4, futuresSmall: futures[u.code]?.small === true,
         previous: prev?.analysis ? { date: prev.date, score: prev.analysis.score, tone: prev.analysis.tone } : undefined };
     }).sort((a, b) => Number(b.attention) - Number(a.attention) || a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
     const latest: InvestorConfLatest = { generatedAt: twIso(), date, from, model: MODEL, run: { startedAt, finishedAt, newKeys }, items: sorted, upcoming: next,
