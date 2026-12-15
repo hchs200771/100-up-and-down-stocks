@@ -246,6 +246,9 @@ export type ReportItem = WatchItem & {
   ma10?: number;
   aboveMa10?: boolean;
   ma10Pct?: number;
+  ma20?: number;
+  aboveMa20?: boolean;
+  ma20Pct?: number;
   /** 個股期貨（期交所保證金 API）；small=true 另有小型合約。抓不到時為 undefined */
   futures?: StockFutures | null;
 };
@@ -258,7 +261,7 @@ type ClosesLookup = (date: string) => Record<string, number> | undefined | Promi
 export async function withMa10(report: BrokerReport, lookup: ClosesLookup = closesOn): Promise<BrokerReport> {
   const sessions: Record<string, number>[] = [];
   const date = new Date(`${report.tradingDate}T00:00:00Z`);
-  for (let back = 0; back < 60 && sessions.length < 10; back++, date.setUTCDate(date.getUTCDate() - 1)) {
+  for (let back = 0; back < 60 && sessions.length < 20; back++, date.setUTCDate(date.getUTCDate() - 1)) {
     let closes: Record<string, number> | undefined;
     try { closes = await lookup(date.toISOString().slice(0, 10).replace(/-/g, "")); }
     catch { break; }
@@ -267,17 +270,22 @@ export async function withMa10(report: BrokerReport, lookup: ClosesLookup = clos
     if (isTradingDay(closes)) sessions.push(closes);
     else if (back === 0) break; // The displayed close must belong to the report date.
   }
-  const byStock = new Map<string, Pick<ReportItem, "close" | "ma10" | "aboveMa10" | "ma10Pct">>();
+  const byStock = new Map<string, Pick<ReportItem, "close" | "ma10" | "aboveMa10" | "ma10Pct" | "ma20" | "aboveMa20" | "ma20Pct">>();
   for (const { stockCode } of report.items) {
     if (byStock.has(stockCode)) continue;
     const values = sessions.map((closes) => closes[stockCode]);
-    if (values.length !== 10 || values.some((n) => !Number.isFinite(n) || n <= 0)) {
-      byStock.set(stockCode, { close: undefined, ma10: undefined, aboveMa10: undefined, ma10Pct: undefined });
+    const valid = (ns: number[]) => ns.length > 0 && ns.every((n) => Number.isFinite(n) && n > 0);
+    if (!valid(values.slice(0, 10)) || values.length < 10) {
+      byStock.set(stockCode, { close: undefined, ma10: undefined, aboveMa10: undefined, ma10Pct: undefined, ma20: undefined, aboveMa20: undefined, ma20Pct: undefined });
       continue;
     }
     const close = values[0];
-    const ma10 = values.reduce((sum, n) => sum + n, 0) / 10;
-    byStock.set(stockCode, { close, ma10, aboveMa10: close >= ma10, ma10Pct: Math.round((close / ma10 - 1) * 1000) / 10 });
+    const ma10 = values.slice(0, 10).reduce((sum, n) => sum + n, 0) / 10;
+    const ma20 = values.length >= 20 && valid(values.slice(0, 20))
+      ? values.slice(0, 20).reduce((sum, n) => sum + n, 0) / 20 : undefined;
+    byStock.set(stockCode, { close, ma10, aboveMa10: close >= ma10, ma10Pct: Math.round((close / ma10 - 1) * 1000) / 10,
+      ma20, aboveMa20: ma20 == null ? undefined : close > ma20,
+      ma20Pct: ma20 == null ? undefined : Math.round((close / ma20 - 1) * 1000) / 10 });
   }
   return { ...report, items: report.items.map((item) => ({ ...item, ...byStock.get(item.stockCode) })) };
 }
@@ -388,6 +396,10 @@ const futuresChip = (i: ReportItem) => i.futures
 const ma10Chip = (i: ReportItem, full = true) => typeof i.aboveMa10 === "boolean" && i.close != null && i.ma10 != null && i.ma10Pct != null
   ? `<span class="chip ma10 ${i.aboveMa10 ? "pos" : "neg"}" title="收盤 ${i.close}／10 日均 ${Number(i.ma10.toFixed(2))}">${full ? "10日線" : ""}${i.aboveMa10 ? "上" : "下"} ${i.ma10Pct >= 0 ? "+" : ""}${i.ma10Pct.toFixed(1)}%</span>` : "";
 
+const ma20Chip = (i: ReportItem, full = true) => i.close != null && i.ma20 != null && i.ma20Pct != null
+  ? `<span class="chip ma20 ${i.ma20Pct > 0 ? "pos" : i.ma20Pct < 0 ? "neg" : ""}" title="收盤 ${i.close}／20 日均 ${Number(i.ma20.toFixed(2))}（未還原）">${full ? "20日線" : ""}${i.ma20Pct > 0 ? "上" : i.ma20Pct < 0 ? "下" : "持平"} ${i.ma20Pct >= 0 ? "+" : ""}${i.ma20Pct.toFixed(1)}%</span>`
+  : `<span class="chip ma20 nil" title="不足 20 個交易日收盤">${full ? "20日線" : ""}資料不足</span>`;
+
 function net20Cell(item: ReportItem): string {
   const partial = item.net20Partial ? `（資料僅 ${item.net20Days ?? 0} 日）` : "";
   return `<span title="近 20 個交易日累計淨買賣超">${typeof item.net20 === "number" ? `${netCell(item.net20)} 張${partial}` : "—"}</span>`;
@@ -400,7 +412,7 @@ export function renderHtml(report: BrokerReport): string {
   // 依最近一次觸發的方向分成多（買超）、空（賣超）兩區
   const longs = triggered.filter((i) => recentTrigger(i)!.net > 0);
   const shorts = triggered.filter((i) => recentTrigger(i)!.net < 0);
-  const renderGroups = (list: ReportItem[]) => {
+  const renderGroups = (list: ReportItem[], cls: string) => {
   const byStock = new Map<string, ReportItem[]>();
   for (const item of list) {
     const group = byStock.get(item.stockCode) ?? [];
@@ -428,14 +440,15 @@ export function renderHtml(report: BrokerReport): string {
 ${renderBars(i)}
 </div>`;
     }).join("\n");
-    return `<article class="stock-group" data-fut="${stock.futures ? 1 : 0}" data-small="${stock.futures?.small ? 1 : 0}">
-<header class="stock-header"><h2><a href="${yahooUrl(stock.stockCode)}" target="_blank" rel="noopener">${esc(stock.stockName)} ${esc(stock.stockCode)}</a></h2>${futuresChip(stock)}${ma10Chip(stock)}<a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=${encodeURIComponent(stock.stockCode)}" target="_blank" rel="noopener">個股主力進出 ↗</a>${pairs.map((i) => `<a class="ext-link" href="${esc(detailUrl(i))}" target="_blank" rel="noopener">${pairs.length > 1 ? `${esc(i.broker)} ` : ""}分點進出明細 ↗</a>`).join("")}</header>
+    const maOk = stock.ma20Pct != null && (cls === "pos" ? stock.ma20Pct > 0 : stock.ma20Pct < 0);
+    return `<article class="stock-group" data-ma="${maOk ? 1 : 0}" data-fut="${stock.futures ? 1 : 0}" data-small="${stock.futures?.small ? 1 : 0}" data-n="${pairs.length}">
+<header class="stock-header"><h2><a href="${yahooUrl(stock.stockCode)}" target="_blank" rel="noopener">${esc(stock.stockName)} ${esc(stock.stockCode)}</a></h2>${futuresChip(stock)}${ma10Chip(stock)}${ma20Chip(stock)}<a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=${encodeURIComponent(stock.stockCode)}" target="_blank" rel="noopener">個股主力進出 ↗</a>${pairs.map((i) => `<a class="ext-link" href="${esc(detailUrl(i))}" target="_blank" rel="noopener">${pairs.length > 1 ? `${esc(i.broker)} ` : ""}分點進出明細 ↗</a>`).join("")}</header>
 ${brokerRows}
 </article>`;
   }).join("\n");
   };
   const section = (title: string, cls: string, list: ReportItem[]) => list.length
-    ? `<h2 class="side-title ${cls}">${title}（${list.length} 組）</h2>\n<section class="stock-groups side-${cls}" aria-label="近五日${title}">${renderGroups(list)}</section>` : "";
+    ? `<h2 class="side-title ${cls}">${title}（<span class="cnt">${list.length}</span> 組）</h2>\n<p class="muted empty" hidden>目前篩選條件下沒有${cls === "pos" ? "多方" : "空方"}分點</p>\n<section class="stock-groups side-${cls}" aria-label="近五日${title}">${renderGroups(list, cls)}</section>` : "";
   const others = items.filter((i) => !i.triggered5).sort((a, b) => a.stockCode.localeCompare(b.stockCode));
   const rows = others.map((i) => {
     const today = i.status === "ok" && typeof i.net === "number"
@@ -454,7 +467,7 @@ ${brokerRows}
 <td>${net20Cell(i)}</td>
 <td class="recent">${recent}</td>
 <td class="note">${esc(i.note ?? "")}</td>
-<td>${ma10Chip(i, false)}</td>
+<td>${ma20Chip(i, false)}</td><td>${ma10Chip(i, false)}</td>
 </tr>`;
   }).join("\n");
 
@@ -508,7 +521,9 @@ a{color:var(--accent);text-decoration:none}
 .geo-badge{color:var(--muted)}.chip.fut{color:var(--accent)}
 .filters{display:flex;flex-wrap:wrap;gap:0 18px;margin:10px 0 0}
 .ma-toggle{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.watch-lists:not(.show-all) .stock-group[data-ma="0"]{display:none}
 .watch-lists.fut-only .stock-group[data-fut="0"],.watch-lists.fut-only tr[data-fut="0"]{display:none}
+.chip.nil{color:var(--muted)}
 .watch-lists.small-only .stock-group[data-small="0"],.watch-lists.small-only tr[data-small="0"]{display:none}.geo-local{color:var(--up);border:1px solid var(--up)}
 .pos{color:var(--up)}.neg{color:var(--down)}
 .nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
@@ -533,16 +548,18 @@ ${renderSubpageNav("broker-watch.html")}
 <li>觸發條件：截至報告交易日（含當日）的最近 5 個交易日，任一天買超／賣超依方向達到門檻；雙向採絕對值。未設門檻不觸發，無交易日補零。觸發分點依最近一次觸發方向分成多方（買超）、空方（賣超）兩區，區內依股票分組，每個分點一列；股票依組內最近觸發日期遞減，同日依組內最佳地緣（地緣、同生活圈、其餘），再依該日最大觸發張數絕對值遞減排序。組內依最近觸發日期、地緣、該次張數絕對值排序。</li>
 <li>資料來源：富邦 e01 券商分點進出（約 45 個交易日滾動），每天累積存檔，時間越久歷史越長。</li>
 <li>10 日線 = 近 10 個交易日收盤平均（未還原），報告日收盤在其上為「線上」。</li>
+<li>20 日線 = 近 20 個交易日收盤平均（未還原，截至報告日含當日）；收盤高於為上、低於為下、相等為持平，不足 20 日標示「資料不足」。觸發清單預設只顯示多方且收盤在 20 日線上、空方且收盤在 20 日線下的股票；勾選「顯示全部分點」看完整清單。</li>
 <li>「個股期貨」標籤代表期交所有掛該檔個股期貨；標「小型」代表另有小型合約（100 股，標準型 2,000 股）。「只看有個股期貨／只看有小型期貨」兩個篩選可同時使用。</li>
 <li>分點不代表特定人，僅作籌碼參考；點分點名稱可到 e01 看完整走勢。</li>
 </ul></div>
 </details>
 <div class="watch-lists">
-<div class="filters"><label class="ma-toggle"><input type="checkbox" id="futures-only"> 只看有個股期貨</label><label class="ma-toggle"><input type="checkbox" id="small-only"> 只看有小型期貨</label></div>
+<div class="filters"><label class="ma-toggle"><input type="checkbox" id="show-all-groups"> 顯示全部分點（關閉時只看：多方且收盤在 20 日線上、空方且收盤在 20 日線下）</label>
+<label class="ma-toggle"><input type="checkbox" id="futures-only"> 只看有個股期貨</label><label class="ma-toggle"><input type="checkbox" id="small-only"> 只看有小型期貨</label></div>
 ${hits ? `${section("多方：最近觸發為買超", "pos", longs)}\n${section("空方：最近觸發為賣超", "neg", shorts)}` :'<p class="muted">近 5 個交易日沒有達門檻的分點。</p>'}
 <details class="others"><summary>其餘 ${others.length} 組（近 5 日未達門檻）</summary>
 <div class="tablebox"><table>
-<tr><th>股票</th><th>分點</th><th>等級</th><th>地緣</th><th>今日</th><th>門檻</th><th>最近觸發</th><th>近20日</th><th>近 5 日</th><th>備註</th><th>10日線</th></tr>
+<tr><th>股票</th><th>分點</th><th>等級</th><th>地緣</th><th>今日</th><th>門檻</th><th>最近觸發</th><th>近20日</th><th>近 5 日</th><th>備註</th><th>20日線</th><th>10日線</th></tr>
 ${rows}
 </table></div></details>
 </div>
@@ -583,15 +600,27 @@ ${rows}
 })();
 (() => {
   const lists = document.querySelector('.watch-lists');
+  const showAll = document.getElementById('show-all-groups');
   const futOnly = document.getElementById('futures-only');
   const smallOnly = document.getElementById('small-only');
-  if (!lists || !futOnly || !smallOnly) return;
+  if (!lists || !showAll || !futOnly || !smallOnly) return;
   const apply = () => {
+    lists.classList.toggle('show-all', showAll.checked);
     lists.classList.toggle('fut-only', futOnly.checked);
     lists.classList.toggle('small-only', smallOnly.checked);
+    lists.querySelectorAll('.stock-groups').forEach((box) => {
+      let n = 0;
+      box.querySelectorAll('.stock-group').forEach((g) => {
+        if ((showAll.checked || g.dataset.ma === '1') && (!futOnly.checked || g.dataset.fut === '1') && (!smallOnly.checked || g.dataset.small === '1')) n += Number(g.dataset.n);
+      });
+      box.previousElementSibling.hidden = n > 0;
+      box.previousElementSibling.previousElementSibling.querySelector('.cnt').textContent = String(n);
+    });
   };
+  showAll.addEventListener('change', apply);
   futOnly.addEventListener('change', apply);
   smallOnly.addEventListener('change', apply);
+  apply();
 })();
 </script>
 </body></html>

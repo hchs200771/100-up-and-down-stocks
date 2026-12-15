@@ -69,7 +69,7 @@ test("MA10: shared ten-session window, above/below/equal chips, table and missin
   ] };
   const report = await withMa10(input, lookup);
   assert.equal(new Set(calls).size, calls.length);
-  assert.equal(calls.at(-1), "20261224");
+  assert.equal(calls.at(-1), "20261214"); // 20-session window for MA20
   assert.deepEqual(report.items.slice(0, 2).map((i) => [i.close, i.ma10, i.aboveMa10, i.ma10Pct]), [
     [110, 101, true, 8.9], [90, 99, false, -9.1],
   ]);
@@ -82,6 +82,7 @@ test("MA10: shared ten-session window, above/below/equal chips, table and missin
   assert.equal(doc.querySelectorAll(".stock-header .ma10.neg").length, 1);
   assert.equal(doc.querySelectorAll(".stock-group")[2].querySelector(".ma10"), null);
   assert.deepEqual([...doc.querySelectorAll(".others .ma10")].map((n) => n.textContent), ["上 +8.9%", "上 +0.0%"]);
+  assert.deepEqual([...doc.querySelectorAll(".stock-header .ma20")].map((n) => n.textContent), ["20日線上 +9.5%", "20日線下 -9.5%", "20日線資料不足"]);
   assert.equal(doc.querySelector(".others th:last-child")?.textContent, "10日線");
   const row = doc.querySelector(".watch-row")!;
   assert.deepEqual([...row.children].map((n) => n.getAttribute("class")), ["broker", "row-main", "row-note", "bars"]);
