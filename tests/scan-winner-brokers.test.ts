@@ -47,9 +47,13 @@ test("daily CLI reuses raw days offline, uses closes and latest cached date, and
     mkdirSync(dirname(full), { recursive: true });
     writeFileSync(full, JSON.stringify(value));
   };
+  // Four days (two 100 -> 120 round trips) so the branch earns 2 wins and lands in A.
+  const cliWeeks = [...weeks, ...weeks.map((w, i) => ({ ...w, monday: `2026-11-${19 + i}`, friday: `2026-11-${19 + i}` }))];
+  const cliPrices = new Map([...prices, ["2026-11-19", { mean: 100, days: 1 }], ["2026-11-20", { mean: 120, days: 1 }]]);
+  const lastDate = cliWeeks[3].monday;
   try {
-    weeks.forEach((week) => {
-      put(`data/cache/close-${week.monday.replaceAll("-", "")}.json`, { "2330": prices.get(week.monday)!.mean });
+    cliWeeks.forEach((week) => {
+      put(`data/cache/close-${week.monday.replaceAll("-", "")}.json`, { "2330": cliPrices.get(week.monday)!.mean });
       put(`data/broker-scan/raw-daily/2330/${week.monday}.json`, week);
     });
     put("data/cache/close-20990101.json", { "2330": 999 });
@@ -58,17 +62,22 @@ test("daily CLI reuses raw days offline, uses closes and latest cached date, and
     const run = (extra: string[]) => spawnSync(process.execPath, ["--import", resolve("node_modules/tsx/dist/loader.mjs"), resolve("scripts/scan-winner-brokers.ts"), "--stocks", "2330", "--from", dates[0], "--daily", "--offline", ...extra], { cwd: root, encoding: "utf8" });
     const result = run([]);
     assert.equal(result.status, 0, result.stderr);
-    const output = JSON.parse(readFileSync(join(root, `data/broker-scan/winners-daily-${dates[1]}.json`), "utf8"));
-    assert.equal(output.to, dates[1]);
+    const output = JSON.parse(readFileSync(join(root, `data/broker-scan/winners-daily-${lastDate}.json`), "utf8"));
+    assert.equal(output.to, lastDate);
     assert.deepEqual(output.thresholds, { MIN_FUT_VOLUME: 50, MIN_DIRECTIONALITY: 0.6, mode: "daily", minObserved: 2, winReturn: 0.15 });
     assert.equal(output.stocks[0].stockName, "台積電");
-    assert.equal(output.stocks[0].B[0].episodes[0].avgIn, 100);
-    assert.equal(output.stocks[0].B[0].episodes[0].avgOut, 120);
-    assert.deepEqual(output.stocks[0].latestClose, { date: dates[1], close: 120 });
-    assert.match(result.stdout, /快取 2，新抓 0/);
+    assert.equal(output.stocks[0].A.length, 1);
+    assert.equal(output.stocks[0].A[0].wins, 2);
+    assert.equal(output.stocks[0].A[0].episodes[0].avgIn, 100);
+    assert.equal(output.stocks[0].A[0].episodes[0].avgOut, 120);
+    assert.equal("B" in output.stocks[0], false);
+    assert.equal("holding" in output.stocks[0], false);
+    assert.deepEqual(JSON.parse(readFileSync(join(root, `data/broker-scan/candidates-daily-${lastDate}.json`), "utf8")).map((c: { list: string }) => c.list), ["A"]);
+    assert.deepEqual(output.stocks[0].latestClose, { date: lastDate, close: 120 });
+    assert.match(result.stdout, /快取 4，新抓 0/);
     const custom = run(["--to", "2026-11-19", "--win-return", "0.25"]);
     assert.equal(custom.status, 0, custom.stderr);
     assert.deepEqual(JSON.parse(readFileSync(join(root, "data/broker-scan/candidates-daily-2026-11-19.json"), "utf8")), []);
-    for (const week of weeks) assert.deepEqual(JSON.parse(readFileSync(join(root, `data/broker-scan/raw-daily/2330/${week.monday}.json`), "utf8")), week);
+    for (const week of cliWeeks) assert.deepEqual(JSON.parse(readFileSync(join(root, `data/broker-scan/raw-daily/2330/${week.monday}.json`), "utf8")), week);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });

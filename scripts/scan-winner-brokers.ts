@@ -519,18 +519,17 @@ async function main() {
     const sorted = (list: string) => branches.filter((b) => b.list === list).sort((a, b) => b.pnl - a.pnl || a.displayCode.localeCompare(b.displayCode));
     // B / holding 仍由 gradeBranches 計算，但依使用者決定（2026-12-16）不輸出，只保留 A（≥2 勝）。
     const A = sorted("A");
-    const B = daily ? sorted("B") : [], holding = daily ? sorted("holding") : []; // daily 沿用 upstream 契約輸出 B / holding
     const filtered = Object.values(filteredReasons).reduce((sum, n) => sum + n, 0);
     const flag = (list: typeof A) => { const n = list.filter((b) => b.bigLoss.count > 0).length; return n ? `⚠虧≥20%×${n}` : ""; };
     const top = (list: typeof A) => list[0] ? `${list[0].name}(${list[0].displayCode}) ${list[0].pnl.toFixed(2)}億${list[0].bigLoss.count ? ` ⚠虧≥20%×${list[0].bigLoss.count}` : ""}` : "—";
-    console.log(`[${stock}] ${identities.size} 分點 filtered ${filtered}；A ${A.length}${flag(A)} #1 ${top(A)}${daily ? `；B ${B.length}；holding ${holding.length}` : ""}${unresolvedNames.length ? `；名單無名稱 ${unresolvedNames.join(",")}` : ""}`);
+    console.log(`[${stock}] ${identities.size} 分點 filtered ${filtered}；A ${A.length}${flag(A)} #1 ${top(A)}${unresolvedNames.length ? `；名單無名稱 ${unresolvedNames.join(",")}` : ""}`);
     const stockName = stockNames.get(stock) ?? universeInfo?.find((e) => e.code === stock)?.name ?? (daily ? dailyNames[stock]?.name : undefined) ?? "";
     return { stock, stockName, weekCount: weeks.length, filtered, filteredReasons, unresolvedNames,
       emptyRankingWeeks: weeks.filter((w) => !w.branches.length).map((w) => w.monday),
-      missingPriceWeeks: mondays.filter((m) => prices.get(m)!.mean === null), latestClose: latest.get(stock) ?? null, A, ...(daily ? { B, holding } : {}) };
+      missingPriceWeeks: mondays.filter((m) => prices.get(m)!.mean === null), latestClose: latest.get(stock) ?? null, A };
   });
   const listOrder: Record<string, number> = { A: 0, B: 1, holding: 2 };
-  const candidates = output.flatMap((s) => (daily ? [...s.A, ...s.B, ...s.holding] : s.A).map((b) => ({ stock: s.stock, stockName: s.stockName, ...b })))
+  const candidates = output.flatMap((s) => s.A.map((b) => ({ stock: s.stock, stockName: s.stockName, ...b })))
     .sort((a, b) => (listOrder[a.list] - listOrder[b.list]) || b.pnl - a.pnl || a.stock.localeCompare(b.stock) || a.displayCode.localeCompare(b.displayCode));
   writeFileSync(resolve(root, `candidates-${daily ? "daily-" : ""}${to}.json`), JSON.stringify(candidates, null, 2));
   const path = resolve(root, `winners-${daily ? "daily-" : ""}${to}.json`);
@@ -540,7 +539,7 @@ async function main() {
   writeFileSync(path, JSON.stringify({ from, to, generatedAt: new Date().toISOString(), skippedStocks: [...skipped], thresholds, pnlUnit: "億 NT$ (episodes: NT$)",
     caveats: [daily ? "日榜前15名截斷；缺席日以未知零量計，非實際無交易" : "週榜前15名截斷；缺席週以未知零量計，非實際無交易", daily ? "價格讀寬表快取（缺日用 data/cache）當日收盤價，未還原除權息" : "價格讀寬表快取（缺日用 data/cache）；週均價可能只有部分交易日，未還原除權息", "期初部位未知；半渡結束忽略殘餘；開放段以最新快取收盤價估算"], stocks: output }, null, 2));
   console.log(`\n[scan] 完成：快取 ${cached}，新抓 ${fetched}；${path}`);
-  console.log(daily ? "[scan] 跨股 top 30（依 A/B/holding、損益）" : "[scan] 跨股 top 30（僅 A；依損益）");
+  console.log("[scan] 跨股 top 30（僅 A；依損益）");
   for (const b of candidates.slice(0, 30)) console.log(`  ${b.list} ${b.stock} ${b.stockName} ${b.name}(${b.displayCode}) D=${b.D.toFixed(3)} ${b.wins}勝 ${b.pnl.toFixed(2)}億${b.bigLoss.count ? ` ⚠虧≥20%×${b.bigLoss.count}` : ""}`);
 }
 
