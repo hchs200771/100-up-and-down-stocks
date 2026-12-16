@@ -2,6 +2,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
+import { gunzipSync } from "node:zlib";
 import { pathToFileURL } from "node:url";
 import { E01_HOSTS, displayBrokerCode, parseBrokerList } from "./fetch-broker-watch";
 
@@ -17,6 +18,9 @@ type Episode = {
 };
 export const MIN_FUT_VOLUME = 50;
 export const WIN_RETURN = 0.15;
+export const BIG_LOSS = -0.2;
+export const MIN_AVG_LOTS = 300;
+export const FUT_MID_LOW = 30; // 口；30 ≤ 期貨日均量 < 50 的標的納入 volume300
 export const MIN_OBSERVED_WEEKS = 3;
 export const MIN_OBSERVED_DAYS = 2;
 export const MIN_DIRECTIONALITY = 0.6;
@@ -29,7 +33,15 @@ export function clean(s: string): string {
   return (textElement.textContent ?? "").replace(/\u00a0/g, " ").replace(/\(牛牛牛\)/g, "犇").trim();
 }
 
+const UNDERLYINGS_PATH = "data/broker-scan-universe/stock-futures-underlyings.json";
+export function futuresAllUniverse(): string[] {
+  const { codes } = JSON.parse(readFileSync(resolve(UNDERLYINGS_PATH), "utf8"));
+  if (!Array.isArray(codes) || !codes.length) throw new Error(`${UNDERLYINGS_PATH} 無 codes`);
+  return codes;
+}
+
 export function futuresUniverse(): string[] {
+  if (!existsSync(resolve("data/pullback-scan-latest.json"))) return futuresAllUniverse();
   const { futVolume } = JSON.parse(readFileSync(resolve("data/pullback-scan-latest.json"), "utf8"));
   if (!futVolume || typeof futVolume !== "object") throw new Error("缺少 futVolume");
   return Object.keys(futVolume).filter((code) => futVolume[code]?.avg >= MIN_FUT_VOLUME);
@@ -219,7 +231,16 @@ export async function loadBrokerNames(root: string, offline: boolean): Promise<M
   return names;
 }
 
-/** mark must be a close available at cutoff; prices are keyed by period start. */
+/** 標註、非篩選：任何時期已結束且報酬 ≤ -20%，或仍持有且未實現 ≤ -20% 的段落。 */
+export function bigLossOf(episodes: Episode[]) {
+  const hit = episodes.filter((e) => {
+    const r = e.status === "closed" ? e.return : e.unrealizedReturn;
+    return r !== null && r <= BIG_LOSS;
+  }).map((e) => ({ side: e.side, start: e.start, end: e.end, status: e.status, return: e.status === "closed" ? e.return : e.unrealizedReturn }));
+  return { count: hit.length, episodes: hit };
+}
+
+/** mark must be a close available at cutoff; prices are keyed by period start (week Monday, or the day in daily mode). */
 export function gradeBranches(
   inputWeeks: Week[], prices: Map<string, Price>, mark: number | null,
   brokerNames: Map<string, string>, options: { cutoff?: string; winReturn?: number; minObserved?: number } = {},
@@ -258,28 +279,109 @@ export function gradeBranches(
     if (!list) { filteredReasons.noQualifyingEpisode++; return []; }
     if (!resolvedName) unresolvedNames.push(code);
     const open = [...episodes].reverse().find((e) => e.status === "open");
-    return [{ name, displayCode: code, hq: b.hq, D, wins, pnl, list,
+    const bigLoss = bigLossOf(episodes);
+    return [{ name, displayCode: code, hq: b.hq, D, wins, pnl, list, bigLoss,
       latestOpen: open ? compactEpisode(open, mark) : null,
       episodes: episodes.map((e) => compactEpisode(e, mark)) }];
   });
   return { identities, filteredReasons, unresolvedNames, branches };
 }
 
+type WideRow = { code: string; name: string; close: number | null; volume: number | null };
+const WIDE_DIR = "data/backtest/wide/daily";
+function wideDates(): string[] {
+  const dir = (m: string) => existsSync(resolve(WIDE_DIR, m)) ? readdirSync(resolve(WIDE_DIR, m)).filter((f) => f.endsWith(".json.gz")).map((f) => f.slice(0, 10)) : [];
+  return [...new Set([...dir("twse"), ...dir("tpex")])].sort();
+}
+function readWide(date: string): WideRow[] {
+  return ["twse", "tpex"].flatMap((m) => {
+    const path = resolve(WIDE_DIR, m, `${date}.json.gz`);
+    return existsSync(path) ? (JSON.parse(gunzipSync(readFileSync(path)).toString("utf8")).rows as WideRow[]) : [];
+  });
+}
+
+type UnderlyingFile = { codes: string[]; contracts?: Record<string, string[]> };
+export type UniverseEntry = { code: string; name: string; avgLots: number; source: "no-futures" | "futures-30-50"; futAvg?: number };
+
+/** TAIFEX 期貨每日行情下載：該契約所有到期月份（一般＋盤後，不含價差單）成交量加總 ÷ 視窗交易日數。 */
+async function futuresAvgVolume(contract: string, dates: string[]): Promise<number> {
+  const slash = (d: string) => d.replaceAll("-", "/");
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const response = await fetch("https://www.taifex.com.tw/cht/3/futDataDown", {
+        method: "POST", headers: { "User-Agent": "Mozilla/5.0", "Content-Type": "application/x-www-form-urlencoded" },
+        body: `down_type=1&commodity_id=${contract}&commodity_id2=&queryStartDate=${slash(dates[0])}&queryEndDate=${slash(dates.at(-1)!)}`,
+        signal: AbortSignal.timeout(30_000),
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const lines = new TextDecoder("big5").decode(await response.arrayBuffer()).split(/\r?\n/);
+      if (!lines[0]?.includes("交易日期")) throw new Error("非預期回應");
+      const set = new Set(dates.map(slash));
+      let total = 0;
+      for (const line of lines.slice(1)) {
+        const c = line.split(",");
+        if (c.length < 10 || !set.has(c[0]) || c[2].includes("/")) continue;
+        const v = Number(c[9].replace(/,/g, ""));
+        if (Number.isFinite(v)) total += v;
+      }
+      return total / dates.length;
+    } catch (error) { if (attempt === 2) throw error; await sleep(2000); }
+  }
+  throw new Error("unreachable");
+}
+
+async function volumeUniverse(to: string): Promise<UniverseEntry[]> {
+  const dates = wideDates().filter((d) => d <= to).slice(-20);
+  if (dates.length < 20) throw new Error(`寬表快取不足 20 個交易日（至 ${to}）`);
+  const sums = new Map<string, { name: string; vol: number }>();
+  for (const date of dates) for (const r of readWide(date)) {
+    if (!/^[1-9]\d{3}$/.test(r.code)) continue;
+    const e = sums.get(r.code) ?? { name: r.name, vol: 0 };
+    e.name = r.name;
+    e.vol += Number.isFinite(r.volume) ? r.volume! : 0;
+    sums.set(r.code, e);
+  }
+  const under: UnderlyingFile = JSON.parse(readFileSync(resolve(UNDERLYINGS_PATH), "utf8"));
+  const underlyings = new Set(under.codes);
+  const cachePath = resolve("data/broker-scan-universe", `futures-volume-${to}.json`);
+  const cache: { window: string[]; avg: Record<string, { contract: string; avg: number }> } =
+    existsSync(cachePath) ? JSON.parse(readFileSync(cachePath, "utf8")) : { window: dates, avg: {} };
+  const out: UniverseEntry[] = [];
+  for (const [code, e] of [...sums].sort((a, b) => a[0].localeCompare(b[0]))) {
+    const avgLots = Math.round(e.vol / dates.length / 1000);
+    if (avgLots < MIN_AVG_LOTS) continue;
+    if (!underlyings.has(code)) { out.push({ code, name: e.name, avgLots, source: "no-futures" }); continue; }
+    const contract = under.contracts?.[code]?.[0];
+    if (!contract) throw new Error(`underlyings 缺少 ${code} 的契約代號`);
+    if (!cache.avg[code]) {
+      cache.avg[code] = { contract, avg: await futuresAvgVolume(contract, dates) };
+      mkdirSync(resolve("data/broker-scan-universe"), { recursive: true });
+      writeFileSync(cachePath, JSON.stringify(cache, null, 1));
+      await sleep(1000);
+    }
+    const futAvg = Math.round(cache.avg[code].avg * 10) / 10;
+    if (futAvg >= FUT_MID_LOW && futAvg < MIN_FUT_VOLUME) out.push({ code, name: e.name, avgLots, source: "futures-30-50", futAvg });
+  }
+  return out;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const options = new Map<string, string>();
-  let offline = false, daily = false;
+  let offline = false, daily = false, fetchOnly = false, listUniverse = false;
+  const usage = "用法: (--stocks 5347,6269 | --universe futures|futures-all|volume300) [--from YYYY-MM-DD] [--to YYYY-MM-DD] [--daily] [--win 0.2 | --win-return 0.2] [--offline] [--fetch-only] [--list-universe]";
   for (let i = 0; i < args.length; i += 2) {
     if (args[i] === "--offline") { offline = true; i--; continue; }
     if (args[i] === "--daily") { daily = true; i--; continue; }
-    if (!["--stocks", "--universe", "--from", "--to", "--win-return"].includes(args[i]) || !args[i + 1]) throw new Error("用法: (--stocks 5347,6269 | --universe futures) [--from YYYY-MM-DD] [--to YYYY-MM-DD] [--daily] [--win-return 0.15] [--offline]");
-    options.set(args[i], args[i + 1]);
+    if (args[i] === "--fetch-only") { fetchOnly = true; i--; continue; }
+    if (args[i] === "--list-universe") { listUniverse = true; i--; continue; }
+    if (!["--stocks", "--universe", "--from", "--to", "--win", "--win-return"].includes(args[i]) || !args[i + 1]) throw new Error(usage);
+    options.set(args[i] === "--win-return" ? "--win" : args[i], args[i + 1]);
   }
-  if (options.has("--universe") && options.get("--universe") !== "futures") throw new Error("--universe 僅支援 futures");
-  const stocks = [...new Set(options.has("--stocks") ? options.get("--stocks")!.split(",") : options.has("--universe") ? futuresUniverse() : [])];
-  if (!stocks.length || !stocks.every((s) => /^\d{4,6}$/.test(s))) throw new Error("請指定 --stocks");
-  const winReturn = Number(options.get("--win-return") ?? WIN_RETURN);
-  if (!Number.isFinite(winReturn) || winReturn < 0) throw new Error("--win-return 請指定非負報酬率（如 0.15）");
+  const universeName = options.get("--universe");
+  if (universeName && !["futures", "futures-all", "volume300"].includes(universeName)) throw new Error("--universe 僅支援 futures / futures-all / volume300");
+  const winReturn = options.has("--win") ? Number(options.get("--win")) : WIN_RETURN;
+  if (!(winReturn >= 0 && winReturn < 5)) throw new Error("--win / --win-return 無效（非負報酬率，如 0.15）");
   const minObserved = daily ? MIN_OBSERVED_DAYS : MIN_OBSERVED_WEEKS;
   const today = iso(new Date(Date.now() + 8 * 3600_000));
   const currentMonday = mondayOf(today);
@@ -287,7 +389,7 @@ async function main() {
   const taipeiHour = new Date(Date.now() + 8 * 3600_000).getUTCHours();
   const weekday = new Date(today).getUTCDay();
   const defaultTo = (weekday === 5 && taipeiHour >= 15) || weekday === 6 || weekday === 0 ? addDays(currentMonday, 4) : addDays(currentMonday, -3);
-  const cacheFiles = readdirSync(resolve("data/cache")).filter((s) => /^close-\d{8}\.json$/.test(s)).sort();
+  const cacheFiles = (existsSync(resolve("data/cache")) ? readdirSync(resolve("data/cache")) : []).filter((s) => /^close-\d{8}\.json$/.test(s)).sort();
   // 週末／休市日的收盤快取是空物件 {}，不是交易日。
   const tradingFiles = daily ? cacheFiles.filter((f) => statSync(resolve("data/cache", f)).size > 2) : cacheFiles;
   const dailyTo = daily ? dailyDates(tradingFiles, "0000-01-01", today).at(-1) : undefined;
@@ -296,6 +398,25 @@ async function main() {
   const from = daily ? start : mondayOf(start);
   const to = dateArg(options.get("--to") ?? (daily ? dailyTo! : defaultTo));
   if (to > today || from > to) throw new Error("日期區間無效或在未來");
+  let universeInfo: UniverseEntry[] | null = null;
+  let stocks: string[];
+  if (options.has("--stocks")) stocks = [...new Set(options.get("--stocks")!.split(","))];
+  else if (universeName === "volume300") {
+    universeInfo = await volumeUniverse(to);
+    stocks = universeInfo.map((e) => e.code);
+  } else if (universeName === "futures-all") stocks = [...new Set(futuresAllUniverse())];
+  else if (universeName === "futures") stocks = [...new Set(futuresUniverse())];
+  else stocks = [];
+  if (!stocks.length || !stocks.every((s) => /^\d{4,6}$/.test(s))) throw new Error("請指定 --stocks 或 --universe");
+  if (universeName) {
+    mkdirSync(resolve("data/broker-scan-universe"), { recursive: true });
+    const file = resolve("data/broker-scan-universe", `${universeName}-${to}.json`);
+    writeFileSync(file, JSON.stringify({ universe: universeName, to, generatedAt: new Date().toISOString(), minAvgLots: universeName === "volume300" ? MIN_AVG_LOTS : null,
+      count: stocks.length, codes: stocks, stocks: universeInfo ?? undefined }, null, 1));
+    const bySource = universeInfo ? ` (no-futures ${universeInfo.filter((e) => e.source === "no-futures").length}，futures-30-50 ${universeInfo.filter((e) => e.source === "futures-30-50").length})` : "";
+    console.log(`[scan] universe ${universeName} ${stocks.length} 檔${bySource} → ${file}`);
+  }
+  if (listUniverse) { console.log(`[scan] universe 數量 ${stocks.length}`); return; }
   const mondays: string[] = daily ? dailyDates(tradingFiles, from, to) : [];
   if (!daily) {
     for (let d = from; d <= to; d = addDays(d, 7)) mondays.push(d);
@@ -303,25 +424,43 @@ async function main() {
   }
   const root = resolve("data/broker-scan");
   mkdirSync(root, { recursive: true });
-  const brokerNames = await loadBrokerNames(root, offline);
+  const brokerNames = fetchOnly ? new Map<string, string>() : await loadBrokerNames(root, offline);
   const weeklyPrices = new Map<string, Map<string, Price>>();
   const latest = new Map<string, { date: string; close: number }>();
+  const stockNames = new Map<string, string>();
   const days = new Map<string, Record<string, number>>();
-  for (const file of cacheFiles) {
-    const digits = file.slice(6, 14);
-    const date = `${digits.slice(0, 4)}-${digits.slice(4, 6)}-${digits.slice(6)}`;
-    if (date < from || date > to) continue;
-    const closes = JSON.parse(readFileSync(resolve("data/cache", file), "utf8"));
-    days.set(date, closes);
-    for (const stock of stocks) if (Number.isFinite(closes[stock]) && closes[stock] > 0) latest.set(stock, { date, close: closes[stock] });
-  }
-  for (const stock of stocks) {
-    const prices = new Map<string, Price>();
-    for (const monday of mondays) {
-      const closes = Array.from({ length: daily ? 1 : 5 }, (_, i) => days.get(addDays(monday, i))?.[stock]).filter((n): n is number => Number.isFinite(n) && n > 0);
-      prices.set(monday, { mean: closes.length ? closes.reduce((a, b) => a + b, 0) / closes.length : null, days: closes.length });
+  if (!fetchOnly) {
+    const wanted = new Set(stocks);
+    const wide = wideDates().filter((d) => d >= from && d <= to);
+    const wideSet = new Set(wide);
+    for (const date of wide) {
+      const closes: Record<string, number> = {};
+      for (const r of readWide(date)) {
+        if (!wanted.has(r.code)) continue;
+        stockNames.set(r.code, r.name);
+        if (Number.isFinite(r.close) && r.close! > 0) closes[r.code] = r.close!;
+      }
+      days.set(date, closes);
+      for (const stock of stocks) if (closes[stock]) latest.set(stock, { date, close: closes[stock] });
     }
-    weeklyPrices.set(stock, prices);
+    const fallback: [string, Record<string, number>][] = [];
+    for (const file of cacheFiles) {
+      const digits = file.slice(6, 14);
+      const date = `${digits.slice(0, 4)}-${digits.slice(4, 6)}-${digits.slice(6)}`;
+      if (date < from || date > to || wideSet.has(date)) continue;
+      fallback.push([date, JSON.parse(readFileSync(resolve("data/cache", file), "utf8"))]);
+    }
+    for (const [date, closes] of fallback) days.set(date, closes);
+    for (const [date, closes] of [...days].sort((a, b) => a[0].localeCompare(b[0])))
+      for (const stock of stocks) if (Number.isFinite(closes[stock]) && closes[stock] > 0 && (!latest.get(stock) || latest.get(stock)!.date <= date)) latest.set(stock, { date, close: closes[stock] });
+    for (const stock of stocks) {
+      const prices = new Map<string, Price>();
+      for (const monday of mondays) {
+        const closes = Array.from({ length: daily ? 1 : 5 }, (_, i) => days.get(addDays(monday, i))?.[stock]).filter((n): n is number => Number.isFinite(n) && n > 0);
+        prices.set(monday, { mean: closes.length ? closes.reduce((a, b) => a + b, 0) / closes.length : null, days: closes.length });
+      }
+      weeklyPrices.set(stock, prices);
+    }
   }
   const tasks = stocks.flatMap((stock) => mondays.map((monday) => ({ stock, monday })));
   const results = new Map<string, Week>();
@@ -329,7 +468,7 @@ async function main() {
   const skipped = new Set<string>();
   const startedAt = Date.now();
   let next = 0, cached = 0, fetched = 0, done = 0;
-  console.log(`[scan] universe ${stocks.length} 檔 ${from}~${to}，${mondays.length} ${daily ? "日" : "週"}／${tasks.length} 請求，${E01_HOSTS.length} hosts；價格僅讀快取`);
+  console.log(`[scan] universe ${stocks.length} 檔 ${from}~${to}，${mondays.length} ${daily ? "日" : "週"}／${tasks.length} 請求，${E01_HOSTS.length} hosts；價格讀寬表快取（缺日用 data/cache）${fetchOnly ? "（--fetch-only 只抓原始榜單）" : ""}`);
   const progress = () => {
     const elapsed = (Date.now() - startedAt) / 1000;
     const eta = done ? Math.ceil(elapsed / done * (tasks.length - done) / 60) : "?";
@@ -363,36 +502,46 @@ async function main() {
       }
     }));
   } finally { clearInterval(heartbeat); }
-  const stockNames: Record<string, { name: string }> = JSON.parse(readFileSync(resolve("data/stock-futures-list.json"), "utf8")).stocks;
-  const marketPath = resolve("data/market-latest.json");
-  const fallbackNames: Record<string, { name: string }> = daily && existsSync(marketPath) ? JSON.parse(readFileSync(marketPath, "utf8")).stockMap ?? {} : {};
+  if (fetchOnly) {
+    console.log(`\n[scan] --fetch-only 完成：快取 ${cached}，新抓 ${fetched}，失敗 ${failures.length}${skipped.size ? `；跳過 ${[...skipped].join(",")}` : ""}`);
+    return;
+  }
+  const futuresListPath = resolve("data/stock-futures-list.json"), marketPath = resolve("data/market-latest.json");
+  const dailyNames: Record<string, { name: string }> = !daily ? {} : {
+    ...(existsSync(marketPath) ? JSON.parse(readFileSync(marketPath, "utf8")).stockMap ?? {} : {}),
+    ...(existsSync(futuresListPath) ? JSON.parse(readFileSync(futuresListPath, "utf8")).stocks ?? {} : {}),
+  };
   const output = stocks.filter((stock) => !skipped.has(stock)).map((stock) => {
     const weeks = mondays.map((m) => results.get(`${stock}/${m}`)!);
     const prices = weeklyPrices.get(stock)!;
     const mark = latest.get(stock)?.close ?? null;
     const { identities, filteredReasons, unresolvedNames, branches } = gradeBranches(weeks, prices, mark, brokerNames, { minObserved, winReturn });
     const sorted = (list: string) => branches.filter((b) => b.list === list).sort((a, b) => b.pnl - a.pnl || a.displayCode.localeCompare(b.displayCode));
-    const A = sorted("A"), B = sorted("B"), holding = sorted("holding");
+    // B / holding 仍由 gradeBranches 計算，但依使用者決定（2026-12-16）不輸出，只保留 A（≥2 勝）。
+    const A = sorted("A");
+    const B = daily ? sorted("B") : [], holding = daily ? sorted("holding") : []; // daily 沿用 upstream 契約輸出 B / holding
     const filtered = Object.values(filteredReasons).reduce((sum, n) => sum + n, 0);
-    const top = (list: typeof A) => list[0] ? `${list[0].name}(${list[0].displayCode}) ${list[0].pnl.toFixed(2)}億` : "—";
-    console.log(`[${stock}] ${identities.size} 分點 filtered ${filtered}；A ${A.length} #1 ${top(A)}；B ${B.length} #1 ${top(B)}；holding ${holding.length} #1 ${top(holding)}${unresolvedNames.length ? `；名單無名稱 ${unresolvedNames.join(",")}` : ""}`);
-    return { stock, stockName: stockNames[stock]?.name ?? fallbackNames[stock]?.name ?? "", weekCount: weeks.length, filtered, filteredReasons, unresolvedNames,
+    const flag = (list: typeof A) => { const n = list.filter((b) => b.bigLoss.count > 0).length; return n ? `⚠虧≥20%×${n}` : ""; };
+    const top = (list: typeof A) => list[0] ? `${list[0].name}(${list[0].displayCode}) ${list[0].pnl.toFixed(2)}億${list[0].bigLoss.count ? ` ⚠虧≥20%×${list[0].bigLoss.count}` : ""}` : "—";
+    console.log(`[${stock}] ${identities.size} 分點 filtered ${filtered}；A ${A.length}${flag(A)} #1 ${top(A)}${daily ? `；B ${B.length}；holding ${holding.length}` : ""}${unresolvedNames.length ? `；名單無名稱 ${unresolvedNames.join(",")}` : ""}`);
+    const stockName = stockNames.get(stock) ?? universeInfo?.find((e) => e.code === stock)?.name ?? (daily ? dailyNames[stock]?.name : undefined) ?? "";
+    return { stock, stockName, weekCount: weeks.length, filtered, filteredReasons, unresolvedNames,
       emptyRankingWeeks: weeks.filter((w) => !w.branches.length).map((w) => w.monday),
-      missingPriceWeeks: mondays.filter((m) => prices.get(m)!.mean === null), latestClose: latest.get(stock) ?? null, A, B, holding };
+      missingPriceWeeks: mondays.filter((m) => prices.get(m)!.mean === null), latestClose: latest.get(stock) ?? null, A, ...(daily ? { B, holding } : {}) };
   });
   const listOrder: Record<string, number> = { A: 0, B: 1, holding: 2 };
-  const candidates = output.flatMap((s) => [...s.A, ...s.B, ...s.holding].map((b) => ({ stock: s.stock, stockName: s.stockName, ...b })))
-    .sort((a, b) => listOrder[a.list] - listOrder[b.list] || b.pnl - a.pnl || a.stock.localeCompare(b.stock) || a.displayCode.localeCompare(b.displayCode));
+  const candidates = output.flatMap((s) => (daily ? [...s.A, ...s.B, ...s.holding] : s.A).map((b) => ({ stock: s.stock, stockName: s.stockName, ...b })))
+    .sort((a, b) => (listOrder[a.list] - listOrder[b.list]) || b.pnl - a.pnl || a.stock.localeCompare(b.stock) || a.displayCode.localeCompare(b.displayCode));
   writeFileSync(resolve(root, `candidates-${daily ? "daily-" : ""}${to}.json`), JSON.stringify(candidates, null, 2));
   const path = resolve(root, `winners-${daily ? "daily-" : ""}${to}.json`);
   const thresholds = daily
     ? { MIN_FUT_VOLUME, MIN_DIRECTIONALITY, mode: "daily", minObserved, winReturn }
-    : { MIN_FUT_VOLUME, WIN_RETURN: winReturn, MIN_OBSERVED_WEEKS, MIN_DIRECTIONALITY };
+    : { MIN_FUT_VOLUME, WIN_RETURN: winReturn, BIG_LOSS, MIN_AVG_LOTS: universeName === "volume300" ? MIN_AVG_LOTS : null, MIN_OBSERVED_WEEKS, MIN_DIRECTIONALITY };
   writeFileSync(path, JSON.stringify({ from, to, generatedAt: new Date().toISOString(), skippedStocks: [...skipped], thresholds, pnlUnit: "億 NT$ (episodes: NT$)",
-    caveats: [daily ? "日榜前15名截斷；缺席日以未知零量計，非實際無交易" : "週榜前15名截斷；缺席週以未知零量計，非實際無交易", daily ? "價格僅讀快取當日收盤價，未還原除權息" : "價格僅讀快取；週均價可能只有部分交易日，未還原除權息", "期初部位未知；半渡結束忽略殘餘；開放段以最新快取收盤價估算"], stocks: output }, null, 2));
+    caveats: [daily ? "日榜前15名截斷；缺席日以未知零量計，非實際無交易" : "週榜前15名截斷；缺席週以未知零量計，非實際無交易", daily ? "價格讀寬表快取（缺日用 data/cache）當日收盤價，未還原除權息" : "價格讀寬表快取（缺日用 data/cache）；週均價可能只有部分交易日，未還原除權息", "期初部位未知；半渡結束忽略殘餘；開放段以最新快取收盤價估算"], stocks: output }, null, 2));
   console.log(`\n[scan] 完成：快取 ${cached}，新抓 ${fetched}；${path}`);
-  console.log("[scan] 跨股 top 30（A → B → holding；各榜依損益）");
-  for (const b of candidates.slice(0, 30)) console.log(`  ${b.list} ${b.stock} ${b.stockName} ${b.name}(${b.displayCode}) D=${b.D.toFixed(3)} ${b.wins}勝 ${b.pnl.toFixed(2)}億`);
+  console.log(daily ? "[scan] 跨股 top 30（依 A/B/holding、損益）" : "[scan] 跨股 top 30（僅 A；依損益）");
+  for (const b of candidates.slice(0, 30)) console.log(`  ${b.list} ${b.stock} ${b.stockName} ${b.name}(${b.displayCode}) D=${b.D.toFixed(3)} ${b.wins}勝 ${b.pnl.toFixed(2)}億${b.bigLoss.count ? ` ⚠虧≥20%×${b.bigLoss.count}` : ""}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
