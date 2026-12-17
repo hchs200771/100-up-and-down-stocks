@@ -29,6 +29,7 @@
     "positions": "tsx scripts/analyze-positions.ts",
     "holdings:health": "tsx scripts/update-holdings-health.ts",
     "broker:watch": "tsx scripts/fetch-broker-watch.ts",
+    "winner:actions": "tsx scripts/scan-winner-actions.ts",
     "screen:cb": "tsx scripts/screen-cb-pledge.ts",
     "backtest:wide:fetch": "python3 scripts/fetch-wide-market-history.py",
     "backtest:wide": "node --import tsx scripts/backtest-wide-market.ts",

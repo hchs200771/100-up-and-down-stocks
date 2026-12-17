@@ -100,7 +100,7 @@ async function onHost<T>(index: number, work: () => Promise<T>): Promise<T> {
   } finally { release(); }
 }
 
-async function fetchWeek(stock: string, monday: string, index: number, friday = addDays(monday, 4)): Promise<Week> {
+export async function fetchWeek(stock: string, monday: string, index: number, friday = addDays(monday, 4)): Promise<Week> {
   const errors: string[] = [];
   for (let attempt = 0; attempt < E01_HOSTS.length; attempt++) {
     const hostIndex = (index + attempt) % E01_HOSTS.length;
@@ -289,13 +289,13 @@ export function gradeBranches(
   return { identities, filteredReasons, unresolvedNames, branches };
 }
 
-type WideRow = { code: string; name: string; close: number | null; volume: number | null };
+export type WideRow = { code: string; name: string; close: number | null; volume: number | null };
 const WIDE_DIR = "data/backtest/wide/daily";
-function wideDates(): string[] {
+export function wideDates(): string[] {
   const dir = (m: string) => existsSync(resolve(WIDE_DIR, m)) ? readdirSync(resolve(WIDE_DIR, m)).filter((f) => f.endsWith(".json.gz")).map((f) => f.slice(0, 10)) : [];
   return [...new Set([...dir("twse"), ...dir("tpex")])].sort();
 }
-function readWide(date: string): WideRow[] {
+export function readWide(date: string): WideRow[] {
   return ["twse", "tpex"].flatMap((m) => {
     const path = resolve(WIDE_DIR, m, `${date}.json.gz`);
     return existsSync(path) ? (JSON.parse(gunzipSync(readFileSync(path)).toString("utf8")).rows as WideRow[]) : [];

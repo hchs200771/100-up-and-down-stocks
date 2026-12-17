@@ -12,6 +12,7 @@ Node/TypeScript automation flow for Taiwan stock-market reports.
 - Fetch collects TX 1-minute bars (day + night) into `data/tx-intraday-history/`, backfilling the TAIFEX 30-day window; publish pushes the archive.
 - Fetch also stores the day's OTC and TAIEX 1-minute closes from MIS into `data/otc-intraday-history/` (MIS keeps only the current day; a missed day is lost).
 - Fetch also runs `scripts/update-wide-market-daily.sh` in the background to keep the full-market research data current (TAIEX + total-return index in `research/wide-market/benchmark-input.json`, ex-right references, the last 14 days of TWSE/TPEx daily rows). Research/backtest scripts depend on it; a failure only warns and is filled in the next day.
+- Fetch also runs `scripts/scan-winner-actions.ts` before `fetch-broker-watch.ts` (same background job): it checks every pair on both A-grade winner lists (`data/winner-a/futures.json` and `nofutures.json`, mirrors of the Notion databases「A 級贏家分點：有個股期貨／沒有個股期貨」) against that day's e01 branch ranking and shows pairs whose net buy/sell reaches max(10 張, 0.4% of 20-day avg volume, NT$5M) in the 「A 級贏家分點今日動作」 section of the broker-watch page. Scan both lists every run; a failure only warns.
 - Fetch refreshes the 避險基金警示 subpage with MTUM/SPY, CFTC leveraged-fund positions, and FINRA short volume. The page is informational and does not change holding levels or signals.
 
 - Run only when the user explicitly asks; daily execution is manual-only. Do not enable or restore a scheduler unless the user reverses this preference.

@@ -23,6 +23,7 @@ import { yahooUrl } from "./lib/stock-links";
 import { closesOn, isTradingDay } from "./lib/twse-closes";
 import { fetchStockFuturesMap, type StockFutures } from "./lib/stock-futures";
 import { isHeadOfficeOrForeign } from "./lib/broker-geo";
+import type { ListName, WinnerAction, WinnerActionsReport } from "./scan-winner-actions";
 
 dotenv.config({ path: resolve(process.cwd(), ".env.local"), override: true, quiet: true });
 
@@ -188,7 +189,7 @@ async function loadWatchlist(dataSourceId: string): Promise<WatchItem[]> {
 // 主流程
 // ---------------------------------------------------------------------------
 
-function tradingDate(): string {
+export function tradingDate(): string {
   const path = resolve(process.cwd(), "data/market-latest.json");
   if (!existsSync(path)) throw new Error("找不到 data/market-latest.json，無法判定本次交易日。");
   const date = JSON.parse(readFileSync(path, "utf8")).tradingDate;
@@ -380,9 +381,9 @@ export function triggeredPairs(items: ReportItem[]): ReportItem[] {
   });
 }
 
-function detailUrl(i: ReportItem): string {
+function detailUrl(i: Pick<ReportItem, "stockCode" | "brokerCode" | "brokerHq">): string {
   // Keep the e01 wire code (including UTF-16 hex codes) intact.
-  return `https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=${encodeURIComponent(i.stockCode)}&BHID=${encodeURIComponent(i.brokerHq ?? i.brokerCode)}&b=${encodeURIComponent(i.brokerCode)}`;
+  return `https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=${encodeURIComponent(i.stockCode)}&BHID=${encodeURIComponent(i.brokerHq || i.brokerCode)}&b=${encodeURIComponent(i.brokerCode)}`;
 }
 
 function renderBars(i: ReportItem): string {
@@ -484,8 +485,57 @@ function net20Cell(item: ReportItem): string {
   return `<span title="近 20 個交易日累計淨買賣超">${typeof item.net20 === "number" ? `${netCell(item.net20)} 張${partial}` : "—"}</span>`;
 }
 
-/** `item.futures` (withFutures) wins; `futures` is a fallback set of codes, e.g. for tests or offline renders. */
-export function renderHtml(report: BrokerReport, futures?: Set<string>): string {
+/** 今日 A 級分點動作（scan-winner-actions 產出）；讀不到就不顯示，不影響其他區塊。 */
+export function loadWinnerActions(path = resolve(process.cwd(), "data/winner-actions-latest.json")): WinnerActionsReport | null {
+  try { return existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : null; }
+  catch { return null; }
+}
+
+const WINNER_LIST_TITLE: Record<ListName, string> = { futures: "有個股期貨", nofutures: "沒有個股期貨" };
+const WINNER_EMPTY = "今天沒有 A 級分點達門檻";
+
+/** 只在日期與報告交易日相同時顯示；過期的動作整段不放。 */
+function winnerActionsSection(winners: WinnerActionsReport | null, date: string): string {
+  if (!winners || winners.tradingDate !== date) return "";
+  const winnerRow = (a: WinnerAction) => {
+    const geo = `<span class="chip geo-badge${a.geo === "地緣" ? " geo-local" : ""}" title="${esc(a.geoReason)}">${esc(a.geo)}</span>`;
+    const detail = detailUrl({ stockCode: a.stock, brokerCode: a.rawCode ?? a.brokerCode, brokerHq: a.hq });
+    const fallback = a.thresholdBasis === "fallback";
+    return `<tr>
+<td><a href="${yahooUrl(a.stock)}" target="_blank" rel="noopener">${esc(a.stockName)} ${esc(a.stock)}</a></td>
+<td><a href="${esc(detail)}" target="_blank" rel="noopener">${esc(a.broker)}</a></td>
+<td>${geo}</td>
+<td>${netCell(a.net, true)} 張</td>
+<td>${a.amount === null ? '<span class="muted">—</span>' : Math.round(a.amount).toLocaleString()}</td>
+<td class="muted"${fallback ? ' title="收盤或近 20 日均量缺，暫用 10 張"' : ""}>${a.threshold.toLocaleString()} 張${fallback ? "（預設）" : ""}</td>
+<td>${a.wins} 次</td>
+<td>${a.pnl.toFixed(2)}</td>
+</tr>`;
+  };
+  const table = (rows: WinnerAction[]) => `<div class="tablebox"><table>
+<tr><th>股票</th><th>分點</th><th>地緣</th><th>張數</th><th>金額（萬元）</th><th>門檻</th><th>大贏次數</th><th>累計損益（億）</th></tr>
+${rows.map(winnerRow).join("\n")}
+</table></div>`;
+  const list = (name: ListName) => {
+    const all = winners.actions.filter((a) => a.list === name);
+    const head = `<h3 class="side-title">${WINNER_LIST_TITLE[name]}（<span class="cnt">${all.length}</span> 組）</h3>`;
+    if (!all.length) return `${head}\n<p class="muted">${WINNER_EMPTY}</p>`;
+    return head + (["買超", "賣超"] as const).map((side) => {
+      const rows = all.filter((a) => a.side === side);
+      return `<p class="side-label ${side === "買超" ? "pos" : "neg"}">${side}（${rows.length} 組）</p>` +
+        (rows.length ? table(rows) : "");
+    }).join("\n");
+  };
+  return `<section class="winner-actions">
+<h2 class="side-title">A 級贏家分點今日動作（${esc(date)}）</h2>
+<p class="muted">A 級＝過去大贏（報酬 ≥15%）≥2 次且從沒虧 ≥20%；門檻＝ max(10 張、近 20 日均量 × 0.4%、500 萬元 ÷（收盤價 × 1,000）) 無條件進位，缺收盤或均量時用 10 張。</p>
+${list("futures")}
+${list("nofutures")}
+</section>`;
+}
+
+/** `item.futures` (withFutures) wins; `futures` is a fallback set of codes, e.g. for tests or offline renders. `winners` defaults to data/winner-actions-latest.json; pass null to omit. */
+export function renderHtml(report: BrokerReport, futures?: Set<string>, winners: WinnerActionsReport | null = loadWinnerActions()): string {
   const futOf = (i: ReportItem): StockFutures | null | undefined =>
     i.futures ?? (futures?.has(i.stockCode) ? { level: "", margin: "" } : undefined);
   const items = report.items;
@@ -628,6 +678,7 @@ details.howto li{margin:3px 0}
 ${renderSubpageNav("broker-watch.html")}
 <h1>🕵️ 贏家分點追蹤</h1>
 <p class="sub">交易日 ${report.tradingDate}｜追蹤 ${items.length} 組｜${hits ? `<b class="pos">近 5 日 ${hits} 組觸發</b>` : "近 5 日無觸發"}｜單位：張，正為買超、負為賣超${report.notion ? "" : "｜名單沿用本機快取"}</p>
+${winnerActionsSection(winners, report.tradingDate)}
 <details class="howto">
 <summary>📖 本頁說明（點開）</summary>
 <div class="body"><ul>

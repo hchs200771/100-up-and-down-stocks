@@ -594,8 +594,13 @@ if stage_enabled fetch || ! aux_done_today; then
 
   # 贏家分點：名單在 Notion「分點追蹤名單」（讀不到就用 data/broker-watch-config.json），
   # 資料來自富邦 e01，約 45 日滾動窗，每天累積進 data/broker-watch-history/。
-  timed broker-watch run_tsx scripts/fetch-broker-watch.ts \
-    || log "[warn] fetch-broker-watch.ts failed; 贏家分點區塊略過" &
+  # 同一個背景子行程內依序跑：A 級今日動作先寫 winner-actions-latest.json，broker-watch 渲染時併入。
+  {
+    timed winner-actions run_tsx scripts/scan-winner-actions.ts \
+      || log "[warn] scan-winner-actions.ts failed; A 級今日動作略過"
+    timed broker-watch run_tsx scripts/fetch-broker-watch.ts \
+      || log "[warn] fetch-broker-watch.ts failed; 贏家分點區塊略過"
+  } &
   AUX_PIDS="$AUX_PIDS $!"
 
   # 法人目標價：鉅亨 FactSet 共識速報＋個別券商新聞，算跟收盤的空間，每天累積進
