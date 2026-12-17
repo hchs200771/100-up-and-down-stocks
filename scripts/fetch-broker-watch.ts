@@ -22,6 +22,7 @@ import { renderSubpageNav } from "./lib/nav";
 import { yahooUrl } from "./lib/stock-links";
 import { closesOn, isTradingDay } from "./lib/twse-closes";
 import { fetchStockFuturesMap, type StockFutures } from "./lib/stock-futures";
+import { isHeadOfficeOrForeign } from "./lib/broker-geo";
 
 dotenv.config({ path: resolve(process.cwd(), ".env.local"), override: true, quiet: true });
 
@@ -257,11 +258,15 @@ export type BrokerReport = { tradingDate: string; notion: boolean; items: Report
 
 type ClosesLookup = (date: string) => Record<string, number> | undefined | Promise<Record<string, number> | undefined>;
 
-/** Use a shared ten-session window; never bridge missing dates or suspended stocks. */
-export async function withMa10(report: BrokerReport, lookup: ClosesLookup = closesOn): Promise<BrokerReport> {
-  const sessions: Record<string, number>[] = [];
-  const date = new Date(`${report.tradingDate}T00:00:00Z`);
-  for (let back = 0; back < 60 && sessions.length < 20; back++, date.setUTCDate(date.getUTCDate() - 1)) {
+type Sessions = Record<string, number>[];
+type Averages = Pick<ReportItem, "close" | "ma10" | "aboveMa10" | "ma10Pct" | "ma20" | "aboveMa20" | "ma20Pct">;
+const round1 = (n: number) => Math.round(n * 1000) / 10;
+
+/** Walk back over cached trading sessions. A missing cache ends the walk; it is never skipped. */
+async function loadSessions(tradingDate: string, lookup: ClosesLookup, count: number): Promise<Sessions> {
+  const sessions: Sessions = [];
+  const date = new Date(`${tradingDate}T00:00:00Z`);
+  for (let back = 0; back < 60 && sessions.length < count; back++, date.setUTCDate(date.getUTCDate() - 1)) {
     let closes: Record<string, number> | undefined;
     try { closes = await lookup(date.toISOString().slice(0, 10).replace(/-/g, "")); }
     catch { break; }
@@ -270,24 +275,49 @@ export async function withMa10(report: BrokerReport, lookup: ClosesLookup = clos
     if (isTradingDay(closes)) sessions.push(closes);
     else if (back === 0) break; // The displayed close must belong to the report date.
   }
-  const byStock = new Map<string, Pick<ReportItem, "close" | "ma10" | "aboveMa10" | "ma10Pct" | "ma20" | "aboveMa20" | "ma20Pct">>();
-  for (const { stockCode } of report.items) {
-    if (byStock.has(stockCode)) continue;
-    const values = sessions.map((closes) => closes[stockCode]);
-    const valid = (ns: number[]) => ns.length > 0 && ns.every((n) => Number.isFinite(n) && n > 0);
-    if (!valid(values.slice(0, 10)) || values.length < 10) {
-      byStock.set(stockCode, { close: undefined, ma10: undefined, aboveMa10: undefined, ma10Pct: undefined, ma20: undefined, aboveMa20: undefined, ma20Pct: undefined });
-      continue;
-    }
-    const close = values[0];
-    const ma10 = values.slice(0, 10).reduce((sum, n) => sum + n, 0) / 10;
-    const ma20 = values.length >= 20 && valid(values.slice(0, 20))
-      ? values.slice(0, 20).reduce((sum, n) => sum + n, 0) / 20 : undefined;
-    byStock.set(stockCode, { close, ma10, aboveMa10: close >= ma10, ma10Pct: Math.round((close / ma10 - 1) * 1000) / 10,
-      ma20, aboveMa20: ma20 == null ? undefined : close > ma20,
-      ma20Pct: ma20 == null ? undefined : Math.round((close / ma20 - 1) * 1000) / 10 });
+  return sessions;
+}
+
+/** MA10 uses the newest ten sessions; MA20 needs all twenty, otherwise it stays unknown (never bridged). */
+function averagesFor(sessions: Sessions, stockCode: string, withTwenty: boolean): Averages {
+  const span = (size: number) => {
+    if (sessions.length < size) return undefined;
+    const values = sessions.slice(0, size).map((closes) => closes[stockCode]);
+    return values.every((n) => Number.isFinite(n) && n > 0) ? values : undefined;
+  };
+  const out: Averages = { close: undefined, ma10: undefined, aboveMa10: undefined, ma10Pct: undefined };
+  const ten = span(10);
+  if (ten) {
+    const close = ten[0];
+    const ma10 = ten.reduce((sum, n) => sum + n, 0) / 10;
+    Object.assign(out, { close, ma10, aboveMa10: close >= ma10, ma10Pct: round1(close / ma10 - 1) });
   }
-  return { ...report, items: report.items.map((item) => ({ ...item, ...byStock.get(item.stockCode) })) };
+  if (withTwenty) {
+    const twenty = span(20);
+    const ma20 = twenty ? twenty.reduce((sum, n) => sum + n, 0) / 20 : undefined;
+    out.ma20 = ma20;
+    out.aboveMa20 = twenty && ma20 !== undefined ? twenty[0] > ma20 : undefined;
+    out.ma20Pct = twenty && ma20 !== undefined ? round1(twenty[0] / ma20 - 1) : undefined;
+  }
+  return out;
+}
+
+function applyAverages(report: BrokerReport, sessions: Sessions, withTwenty: boolean): BrokerReport {
+  const byStock = new Map<string, Averages>();
+  return { ...report, items: report.items.map((item) => {
+    if (!byStock.has(item.stockCode)) byStock.set(item.stockCode, averagesFor(sessions, item.stockCode, withTwenty));
+    return { ...item, ...byStock.get(item.stockCode) };
+  }) };
+}
+
+/** Holdings callers: fetches and uses only the newest ten sessions. */
+export async function withMa10(report: BrokerReport, lookup: ClosesLookup = closesOn): Promise<BrokerReport> {
+  return applyAverages(report, await loadSessions(report.tradingDate, lookup, 10), false);
+}
+
+/** Daily report and --render-only: one shared twenty-session fetch feeds both MA10 and MA20. */
+export async function withMovingAverages(report: BrokerReport, lookup: ClosesLookup = closesOn): Promise<BrokerReport> {
+  return applyAverages(report, await loadSessions(report.tradingDate, lookup, 20), true);
 }
 
 /** One shared trading calendar, so sparse branches cannot pull older trades into the window. */
@@ -321,7 +351,7 @@ export function withRecent5(report: BrokerReport, historyDir = resolve(process.c
     const net20Days = earliest ? window20.filter((date) => date >= earliest).length : 0;
     const net20 = window20.reduce((sum, date) => sum + (observations.get(date) ?? 0), 0);
     const recent5 = window.map((date) => ({ date, net: days.get(date) ?? 0 }));
-    return { ...item, net20, net20Days, net20Partial: net20Days < 20, geo: item.geo ?? "未知", geoReason: item.geoReason ?? "", recent5, triggered5: recent5.some((d) => isTriggered(d.net, item.threshold, item.direction)) };
+    return { ...item, net20, net20Days, net20Partial: net20Days < 20, ...(isHeadOfficeOrForeign(item.broker) ? { geo: "否" as Geo, geoReason: "券商總公司／外資，不算地緣" } : { geo: item.geo ?? "未知", geoReason: item.geoReason ?? "" }), recent5, triggered5: recent5.some((d) => isTriggered(d.net, item.threshold, item.direction)) };
   }) };
 }
 
@@ -391,28 +421,80 @@ const brokerType = (i: ReportItem) => displayBrokerCode(i.brokerCode) === i.brok
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 const signed = (n: number) => `${n > 0 ? "+" : ""}${n.toLocaleString()}`;
 const netCell = (n: number, strong = false) => `<span class="${n > 0 ? "pos" : n < 0 ? "neg" : ""}"${strong ? ' style="font-weight:700"' : ""}>${signed(n)}</span>`;
-const futuresChip = (i: ReportItem) => i.futures
-  ? `<span class="chip fut" title="期交所個股期貨${i.futures.small ? "，另有小型合約（100 股）" : ""}">${i.futures.small ? "個股期貨 · 小型" : "個股期貨"}</span>` : "";
+const futuresChip = (f: StockFutures | null | undefined) => f
+  ? `<span class="chip fut" title="期交所個股期貨${f.small ? "，另有小型合約（100 股）" : ""}">${f.small ? "個股期貨 · 小型" : "個股期貨"}</span>` : "";
 const ma10Chip = (i: ReportItem, full = true) => typeof i.aboveMa10 === "boolean" && i.close != null && i.ma10 != null && i.ma10Pct != null
   ? `<span class="chip ma10 ${i.aboveMa10 ? "pos" : "neg"}" title="收盤 ${i.close}／10 日均 ${Number(i.ma10.toFixed(2))}">${full ? "10日線" : ""}${i.aboveMa10 ? "上" : "下"} ${i.ma10Pct >= 0 ? "+" : ""}${i.ma10Pct.toFixed(1)}%</span>` : "";
 
-const ma20Chip = (i: ReportItem, full = true) => i.close != null && i.ma20 != null && i.ma20Pct != null
-  ? `<span class="chip ma20 ${i.ma20Pct > 0 ? "pos" : i.ma20Pct < 0 ? "neg" : ""}" title="收盤 ${i.close}／20 日均 ${Number(i.ma20.toFixed(2))}（未還原）">${full ? "20日線" : ""}${i.ma20Pct > 0 ? "上" : i.ma20Pct < 0 ? "下" : "持平"} ${i.ma20Pct >= 0 ? "+" : ""}${i.ma20Pct.toFixed(1)}%</span>`
-  : `<span class="chip ma20 nil" title="不足 20 個交易日收盤">${full ? "20日線" : ""}資料不足</span>`;
+const pct = (n: number) => `${n >= 0 ? "+" : ""}${n.toFixed(1)}%`;
+
+/** Float error from summing 20 prices (then dividing) must not flip a flat close to above/below. */
+const MA20_EPSILON = 1e-6;
+
+/** Unadjusted report-day close against the 20-session average; equal (within float noise) is neutral. */
+export function ma20Position(item: Pick<ReportItem, "close" | "ma20">): "above" | "below" | "equal" | undefined {
+  if (typeof item.close !== "number" || typeof item.ma20 !== "number") return undefined;
+  const diff = item.close - item.ma20;
+  if (Math.abs(diff) < MA20_EPSILON) return "equal";
+  return diff > 0 ? "above" : "below";
+}
+
+/** Section headings for the 當日分點 × 月線 side columns. */
+export function ma20SideTitle(side: MaSide): string {
+  return side === "long" ? "多方：當日買超，收盤高於 20 日線" : "空方：當日賣超，收盤低於 20 日線";
+}
+
+const ma20Chip = (i: ReportItem, full = true) => {
+  const position = ma20Position(i);
+  if (!position || typeof i.ma20Pct !== "number") return `<span class="chip ma20 nil" title="近 20 個交易日資料不足，未計算">${full ? "20日線 " : ""}資料不足</span>`;
+  const side = position === "above" ? "上" : position === "below" ? "下" : "持平";
+  const tone = position === "above" ? "pos" : position === "below" ? "neg" : "nil";
+  return `<span class="chip ma20 ${tone}" title="收盤 ${i.close}／20 日均 ${Number(i.ma20!.toFixed(2))}（未還原）">${full ? "20日線" : ""}${side} ${pct(i.ma20Pct)}</span>`;
+};
+
+export type MaSide = "long" | "short";
+
+/**
+ * 當日分點 × 月線：今日淨買賣超（不是最近觸發）+ 報告日收盤相對 20 日線。
+ * 多方＝買超且收盤在 20 日線上；空方＝賣超且收盤在 20 日線下；持平不列入。
+ * 預設要達門檻（與 isTriggered 相同）；納入未達門檻時仍依觸發方向。
+ */
+export function todayMa20Qualifies(item: ReportItem, side: MaSide, includeBelowThreshold = false): boolean {
+  if (item.status !== "ok" || typeof item.net !== "number" || item.net === 0) return false;
+  const position = ma20Position(item);
+  if (side === "long") {
+    if (item.direction === "賣超" || item.net < 0 || position !== "above") return false;
+  } else if (item.direction === "買超" || item.net > 0 || position !== "below") return false;
+  return includeBelowThreshold || isTriggered(item.net, item.threshold, item.direction);
+}
+
+/** Groups one side by stock. A stock is "strict" when at least one of its branches reaches the threshold. */
+export function maSideGroups(items: ReportItem[], side: MaSide) {
+  const strict = new Set(items.filter((i) => todayMa20Qualifies(i, side, false)));
+  const all = items.filter((i) => todayMa20Qualifies(i, side, true))
+    .sort((a, b) => Math.abs(b.net ?? 0) - Math.abs(a.net ?? 0) || a.stockCode.localeCompare(b.stockCode));
+  const byStock = new Map<string, ReportItem[]>();
+  for (const item of all) byStock.set(item.stockCode, [...(byStock.get(item.stockCode) ?? []), item]);
+  const groups = [...byStock.values()].map((pairs) => ({ pairs, strict: pairs.some((p) => strict.has(p)) }));
+  return { groups, strictCount: groups.filter((g) => g.strict).length, allCount: groups.length };
+}
 
 function net20Cell(item: ReportItem): string {
   const partial = item.net20Partial ? `（資料僅 ${item.net20Days ?? 0} 日）` : "";
   return `<span title="近 20 個交易日累計淨買賣超">${typeof item.net20 === "number" ? `${netCell(item.net20)} 張${partial}` : "—"}</span>`;
 }
 
-export function renderHtml(report: BrokerReport): string {
+/** `item.futures` (withFutures) wins; `futures` is a fallback set of codes, e.g. for tests or offline renders. */
+export function renderHtml(report: BrokerReport, futures?: Set<string>): string {
+  const futOf = (i: ReportItem): StockFutures | null | undefined =>
+    i.futures ?? (futures?.has(i.stockCode) ? { level: "", margin: "" } : undefined);
   const items = report.items;
   const triggered = triggeredPairs(items);
   const hits = triggered.length;
   // 依最近一次觸發的方向分成多（買超）、空（賣超）兩區
   const longs = triggered.filter((i) => recentTrigger(i)!.net > 0);
   const shorts = triggered.filter((i) => recentTrigger(i)!.net < 0);
-  const renderGroups = (list: ReportItem[], cls: string) => {
+  const renderGroups = (list: ReportItem[], want: "above" | "below") => {
   const byStock = new Map<string, ReportItem[]>();
   for (const item of list) {
     const group = byStock.get(item.stockCode) ?? [];
@@ -440,15 +522,20 @@ export function renderHtml(report: BrokerReport): string {
 ${renderBars(i)}
 </div>`;
     }).join("\n");
-    const maOk = stock.ma20Pct != null && (cls === "pos" ? stock.ma20Pct > 0 : stock.ma20Pct < 0);
-    return `<article class="stock-group" data-ma="${maOk ? 1 : 0}" data-fut="${stock.futures ? 1 : 0}" data-small="${stock.futures?.small ? 1 : 0}" data-n="${pairs.length}">
-<header class="stock-header"><h2><a href="${yahooUrl(stock.stockCode)}" target="_blank" rel="noopener">${esc(stock.stockName)} ${esc(stock.stockCode)}</a></h2>${futuresChip(stock)}${ma10Chip(stock)}${ma20Chip(stock)}<a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=${encodeURIComponent(stock.stockCode)}" target="_blank" rel="noopener">個股主力進出 ↗</a>${pairs.map((i) => `<a class="ext-link" href="${esc(detailUrl(i))}" target="_blank" rel="noopener">${pairs.length > 1 ? `${esc(i.broker)} ` : ""}分點進出明細 ↗</a>`).join("")}</header>
+    return `<article class="stock-group" data-ma="${ma20Position(stock) === want ? 1 : 0}" data-fut="${futOf(stock) ? 1 : 0}" data-small="${futOf(stock)?.small ? 1 : 0}" data-n="${pairs.length}">
+<header class="stock-header"><h2><a href="${yahooUrl(stock.stockCode)}" target="_blank" rel="noopener">${esc(stock.stockName)} ${esc(stock.stockCode)}</a></h2>${futuresChip(futOf(stock))}${ma10Chip(stock)}${ma20Chip(stock)}<a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=${encodeURIComponent(stock.stockCode)}" target="_blank" rel="noopener">個股主力進出 ↗</a>${pairs.map((i) => `<a class="ext-link" href="${esc(detailUrl(i))}" target="_blank" rel="noopener">${pairs.length > 1 ? `${esc(i.broker)} ` : ""}分點進出明細 ↗</a>`).join("")}</header>
 ${brokerRows}
 </article>`;
   }).join("\n");
   };
-  const section = (title: string, cls: string, list: ReportItem[]) => list.length
-    ? `<h2 class="side-title ${cls}">${title}（<span class="cnt">${list.length}</span> 組）</h2>\n<p class="muted empty" hidden>目前篩選條件下沒有${cls === "pos" ? "多方" : "空方"}分點</p>\n<section class="stock-groups side-${cls}" aria-label="近五日${title}">${renderGroups(list, cls)}</section>` : "";
+  const section = (title: string, cls: string, list: ReportItem[]) => {
+    if (!list.length) return "";
+    const want = cls === "pos" ? "above" : "below";
+    const maCount = list.filter((i) => ma20Position(i) === want).length;
+    return `<h2 class="side-title ${cls}">${title}（<span class="cnt">${maCount}</span> 組）</h2>
+<p class="muted empty"${maCount ? " hidden" : ""}>目前篩選條件下沒有${cls === "pos" ? "多方" : "空方"}分點</p>
+<section class="stock-groups side-${cls}" aria-label="近五日${title}">${renderGroups(list, want)}</section>`;
+  };
   const others = items.filter((i) => !i.triggered5).sort((a, b) => a.stockCode.localeCompare(b.stockCode));
   const rows = others.map((i) => {
     const today = i.status === "ok" && typeof i.net === "number"
@@ -456,8 +543,8 @@ ${brokerRows}
       : `<span class="muted">${i.status === "unresolved" ? "找不到分點" : "e01 未更新"}</span>`;
     const recent = (i.recent5 ?? []).map((d) => `<span class="day" title="${d.date}">${d.date.slice(5)} ${netCell(d.net)}</span>`).join("");
     const link = esc(detailUrl(i));
-    return `<tr class="${i.triggered ? "hit" : ""}" data-fut="${i.futures ? 1 : 0}" data-small="${i.futures?.small ? 1 : 0}">
-<td>${i.triggered ? "🚨 " : ""}<a href="${yahooUrl(i.stockCode)}" target="_blank" rel="noopener">${esc(i.stockName)}</a> <span class="muted">${esc(i.stockCode)}</span> ${futuresChip(i)}</td>
+    return `<tr class="${i.triggered ? "hit" : ""}" data-fut="${futOf(i) ? 1 : 0}" data-small="${futOf(i)?.small ? 1 : 0}">
+<td>${i.triggered ? "🚨 " : ""}<a href="${yahooUrl(i.stockCode)}" target="_blank" rel="noopener">${esc(i.stockName)}</a> <span class="muted">${esc(i.stockCode)}</span> ${futuresChip(futOf(i))}</td>
 <td><a href="${link}" target="_blank" rel="noopener">${esc(i.broker)}</a> <span class="broker-type muted">${brokerType(i)}</span></td>
 <td>${i.grade && i.grade !== "未分級" ? `<span class="chip">${esc(i.grade)}</span>` : '<span class="muted">—</span>'}</td>
 <td>${i.geo === "地緣" || i.geo === "同生活圈" ? esc(i.geo) : ""}</td>
@@ -467,7 +554,8 @@ ${brokerRows}
 <td>${net20Cell(i)}</td>
 <td class="recent">${recent}</td>
 <td class="note">${esc(i.note ?? "")}</td>
-<td>${ma20Chip(i, false)}</td><td>${ma10Chip(i, false)}</td>
+<td>${ma20Chip(i, false)}</td>
+<td>${ma10Chip(i, false)}</td>
 </tr>`;
   }).join("\n");
 
@@ -548,15 +636,17 @@ ${renderSubpageNav("broker-watch.html")}
 <li>觸發條件：截至報告交易日（含當日）的最近 5 個交易日，任一天買超／賣超依方向達到門檻；雙向採絕對值。未設門檻不觸發，無交易日補零。觸發分點依最近一次觸發方向分成多方（買超）、空方（賣超）兩區，區內依股票分組，每個分點一列；股票依組內最近觸發日期遞減，同日依組內最佳地緣（地緣、同生活圈、其餘），再依該日最大觸發張數絕對值遞減排序。組內依最近觸發日期、地緣、該次張數絕對值排序。</li>
 <li>資料來源：富邦 e01 券商分點進出（約 45 個交易日滾動），每天累積存檔，時間越久歷史越長。</li>
 <li>10 日線 = 近 10 個交易日收盤平均（未還原），報告日收盤在其上為「線上」。</li>
-<li>20 日線 = 近 20 個交易日收盤平均（未還原，截至報告日含當日）；收盤高於為上、低於為下、相等為持平，不足 20 日標示「資料不足」。觸發清單預設只顯示多方且收盤在 20 日線上、空方且收盤在 20 日線下的股票；勾選「顯示全部分點」看完整清單。</li>
+<li>20 日線 = 近 20 個交易日收盤平均（未還原，截至報告日含當日）；收盤高於為上、低於為下、相等為持平，不足 20 日標示「資料不足」。觸發清單預設只顯示多方且收盤在 20 日線上、空方且收盤在 20 日線下的股票；勾選「顯示全部分點」看完整清單。僅整理籌碼與均線位置，不代表獲利機率，也不代表可借券或可放空。</li>
 <li>「個股期貨」標籤代表期交所有掛該檔個股期貨；標「小型」代表另有小型合約（100 股，標準型 2,000 股）。「只看有個股期貨／只看有小型期貨」兩個篩選可同時使用。</li>
 <li>分點不代表特定人，僅作籌碼參考；點分點名稱可到 e01 看完整走勢。</li>
 </ul></div>
 </details>
-<div class="watch-lists">
+${hits ? `<div class="watch-lists">
 <div class="filters"><label class="ma-toggle"><input type="checkbox" id="show-all-groups"> 顯示全部分點（關閉時只看：多方且收盤在 20 日線上、空方且收盤在 20 日線下）</label>
 <label class="ma-toggle"><input type="checkbox" id="futures-only"> 只看有個股期貨</label><label class="ma-toggle"><input type="checkbox" id="small-only"> 只看有小型期貨</label></div>
-${hits ? `${section("多方：最近觸發為買超", "pos", longs)}\n${section("空方：最近觸發為賣超", "neg", shorts)}` :'<p class="muted">近 5 個交易日沒有達門檻的分點。</p>'}
+${section("多方：最近觸發為買超", "pos", longs)}
+${section("空方：最近觸發為賣超", "neg", shorts)}
+</div>` :'<p class="muted">近 5 個交易日沒有達門檻的分點。</p>'}
 <details class="others"><summary>其餘 ${others.length} 組（近 5 日未達門檻）</summary>
 <div class="tablebox"><table>
 <tr><th>股票</th><th>分點</th><th>等級</th><th>地緣</th><th>今日</th><th>門檻</th><th>最近觸發</th><th>近20日</th><th>近 5 日</th><th>備註</th><th>20日線</th><th>10日線</th></tr>
@@ -635,7 +725,7 @@ async function main() {
     const config: WatchItem[] = existsSync(configPath) ? JSON.parse(readFileSync(configPath, "utf8")).items : [];
     const byPageId = new Map(config.filter((i) => i.pageId).map((i) => [i.pageId, i]));
     const byPair = new Map(config.map((i) => [`${i.stockCode}-${i.brokerCode}`, i]));
-    const report = await withFutures(await withMa10(withRecent5({ ...latest, items: latest.items.map((item) => {
+    const report = await withFutures(await withMovingAverages(withRecent5({ ...latest, items: latest.items.map((item) => {
       const cached = byPageId.get(item.pageId) ?? byPair.get(`${item.stockCode}-${item.brokerCode}`);
       return { ...item, geo: item.geo ?? cached?.geo ?? "未知", geoReason: item.geoReason ?? cached?.geoReason ?? "" };
     }) }), (date) => {
@@ -722,7 +812,7 @@ async function main() {
     }
   }
 
-  const report = await withFutures(await withMa10(withRecent5({ tradingDate: date, notion: notionOk, items: results })));
+  const report = await withFutures(await withMovingAverages(withRecent5({ tradingDate: date, notion: notionOk, items: results })));
   writeFileSync(resolve(process.cwd(), "data/broker-watch-latest.json"), JSON.stringify(report, null, 2));
   writeFileSync(resolve(process.cwd(), "data/broker-watch.html"), renderHtml(report));
   const hits = triggeredPairs(report.items);

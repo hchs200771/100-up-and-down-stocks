@@ -1,5 +1,7 @@
 /**
- * npx tsx scripts/tag-broker-geo.ts [--offline]
+ * npx tsx scripts/tag-broker-geo.ts [--offline] [--candidates a.json,b.json]
+ * --candidates: tag winner-broker candidate files (scan-winner-brokers) in place with geo/geoReason
+ *   instead of the watchlist.
  * Cache-first: remove data/cache/geo files explicitly to refresh official data.
  * --offline forbids downloads and fails if a required cache is missing.
  * Does not run the daily report or update Notion.
@@ -8,6 +10,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "
 import { resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
+import { isHeadOfficeOrForeign } from "./lib/broker-geo";
 
 type Row = Record<string, string>;
 type Location = { city: string; district: string; address: string };
@@ -204,6 +207,7 @@ const NEIGHBORS = [
   ["台中市", "彰化縣"], ["台南市", "高雄市"],
 ];
 export function classify(sites: Site[], branch: Branch, brokerName: string): { geo: Geo; reason: string } {
+  if (isHeadOfficeOrForeign(brokerName)) return { geo: "否", reason: "券商總公司／外資，不算地緣" };
   const known = sites.filter(s => s.city);
   if (!branch.city || !known.length) return { geo: "未知", reason: !branch.city ? "分點位置未能確定" : "公司位置未能確定" };
   const branchZones = parkZones(branch, brokerName);
@@ -270,7 +274,14 @@ export async function main() {
   const activeFactories = factories.filter(r => r["工廠登記狀態"] === "生產中")
     .map(row => ({ row, name: companyName(row["工廠名稱"]) }));
   const companies = new Map([...listed, ...otcZh].map(r => [r["公司代號"], r]));
-  const watch: Watch[] = JSON.parse(readFileSync(resolve("data/broker-watch-config.json"), "utf8")).items;
+  const candidateArg = process.argv[process.argv.indexOf("--candidates") + 1];
+  const candidateFiles = process.argv.includes("--candidates") ? (candidateArg ?? "").split(",").filter(Boolean) : [];
+  if (process.argv.includes("--candidates") && !candidateFiles.length) throw new Error("--candidates 需要檔案路徑（逗號分隔）");
+  type Candidate = { stock: string; stockName: string; name: string; displayCode: string; geo?: Geo; geoReason?: string };
+  const candidates = new Map(candidateFiles.map((f) => [f, JSON.parse(readFileSync(resolve(f), "utf8")) as Candidate[]]));
+  const watch: Watch[] = candidateFiles.length
+    ? [...candidates.values()].flat().map((c) => ({ pageId: "", stockCode: c.stock, stockName: c.stockName, broker: c.name, brokerCode: c.displayCode }))
+    : JSON.parse(readFileSync(resolve("data/broker-watch-config.json"), "utf8")).items;
   if (!Array.isArray(watch)) throw new Error("watchlist.items 必須是陣列");
   const siteCache = new Map<string, { sites: Site[]; warning: string }>();
   for (const item of watch) {
@@ -300,6 +311,20 @@ export async function main() {
     return { pageId, stockCode, stockName, broker, brokerCode, ...result,
       reason: `${result.reason}${warning ? `；${warning}` : ""}`, companySites, branch };
   });
+  if (candidateFiles.length) {
+    const byPair = new Map(items.map((i) => [`${i.stockCode}/${i.brokerCode}`, i]));
+    for (const [file, list] of candidates) {
+      for (const c of list) {
+        const tagged = byPair.get(`${c.stock}/${c.displayCode}`)!;
+        c.geo = tagged.geo;
+        c.geoReason = tagged.reason;
+      }
+      writeFileSync(resolve(file), JSON.stringify(list, null, 2));
+      const count = (g: Geo) => list.filter((c) => c.geo === g).length;
+      console.log(`${file}: ${list.length} 組；地緣 ${count("地緣")}、同生活圈 ${count("同生活圈")}、否 ${count("否")}、未知 ${count("未知")}`);
+    }
+    return;
+  }
   const output = resolve("data/broker-geo.json");
   writeFileSync(output, JSON.stringify({ generatedAt: new Date().toISOString(), items }, null, 2) + "\n");
   console.log(`\n已寫入 ${output} (${items.length} pairs)`);

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { parseBcdData, parseBrokerList, normalizeBrokerName, isTriggered, mergeHistory } from "../scripts/fetch-broker-watch.ts";
+import { parseBcdData, parseBrokerList, normalizeBrokerName, isTriggered, mergeHistory, ma20Position, ma20SideTitle } from "../scripts/fetch-broker-watch.ts";
 
 test("parseBcdData: 解析日期、收盤、買賣超，跨年的月日歸到去年", () => {
   const html = `GetBcdData('1230,0102 50,51.5 -12,400');`;
@@ -44,7 +44,7 @@ import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { JSDOM } from "jsdom";
-import { withRecent5, withMa10, triggeredPairs, renderHtml, type ReportItem } from "../scripts/fetch-broker-watch.ts";
+import { withRecent5, withMa10, withMovingAverages, triggeredPairs, renderHtml, todayMa20Qualifies, maSideGroups, type ReportItem } from "../scripts/fetch-broker-watch.ts";
 
 const pair = (stockCode: string, direction: ReportItem["direction"] = "雙向"): ReportItem => ({
   pageId: stockCode, title: stockCode, stockCode, stockName: stockCode, broker: "測試分點",
@@ -69,7 +69,7 @@ test("MA10: shared ten-session window, above/below/equal chips, table and missin
   ] };
   const report = await withMa10(input, lookup);
   assert.equal(new Set(calls).size, calls.length);
-  assert.equal(calls.at(-1), "20261214"); // 20-session window for MA20
+  assert.equal(calls.at(-1), "20261224");
   assert.deepEqual(report.items.slice(0, 2).map((i) => [i.close, i.ma10, i.aboveMa10, i.ma10Pct]), [
     [110, 101, true, 8.9], [90, 99, false, -9.1],
   ]);
@@ -82,7 +82,6 @@ test("MA10: shared ten-session window, above/below/equal chips, table and missin
   assert.equal(doc.querySelectorAll(".stock-header .ma10.neg").length, 1);
   assert.equal(doc.querySelectorAll(".stock-group")[2].querySelector(".ma10"), null);
   assert.deepEqual([...doc.querySelectorAll(".others .ma10")].map((n) => n.textContent), ["上 +8.9%", "上 +0.0%"]);
-  assert.deepEqual([...doc.querySelectorAll(".stock-header .ma20")].map((n) => n.textContent), ["20日線上 +9.5%", "20日線下 -9.5%", "20日線資料不足"]);
   assert.equal(doc.querySelector(".others th:last-child")?.textContent, "10日線");
   const row = doc.querySelector(".watch-row")!;
   assert.deepEqual([...row.children].map((n) => n.getAttribute("class")), ["broker", "row-main", "row-note", "bars"]);
@@ -218,6 +217,7 @@ test("main report broker summary uses recent5 instead of today's trigger and lin
   const render = runInNewContext(`${js}\nrenderHome`, {
     triggeredPairs, withRecent5,
     renderMarketRegime: () => "", renderHoldingLevel: () => "",
+    renderFocus: () => "", renderDecisionBoard: () => "", renderMoneyFlow: () => "",
     readDataJson: (path: string) => path === "data/broker-watch-latest.json"
       ? { tradingDate: "2026-10-22", notion: false, items: [pastHit, quiet] } : null,
   });
@@ -249,4 +249,174 @@ test("net20: shared window excludes old/future trades, counts coverage, renders 
     assert.ok(doc.querySelector('.others [title="近 20 個交易日累計淨買賣超"] .neg'));
     assert.ok([...doc.querySelectorAll("th")].some((n) => n.textContent === "近20日"));
   } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+const onItem = (over: Partial<ReportItem>): ReportItem => ({
+  ...pair("x"), status: "ok", net: 100, close: 110, ma20: 100, ma20Pct: 10, ...over,
+});
+
+test("當日分點 × 月線: direction and threshold decide the side; under-threshold only when asked", () => {
+  assert.equal(todayMa20Qualifies(onItem({ net: 100 }), "long"), true); // equal to threshold counts
+  assert.equal(todayMa20Qualifies(onItem({ net: 100 }), "short"), false);
+  assert.equal(todayMa20Qualifies(onItem({ net: 99 }), "long"), false);
+  assert.equal(todayMa20Qualifies(onItem({ net: 99 }), "long", true), true);
+  assert.equal(todayMa20Qualifies(onItem({ net: 99, direction: "賣超" }), "long", true), false);
+  assert.equal(todayMa20Qualifies(onItem({ net: 99, direction: "買超" }), "long", true), true);
+  const short = { net: -100, close: 90, ma20: 100, ma20Pct: -10 };
+  assert.equal(todayMa20Qualifies(onItem(short), "short"), true);
+  assert.equal(todayMa20Qualifies(onItem({ ...short, net: -99 }), "short"), false);
+  assert.equal(todayMa20Qualifies(onItem({ ...short, net: -99 }), "short", true), true);
+  assert.equal(todayMa20Qualifies(onItem({ ...short, direction: "買超" }), "short", true), false);
+  assert.equal(todayMa20Qualifies(onItem({ ...short, net: -300, direction: "賣超" }), "short"), true);
+  assert.equal(todayMa20Qualifies(onItem({ ...short, net: 300 }), "short", true), false);
+  assert.equal(todayMa20Qualifies(onItem({ net: 300, close: 90 }), "long", true), false); // below MA20
+});
+
+test("當日分點 × 月線: uses today's net and today's close, not an older trigger", () => {
+  const priorTrigger = onItem({ net: 50, triggered5: true, recent5: [{ date: "2027-01-04", net: 500 }] });
+  assert.equal(todayMa20Qualifies(priorTrigger, "long"), false);
+  const todayTrigger = onItem({ net: 300, triggered5: false, recent5: [{ date: "2027-01-04", net: -500 }] });
+  assert.equal(todayMa20Qualifies(todayTrigger, "long"), true);
+  assert.equal(todayMa20Qualifies(todayTrigger, "short"), false);
+});
+
+test("當日分點 × 月線: equal close is neutral; stale, missing and zero values are excluded", () => {
+  const flat = { close: 100, ma20: 100, ma20Pct: 0 };
+  assert.equal(todayMa20Qualifies(onItem(flat), "long", true), false);
+  assert.equal(todayMa20Qualifies(onItem(flat), "short", true), false);
+  assert.equal(todayMa20Qualifies(onItem({ status: "stale", net: undefined }), "long", true), false);
+  assert.equal(todayMa20Qualifies(onItem({ status: "unresolved", net: undefined }), "long", true), false);
+  assert.equal(todayMa20Qualifies(onItem({ net: null }), "long", true), false);
+  assert.equal(todayMa20Qualifies(onItem({ net: 0 }), "long", true), false);
+  assert.equal(todayMa20Qualifies(onItem({ ma20: undefined, ma20Pct: undefined }), "long", true), false);
+  assert.equal(todayMa20Qualifies(onItem({ close: undefined }), "long", true), false);
+});
+
+test("當日分點 × 月線: side titles say above/below the 20-day line, not cross or break", () => {
+  assert.equal(ma20SideTitle("long"), "多方：當日買超，收盤高於 20 日線");
+  assert.equal(ma20SideTitle("short"), "空方：當日賣超，收盤低於 20 日線");
+});
+
+test("當日分點 × 月線: MA20 position ignores float noise from summing 20 identical prices", () => {
+  const prices = Array.from({ length: 20 }, () => 0.1);
+  const ma20 = prices.reduce((sum, p) => sum + p, 0) / 20;
+  assert.equal(ma20Position({ close: 0.1, ma20 }), "equal");
+  assert.equal(ma20Position({ close: 0.11, ma20 }), "above"); // a real tick still counts
+  assert.equal(ma20Position({ close: 0.09, ma20 }), "below");
+  assert.equal(ma20Position({ close: 100, ma20: 100.01 }), "below");
+  assert.equal(ma20Position({ close: 100.01, ma20: 100 }), "above");
+  assert.equal(ma20Position({ close: 100, ma20: undefined as unknown as number }), undefined);
+});
+
+test("withMovingAverages: one twenty-session fetch feeds MA20 and MA10; withMa10 fetches ten only", async () => {
+  const market = Object.fromEntries(Array.from({ length: 501 }, (_, n) => [`market${n}`, 1]));
+  // back(date) = calendar days before the report date 2027-02-20; back 0 is the report day.
+  const back = (date: string) => (Date.parse("2027-02-20T00:00:00Z")
+    - Date.parse(`${date.slice(0, 4)}-${date.slice(4, 6)}-${date.slice(6)}T00:00:00Z`)) / 86_400_000;
+  const lookupWith = (calls: string[], presentBelow: number, gapAt = -1) => (date: string) => {
+    calls.push(date);
+    const n = back(date);
+    if (n >= presentBelow) return undefined;
+    return { ...market, stk: n === 0 ? 120 : 100, ...(n === gapAt ? { stk: undefined } : {}) };
+  };
+  const report = { tradingDate: "2027-02-20", notion: false, items: [pair("stk")] };
+
+  const calls20: string[] = [];
+  const full = await withMovingAverages(report, lookupWith(calls20, 20));
+  assert.equal(calls20.length, 20);
+  assert.equal(full.items[0].ma10, 102);
+  assert.equal(full.items[0].ma20, 101);
+  assert.equal(full.items[0].ma20Pct, 18.8);
+  assert.equal(full.items[0].close, 120);
+  assert.equal(full.items[0].aboveMa10, true);
+
+  const calls10: string[] = [];
+  const ten = await withMa10(report, lookupWith(calls10, 20));
+  assert.equal(calls10.length, 10);
+  assert.equal(ten.items[0].ma10, 102);
+  assert.equal("ma20" in ten.items[0], false);
+
+  // Only ten sessions exist: MA10 survives, MA20 is marked unknown rather than bridged.
+  const short = await withMovingAverages(report, lookupWith([], 10));
+  assert.equal(short.items[0].ma10, 102);
+  assert.equal(short.items[0].ma20, undefined);
+  assert.equal(todayMa20Qualifies({ ...short.items[0], net: 300, status: "ok", direction: "雙向" } as ReportItem, "long", true), false);
+
+  // A suspended stock inside the twenty-session window: MA20 unknown, MA10 (newest ten) still known.
+  const gapped = await withMovingAverages(report, lookupWith([], 20, 15));
+  assert.equal(gapped.items[0].ma10, 102);
+  assert.equal(gapped.items[0].ma20, undefined);
+  const gappedTen = await withMovingAverages(report, lookupWith([], 20, 5));
+  assert.equal(gappedTen.items[0].ma10, undefined);
+});
+
+test("當日分點 × 月線: side lists, conflicts, unique counts, toggle, empty states and explanation", () => {
+  const items: ReportItem[] = [
+    onItem({ stockCode: "A", stockName: "甲", broker: "甲分點", brokerCode: "1111", brokerHq: "1111", net: 500 }),
+    onItem({ stockCode: "A", stockName: "甲", broker: "乙分點", brokerCode: "2222", brokerHq: "2222", net: 50 }),
+    onItem({ stockCode: "A", stockName: "甲", broker: "丙分點", brokerCode: "3333", brokerHq: "3333", net: -300 }),
+    onItem({ stockCode: "E", stockName: "戊", broker: "辛分點", brokerCode: "7777", brokerHq: "7777", net: 50 }),
+    onItem({ stockCode: "B", stockName: "乙", broker: "丁分點", brokerCode: "4444", brokerHq: "4444", net: -200, close: 90, ma20: 100, ma20Pct: -10 }),
+    onItem({ stockCode: "C", stockName: "丙", broker: "戊分點", brokerCode: "5555", brokerHq: "5555", net: 100, close: 100, ma20: 100, ma20Pct: 0 }),
+    onItem({ stockCode: "D", stockName: "丁", broker: "己分點", brokerCode: "6666", brokerHq: "6666", status: "stale", net: undefined, close: undefined, ma20: undefined, ma20Pct: undefined }),
+  ];
+  assert.deepEqual(maSideGroups(items, "long").groups.map((g) => [g.pairs[0].stockCode, g.strict]), [["A", true], ["E", false]]);
+  assert.deepEqual(maSideGroups(items, "short"), { groups: [{ pairs: [items[4]], strict: true }], strictCount: 1, allCount: 1 });
+
+  const hit = (o: Partial<ReportItem>) => ({ ...onItem(o), triggered5: true, recent5: [{ date: "2027-01-04", net: o.net as number }] }) as ReportItem;
+  const watch = [
+    hit({ stockCode: "A", stockName: "甲", broker: "甲分點", brokerCode: "1111", brokerHq: "1111", net: 500 }),
+    hit({ stockCode: "F", stockName: "己", broker: "庚分點", brokerCode: "8888", brokerHq: "8888", net: 300, close: 90, ma20: 100, ma20Pct: -10 }),
+    hit({ stockCode: "B", stockName: "乙", broker: "丁分點", brokerCode: "4444", brokerHq: "4444", net: -200, close: 90, ma20: 100, ma20Pct: -10 }),
+    items[6],
+  ];
+  const dom = new JSDOM(renderHtml({ tradingDate: "2027-01-04", notion: false, items: watch }, new Set(["F", "B"])), { runScripts: "dangerously" });
+  const doc = dom.window.document;
+  assert.equal(doc.querySelector(".ma-section"), null, "no separate MA20 block");
+  const lists = doc.querySelector(".watch-lists")!;
+  assert.deepEqual([...lists.querySelectorAll<HTMLElement>("article.stock-group")].map((g) => g.dataset.ma), ["1", "0", "1"]);
+  const [longCnt, shortCnt] = [...lists.querySelectorAll<HTMLElement>(".cnt")];
+  assert.equal(longCnt.textContent, "1");
+  assert.equal(shortCnt.textContent, "1");
+  const toggle = doc.querySelector<HTMLInputElement>("#show-all-groups")!;
+  assert.equal(toggle.checked, false);
+  assert.equal(lists.classList.contains("show-all"), false);
+  toggle.checked = true;
+  toggle.dispatchEvent(new dom.window.Event("change"));
+  assert.equal(lists.classList.contains("show-all"), true);
+  assert.equal(longCnt.textContent, "2");
+  toggle.checked = false;
+  toggle.dispatchEvent(new dom.window.Event("change"));
+  assert.equal(longCnt.textContent, "1");
+  assert.deepEqual([...lists.querySelectorAll<HTMLElement>("article.stock-group")].map((g) => g.dataset.fut), ["0", "1", "1"]);
+  assert.equal(lists.querySelectorAll(".chip.fut").length, 2);
+  const fut = doc.querySelector<HTMLInputElement>("#futures-only")!;
+  fut.checked = true;
+  fut.dispatchEvent(new dom.window.Event("change"));
+  assert.equal(lists.classList.contains("fut-only"), true);
+  assert.equal(longCnt.textContent, "0"); // A has no futures, F is below MA20
+  assert.equal(lists.querySelector<HTMLElement>(".side-pos")!.previousElementSibling!.hasAttribute("hidden"), false);
+  assert.equal(shortCnt.textContent, "1");
+  toggle.checked = true;
+  toggle.dispatchEvent(new dom.window.Event("change"));
+  assert.equal(longCnt.textContent, "1");
+
+  const onlyBelow = new JSDOM(renderHtml({ tradingDate: "2027-01-04", notion: false, items: [watch[1]] })).window.document;
+  const empty = onlyBelow.querySelector<HTMLElement>(".watch-lists .empty")!;
+  assert.equal(empty.hidden, false);
+  assert.match(empty.textContent!, /目前篩選條件下沒有多方分點/);
+
+  const headers = [...doc.querySelectorAll("details.others th")].map((n) => n.textContent);
+  assert.equal(headers[headers.indexOf("10日線") - 1], "20日線");
+  assert.equal(doc.querySelector("details.others th:last-child")?.textContent, "10日線");
+});
+
+test("geo: head offices and foreign brokers are never 地緣/同生活圈", () => {
+  const items = [
+    { ...pair("hq"), broker: "富邦證券", geo: "地緣" as const, geoReason: "同行政區" },
+    { ...pair("foreign"), broker: "港商麥格理", geo: "同生活圈" as const },
+    { ...pair("branch"), broker: "元大-館前", geo: "地緣" as const, geoReason: "同行政區" },
+  ];
+  const out = withRecent5({ tradingDate: "2027-01-04", notion: false, items }, "/nonexistent").items;
+  assert.deepEqual(out.map((i) => i.geo), ["否", "否", "地緣"]);
 });
