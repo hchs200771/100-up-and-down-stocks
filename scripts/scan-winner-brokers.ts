@@ -258,7 +258,7 @@ export function gradeBranches(
     t.gross += b.buy + b.sell;
     totals.set(code, t);
   }
-  const filteredReasons = { directionality: 0, inactive: 0, nonPositivePnl: 0, noQualifyingEpisode: 0, missingPrice: 0 };
+  const filteredReasons = { directionality: 0, inactive: 0, nonPositivePnl: 0, noQualifyingEpisode: 0, missingPrice: 0, bigLoss: 0 };
   const unresolvedNames: string[] = [];
   const branches = [...identities].flatMap(([code, b]) => {
     const resolvedName = clean(b.name) || brokerNames.get(code) || "";
@@ -275,11 +275,13 @@ export function gradeBranches(
     if (pnls.some((p) => p === null)) { filteredReasons.missingPrice++; return []; }
     const pnl = pnls.reduce((sum, p) => sum + p!, 0) / 1e8;
     if (pnl <= 0) { filteredReasons.nonPositivePnl++; return []; }
+    const bigLoss = bigLossOf(episodes);
+    // 使用者決定（2026-12-16）：A 必須從沒虧過 20% 以上（含未平倉），賠過一次就排除。
+    if (wins >= 2 && bigLoss.count > 0) { filteredReasons.bigLoss++; return []; }
     const list = wins >= 2 ? "A" : wins === 1 ? "B" : holdingWinner ? "holding" : null;
     if (!list) { filteredReasons.noQualifyingEpisode++; return []; }
     if (!resolvedName) unresolvedNames.push(code);
     const open = [...episodes].reverse().find((e) => e.status === "open");
-    const bigLoss = bigLossOf(episodes);
     return [{ name, displayCode: code, hq: b.hq, D, wins, pnl, list, bigLoss,
       latestOpen: open ? compactEpisode(open, mark) : null,
       episodes: episodes.map((e) => compactEpisode(e, mark)) }];

@@ -31,6 +31,12 @@ test("daily two-observation winner qualifies; weekly default still requires thre
   const repeated = [...weeks, ...weeks.map((w, i) => ({ ...w, monday: `2026-11-${19 + i}`, friday: `2026-11-${19 + i}` }))];
   const repeatedPrices = new Map([...prices, ["2026-11-19", { mean: 100, days: 1 }], ["2026-11-20", { mean: 120, days: 1 }]]);
   assert.equal(gradeBranches(repeated, repeatedPrices, 120, new Map(), options).branches[0].list, "A");
+  // Two wins plus one closed loss of 20% or more: excluded from A, counted as bigLoss.
+  const loser = [...repeated, ...weeks.map((w, i) => ({ ...w, monday: `2026-11-${23 + i}`, friday: `2026-11-${23 + i}` }))];
+  const loserPrices = new Map([...repeatedPrices, ["2026-11-23", { mean: 100, days: 1 }], ["2026-11-24", { mean: 79, days: 1 }]]);
+  const graded = gradeBranches(loser, loserPrices, 120, new Map(), options);
+  assert.equal(graded.branches.length, 0);
+  assert.equal(graded.filteredReasons.bigLoss, 1);
 });
 
 test("daily minimum also applies to open holding winners", () => {
