@@ -315,9 +315,9 @@
    "status": "open"
   },
   "lastClose": 182.5,
-  "lastDate": "2026-12-15",
+  "lastDate": "2026-12-16",
   "ret": 16.39,
-  "held": 34
+  "held": 35
  },
  {
   "code": "6925",
@@ -574,10 +574,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 326.5,
-  "lastDate": "2026-12-15",
-  "ret": 4.55,
-  "held": 13
+  "lastClose": 335.5,
+  "lastDate": "2026-12-16",
+  "ret": 7.45,
+  "held": 14
  },
  {
   "code": "6199",
@@ -595,9 +595,9 @@
    "status": "open"
   },
   "lastClose": 182.5,
-  "lastDate": "2026-12-15",
+  "lastDate": "2026-12-16",
   "ret": 3.98,
-  "held": 10
+  "held": 11
  },
  {
   "code": "2597",
@@ -639,15 +639,25 @@
   "risk": 7.17,
   "gap": 13,
   "ma20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-02",
+   "exit": 144.5,
+   "reason": "stop",
+   "ret": 4.3,
+   "held": 1
   },
   "d60": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-02",
+   "exit": 144.5,
+   "reason": "stop",
+   "ret": 4.3,
+   "held": 1
   },
-  "lastClose": 590,
-  "lastDate": "2026-12-15",
-  "ret": 6.48,
-  "held": 10
+  "lastClose": 132.75,
+  "lastDate": "2026-12-16",
+  "ret": -4.23,
+  "held": 11
  },
  {
   "code": "2453",
@@ -724,10 +734,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 127.5,
-  "lastDate": "2026-12-15",
-  "ret": 11.24,
-  "held": 7
+  "lastClose": 129.5,
+  "lastDate": "2026-12-16",
+  "ret": 13,
+  "held": 8
  },
  {
   "code": "6150",
@@ -864,10 +874,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 87,
-  "lastDate": "2026-12-15",
-  "ret": 1.99,
-  "held": 3
+  "lastClose": 87.1,
+  "lastDate": "2026-12-16",
+  "ret": 2.11,
+  "held": 4
  },
  {
   "code": "8272",
@@ -884,10 +894,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 131,
-  "lastDate": "2026-12-15",
-  "ret": 4.2,
-  "held": 3
+  "lastClose": 137.5,
+  "lastDate": "2026-12-16",
+  "ret": 9.4,
+  "held": 4
  },
  {
   "code": "2412",
@@ -904,10 +914,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 172.5,
-  "lastDate": "2026-12-15",
-  "ret": -0.6,
-  "held": 0
+  "lastClose": 173.5,
+  "lastDate": "2026-12-16",
+  "ret": -0.02,
+  "held": 1
  },
  {
   "code": "7765",
@@ -924,10 +934,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 464,
-  "lastDate": "2026-12-15",
-  "ret": -0.6,
-  "held": 0
+  "lastClose": 461,
+  "lastDate": "2026-12-16",
+  "ret": -1.25,
+  "held": 1
  },
  {
   "code": "6245",
@@ -939,14 +949,24 @@
   "risk": 4.94,
   "gap": 4,
   "ma20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-16",
+   "exit": 117.88,
+   "reason": "stop",
+   "ret": -5.54,
+   "held": 1
   },
   "d60": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-16",
+   "exit": 117.88,
+   "reason": "stop",
+   "ret": -5.54,
+   "held": 1
   },
-  "lastClose": 124,
-  "lastDate": "2026-12-15",
-  "ret": -0.6,
-  "held": 0
+  "lastClose": 119,
+  "lastDate": "2026-12-16",
+  "ret": -4.63,
+  "held": 1
  }
 ]

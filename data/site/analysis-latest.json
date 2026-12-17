@@ -1,3631 +1,1725 @@
 {
-  "timestamp": "2026/12/16",
-  "date": "2026-12-16",
+  "timestamp": "2026/12/17",
+  "date": "2026-12-17",
   "gainers": [
-    {
-      "category": "ASIC/IP矽智財",
-      "stocks": [
-        "創意(3443)",
-        "M31(6643)",
-        "世芯-KY(3661)",
-        "巨有科技(8227)",
-        "智原(3035)",
-        "晶心科(6533)",
-        "力旺(3529)"
-      ],
-      "story": "12/16 盤中市場報導指出，矽智財 IP 族群走強，晶心科率先亮燈，世芯-KY 與力旺領軍，資金回流高附加價值 IC 設計與 IP 股；該報導未點名單一公司公告或具體新催化，12/16 當日查無公司重訊或法說層級的新事實。推論上，這屬於 AI 客製化晶片（ASIC）與 IP 授權題材的舊題材延續：11/30、12/01 族群已有多檔亮燈，12/16 再度表態，市場可能是在高價 IC 設計股回檔後回補，仍待驗證。代表股對照：創意、世芯-KY、巨有、智原、晶心科、M31 收盤同步逼近漲停，而力旺升幅略小且處於處置狀態，智原當日外資買超顯著，顯示買盤並非全面一致。反證：創意、世芯-KY 外資賣超，主要買盤集中在智原一檔；11 月已有報導指力旺、M31、晶心科自高點回檔近半，股價修復是否轉為趨勢，仍待後續訂單、IP 授權或量產進度驗證。",
-      "storySource": "worker",
-      "needsRewrite": false,
-      "confidence": "low",
-      "stage": "擴散",
-      "alsoInLosers": true,
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 24,
-        "chips": 20,
-        "risk": -15
-      },
-      "signals": {
-        "groupAvgPct": 9.821375323931022,
-        "instNetDirection": "mixed",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 60.649757284986684,
-        "highDayTrade": true,
-        "leaderConcentration": "broad",
-        "speculativeRatio": 0.14285714285714285,
-        "consecutiveDaysInStrong": 3,
-        "memberCountDelta": 6,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "DRAM/NAND記憶體模組與控制IC",
-      "stocks": [
-        "品安(8088)",
-        "威剛(3260)",
-        "創見(2451)",
-        "廣穎(4973)",
-        "宇瞻(8271)",
-        "十銓(4967)",
-        "晶豪科(3006)",
-        "群聯(8299)"
-      ],
-      "story": "記憶體模組與儲存產品位於晶片供應下游，原料採購成本、通路庫存及終端售價傳導是獲利變化的關鍵。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 20,
-        "chips": 20,
-        "risk": -10
-      },
-      "signals": {
-        "groupAvgPct": 8.844261306617671,
-        "instNetDirection": "mixed",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 59.68517980519661,
-        "highDayTrade": true,
-        "leaderConcentration": "broad",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 1,
-        "memberCountDelta": 6,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "DRAM/NAND記憶體",
-      "stocks": [
-        "華邦電(2344)",
-        "鈺創(5351)",
-        "南亞科(2408)",
-        "旺宏(2337)"
-      ],
-      "story": "華邦電 9.63%、鈺創 8.25%、南亞科 7.72%、旺宏 7.42%。",
-      "storySource": "preliminary",
-      "needsRewrite": true,
-      "confidence": "low",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 26,
-        "chips": 20,
-        "risk": -10
-      },
-      "signals": {
-        "groupAvgPct": 8.253378503992854,
-        "instNetDirection": "mixed",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 67.79962118172061,
-        "highDayTrade": true,
-        "leaderConcentration": "broad",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "一般網通/交換器",
-      "stocks": [
-        "友勁(6142)",
-        "盛達(3027)",
-        "康聯訊(3672)",
-        "安格(6684)",
-        "智邦(2345)"
-      ],
-      "story": "交換器與網路設備需求來自企業及資料中心網路建置。觀察設備更新與客戶採購，安格沿用歷史網通分類，具體晶片應用仍待確認。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "stage": "高潮",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 8,
-        "chips": 3,
-        "risk": -25
-      },
-      "signals": {
-        "groupAvgPct": 8.875961434802822,
-        "instNetDirection": "mixed",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 40.40910283745538,
-        "highDayTrade": true,
-        "leaderConcentration": "broad",
-        "speculativeRatio": 0.8,
-        "consecutiveDaysInStrong": 2,
-        "memberCountDelta": 4,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "半導體設備/測試介面",
-      "stocks": [
-        "敘豐(3485)",
-        "光焱科技(7728)",
-        "鏵友益(6877)",
-        "竹陞科技(6739)"
-      ],
-      "story": "12/16 當日找不到針對敘豐、光焱科技、鏵友益、竹陞科技的公司重訊、法說或訂單公告，這一群上榜的直接新催化仍待驗證。可對照的產業背景是：優分析彙整的 11 月營收顯示，測試介面廠旺矽 23.13 億元、精測 8.01 億元、穎崴 11.75 億元，第四季營收開始分化，穎崴 10、11 月平均月營收低於第三季；這代表大型測試介面廠的基本面並非全面加速，不足以解釋小型股同步大漲。光焱科技的舊題材是 1 月與宜特合作的矽光子量測驗證平台，屬題材延續而非 12/16 的新消息。從漲幅看，敘豐與光焱同為 10%、鏵友益 8.5%、竹陞 8.0%，市場可能是在交易 AI 測試與矽光子驗證的族群題材，這是推論，仍待驗證。反證是外資對敘豐、竹陞小幅賣超，三大法人無明顯買盤，且四檔多為小型股，漲幅可能偏向題材與資金輪動，而非業績確認。",
-      "storySource": "worker",
-      "needsRewrite": false,
-      "confidence": "low",
-      "stage": "擴散",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 24,
-        "chips": 13,
-        "risk": -15
-      },
-      "signals": {
-        "groupAvgPct": 9.126899964651821,
-        "instNetDirection": "mixed",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "broad",
-        "speculativeRatio": 0.75,
-        "consecutiveDaysInStrong": 2,
-        "memberCountDelta": 2,
-        "retreatSignal": false
-      }
-    },
     {
       "category": "工業自動化/機器人",
       "stocks": [
+        "全球傳動(4540)",
+        "直得(1597)",
+        "上銀(2049)",
+        "羅昇(8374)",
+        "達明(4585)",
+        "和大(1536)",
         "和椿(6215)",
         "大銀微系統(4576)",
-        "均豪(5443)",
-        "君帆(4584)"
+        "廣明(6188)"
       ],
-      "story": "工業自動化供應鏈涵蓋運動控制、機械零組件及產線設備，觀察機器人應用導入與製造業設備投資。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
+      "story": "12/17 MoneyDJ產業報導指出，美系機器人廠準備於2027年下半年至2028年量產，並要求供應鏈明年下半年備妥；上銀、全球傳動、直得已規劃人形機器人與機器狗零組件、模組的擴產或產能調整。量產準備若落實，可能帶動精密傳動零件需求，但報導未披露個別訂單。這項新催化與既有人形機器人題材延續相疊，傳動元件廠上銀、全球傳動、直得均上榜；達明屬協作機器人本體，廣明及和大等則缺少同日報導中的個別供貨佐證，顯示行情可能由傳動鏈消息外溢至相關概念股。美系量產時程仍在未來，實際客戶、訂單規模及擴產轉為營收的時間待驗證；羅昇與大銀微系統當沖比率均逾40%，短線波動風險較高。",
+      "confidence": "medium",
+      "entryScore": 76,
       "scoreBreakdown": {
-        "trend": null,
+        "trend": 36,
         "timing": 20,
-        "chips": 3,
-        "risk": -15
-      },
-      "signals": {
-        "groupAvgPct": 8.600682905758966,
-        "instNetDirection": "mixed",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 57.598518902934586,
-        "highDayTrade": true,
-        "leaderConcentration": "broad",
-        "speculativeRatio": 0.25,
-        "consecutiveDaysInStrong": 1,
-        "memberCountDelta": 3,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "低軌衛星/微波通訊",
-      "stocks": [
-        "啟碁(6285)",
-        "天擎(6708)",
-        "台揚(2314)"
-      ],
-      "story": "低軌衛星通訊涵蓋地面終端與微波傳輸設備。啟碁及天擎沿用歷史衛星題材，後續需確認相關產品、客戶驗證及訂單進度。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "stage": "高潮",
-      "alsoInLosers": true,
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 8,
-        "chips": 13,
-        "risk": -20
-      },
-      "signals": {
-        "groupAvgPct": 8.990975085350483,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 57.81646097626725,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0.3333333333333333,
-        "consecutiveDaysInStrong": 1,
-        "memberCountDelta": -1,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "連接器/線束",
-      "stocks": [
-        "詠昇(6418)",
-        "良維(6290)",
-        "嘉澤(3533)"
-      ],
-      "story": "連接器與線束負責系統內部訊號及電力傳輸，觀察高速傳輸、供電規格升級及新平台零組件需求。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "alsoInLosers": true,
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 20,
-        "chips": 3,
+        "chips": 20,
         "risk": 0
       },
-      "signals": {
-        "groupAvgPct": 9.842437654937655,
-        "instNetDirection": "mixed",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 33.33421624860628,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 2,
-        "memberCountDelta": -2,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "綠能/再生能源與電力工程",
-      "stocks": [
-        "東方風能(7786)",
-        "欣厚-KY(4924)",
-        "隆銘綠能(3018)"
-      ],
-      "story": "再生能源與電力工程涉及案場建置及工程執行，觀察新案取得與工程進度。欣厚依現有再生能源主業分類，相關業務貢獻仍待確認。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 20,
-        "chips": 13,
-        "risk": -15
-      },
-      "signals": {
-        "groupAvgPct": 9.580740190415733,
-        "instNetDirection": "mixed",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 28.98805005778539,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 1,
-        "memberCountDelta": 1,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "雲端AI/企業系統整合",
-      "stocks": [
-        "資拓宏宇(6614)",
-        "資通(2471)",
-        "仁大資訊(7767)"
-      ],
-      "story": "企業系統整合商承接雲端部署、資訊系統更新與資安需求，觀察企業數位化專案及軟體服務訂單。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "stage": "退潮",
-      "alsoInLosers": true,
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 2,
-        "chips": 3,
-        "risk": -20
-      },
-      "signals": {
-        "groupAvgPct": 9.906476284992118,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": true,
-        "avgDayTradeRatio": 79.59229300475705,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0.3333333333333333,
-        "consecutiveDaysInStrong": 2,
-        "memberCountDelta": -11,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "AI伺服器/系統組裝",
-      "stocks": [
-        "緯穎(6669)",
-        "技嘉(2376)"
-      ],
-      "story": "系統組裝廠承接AI伺服器整機與運算平台需求，後續關注雲端客戶採購、新平台導入及整機交付進度。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "stage": "啟動",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 32,
-        "chips": 13,
-        "risk": 0
-      },
-      "signals": {
-        "groupAvgPct": 9.216222985544583,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 38.547617956241,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "矽晶圓/半導體基板",
-      "stocks": [
-        "中美晶(5483)",
-        "環球晶(6488)"
-      ],
-      "story": "矽晶圓是半導體製造的上游基板材料，需求取決於晶圓廠投片與產能利用率，後續關注長約履行及庫存調整。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "stage": "高潮",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 8,
-        "chips": 3,
-        "risk": 0
-      },
-      "signals": {
-        "groupAvgPct": 9.084453625550733,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": true,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "半導體封測",
-      "stocks": [
-        "欣銓(3264)",
-        "頎邦(6147)"
-      ],
-      "story": "封裝測試服務位於晶片製造後段。欣銓依主業歸入封測服務，與歷史測試設備分類區隔，觀察客戶投片及測試產能利用率。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 26,
-        "chips": 13,
-        "risk": 0
-      },
-      "signals": {
-        "groupAvgPct": 9.04021552632371,
-        "instNetDirection": "mixed",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "功率元件/電源管理IC",
-      "stocks": [
-        "矽力*-KY(6415)",
-        "沛亨(6291)"
-      ],
-      "story": "電源管理IC負責電子系統的電壓調節與供電控制，觀察終端產品補庫存及高效率電源設計導入。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 26,
-        "chips": 13,
-        "risk": -10
-      },
-      "signals": {
-        "groupAvgPct": 7.801701570680628,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 50.56245507881057,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "網通IC/乙太網路控制晶片",
-      "stocks": [
-        "達發(6526)",
-        "九暘(8040)"
-      ],
-      "story": "乙太網路控制晶片位於網通設備上游，觀察網路傳輸規格升級及設備廠拉貨需求。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 26,
-        "chips": 23,
-        "risk": -15
-      },
-      "signals": {
-        "groupAvgPct": 7.7817074368798504,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 43.47462312423407,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0.5,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
+      "entryAction": "標準持有",
+      "entryRationale": "長線需求具潛力，時機與籌碼支撐，可持有並守紀律"
     },
     {
       "category": "光通訊/CPO矽光子",
       "stocks": [
-        "萊德光電-KY(7717)",
-        "眾達-KY(4977)"
+        "環宇-KY(4991)",
+        "華星光(4979)",
+        "波若威(3163)",
+        "訊芯-KY(6451)",
+        "光聖(6442)",
+        "聯亞(3081)",
+        "統新(6426)"
       ],
-      "story": "高速光通訊元件承接資料中心頻寬升級需求。眾達依光通訊主業歸類，萊德光電沿用歷史光通訊題材，需確認其光電元件在相關應用的實際進度。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "alsoInLosers": true,
+      "story": "12/16湧德法說表示，AI伺服器、交換器與集線器需求帶動其光通訊產品今年營收估增五成、2027年再增逾八成，並稱明年整體營收目標成長20%；這是近期需求與成長預期的新增訊號，沿高速網通介面、線材與光模組供應鏈傳導，支持光互連題材延續。湧德並非本日名單成員，因此這項法說提供族群需求背景，不能直接證明名單股訂單同步增加；名單中環宇-KY、華星光收漲停，但聯亞、光聖等代表股當日外資賣超，顯示上榜較可能是題材交易擴散，個別公司的受惠程度仍待驗證。AI資料中心光互連是舊題材延續，這次法說增添了可量化的需求預期；CPO導入時程及名單股新增訂單未見本次查詢期間的公司證據。訊芯-KY當沖比約41%、光聖約59%，短線波動風險偏高。",
+      "confidence": "medium",
+      "entryScore": 46,
       "scoreBreakdown": {
-        "trend": null,
+        "trend": 38,
         "timing": 20,
-        "chips": 13,
+        "chips": 3,
         "risk": -15
       },
-      "signals": {
-        "groupAvgPct": 8.571428571428571,
-        "instNetDirection": "mixed",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 64.1296649400189,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0.5,
-        "consecutiveDaysInStrong": 1,
-        "memberCountDelta": 1,
-        "retreatSignal": false
-      }
+      "entryAction": "不碰減碼",
+      "entryRationale": "長線需求具潛力，時機或籌碼風險高，暫不介入"
     },
     {
-      "category": "CCL/銅箔基板",
+      "category": "CCL/銅箔基板與上游材料",
       "stocks": [
+        "台燿(6274)",
+        "建榮(5340)",
+        "南亞(1303)",
+        "台玻(1802)",
         "騰輝電子-KY(6672)",
         "聯茂(6213)"
       ],
-      "story": "銅箔基板是PCB上游核心材料，高速傳輸對低損耗材料的要求提升，觀察高階板材認證與出貨進度。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "alsoInLosers": true,
+      "story": "12/15 經濟日報報導，台燿公告11月自結稅後純益13.55億元、年增243.9%，EPS 4.51元，反映AI伺服器與高速網通高階材料需求帶動的獲利彈性；12/3 騰輝電子-KY公布11月營收12.9億元、年增260%，並稱高階CCL及特殊材料需求增加。需求端的AI伺服器與高速網通升級可能延續至低損耗CCL，但今日上榜涵蓋CCL廠、銅箔及玻纖相關材料股，較像市場交易高階材料景氣與供應鏈題材；台燿有近期獲利數據支撐，騰輝則有營收成長佐證，南亞、台玻、建榮及聯茂缺少本時段可確認的同等新增公司證據。台燿獲利公告與騰輝營收提供題材依據，但當日機構買賣方向分歧且多檔出現賣超，漲停延續性仍待後續營收與高階材料出貨驗證。",
+      "confidence": "medium",
+      "entryScore": 50,
       "scoreBreakdown": {
-        "trend": null,
+        "trend": 36,
         "timing": 26,
+        "chips": 3,
+        "risk": -15
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "長線需求具潛力，時機或籌碼風險高，暫不介入"
+    },
+    {
+      "category": "工業電腦/嵌入式系統",
+      "stocks": [
+        "凌華(6166)",
+        "東擎科技(7710)",
+        "威強電(3022)",
+        "磐儀(3594)",
+        "新漢(8234)"
+      ],
+      "story": "12/17 財訊快報報導，市場題材轉向邊緣／實體 AI，人形機器人與低軌衛星題材延續，量子電腦資安疑慮帶動後量子密碼學受關注；報導點名 IPC 廠在相關應用布局。產業傳導上，機器人、衛星設備及資安系統可能增加工業電腦與嵌入式平台需求，但訂單及營收貢獻仍待驗證。當日凌華、威強電、磐儀、新漢漲停，東擎漲幅較小；12/16 報導提及凌華 11 月營收月增 3%、年增 51%並創單月新高，為具體基本面支撐，其他代表股更受共同題材交易的可能性較高。反證是現有資料未顯示機器人、衛星或 PQC 訂單已轉化為各公司營收，後續需觀察公告與出貨；大盤延續反彈亦可能提供助力。",
+      "confidence": "medium",
+      "stage": "擴散",
+      "entryScore": 64,
+      "scoreBreakdown": {
+        "trend": 27,
+        "timing": 24,
         "chips": 13,
-        "risk": -15
+        "risk": 0
       },
-      "signals": {
-        "groupAvgPct": 9.932901988976756,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 58.64348474637335,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0.5,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "PCB/面板製程設備",
-      "stocks": [
-        "牧德(3563)",
-        "川寶(1595)"
-      ],
-      "story": "PCB製程設備支援板廠加工與檢測環節。兩者歷史分類均涉及PCB製程，觀察高階板擴產及設備採購，並釐清設備與耗材各自的業務貢獻。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "stage": "高潮",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 8,
-        "chips": 3,
-        "risk": -15
-      },
-      "signals": {
-        "groupAvgPct": 9.895081832048481,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": true,
-        "avgDayTradeRatio": 54.78752634732971,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0.5,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "面板/電子紙與顯示模組",
-      "stocks": [
-        "友達(2409)",
-        "群創(3481)"
-      ],
-      "story": "面板廠位於顯示器供應鏈中游，獲利受面板報價、產能利用率及終端品牌備貨影響。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 26,
-        "chips": 23,
-        "risk": -10
-      },
-      "signals": {
-        "groupAvgPct": 9.278960059588687,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 55.49177855468017,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "電子通路/零組件代理",
-      "stocks": [
-        "文曄(3036)",
-        "志旭(8067)"
-      ],
-      "story": "零組件代理商銜接上游供應商與下游客戶，觀察半導體及電子零組件訂單、通路庫存與交期變化。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "stage": "退潮",
-      "alsoInLosers": true,
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 2,
-        "chips": 3,
-        "risk": -5
-      },
-      "signals": {
-        "groupAvgPct": 9.232839650796308,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": true,
-        "avgDayTradeRatio": 29.19741013105193,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0.5,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "綠能環保",
-      "stocks": [
-        "裕山(7715)",
-        "中台(6923)"
-      ],
-      "story": "兩家公司主業參考均為綠能環保，裕山依現有主業調整過往車用金屬分類。環保工程、資源回收或處理服務的實際業務進展待確認。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "stage": "退潮",
-      "alsoInLosers": true,
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 2,
-        "chips": 3,
-        "risk": -5
-      },
-      "signals": {
-        "groupAvgPct": 8.27127659574468,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": true,
-        "avgDayTradeRatio": 19.191947911631743,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
+      "entryAction": "觀察不追",
+      "entryRationale": "產業題材仍待驗證，證據未齊，觀察勿追價"
     },
     {
       "category": "生技新藥/醫材",
       "stocks": [
-        "合一(4743)",
-        "沛爾*-創(6949)"
+        "沛爾*-創(6949)",
+        "康霈*(6919)",
+        "和迅(6986)",
+        "北極星藥業-KY(6550)"
       ],
-      "story": "新藥與醫療產品開發的價值取決於研發、法規審查及商業化進度，後續需分別確認產品里程碑。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
+      "story": "12/16 環球生技月刊報導，和迅預定自 12/16 起買回庫藏股 1,500 張，價格區間 21 至 54 元；這是公司層級的買回訊號，可能改善短線供需，但不代表新藥需求或臨床進度改變。12/17 的生技股收盤資料顯示，康霈、北極星藥業與沛爾均大幅上漲；其中康霈與北極星有較高成交量，沛爾當日外資買超但投信與自營商賣超，較像不同個股題材交錯帶動的交易。近期公司公告中可見台康生技於 12/14 的生物相似藥送件進展，但不屬於這四檔的共同催化；四家公司是否有新的臨床、授權或醫材需求變化仍待驗證。",
       "confidence": "low",
-      "alsoInLosers": true,
+      "stage": "擴散",
+      "entryScore": 44,
       "scoreBreakdown": {
-        "trend": null,
+        "trend": 12,
+        "timing": 24,
+        "chips": 13,
+        "risk": -5
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "事件與投機色彩較濃，時機或籌碼風險高，暫不介入"
+    },
+    {
+      "category": "雲端AI/企業系統整合",
+      "stocks": [
+        "凌網(5212)",
+        "資拓宏宇(6614)",
+        "智聯服務(6751)",
+        "東捷資訊(6697)"
+      ],
+      "story": "12/17盤後媒體報導資拓宏宇連續漲停，顯示資金仍在交易AI與資安題材；但該報導未提供此波新訂單或營收公告，不能視為需求已新增。產業價值鏈資料將資拓宏宇、東捷資訊列入雲端運算服務鏈，顯示其業務定位與雲端整合相關；當日凌網、智聯服務也漲停，較資拓宏宇外資賣超、東捷資訊外資買超的差異，可能反映類股題材擴散與個股籌碼分化，而非一致的基本面催化。企業AI專案、合約進度及營收貢獻仍待公司公告驗證；資拓宏宇當沖比偏高，追價波動風險亦須留意。",
+      "confidence": "low",
+      "stage": "高潮",
+      "entryScore": 26,
+      "scoreBreakdown": {
+        "trend": 25,
+        "timing": 8,
+        "chips": 13,
+        "risk": -20
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "產業題材仍待驗證，短線高潮風險高，降低曝險"
+    },
+    {
+      "category": "低軌衛星/微波通訊",
+      "stocks": [
+        "兆赫(2485)",
+        "天擎(6708)",
+        "啟碁(6285)",
+        "新復興(4909)"
+      ],
+      "story": "12/17 盤後媒體報導低軌衛星概念股走強，兆赫、啟碁、新復興收漲停；這是當日盤面表現，未見同期公司公告或報價足以確認新增訂單或產業需求變化。傳導上，啟碁的用戶終端與兆赫的網通終端可能受衛星通訊設備建置題材帶動，但訂單延續性及營收貢獻仍待驗證。當日啟碁外資、投信皆買超，較能對照基本面型參與；兆赫雖漲停但自營商買超、外資小幅賣超且當沖比逾六成，偏短線交易風險；新復興流動性偏低，天擎亦非核心佐證。12/14 媒體報導華通跌停、啟碁逆勢上漲，顯示題材內部表現分歧；12/17 的普遍上榜較像題材交易擴散，尚非已確認的共同基本面催化。",
+      "confidence": "medium",
+      "stage": "高潮",
+      "entryScore": 33,
+      "scoreBreakdown": {
+        "trend": 25,
+        "timing": 8,
+        "chips": 20,
+        "risk": -20
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "產業題材仍待驗證，短線高潮風險高，降低曝險"
+    },
+    {
+      "category": "被動元件",
+      "stocks": [
+        "禾伸堂(3026)",
+        "蜜望實(8043)",
+        "華新科(2492)"
+      ],
+      "story": "涵蓋被動元件製造與代理通路，關注高階電子設備用料需求、元件報價及庫存變化。",
+      "confidence": "low",
+      "entryScore": 38,
+      "scoreBreakdown": {
+        "trend": 25,
         "timing": 20,
+        "chips": 3,
+        "risk": -10
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "產業題材仍待驗證，時機或籌碼風險高，暫不介入"
+    },
+    {
+      "category": "PCB設備/鑽孔與成型",
+      "stocks": [
+        "達航科技(4577)",
+        "大量(3167)",
+        "彬台(3379)"
+      ],
+      "story": "PCB鑽孔與成型設備承接板廠製程升級及擴產需求，關注高階板加工精度要求、設備訂單與交機進度。彬台的PCB設備業務比重待確認。",
+      "confidence": "low",
+      "entryScore": 57,
+      "scoreBreakdown": {
+        "trend": 28,
+        "timing": 26,
         "chips": 13,
         "risk": -10
       },
-      "signals": {
-        "groupAvgPct": 9.193548387096776,
-        "instNetDirection": "mixed",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 40.52872641844421,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 2,
-        "memberCountDelta": -1,
-        "retreatSignal": false
-      }
+      "entryAction": "觀察不追",
+      "entryRationale": "產業題材仍待驗證，證據未齊，觀察勿追價"
     },
     {
-      "category": "電子業務待確認",
+      "category": "資安/零信任與SOC監控",
       "stocks": [
-        "柏騰(3518)",
-        "港建*(3093)"
+        "安碁資訊(6690)",
+        "中華資安(7765)",
+        "全景軟體(8272)"
       ],
-      "story": "柏騰的具體電子業務尚待確認。港建現有電子業分類與歷史營建題材不一致，需釐清主營產品及此次催化因素。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
+      "story": "資安服務與軟體涵蓋零信任架構及安全監控，關注企業身分驗證、資安維運及SOC服務採購需求。",
       "confidence": "low",
-      "alsoInLosers": true,
+      "stage": "高潮",
+      "entryScore": 31,
       "scoreBreakdown": {
-        "trend": null,
-        "timing": 26,
+        "trend": 30,
+        "timing": 8,
         "chips": 13,
+        "risk": -20
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "產業題材仍待驗證，短線高潮風險高，降低曝險"
+    },
+    {
+      "category": "半導體設備/測試介面",
+      "stocks": [
+        "亞泰金屬(6727)",
+        "家碩(6953)",
+        "穎崴(6515)"
+      ],
+      "story": "半導體設備及測試介面承接晶片製造與測試需求，穎崴具探針卡及測試介面主業。亞泰金屬、家碩沿用歷史設備題材，具體產品與接單方向待確認。",
+      "confidence": "low",
+      "stage": "高潮",
+      "entryScore": 36,
+      "scoreBreakdown": {
+        "trend": 35,
+        "timing": 8,
+        "chips": 13,
+        "risk": -20
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "長線需求具潛力，短線高潮風險高，降低曝險"
+    },
+    {
+      "category": "工具機/CNC加工設備",
+      "stocks": [
+        "東台(4526)",
+        "瀧澤科(6609)",
+        "健椿(4561)"
+      ],
+      "story": "工具機及精密加工設備受製造業資本支出牽動，關注CNC設備更新、海外接單及關鍵零組件需求。東台另具PCB加工設備題材。",
+      "confidence": "low",
+      "stage": "高潮",
+      "entryScore": 20,
+      "scoreBreakdown": {
+        "trend": 24,
+        "timing": 8,
+        "chips": 13,
+        "risk": -25
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "產業題材仍待驗證，短線高潮風險高，降低曝險"
+    },
+    {
+      "category": "光學鏡頭/成像元件",
+      "stocks": [
+        "聯一光(3441)",
+        "玉晶光(3406)"
+      ],
+      "story": "光學鏡頭及成像元件位於影像設備上游，關注鏡頭規格升級及終端新品拉貨。聯一光另有光通訊題材紀錄，相關產品進展待確認。",
+      "confidence": "low",
+      "entryScore": 36,
+      "scoreBreakdown": {
+        "trend": 22,
+        "timing": 26,
+        "chips": 3,
         "risk": -15
       },
-      "signals": {
-        "groupAvgPct": 7.729108146067416,
-        "instNetDirection": "mixed",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 54.838959725758926,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
+      "entryAction": "不碰減碼",
+      "entryRationale": "產業題材仍待驗證，時機或籌碼風險高，暫不介入"
+    },
+    {
+      "category": "金融資訊/支付終端",
+      "stocks": [
+        "同亨(5490)",
+        "虹堡(5258)"
+      ],
+      "story": "同亨與虹堡主業均指向金融支付終端，題材聚焦商戶收款設備更新、支付規格升級與終端出貨需求。",
+      "confidence": "low",
+      "stage": "啟動",
+      "entryScore": 63,
+      "scoreBreakdown": {
+        "trend": 23,
+        "timing": 32,
+        "chips": 13,
+        "risk": -5
+      },
+      "entryAction": "觀察不追",
+      "entryRationale": "產業題材仍待驗證，證據未齊，觀察勿追價"
+    },
+    {
+      "category": "AI伺服器散熱/機構件",
+      "stocks": [
+        "健策(3653)",
+        "雙鴻(3324)"
+      ],
+      "story": "AI伺服器散熱與機構件承接高功耗運算平台的熱管理需求，關注散熱規格升級及新平台零組件導入。",
+      "confidence": "low",
+      "entryScore": 72,
+      "scoreBreakdown": {
+        "trend": 38,
+        "timing": 26,
+        "chips": 23,
+        "risk": -15
+      },
+      "entryAction": "標準持有",
+      "entryRationale": "長線需求具潛力，時機與籌碼支撐，可持有並守紀律"
+    },
+    {
+      "category": "DRAM/NAND記憶體模組與控制IC",
+      "stocks": [
+        "創見(2451)",
+        "品安(8088)"
+      ],
+      "story": "記憶體模組位於DRAM與NAND下游應用端，關注顆粒報價、模組售價及通路庫存變化。",
+      "confidence": "low",
+      "stage": "啟動",
+      "entryScore": 75,
+      "scoreBreakdown": {
+        "trend": 35,
+        "timing": 32,
+        "chips": 13,
+        "risk": -5
+      },
+      "entryAction": "標準持有",
+      "entryRationale": "長線需求具潛力，時機與籌碼支撐，可持有並守紀律"
+    },
+    {
+      "category": "ABF/BT載板",
+      "stocks": [
+        "景碩(3189)",
+        "欣興(3037)"
+      ],
+      "story": "ABF及BT載板連結晶片封裝與電路板，關注高階運算晶片封裝需求、載板規格及產能利用率。",
+      "confidence": "low",
+      "entryScore": 53,
+      "scoreBreakdown": {
+        "trend": 34,
+        "timing": 26,
+        "chips": 3,
+        "risk": -10
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "產業題材仍待驗證，時機或籌碼風險高，暫不介入"
+    },
+    {
+      "category": "連接器/線束",
+      "stocks": [
+        "建舜電(3322)",
+        "嘉澤(3533)"
+      ],
+      "story": "連接器與線束負責電子系統間的訊號及電力傳輸，關注平台規格升級與零組件認證進度。",
+      "confidence": "low",
+      "entryScore": 56,
+      "scoreBreakdown": {
+        "trend": 28,
+        "timing": 20,
+        "chips": 13,
+        "risk": -5
+      },
+      "entryAction": "觀察不追",
+      "entryRationale": "產業題材仍待驗證，證據未齊，觀察勿追價"
+    },
+    {
+      "category": "半導體封測",
+      "stocks": [
+        "京元電子(2449)",
+        "精材(3374)"
+      ],
+      "story": "半導體封裝與測試位於晶片製造後段，關注晶片測試需求、封裝規格及產能利用率變化。",
+      "confidence": "low",
+      "entryScore": 70,
+      "scoreBreakdown": {
+        "trend": 36,
+        "timing": 26,
+        "chips": 23,
+        "risk": -15
+      },
+      "entryAction": "標準持有",
+      "entryRationale": "長線需求具潛力，時機與籌碼支撐，可持有並守紀律"
+    },
+    {
+      "category": "槓桿ETN",
+      "stocks": [
+        "富邦蘋果正二N(02001L)"
+      ],
+      "story": "追蹤蘋果個股的正向槓桿ETN，交易焦點為標的股價表現與槓桿連動效果。",
+      "confidence": "low",
+      "entryScore": 24,
+      "scoreBreakdown": {
+        "trend": 0,
+        "timing": 26,
+        "chips": 3,
+        "risk": -5
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "事件與投機色彩較濃，時機或籌碼風險高，暫不介入"
+    },
+    {
+      "category": "消費電子/PC周邊與光學零組件",
+      "stocks": [
+        "昆盈(2365)"
+      ],
+      "story": "位於PC周邊設備供應鏈，關注消費電子換機需求與通路補庫存動向。",
+      "confidence": "low",
+      "stage": "啟動",
+      "entryScore": 57,
+      "scoreBreakdown": {
+        "trend": 12,
+        "timing": 32,
+        "chips": 13,
+        "risk": 0
+      },
+      "entryAction": "觀察不追",
+      "entryRationale": "事件與投機色彩較濃，證據未齊，觀察勿追價"
+    },
+    {
+      "category": "電線電纜/電力設備",
+      "stocks": [
+        "風青(2061)"
+      ],
+      "story": "位於電線電纜供應鏈，關注電力設備用線需求及原材料成本變化。",
+      "confidence": "low",
+      "stage": "啟動",
+      "entryScore": 65,
+      "scoreBreakdown": {
+        "trend": 25,
+        "timing": 32,
+        "chips": 13,
+        "risk": -5
+      },
+      "entryAction": "觀察不追",
+      "entryRationale": "產業題材仍待驗證，證據未齊，觀察勿追價"
+    },
+    {
+      "category": "驅動IC/顯示控制IC",
+      "stocks": [
+        "鑫創(3259)"
+      ],
+      "story": "沿用歷史顯示控制IC題材，關注終端應用與新產品導入，實際產品組合及ASIC業務貢獻待確認。",
+      "confidence": "low",
+      "stage": "高潮",
+      "entryScore": 28,
+      "scoreBreakdown": {
+        "trend": 22,
+        "timing": 8,
+        "chips": 3,
+        "risk": -5
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "產業題材仍待驗證，短線高潮風險高，降低曝險"
+    },
+    {
+      "category": "金融科技/交易系統與市場資訊",
+      "stocks": [
+        "精誠金融(7819)"
+      ],
+      "story": "位於金融機構交易系統及市場資訊服務領域，關注金融資訊平台更新與軟體服務需求。",
+      "confidence": "low",
+      "entryScore": 50,
+      "scoreBreakdown": {
+        "trend": 22,
+        "timing": 20,
+        "chips": 13,
+        "risk": -5
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "產業題材仍待驗證，時機或籌碼風險高，暫不介入"
     },
     {
       "category": "伺服器管理晶片/BMC",
       "stocks": [
         "信驊(5274)"
       ],
-      "story": "信驊的主業為伺服器管理晶片，承接伺服器遠端監控與平台管理需求。較歷史ASIC分類更直接的觀察方向是伺服器平台更新與BMC出貨。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
+      "story": "信驊位於伺服器管理晶片供應鏈，BMC負責平台管理功能，關注伺服器平台更新與管理晶片需求。",
       "confidence": "low",
       "stage": "啟動",
+      "entryScore": 83,
       "scoreBreakdown": {
-        "trend": null,
+        "trend": 38,
         "timing": 32,
-        "chips": 23,
-        "risk": 0
-      },
-      "signals": {
-        "groupAvgPct": 10,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "AI伺服器散熱/機構件",
-      "stocks": [
-        "奇鋐(3017)"
-      ],
-      "story": "AI伺服器運算密度提高帶動散熱設計升級，液冷方案導入與散熱零組件出貨是主要觀察方向。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 26,
-        "chips": 13,
-        "risk": -10
-      },
-      "signals": {
-        "groupAvgPct": 7.029478458049887,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 55.93019771335829,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "電競周邊/PC機殼與顯示卡",
-      "stocks": [
-        "麗臺(2465)"
-      ],
-      "story": "麗臺的主業參考指向顯示卡與PC周邊，歷史亦曾歸入AI伺服器。需確認此次題材來自GPU運算產品或顯示卡需求。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "stage": "高潮",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 8,
-        "chips": 3,
-        "risk": -10
-      },
-      "signals": {
-        "groupAvgPct": 10,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": true,
-        "avgDayTradeRatio": 46.169616293533544,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "韌體/BIOS與平台管理軟體",
-      "stocks": [
-        "系微(6231)"
-      ],
-      "story": "BIOS與平台管理韌體位於硬體平台和作業系統之間，觀察伺服器新平台導入及韌體授權需求。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 20,
         "chips": 13,
         "risk": 0
       },
-      "signals": {
-        "groupAvgPct": 9.848484848484848,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 2,
-        "memberCountDelta": 0,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "半導體檢測/驗證與分選設備",
-      "stocks": [
-        "鴻勁(7769)"
-      ],
-      "story": "晶片分選設備銜接後段測試流程，觀察高階晶片測試需求與分選設備採購進度。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 26,
-        "chips": 23,
-        "risk": -10
-      },
-      "signals": {
-        "groupAvgPct": 9.864603481624759,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 46.00790480001541,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "高速介面IC/PCIe USB控制晶片",
-      "stocks": [
-        "祥碩(5269)"
-      ],
-      "story": "高速介面控制晶片負責運算平台與周邊裝置間的資料傳輸，PCIe及USB規格升級與新平台採用是觀察重點。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "stage": "啟動",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 32,
-        "chips": 23,
-        "risk": 0
-      },
-      "signals": {
-        "groupAvgPct": 9.813084112149532,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 38.61465174952078,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "二極體/功率半導體",
-      "stocks": [
-        "統懋(2434)"
-      ],
-      "story": "統懋主業指向二極體及功率半導體，題材聚焦電力轉換與整流元件需求，後續關注產品報價及訂單。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "stage": "啟動",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 32,
-        "chips": 13,
-        "risk": -5
-      },
-      "signals": {
-        "groupAvgPct": 9.932659932659933,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 25.30807717016762,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "IC設計/MCU",
-      "stocks": [
-        "新唐(4919)"
-      ],
-      "story": "微控制器負責終端裝置的控制與運算，觀察MCU客戶庫存及新產品導入。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 26,
-        "chips": 13,
-        "risk": -10
-      },
-      "signals": {
-        "groupAvgPct": 9.61123110151188,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 62.25290924008113,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "低軌衛星/HDI高階PCB",
-      "stocks": [
-        "定穎投控(3715)"
-      ],
-      "story": "高階PCB承接衛星通訊設備的高密度布線需求，沿用過往低軌衛星與HDI題材，待確認相關訂單及產品組合變化。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 26,
-        "chips": 13,
-        "risk": -10
-      },
-      "signals": {
-        "groupAvgPct": 7.77027027027027,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 72.06101352584824,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "網通設備/網路安全硬體",
-      "stocks": [
-        "鑫永洋(6241)"
-      ],
-      "story": "網路安全硬體位於企業網路防護設備供應鏈，觀察資安設備更新與客戶採購需求。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "stage": "退潮",
-      "alsoInLosers": true,
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 2,
-        "chips": 3,
-        "risk": -5
-      },
-      "signals": {
-        "groupAvgPct": 10,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": true,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 3,
-        "memberCountDelta": -2,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "電機機械",
-      "stocks": [
-        "科際精密(4568)"
-      ],
-      "story": "科際精密 7.50%。",
-      "storySource": "preliminary",
-      "needsRewrite": true,
-      "confidence": "low",
-      "stage": "啟動",
-      "alsoInLosers": true,
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 32,
-        "chips": 13,
-        "risk": -5
-      },
-      "signals": {
-        "groupAvgPct": 7.5,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 1,
-        "memberCountDelta": 0,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "螺絲扣件/精密金屬件",
-      "stocks": [
-        "駿吉-KY(1591)"
-      ],
-      "story": "精密金屬鑄件與扣件供應下游製造業，依主業聚焦金屬加工需求，車用應用占比仍待確認。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "stage": "啟動",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 32,
-        "chips": 13,
-        "risk": -5
-      },
-      "signals": {
-        "groupAvgPct": 9.801633605600934,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "鋼鐵/金屬材料",
-      "stocks": [
-        "久陽(5011)"
-      ],
-      "story": "久陽主業列為鋼鐵工業，歷史題材涉及機械與精密金屬。觀察鋼材成本、加工產品報價及下游訂單。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "alsoInLosers": true,
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 20,
-        "chips": 13,
-        "risk": -5
-      },
-      "signals": {
-        "groupAvgPct": 7.303370786516854,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 2,
-        "memberCountDelta": 0,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "潔淨管件/不鏽鋼加工",
-      "stocks": [
-        "大甲(2221)"
-      ],
-      "story": "潔淨管件與不鏽鋼加工位於工業管路供應鏈，主業分類較過往車用金屬題材具體，觀察廠務管路及工程採購需求。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "stage": "啟動",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 32,
-        "chips": 13,
-        "risk": -5
-      },
-      "signals": {
-        "groupAvgPct": 7.0588235294117645,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "特用化學/電子材料",
-      "stocks": [
-        "康普(4739)"
-      ],
-      "story": "特用化學品位於電子材料供應鏈上游，觀察原料價格、客戶庫存及材料需求變化。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 26,
-        "chips": 13,
-        "risk": -15
-      },
-      "signals": {
-        "groupAvgPct": 8.261617900172116,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 43.05174368241701,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
+      "entryAction": "標準持有",
+      "entryRationale": "長線需求具潛力，時機與籌碼支撐，可持有並守紀律"
     },
     {
       "category": "重電/電力設備",
       "stocks": [
         "華城(1519)"
       ],
-      "story": "重電設備供應電網建設與供電系統更新，觀察電力設備採購、工程交期及訂單能見度。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 26,
-        "chips": 13,
-        "risk": -10
-      },
-      "signals": {
-        "groupAvgPct": 9.937888198757763,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 47.1934904280812,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "重電/電力設備與汽電共生",
-      "stocks": [
-        "台汽電(8926)"
-      ],
-      "story": "發電及汽電共生業務位於能源供應端，觀察售電需求、燃料成本與發電設備運轉情形。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
+      "story": "位於重電及電力設備供應鏈，關注電網建設、供電設備採購與訂單交付進度。",
       "confidence": "low",
       "stage": "啟動",
+      "entryScore": 93,
       "scoreBreakdown": {
-        "trend": null,
+        "trend": 38,
         "timing": 32,
-        "chips": 13,
-        "risk": 0
-      },
-      "signals": {
-        "groupAvgPct": 9.95762711864407,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 39.22141076170634,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "綠能/太陽能與電力工程",
-      "stocks": [
-        "碩禾(3691)"
-      ],
-      "story": "碩禾主業與歷史分類均涉及太陽能，另具特用化學材料題材。觀察太陽能供應鏈材料需求及終端裝置進度。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "stage": "啟動",
-      "alsoInLosers": true,
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 32,
-        "chips": 13,
-        "risk": 0
-      },
-      "signals": {
-        "groupAvgPct": 9.803921568627452,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "數位雲端",
-      "stocks": [
-        "德鴻(6910)"
-      ],
-      "story": "德鴻屬數位雲端服務，待確認雲端應用、企業軟體或數據服務的具體業務進展。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "stage": "高潮",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 8,
-        "chips": 3,
-        "risk": -5
-      },
-      "signals": {
-        "groupAvgPct": 9.853249475890987,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": true,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 1,
-        "memberCountDelta": 0,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "金融資訊/支付終端",
-      "stocks": [
-        "同亨(5490)"
-      ],
-      "story": "支付終端位於金融交易設備供應鏈，主業較歷史資安軟體分類明確。觀察商戶終端設備更新與支付規格升級。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "stage": "啟動",
-      "alsoInLosers": true,
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 32,
-        "chips": 13,
-        "risk": -5
-      },
-      "signals": {
-        "groupAvgPct": 9.316770186335404,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "線上遊戲/數位娛樂",
-      "stocks": [
-        "樂意(7584)"
-      ],
-      "story": "線上遊戲營運與數位娛樂內容的收入取決於產品週期及玩家付費，觀察新作推出與既有遊戲營運表現。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "stage": "啟動",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 32,
-        "chips": 13,
-        "risk": -5
-      },
-      "signals": {
-        "groupAvgPct": 9.515570934256056,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 1,
-        "memberCountDelta": 0,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "製藥/藥品製造與服務",
-      "stocks": [
-        "美時(1795)"
-      ],
-      "story": "美時主業為藥品製造與服務，觀察藥品核准、上市銷售及製造端產品組合變化。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "alsoInLosers": true,
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 26,
         "chips": 23,
-        "risk": -10
+        "risk": 0
       },
-      "signals": {
-        "groupAvgPct": 9.285714285714286,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 67.25923779762213,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
+      "entryAction": "核心加碼",
+      "entryRationale": "長線需求具潛力，時機與籌碼配合，確認後加碼"
     },
     {
-      "category": "包裝容器/印刷",
+      "category": "自行車/運動休閒",
       "stocks": [
-        "永邑-KY(2939)"
+        "巨大(9921)"
       ],
-      "story": "永邑依現有包裝容器與印刷主業歸類，與歷史紡織分類有別。觀察下游客戶包裝需求及材料成本。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
+      "story": "運動休閒主業與歷史運動用品題材相符，聚焦自行車終端需求及海外通路庫存調整。",
       "confidence": "low",
       "stage": "高潮",
+      "entryScore": 31,
       "scoreBreakdown": {
-        "trend": null,
+        "trend": 20,
         "timing": 8,
         "chips": 3,
-        "risk": -5
+        "risk": 0
       },
-      "signals": {
-        "groupAvgPct": 9.888059701492537,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": true,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 2,
-        "memberCountDelta": 0,
-        "retreatSignal": false
-      }
+      "entryAction": "不碰減碼",
+      "entryRationale": "產業題材仍待驗證，短線高潮風險高，降低曝險"
+    },
+    {
+      "category": "低軌衛星/RF與天線元件",
+      "stocks": [
+        "穩懋(3105)"
+      ],
+      "story": "化合物半導體與射頻製程位於衛星通訊前端零組件上游，沿用低軌衛星RF題材，相關應用訂單及營收貢獻待確認。",
+      "confidence": "low",
+      "stage": "高潮",
+      "entryScore": 36,
+      "scoreBreakdown": {
+        "trend": 25,
+        "timing": 8,
+        "chips": 3,
+        "risk": 0
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "產業題材仍待驗證，短線高潮風險高，降低曝險"
     },
     {
       "category": "零售電商/生活消費",
       "stocks": [
-        "商億-KY(8482)"
+        "91APP*-KY(6741)"
       ],
-      "story": "生活消費與家用品供應鏈受終端零售需求及通路庫存影響，觀察客戶補貨與消費支出變化。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
+      "story": "以軟體及資訊服務切入零售電商應用，關注品牌商數位化、電商平台服務需求及消費動向。",
+      "confidence": "low",
+      "entryScore": 42,
+      "scoreBreakdown": {
+        "trend": 20,
+        "timing": 14,
+        "chips": 13,
+        "risk": -5
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "產業題材仍待驗證，時機或籌碼風險高，暫不介入"
+    },
+    {
+      "category": "AI伺服器/系統組裝",
+      "stocks": [
+        "AMAX-KY(6933)"
+      ],
+      "story": "位於AI伺服器系統組裝環節，關注運算平台更新、系統整合訂單及交付進度。",
+      "confidence": "low",
+      "entryScore": 64,
+      "scoreBreakdown": {
+        "trend": 35,
+        "timing": 26,
+        "chips": 13,
+        "risk": -10
+      },
+      "entryAction": "觀察不追",
+      "entryRationale": "長線需求具潛力，證據未齊，觀察勿追價"
+    },
+    {
+      "category": "網通設備/網路安全硬體",
+      "stocks": [
+        "鑫永洋(6241)"
+      ],
+      "story": "網路安全硬體承接企業網路防護與設備更新需求，關注資安平台規格及客戶採購進度。",
+      "confidence": "low",
+      "stage": "高潮",
+      "entryScore": 32,
+      "scoreBreakdown": {
+        "trend": 26,
+        "timing": 8,
+        "chips": 3,
+        "risk": -5
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "產業題材仍待驗證，短線高潮風險高，降低曝險"
+    },
+    {
+      "category": "PCB軟板",
+      "stocks": [
+        "律勝(3354)"
+      ],
+      "story": "歷史題材涵蓋軟板與銅箔基板，聚焦軟性電路板材料需求及終端產品規格變化。",
+      "confidence": "low",
+      "stage": "啟動",
+      "entryScore": 60,
+      "scoreBreakdown": {
+        "trend": 20,
+        "timing": 32,
+        "chips": 13,
+        "risk": -5
+      },
+      "entryAction": "觀察不追",
+      "entryRationale": "產業題材仍待驗證，證據未齊，觀察勿追價"
+    },
+    {
+      "category": "低軌衛星/HDI高階PCB",
+      "stocks": [
+        "金像電(2368)"
+      ],
+      "story": "高階PCB承接高速訊號傳輸及高密度布線需求，沿用低軌衛星與HDI題材，衛星應用訂單及產品組合待確認。",
+      "confidence": "low",
+      "stage": "高潮",
+      "entryScore": 26,
+      "scoreBreakdown": {
+        "trend": 25,
+        "timing": 8,
+        "chips": 3,
+        "risk": -10
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "產業題材仍待驗證，短線高潮風險高，降低曝險"
+    },
+    {
+      "category": "面板材料",
+      "stocks": [
+        "力特(3051)"
+      ],
+      "story": "位於顯示面板材料供應鏈，關注面板廠稼動率、材料規格變化及採購需求。",
+      "confidence": "low",
+      "entryScore": 46,
+      "scoreBreakdown": {
+        "trend": 18,
+        "timing": 20,
+        "chips": 13,
+        "risk": -5
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "事件與投機色彩較濃，時機或籌碼風險高，暫不介入"
+    },
+    {
+      "category": "環保回收/循環材料",
+      "stocks": [
+        "聯友金屬-創(7610)"
+      ],
+      "story": "綠能環保主業結合歷史金屬材料題材，聚焦金屬資源回收、再生材料需求及原料價格變化。",
+      "confidence": "low",
+      "entryScore": 49,
+      "scoreBreakdown": {
+        "trend": 20,
+        "timing": 26,
+        "chips": 13,
+        "risk": -10
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "產業題材仍待驗證，時機或籌碼風險高，暫不介入"
+    },
+    {
+      "category": "半導體設備/封裝製程與自動化",
+      "stocks": [
+        "志聖(2467)"
+      ],
+      "story": "位於半導體封裝製程設備與自動化環節，關注封裝產線擴充、設備驗證及交機進度。",
+      "confidence": "low",
+      "stage": "高潮",
+      "entryScore": 48,
+      "scoreBreakdown": {
+        "trend": 37,
+        "timing": 8,
+        "chips": 3,
+        "risk": 0
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "長線需求具潛力，短線高潮風險高，降低曝險"
+    },
+    {
+      "category": "工業自動化設備",
+      "stocks": [
+        "高僑(6234)"
+      ],
+      "story": "沿用工業自動化設備題材，關注光電及電子製程設備需求，PCB相關應用進展待確認。",
+      "confidence": "low",
+      "stage": "啟動",
+      "entryScore": 70,
+      "scoreBreakdown": {
+        "trend": 25,
+        "timing": 32,
+        "chips": 13,
+        "risk": 0
+      },
+      "entryAction": "標準持有",
+      "entryRationale": "產業題材仍待驗證，時機與籌碼支撐，可持有並守紀律"
+    },
+    {
+      "category": "資安/軟體服務",
+      "stocks": [
+        "大綜(3147)"
+      ],
+      "story": "資訊服務主業與歷史資安軟體題材相符，關注企業資訊設備更新及資安服務採購需求。",
+      "confidence": "low",
+      "entryScore": 58,
+      "scoreBreakdown": {
+        "trend": 30,
+        "timing": 20,
+        "chips": 13,
+        "risk": -5
+      },
+      "entryAction": "觀察不追",
+      "entryRationale": "產業題材仍待驗證，證據未齊，觀察勿追價"
+    },
+    {
+      "category": "紡織成衣/化纖",
+      "stocks": [
+        "來億-KY(6890)"
+      ],
+      "story": "依主業歸入紡織成衣供應鏈，關注品牌客戶訂單、終端消費及庫存調整。",
       "confidence": "low",
       "stage": "退潮",
-      "alsoInLosers": true,
+      "entryScore": 15,
       "scoreBreakdown": {
-        "trend": null,
+        "trend": 20,
+        "timing": 2,
+        "chips": 3,
+        "risk": -10
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "產業題材仍待驗證，短線轉弱，先降級觀察"
+    },
+    {
+      "category": "PCB/面板製程設備",
+      "stocks": [
+        "牧德(3563)"
+      ],
+      "story": "PCB與面板製程設備承接板廠及顯示產線的製程升級需求，關注檢測設備採購與新產品驗證。",
+      "confidence": "low",
+      "stage": "啟動",
+      "entryScore": 72,
+      "scoreBreakdown": {
+        "trend": 27,
+        "timing": 32,
+        "chips": 13,
+        "risk": 0
+      },
+      "entryAction": "標準持有",
+      "entryRationale": "產業題材仍待驗證，時機與籌碼支撐，可持有並守紀律"
+    },
+    {
+      "category": "醫材/檢測與醫療通路",
+      "stocks": [
+        "欣大健康(4198)"
+      ],
+      "story": "位於醫材、檢測與醫療通路環節，關注醫療產品導入及通路銷售動向。",
+      "confidence": "low",
+      "entryScore": 42,
+      "scoreBreakdown": {
+        "trend": 20,
+        "timing": 14,
+        "chips": 13,
+        "risk": -5
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "產業題材仍待驗證，時機或籌碼風險高，暫不介入"
+    },
+    {
+      "category": "車用電子/精密金屬",
+      "stocks": [
+        "宇隆(2233)"
+      ],
+      "story": "汽車工業主業與歷史精密金屬題材相符，關注車用精密零組件訂單及航太應用拓展進度。",
+      "confidence": "low",
+      "entryScore": 57,
+      "scoreBreakdown": {
+        "trend": 24,
+        "timing": 20,
+        "chips": 13,
+        "risk": 0
+      },
+      "entryAction": "觀察不追",
+      "entryRationale": "產業題材仍待驗證，證據未齊，觀察勿追價"
+    },
+    {
+      "category": "韌體/BIOS與平台管理軟體",
+      "stocks": [
+        "系微(6231)"
+      ],
+      "story": "BIOS與平台管理韌體支援運算設備啟動及管理功能，關注新平台導入與軟體授權需求。",
+      "confidence": "low",
+      "entryScore": 65,
+      "scoreBreakdown": {
+        "trend": 32,
+        "timing": 20,
+        "chips": 13,
+        "risk": 0
+      },
+      "entryAction": "觀察不追",
+      "entryRationale": "產業題材仍待驗證，證據未齊，觀察勿追價"
+    },
+    {
+      "category": "矽晶圓/半導體基板",
+      "stocks": [
+        "台勝科(3532)"
+      ],
+      "story": "矽晶圓位於半導體製造上游，關注晶圓廠投片需求、基板庫存與長約價格變化。",
+      "confidence": "low",
+      "entryScore": 56,
+      "scoreBreakdown": {
+        "trend": 27,
+        "timing": 26,
+        "chips": 13,
+        "risk": -10
+      },
+      "entryAction": "觀察不追",
+      "entryRationale": "產業題材仍待驗證，證據未齊，觀察勿追價"
+    },
+    {
+      "category": "螺絲扣件/精密金屬件",
+      "stocks": [
+        "駿吉-KY(1591)"
+      ],
+      "story": "精密金屬與扣件供應鏈受下游製造及建設需求牽動，關注客戶補庫存與金屬原料成本。",
+      "confidence": "low",
+      "stage": "啟動",
+      "entryScore": 65,
+      "scoreBreakdown": {
+        "trend": 20,
+        "timing": 32,
+        "chips": 13,
+        "risk": 0
+      },
+      "entryAction": "觀察不追",
+      "entryRationale": "產業題材仍待驗證，證據未齊，觀察勿追價"
+    },
+    {
+      "category": "功率元件/電源管理IC",
+      "stocks": [
+        "矽力*-KY(6415)"
+      ],
+      "story": "電源管理IC負責電子系統的電力轉換與供電控制，關注終端平台升級及電源管理晶片導入需求。",
+      "confidence": "low",
+      "stage": "高潮",
+      "entryScore": 36,
+      "scoreBreakdown": {
+        "trend": 25,
+        "timing": 8,
+        "chips": 3,
+        "risk": 0
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "產業題材仍待驗證，短線高潮風險高，降低曝險"
+    },
+    {
+      "category": "事務機/影像掃描設備",
+      "stocks": [
+        "全友(2305)"
+      ],
+      "story": "位於電腦周邊及影像掃描設備領域，關注影像數位化設備更新與應用市場需求。",
+      "confidence": "low",
+      "entryScore": 44,
+      "scoreBreakdown": {
+        "trend": 15,
+        "timing": 26,
+        "chips": 13,
+        "risk": -10
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "事件與投機色彩較濃，時機或籌碼風險高，暫不介入"
+    },
+    {
+      "category": "電子業務待確認",
+      "stocks": [
+        "騏億鑫(7848)"
+      ],
+      "story": "具體產品線、供應鏈位置及交易催化因素待確認。",
+      "confidence": "low",
+      "stage": "啟動",
+      "entryScore": 45,
+      "scoreBreakdown": {
+        "trend": 5,
+        "timing": 32,
+        "chips": 13,
+        "risk": -5
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "事件與投機色彩較濃，時機或籌碼風險高，暫不介入"
+    },
+    {
+      "category": "ASIC/IP矽智財",
+      "stocks": [
+        "晶心科(6533)"
+      ],
+      "story": "矽智財位於晶片設計上游，關注處理器IP授權、客戶設計導入及權利金收入進展。",
+      "confidence": "low",
+      "stage": "退潮",
+      "entryScore": 40,
+      "scoreBreakdown": {
+        "trend": 35,
+        "timing": 2,
+        "chips": 3,
+        "risk": 0
+      },
+      "entryAction": "不碰減碼",
+      "entryRationale": "長線需求具潛力，短線轉弱，先降級觀察"
+    },
+    {
+      "category": "電源供應器/UPS",
+      "stocks": [
+        "勝德(3296)"
+      ],
+      "story": "沿用電源供應及電力保護設備題材，關注終端供電設備更新與客戶拉貨需求。",
+      "confidence": "low",
+      "stage": "啟動",
+      "entryScore": 75,
+      "scoreBreakdown": {
+        "trend": 35,
+        "timing": 32,
+        "chips": 13,
+        "risk": -5
+      },
+      "entryAction": "標準持有",
+      "entryRationale": "長線需求具潛力，時機與籌碼支撐，可持有並守紀律"
+    },
+    {
+      "category": "金融/銀行與保險",
+      "stocks": [
+        "安泰銀(2849)"
+      ],
+      "story": "銀行業營運受存放款利差、授信需求及資產品質影響，關注利率環境與獲利表現。",
+      "confidence": "low",
+      "stage": "退潮",
+      "entryScore": 20,
+      "scoreBreakdown": {
+        "trend": 20,
         "timing": 2,
         "chips": 3,
         "risk": -5
       },
-      "signals": {
-        "groupAvgPct": 7.602339181286549,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": true,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 3,
-        "memberCountDelta": 0,
-        "retreatSignal": false
-      }
+      "entryAction": "不碰減碼",
+      "entryRationale": "產業題材仍待驗證，短線轉弱，先降級觀察"
+    }
+  ],
+  "losers": [
+    {
+      "category": "紡織成衣/化纖",
+      "stocks": [
+        "台南-KY(5906)",
+        "台富(1454)",
+        "大宇(1445)",
+        "弘裕(1474)",
+        "業旺(1475)",
+        "利華(1423)",
+        "東華(1418)"
+      ],
+      "story": "12/17 新昕纖法說資料稱，國內聚酯加工絲產量已大幅萎縮，且織布、布商面臨成本上升但難以轉嫁、品牌減少對台下單，顯示上游供給收縮並未帶來報價改善，下游需求與利潤仍受壓。這與11月營收年增中位數仍為正的產業數據並存，代表公司與環節分化：新纖11月營收年增34.68%，但其業務組合不同，不能代表台南-KY等成衣及布料公司的訂單；光隆12/14報導稱核心製造事業11月營收年減6%，成衣業務則恢復雙位數年增，顯示成衣需求有局部改善。族群當日上榜可能反映市場交易對成本轉嫁困難、品牌下單保守及產業萎縮的擔憂，而非一致的營收轉弱；台南-KY流動性低且跌幅較大，不作為產業核心證據。法說所述供需壓力與個別公司營收差異仍待後續訂單及報價驗證。",
+      "confidence": "medium",
+      "retreatSignal": true
+    },
+    {
+      "category": "醫材/檢測與醫療通路",
+      "stocks": [
+        "海昌生技(7814)",
+        "台生材(6649)",
+        "訊聯基因(4160)",
+        "ABC-KY(6598)",
+        "達亞(6762)"
+      ],
+      "story": "12/14 體外診斷醫材月營收彙整顯示，28 家業者中 17 家 11 月營收年增，整體需求並非一致轉弱；同日醫療耗材與器械彙整也呈現公司間差異。這些營收資料反映檢測與醫療通路需求分化，尚無證據顯示近期供需或報價出現共同惡化。12/17 上榜股多為低流動性個股，訊聯基因、ABC-KY下跌且外資分別小幅賣超，海昌生技則小幅買超；更可能是個股交易與小型股賣壓推動榜單，而非已確認的產業基本面轉折。11月營收及後續醫材訂單延續性仍待逐家公司驗證。",
+      "confidence": "low",
+      "retreatSignal": true
+    },
+    {
+      "category": "觀光/餐旅與休閒娛樂",
+      "stocks": [
+        "寶得利(5301)",
+        "華軒(2740)",
+        "天意能創(4530)",
+        "亞洲藏壽司(2754)"
+      ],
+      "story": "12/16觀光餐旅類股資料顯示，族群營收年增中位數為−0.5%、合計年增僅1.4%，反映需求表現分化；這可能使市場對客流與餐飲消費復甦的期待偏保守，但該資料未提供12/17的新營運催化。12/17下跌名單中，寶得利、華軒、天意能創均屬低流動性個股，不能據此推論整體產業基本面轉弱；亞洲藏壽司跌幅較小，且12/16觀光餐旅類股資料仍有營收成長公司，顯示餐飲需求與個別營運仍有亮點。此次上榜較像少數個股走弱與需求復甦不均的反映，具體壓力來源仍待驗證。",
+      "confidence": "low",
+      "retreatSignal": true
+    },
+    {
+      "category": "主業待確認",
+      "stocks": [
+        "美吉吉-KY(8466)",
+        "大洋-KY(5907)",
+        "冠好(8354)",
+        "福貞-KY(8411)"
+      ],
+      "story": "12/16 福貞-KY 法說表示，2026年前11月營收已達97.99億元、超過2025全年，並稱依出貨預估全年營收超過100億元「相當有把握」，但仍待年底結算；公司亦指出全球飲料金屬包材需求整體成長、區域供需分化。這提供包裝需求延續的市場亮點，然而同為名單成員的大洋-KY於12/10公布11月營收年增4.53%、前11月年增2.47%，表現較溫和，顯示個別公司營運動能有差異。今日族群走弱可能反映市場對主業與成長能見度的分歧，無法僅由福貞法說推定全組下跌原因；金屬包材需求趨勢、福貞2026全年營收及成本變化仍待後續數據驗證。",
+      "confidence": "medium"
+    },
+    {
+      "category": "台股指數反向ETF",
+      "stocks": [
+        "元大台灣50反1(00632R)",
+        "國泰臺灣加權反1(00664R)",
+        "富邦臺灣加權反1(00676R)",
+        "群益臺灣加權反1(00686R)"
+      ],
+      "story": "12/17 臺灣證券交易所收盤資料顯示，加權指數上漲 1,400.71 點至 38,267.23 點、漲幅 3.80%，為反向 ETF 的共同追蹤標的帶來當日下跌壓力；此為產品機制與指數走勢的直接傳導，並非新增產業基本面利空。代表股元大台灣50反1與國泰臺灣加權反1跌幅約 4.2%，富邦臺灣加權反1約 3.8%；群益臺灣加權反1跌幅較小，但流動性偏低，不宜作為主要差異證據。12/16至12/17台股由下跌轉為大幅反彈，反映前期避險部位可能回撤；各產品追蹤指數、槓桿與追蹤差異仍需分開觀察。",
+      "confidence": "high",
+      "retreatSignal": true
+    },
+    {
+      "category": "營建資產/不動產開發",
+      "stocks": [
+        "鼎固-KY(2923)",
+        "皇普(2528)",
+        "三洋實業(1472)",
+        "國揚(2505)"
+      ],
+      "story": "12/14《經濟日報》報導建商進入交屋高峰，六大建商明年完工入帳規模可觀；但這是產業舊題材的延續，交屋認列能支撐部分建商營收，並不代表買氣已回升。12/16 璞園建築團隊在公開發表會表示，2027 年房市可能呈現價漲量縮，並將量縮歸因於股市吸走資金；同日世邦魏理仕公布土地市場全年交易總額年減 5% 至 1,580 億元，顯示購地需求仍弱。這些需求與資金面壓力可能蓋過交屋利多，構成族群 12/17 下跌上榜的背景推論。代表股差異上，皇普與國揚是開發商，三洋實業則以建材營造為主，需求疲弱對前者的推案與銷售較直接，對後者傳導較間接；四檔成交均偏低，單日下跌不足以確認共同基本面惡化。交屋量能否轉成實際營收、後續買氣與融資條件仍待驗證。",
+      "confidence": "medium",
+      "retreatSignal": true
+    },
+    {
+      "category": "車用電子/精密金屬",
+      "stocks": [
+        "淳紳(4529)",
+        "科際精密(4568)",
+        "輝創(6722)",
+        "大拓-KY(8455)"
+      ],
+      "story": "12/8科際精密11月營收公告月減約14%、年減約3%，12/10輝創11月營收公告年減3.95%、累計年減6.68%，顯示部分車用零組件營運仍有壓力。這些營收資訊早於指定的近三日區間，期間未見可支撐族群需求、供給或報價新變化的具名催化；營收疲弱可能使市場對車用零件需求與量產動能保持觀望。當日四檔均收跌約2%，但淳紳、科際精密、輝創與大拓-KY流動性皆低，難以由代表股差異確認共同產業賣壓，較像缺乏新催化下的族群回落，仍待後續營收與訂單驗證。",
+      "confidence": "low",
+      "retreatSignal": true
+    },
+    {
+      "category": "零售電商/生活消費",
+      "stocks": [
+        "欣欣(2901)",
+        "創業家(8477)",
+        "統領(2910)",
+        "全家(5903)"
+      ],
+      "story": "12/16 台灣連鎖暨加盟協會電子報報導全家在台北車站推出首間人機協作概念店，增加自助結帳設備並重整門市動線，顯示便利商店持續投入門市效率與服務升級；這類投資可能增加成本，效益仍待驗證。產業需求訊號分化：經濟部零售統計指出雙12帶動電子購物及郵購業年增1.9%、便利商店受節慶與鮮食促銷帶動年增6.3%，但百貨業因來客與精品、化妝品銷售走弱而年減3.3%。當日上榜下跌可能反映消費通路間景氣差異及對百貨、電商動能的疑慮；全家有節慶需求與門市升級題材，欣欣、統領及創業家則缺少同等近期營運催化，組內差異顯示並非一致的基本面轉弱。數據涵蓋較早月份且不代表個別公司當月表現，12月營收與消費動能仍待驗證。",
+      "confidence": "medium",
+      "retreatSignal": true
+    },
+    {
+      "category": "電信服務",
+      "stocks": [
+        "雲嘉南(3191)",
+        "台灣大(3045)",
+        "中華電(2412)"
+      ],
+      "story": "電信服務的營運動能來自行動通訊與寬頻用戶需求。雲嘉南沿用過往電信題材，其電子零組件主業與電信業務的關聯仍待確認。",
+      "confidence": "low"
+    },
+    {
+      "category": "LED/顯示模組與電子紙",
+      "stocks": [
+        "安瑞-KY(3664)",
+        "達輝-KY(5276)",
+        "光聚晶電(6111)"
+      ],
+      "story": "12/7 達輝-KY 11 月營收公告顯示年增僅 0.49%，累計營收年增 14.35%；同月安瑞-KY營收資料顯示年增約 4%，未呈現近期加速。這些個別營收數字不足以證明 LED、顯示模組或電子紙需求、供給及報價有共同變化；相關產業傳導仍待驗證。12/17 達輝-KY下跌 3.13%、安瑞-KY下跌 3.80%，光聚晶電下跌 1.65%，和達輝營收近乎持平、安瑞小幅成長的差異相較，今日族群列為跌幅族群可能反映短線賣壓，而非已確認的基本面惡化；三檔流動性皆低，光聚晶電外資小幅賣超，推論可信度有限。",
+      "confidence": "low",
+      "retreatSignal": true
+    },
+    {
+      "category": "金融/銀行與保險",
+      "stocks": [
+        "中再保(2851)",
+        "華南金(2880)",
+        "兆豐金(2886)"
+      ],
+      "story": "銀行與保險業的獲利受利率環境、資產品質及投資收益影響，再保險業務另須觀察承保條件及理賠風險。",
+      "confidence": "low"
+    },
+    {
+      "category": "鋼鐵/金屬材料",
+      "stocks": [
+        "豐興(2015)",
+        "有益(9962)",
+        "志聯(2024)"
+      ],
+      "story": "12/14 豐興盤價公告調降鋼筋每噸200元至17,900元，廢鋼與型鋼維持平盤；同日鉅亨報導指出南部鋼筋行情走弱、盤商壓價轉售，美國貨櫃廢鋼與澳洲鐵礦砂報價亦下滑，但台幣貶值抵銷部分原料跌幅。鋼筋銷售價格下修反映下游流通壓力，原料成本未同步明顯鬆動，可能壓縮豐興鋼筋價差。相較之下，豐興仍有型鋼與廢鋼報價持平的支撐，但其股價下跌且外資、投信合計賣超；有益、志聯也下跌，惟兩檔流動性偏低，不能據此確認全族群基本面一致轉弱。12/17下跌可能延續市場對鋼筋需求與報價的疑慮；中鋼等不同鋼品報價及實際接單、價差變化仍待驗證。",
+      "confidence": "medium",
+      "retreatSignal": true
+    },
+    {
+      "category": "線上遊戲/數位娛樂",
+      "stocks": [
+        "辣椒(4946)",
+        "隆中(6542)",
+        "宏碁遊戲-創(6908)"
+      ],
+      "story": "12/16 公開資訊顯示，宏碁遊戲-創自當日起可融資融券，屬交易制度變化，未提供遊戲需求或營運轉弱證據；其 11 月營收公告早於本次觀察窗，不作為新催化。12/17 當日入榜可能反映個股賣壓，但辣椒、隆中與宏碁遊戲-創均屬低流動性，且前兩檔籌碼變化小，無法由代表股差異確認共同產業壓力。辣椒 11 月營收年增資料顯示正成長，與另兩檔的營運表現未必一致；需求、產品表現及發行收入是否轉弱仍待驗證。",
+      "confidence": "low",
+      "retreatSignal": true
+    },
+    {
+      "category": "生技新藥/醫材",
+      "stocks": [
+        "國光生(4142)",
+        "向榮生技(6794)",
+        "德英(4911)"
+      ],
+      "story": "12/14–12/17 的具名公開訊息中，國光生於 12/11 公司重訊公告受邀參加法人說明會，並非新臨床或產品里程碑；國光生 11 月營收公告（12/9）為 7,595 萬元、年減 41.95%，是近期可見的營運壓力。向榮生技與德英在這段期間未見可確認的新產品、臨床或合作進度，生技研發題材延續但缺少近期共通催化。今天三檔皆下跌，可能反映短線資金對營收能見度及研發變現時程的疑慮；其中國光生有營收下滑訊號，向榮與德英則缺乏同等的新負面基本面證據，宜視為個股差異而非單一產業利空。國光生已公告參加法說，但新的營運展望、臨床進度及其對其他兩檔的傳導仍待驗證；所列三檔均標示低流動性，且國光生外資賣超，這些籌碼因素不構成產業基本面證據。",
+      "confidence": "low",
+      "retreatSignal": true
+    },
+    {
+      "category": "LED/光電元件與照明模組",
+      "stocks": [
+        "同方友友-DR(911868)",
+        "湯石照明(4972)"
+      ],
+      "story": "12/17 華興法說表示前三季低溫照明營收年增 66%、前 11 月亞太低溫照明營收首度逾 200 萬美元，並稱 LED 導光模組已導入軌道列車；這些是利基照明與模組應用的延續題材，可能支撐部分需求，但並非本次兩檔的共同新利空。12/14 工研院採購公告僅為 LED 崁燈汰換與新增的小型需求，無法證明商用照明需求轉弱。當日族群列為下跌，從代表股差異看，同方友友-DR跌幅較大但遭處置且低流動性，不能作為產業面核心證據；湯石照明跌幅較小，現有資料亦未顯示公司特定利空，故較可能是個股交易因素或市場交易所致，產業供需、報價及成本壓力仍待驗證。",
+      "confidence": "low",
+      "retreatSignal": true
+    },
+    {
+      "category": "綠能/太陽能與電力工程",
+      "stocks": [
+        "隆銘綠能(3018)",
+        "日盛台駿(6958)"
+      ],
+      "story": "再生能源與電力工程題材涉及案場開發、設備建置及相關資金需求，待確認專案進度與營收貢獻。",
+      "confidence": "low",
+      "retreatSignal": true
+    },
+    {
+      "category": "車用照明/AM車體零組件",
+      "stocks": [
+        "龍鋒(3226)",
+        "瑞利(1512)"
+      ],
+      "story": "車體零組件涵蓋整車配套與售後維修市場，後續關注車廠拉貨及AM零件需求。",
+      "confidence": "low"
+    },
+    {
+      "category": "工業自動化/工具機設備",
+      "stocks": [
+        "君帆(4584)",
+        "建德工業(6606)"
+      ],
+      "story": "工業自動化與工具機設備需求受製造業資本支出影響。建德工業的電機機械主業支持設備分類，先前營建題材仍待確認。",
+      "confidence": "low"
+    },
+    {
+      "category": "一般網通/企業網路設備",
+      "stocks": [
+        "凱碩(8059)",
+        "康聯訊(3672)"
+      ],
+      "story": "網通設備供應鏈涵蓋企業網路與交換器，主要觀察網路設備更新、通路庫存及客戶採購需求。",
+      "confidence": "low",
+      "retreatSignal": true
+    },
+    {
+      "category": "數位內容/媒體",
+      "stocks": [
+        "達人網(7839)",
+        "鑫傳(6856)"
+      ],
+      "story": "數位內容與媒體業務涉及內容製作、平台流量與商業變現，待確認廣告需求及內容授權進展。",
+      "confidence": "low"
+    },
+    {
+      "category": "影像設備/安防與辨識",
+      "stocks": [
+        "全譜(6228)",
+        "天鉞電(5251)"
+      ],
+      "story": "影像設備供應鏈關注成像模組與終端設備需求。全譜沿用影像模組題材，半導體測試介面的業務關聯仍待確認。",
+      "confidence": "low",
+      "retreatSignal": true
+    },
+    {
+      "category": "美債槓桿ETF",
+      "stocks": [
+        "國泰20年美債正2(00688L)",
+        "元大美債20正2(00680L)"
+      ],
+      "story": "長天期美債正向槓桿ETF放大對應債券指數的單日報酬，主要風險來自美國長期公債殖利率變動及槓桿複利效果。",
+      "confidence": "low",
+      "retreatSignal": true
+    },
+    {
+      "category": "航太/軍工",
+      "stocks": [
+        "雷虎(8033)",
+        "龍德造船(6753)"
+      ],
+      "story": "軍工供應鏈涵蓋無人載具與艦艇建造，採購標案、履約進度及交付時程是主要觀察方向。",
+      "confidence": "low",
+      "retreatSignal": true
+    },
+    {
+      "category": "食品餐飲/內需消費",
+      "stocks": [
+        "大飲(1213)",
+        "福懋油(1225)"
+      ],
+      "story": "食品製造業的營運受民生消費與原料成本影響，後續關注通路銷售及成本轉嫁能力。",
+      "confidence": "low",
+      "retreatSignal": true
+    },
+    {
+      "category": "螺絲扣件/精密金屬件",
+      "stocks": [
+        "元翎(4564)",
+        "春雨(2012)"
+      ],
+      "story": "精密金屬加工與扣件供應鏈受金屬原料成本及下游工業需求影響，後續關注接單與產品價差。",
+      "confidence": "low"
+    },
+    {
+      "category": "生技醫療/健康照護",
+      "stocks": [
+        "立康(6242)",
+        "樂斯科(6662)"
+      ],
+      "story": "生技醫療產品與服務的需求取決於通路拓展及客戶採用。樂斯科依生技醫療主業歸類，過往公共工程題材缺少相應的主業支持。",
+      "confidence": "low",
+      "retreatSignal": true
+    },
+    {
+      "category": "ASIC/IP矽智財",
+      "stocks": [
+        "力旺(3529)"
+      ],
+      "story": "矽智財位於晶片設計上游，技術授權與量產權利金是主要觀察方向，後續關注製程導入及客戶量產進度。",
+      "confidence": "low",
+      "retreatSignal": true
+    },
+    {
+      "category": "電子通路/零組件代理",
+      "stocks": [
+        "志旭(8067)"
+      ],
+      "story": "電子零組件代理商連接上游原廠與下游製造客戶，庫存去化及客戶補貨需求值得追蹤。",
+      "confidence": "low",
+      "retreatSignal": true
+    },
+    {
+      "category": "居家生活/家具寢具",
+      "stocks": [
+        "商億-KY(8482)"
+      ],
+      "story": "居家消費用品需求與零售通路補貨相關，後續關注終端消費及主要客戶訂單。",
+      "confidence": "low",
+      "retreatSignal": true
+    },
+    {
+      "category": "原油反向ETF",
+      "stocks": [
+        "期元大S&P原油反1(00673R)"
+      ],
+      "story": "原油反向ETF提供原油期貨指數的單日反向曝險，觀察重點包括國際油價及期貨轉倉影響。",
+      "confidence": "low",
+      "retreatSignal": true
+    },
+    {
+      "category": "運動休閒",
+      "stocks": [
+        "正能量智能(5348)"
+      ],
+      "story": "主業資料指向運動休閒，後續關注相關產品與服務需求，先前綠能題材的營運貢獻待確認。",
+      "confidence": "low",
+      "retreatSignal": true
+    },
+    {
+      "category": "消費電子/精密機構件",
+      "stocks": [
+        "可成(2474)"
+      ],
+      "story": "消費電子精密機構件的需求取決於終端產品設計與客戶拉貨，後續關注產品組合及新應用進展。",
+      "confidence": "low",
+      "retreatSignal": true
+    },
+    {
+      "category": "數位雲端/商業軟體與數據分析",
+      "stocks": [
+        "智通*(8932)"
+      ],
+      "story": "商業軟體與數據分析服務受企業數位化需求影響。主業資料明確指向數位雲端，先前交換器題材的關聯待確認。",
+      "confidence": "low"
+    },
+    {
+      "category": "農業科技",
+      "stocks": [
+        "達邦蛋白(6578)"
+      ],
+      "story": "農業科技的產品應用與農牧產業需求相關，依主業資料獨立歸類，後續關注產品推廣及下游客戶採用。",
+      "confidence": "low"
+    },
+    {
+      "category": "光通訊/CPO矽光子",
+      "stocks": [
+        "萊德光電-KY(7717)"
+      ],
+      "story": "沿用過往光通訊題材，後續關注高速光傳輸元件的客戶驗證及量產進度，CPO相關產品貢獻待確認。",
+      "confidence": "low",
+      "retreatSignal": true
     },
     {
       "category": "石英元件/頻率控制",
       "stocks": [
         "佑華(8024)"
       ],
-      "story": "歷史題材指向頻率控制與被動元件，但主業參考列為半導體，需確認實際產品及此次交易題材。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "stage": "啟動",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 32,
-        "chips": 13,
-        "risk": -5
-      },
-      "signals": {
-        "groupAvgPct": 8.242950108459869,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
+      "story": "過往題材指向頻率控制與被動元件，主業資料則列為半導體業，實際產品定位與終端應用待確認。",
+      "confidence": "low"
     },
     {
-      "category": "光電業",
+      "category": "物流/倉儲",
       "stocks": [
-        "天鉞電(5251)"
+        "立益物流(1443)"
       ],
-      "story": "現有主業資料指向光電產業，具體產品應用與催化因素待確認。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "stage": "啟動",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 32,
-        "chips": 13,
-        "risk": -5
-      },
-      "signals": {
-        "groupAvgPct": 9.917355371900829,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "半導體產品待確認",
-      "stocks": [
-        "虹冠電(3257)"
-      ],
-      "story": "主業資料僅列半導體業，晶片產品類型及終端需求待確認。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "alsoInLosers": true,
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 20,
-        "chips": 13,
-        "risk": -15
-      },
-      "signals": {
-        "groupAvgPct": 7.142857142857142,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 46.22903183199049,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 1,
-        "memberCountDelta": 0,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "主業待確認",
-      "stocks": [
-        "六方科-KY(4569)"
-      ],
-      "story": "六方科-KY的主營產品、產業鏈位置及催化因素待確認。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 26,
-        "chips": 13,
-        "risk": -15
-      },
-      "signals": {
-        "groupAvgPct": 8.016877637130802,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 54.85600299214561,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "台股指數ETF",
-      "stocks": [
-        "台新臺灣IC設計(00947)"
-      ],
-      "story": "台股IC設計主題ETF提供產業指數曝險，觀察追蹤指數成分股與IC設計產業需求變化。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "stage": "高潮",
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 8,
-        "chips": 3,
-        "risk": 0
-      },
-      "signals": {
-        "groupAvgPct": 8.75,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": true,
-        "avgDayTradeRatio": 38.2639070591506,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "指數投資證券/ETN",
-      "stocks": [
-        "元大IC設計N(020034)"
-      ],
-      "story": "IC設計主題指數投資證券連結相關產業指數，觀察標的指數表現與商品追蹤條件。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "alsoInLosers": true,
-      "scoreBreakdown": {
-        "trend": null,
-        "timing": 26,
-        "chips": 3,
-        "risk": -5
-      },
-      "signals": {
-        "groupAvgPct": 7.080419580419581,
-        "instNetDirection": "none",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    }
-  ],
-  "losers": [
-    {
-      "category": "綠能/太陽能與電力工程",
-      "stocks": [
-        "中茂(5205)"
-      ],
-      "story": "綠能與電力工程需求取決於能源建設及專案執行進度，關注案場開發與工程認列。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -7.291666666666667,
-        "instNetDirection": "none",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "綠能環保",
-      "stocks": [
-        "立盈(7820)"
-      ],
-      "story": "主業資料列為綠能環保，具體環保技術及收入來源待確認。歷史新掛牌分類未提供本次特殊交易事件依據。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "signals": {
-        "groupAvgPct": -5.797101449275362,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "半導體廠務/水處理工程",
-      "stocks": [
-        "萬年清(6624)"
-      ],
-      "story": "水處理工程承接工業廠務及環保需求，觀察半導體廠務建設、廢水處理專案與工程驗收進度。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "signals": {
-        "groupAvgPct": -2.791461412151067,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "原油/煉油與能源商品",
-      "stocks": [
-        "北基(8927)"
-      ],
-      "story": "油品能源供應鏈受原油成本與終端油品需求影響，關注油價變化及銷售價差。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "signals": {
-        "groupAvgPct": -4.201680672268907,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "航運/貨櫃運價",
-      "stocks": [
-        "萬海(2615)"
-      ],
-      "story": "貨櫃航運承接國際商品運輸，運價、航線供需與新增船舶運力是主要觀察變數。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "signals": {
-        "groupAvgPct": -5.005107252298264,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 39.72776442716216,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "遊艇/休閒船舶",
-      "stocks": [
-        "東哥遊艇(8478)"
-      ],
-      "story": "休閒船舶製造連結高階耐久財消費，關注新船訂單、交付排程與海外終端需求。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -4.054054054054054,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 40.364898684104304,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": true
-      }
+      "story": "倉儲物流業連接商品庫存與配送需求，後續關注倉儲使用率及客戶合約進展。",
+      "confidence": "low"
     },
     {
       "category": "包裝材料/塑膠包材",
       "stocks": [
-        "萬國通(9950)"
+        "沈氏(8921)"
       ],
-      "story": "塑膠製品供應鏈受樹脂成本及終端商品需求影響，歷史包裝材料題材的實際產品組合待確認。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "signals": {
-        "groupAvgPct": -3.4700315457413247,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "居家生活/家具寢具",
-      "stocks": [
-        "床的世界(2938)"
-      ],
-      "story": "家具寢具位於居家耐久財消費端，關注住宅裝修需求、門市客流與產品銷售。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -2.903225806451613,
-        "instNetDirection": "none",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "金融/銀行與保險",
-      "stocks": [
-        "華南金(2880)"
-      ],
-      "story": "銀行及金融控股業務受利率環境、放款需求與資產品質影響，關注利差及信用成本。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "signals": {
-        "groupAvgPct": -3.3457249070631976,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 33.823904791362466,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "金融/證券",
-      "stocks": [
-        "永豐金(2890)"
-      ],
-      "story": "證券相關金融業務連動市場交易需求，關注經紀手續費、投資收益及金融控股業務組合。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "signals": {
-        "groupAvgPct": -2.8050490883590466,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 28.66181643278063,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "期街口布蘭特槓桿ETF",
-      "stocks": [
-        "期街口布蘭特正2(00715L)"
-      ],
-      "story": "布蘭特原油正向槓桿ETF提供原油期貨槓桿曝險，關注期貨價格、轉倉成本及每日槓桿重設效果。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "signals": {
-        "groupAvgPct": -3.0247479376718607,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": true,
-        "avgDayTradeRatio": 25.03987097598972,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "指數投資證券/ETN",
-      "stocks": [
-        "元大金融配息N(020036)",
-        "元大綠能N(020032)"
-      ],
-      "story": "金融配息主題ETN連結金融類指數表現，關注追蹤指數成分與配息機制。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "signals": {
-        "groupAvgPct": -3.301864801864802,
-        "instNetDirection": "none",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "電子業務待確認",
-      "stocks": [
-        "啟發電(6512)"
-      ],
-      "story": "主業資料僅列其他電子業，產品類型與供應鏈位置待確認。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "signals": {
-        "groupAvgPct": -3.3707865168539324,
-        "instNetDirection": "none",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "雲端AI/企業系統整合",
-      "stocks": [
-        "納維康(8472)",
-        "凌網(5212)",
-        "訊達(6140)",
-        "宏碁資訊(6811)",
-        "大世科(8099)",
-        "智聯服務(6751)",
-        "松崗(6240)",
-        "驊宏資(6148)",
-        "和亞智慧(7825)",
-        "關貿(6183)",
-        "昕奇雲端(7747)",
-        "力新(5202)",
-        "華經(2468)"
-      ],
-      "story": "企業系統整合商承接雲端部署、資訊架構更新與AI應用導入。後續觀察企業資訊預算、專案驗收及雲端維運需求。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -5.220426753830437,
-        "instNetDirection": "mixed",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 79.46492340450789,
-        "highDayTrade": true,
-        "leaderConcentration": "broad",
-        "speculativeRatio": 0.5384615384615384,
-        "consecutiveDaysInStrong": 2,
-        "memberCountDelta": -1,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "連接器/線束",
-      "stocks": [
-        "驊陞(6272)",
-        "冠西電(2466)",
-        "東碩(3272)"
-      ],
-      "story": "12/14～12/16 期間未查到驊陞、冠西電、東碩的具名新催化，這一群今天回檔較像個股與盤面賣壓，而非單一產業利空。可對照的背景是驊陞先前公開資訊：公司規劃 2025 年底掛牌上市，累計營收創高，車用（比亞迪等 Tier1）線束與 AI-GPU 高速連接器為主要業務；公司曾表示記憶體供給緊縮使客戶控產、延後出貨，影響高速連接器與線束接單節奏，並稱屬產業循環調整。這些為較早期資訊，不能視為 12/16 的新消息。今天上榜的推論：驊陞 -4.3%、冠西電 -3.6%、東碩 -2.9% 同步下挫，驊陞與東碩成交偏低，冠西電當沖比率高達約 84%，價格波動可能主要來自短線資金進出，仍待驗證。反證與待驗證：驊陞外資小幅買超，顯示並無明顯機構賣壓；連接器的 AI 與車用需求是否轉弱，需看後續月營收與法說。",
-      "storySource": "worker",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -3.582941391617092,
-        "instNetDirection": "mixed",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 60.98892940772605,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0.6666666666666666,
-        "consecutiveDaysInStrong": 2,
-        "memberCountDelta": -2,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "生技新藥/醫材",
-      "stocks": [
-        "國邑*(6875)",
-        "金萬林-創(6645)",
-        "科懋(6496)"
-      ],
-      "story": "12/16 此群三檔皆為低流動性小型股，跌幅 3.5%～7.8%，目前查得的資訊多為舊題材或單月數字，未見 12/14～12/16 的共通新催化。國邑*：11 月營收公告 4,626 萬元，月增約 28 倍，但年增僅約 1.5%，累計營收仍較去年同期減 16.6%，月增屬認列時點造成，不代表需求轉強；公司另有吸入新藥 L606 全球三期試驗獲中國核准、L608 通過美國 FDA 二期審查等較早公告，此次下跌並無對應新利空，可能是前段題材後的獲利了結（市場交易，仍待驗證）。金萬林：聚焦類器官自動化與多體學 AI 分析，屬題材敘事，查無 12/16 當日新訊息可解釋 3.8% 跌幅。科懋：查無近期公告或基本面新聞，跌因仍待驗證。三檔下跌集中在題材型小型股，與缺乏新催化、資金退場的推論相符；反證是外資僅小額買賣、無明顯賣壓，且國邑營收年增仍為正，基本面未見惡化。",
-      "storySource": "worker",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -5.030123175284465,
-        "instNetDirection": "mixed",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 2,
-        "memberCountDelta": 0,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "紡織成衣/化纖",
-      "stocks": [
-        "南染(1410)",
-        "大統新創(1470)",
-        "來億-KY(6890)"
-      ],
-      "story": "紡織成衣供應鏈需求受品牌採購、通路庫存及原料成本影響，關注客戶補庫與訂單能見度。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -3.6672433515792657,
-        "instNetDirection": "mixed",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 39.13784461665566,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0.6666666666666666,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "零售電商/生活消費",
-      "stocks": [
-        "振宇五金(2947)",
-        "光速火箭(7782)",
-        "米斯特(2941)"
-      ],
-      "story": "生活消費通路連接居家商品與終端消費者，關注門市銷售、電商需求及商品庫存。居家生活主業與歷史零售分類相符。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -5.533031990862782,
-        "instNetDirection": "mixed",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 3,
-        "memberCountDelta": 2,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "食品餐飲/內需消費",
-      "stocks": [
-        "瓦城(2729)",
-        "大飲(1213)",
-        "卜蜂(1215)"
-      ],
-      "story": "12/10 前後公布的 11 月營收顯示餐飲通路成長降溫：瓦城 11 月合併營收 4.45 億元，年減 7.63%、月減 11.03%，不過前 11 月累計 58.49 億元仍年增 4.29%、創同期新高。前三季稅後淨利已因食材、人事等營運成本上升而年減約 39%。可能的傳導是單月營收轉弱，疊加成本壓力未解，市場對歲末聚餐旺季能否補足全年成長產生疑慮。12/16 瓦城跌 4.45%、大飲跌 3.19%、卜蜂跌 2.83%，這群是同步回檔，但目前沒有找到 12/16 當天的族群共通新催化。卜蜂與大飲沒有查到對應的 11 月營收或公司公告，無法確認它們的下跌是否同屬營收降溫；卜蜂偏食品製造，成本與售價邏輯和餐飲通路不同。下跌原因目前只能視為市場對內需消費與成本壓力的交易，並可能受大盤拖累，仍待驗證。反證是瓦城累計營收仍創高、美國店已進入穩定營運，若 12 月旺季營收回升，這波拉回可能只是評價修正。",
-      "storySource": "worker",
-      "needsRewrite": true,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -3.492221118834823,
-        "instNetDirection": "mixed",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 28.062616065995392,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0.6666666666666666,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "待確認",
-      "stocks": [
-        "花王(8906)",
-        "世紀*(5314)",
-        "益張(8342)"
-      ],
-      "story": "缺少主業分類及歷史題材紀錄，產業鏈位置與個別催化方向待確認。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -3.7018325757536203,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0.6666666666666666,
-        "consecutiveDaysInStrong": 2,
-        "memberCountDelta": 1,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "數位雲端/商業軟體與數據分析",
-      "stocks": [
-        "騰雲(6870)",
-        "智通*(8932)"
-      ],
-      "story": "商業軟體與數據分析位於企業數位轉型應用端，催化方向包括企業導入需求及軟體服務收入。智通*依主業資料歸入商業軟體，歷史網通題材仍待確認。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "signals": {
-        "groupAvgPct": -9.946524064171122,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": true,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0.5,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "資安/零信任與SOC監控",
-      "stocks": [
-        "安碁資訊(6690)",
-        "奧義賽博-KY創(7823)"
-      ],
-      "story": "本次檢索沒有找到 12/13～12/16 間針對安碁資訊(6690)或奧義賽博(7823)的公司重訊、法說、月營收或政策新聞，無法確認有新的負面催化，下跌原因仍待驗證。可查到的只有舊資料：奧義賽博在創新板掛牌首日收 148 元，較 90 元承銷價大漲約六成，掛牌後股價曾大幅墊高；安碁資訊 8 月中旬股價約 165 元，距 52 週高點約 193.5 元已有一段回落。因此 12/16 兩檔同步下跌，較可能是前波漲幅的獲利了結與個股交易面賣壓，資安委外、零信任導入的需求面並沒有被證實轉弱。兩檔跌幅有差異：安碁跌 8.6%，奧義賽博跌 6.1%，外資對安碁賣超 578 張，賣壓比奧義賽博明顯。是否為產業趨勢轉折，仍待後續合約、營收或法說資料驗證。",
-      "storySource": "worker",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -7.345081361504471,
-        "instNetDirection": "mixed",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 64.43603167430439,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 2,
-        "memberCountDelta": 0,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "資安/軟體服務",
-      "stocks": [
-        "創泓科技(7714)",
-        "偉康科技(6865)"
-      ],
-      "story": "本次檢索沒有找到 12/14～12/16 之間針對創泓(7714)、偉康(6865)的公司重訊、法說或政策新聞，12/16 下跌缺乏可指認的新增利空。可確認的背景是：12/8 商業週刊整理的資安概念股名單與 10 月營收資料顯示，創泓為資安代理與整合商，10 月營收年增 16.31%；偉康以自有無密碼認證與零信任產品為主，10 月營收年減 11.27%，兩者基本面方向並不一致。因此 12/16 同步下殺，較可能是前一波資安題材（9 月起的資安股行情、7 月創泓曾多次被列注意股）的獲利了結，屬市場交易推論，仍待驗證。創泓當日跌 6.6%、偉康跌 3.4%，組內只有兩檔，且創泓被列注意股，波動放大成分高。待驗證：11 月營收（預計 12/10 前後已公告，本次未查到數字）是否支撐題材延續，以及後續是否再有資安事件或政策催化。",
-      "storySource": "worker",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -5.021319060146965,
-        "instNetDirection": "mixed",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 2,
-        "memberCountDelta": -1,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "網通設備/網路安全硬體",
-      "stocks": [
-        "豪勉(6218)",
-        "其陽(3564)"
-      ],
-      "story": "本次檢索未找到 12/13–12/16 針對豪勉、其陽的公司重訊、法說或產業報價新聞，下跌原因無法由新催化事件解釋。可確認的最新基本面是豪勉 12/8 公告 11 月營收約 1.22 億元，月增約 16%、年減約 17.1%，累計 1–11 月約 13.78 億元、年增約 16.4%；10 月營收年增約 57%，公司說明是專案工程集中驗收。這顯示豪勉營收來自專案認列，月間波動大。11 月年減與 10 月高基期後的回落，可能是市場在漲勢後獲利了結的背景之一，但此為推論，仍待驗證。兩檔同日跌幅都約 5.8%，且組內只剩兩檔、類型是個別專案型公司，較像前期強勢後的回檔，不像族群共通利空。反證與待驗證：其陽被列為注意股，豪勉的專案認列時點、其陽的訂單與報價動向都沒有查到公開資料，不能把回檔說成基本面轉弱。",
-      "storySource": "worker",
-      "needsRewrite": true,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -5.820299081188498,
-        "instNetDirection": "mixed",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0.5,
-        "consecutiveDaysInStrong": 3,
-        "memberCountDelta": -1,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "低軌衛星/微波通訊",
-      "stocks": [
-        "微端(3285)",
-        "稜研科技*-創(7812)"
-      ],
-      "story": "低軌衛星通訊涉及微波傳輸與通訊設備供應鏈，觀察客戶驗證及出貨進度。微端沿用歷史衛星通訊題材，其工業觸控主業與衛星應用的關聯仍待確認。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -3.9579541246089716,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": true,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0.5,
-        "consecutiveDaysInStrong": 1,
-        "memberCountDelta": -2,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "一般網通/企業網路設備",
-      "stocks": [
-        "立端(6245)",
-        "達運光電(8045)"
-      ],
-      "story": "企業網路設備涵蓋通訊傳輸與網路運算平台，關注企業設備汰換及網路基礎建設需求。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -3.947947214076246,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 61.67028203626101,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 2,
-        "memberCountDelta": -1,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "PCB設備/鑽孔與成型",
-      "stocks": [
-        "達航科技(4577)",
-        "彬台(3379)"
-      ],
-      "story": "PCB鑽孔與成型設備位於板廠加工製程，需求取決於產線擴充及設備更新。彬台沿用歷史PCB設備題材，相關業務比重待確認。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "signals": {
-        "groupAvgPct": -6.389613836422346,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0.5,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "傳統PCB/EMS板廠",
-      "stocks": [
-        "佳總(5355)",
-        "臺龍(6246)"
-      ],
-      "story": "傳統PCB及電子代工板廠承接終端產品電路板需求，後續觀察客戶拉貨與產能利用情形。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -4.516908212560386,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": true,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 1,
-        "memberCountDelta": 1,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "工業電腦/嵌入式系統",
-      "stocks": [
-        "新漢(8234)",
-        "倫飛(2364)"
-      ],
-      "story": "工業電腦及嵌入式系統提供現場運算與設備控制平台，關注工業應用專案及終端設備更新需求。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -3.508276042331515,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": true,
-        "avgDayTradeRatio": 46.968157506278395,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0.5,
-        "consecutiveDaysInStrong": 3,
-        "memberCountDelta": -2,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "面板材料",
-      "stocks": [
-        "銘旺科(2429)",
-        "力特(3051)"
-      ],
-      "story": "面板材料位於顯示器製造上游，需求受面板廠稼動率、材料備貨與終端顯示產品需求影響。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -3.837774256657343,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 2,
-        "memberCountDelta": 0,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "工業自動化/工具機設備",
-      "stocks": [
-        "正峰(1538)",
-        "協易機(4533)"
-      ],
-      "story": "工業自動化與加工設備需求取決於製造業資本支出，關注設備訂單及產線自動化投資。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "signals": {
-        "groupAvgPct": -5.9607293127629735,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": true,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "電機機械",
-      "stocks": [
-        "寶一(8222)",
-        "富田-創(4590)"
-      ],
-      "story": "主業資料列為電機機械，細分產品、下游客戶及設備應用方向待確認。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -3.4024011091999373,
-        "instNetDirection": "mixed",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 50.66739747262682,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 1,
-        "memberCountDelta": 1,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "製藥/藥品製造與服務",
-      "stocks": [
-        "易威(1799)",
-        "樂威科-KY(4154)"
-      ],
-      "story": "藥品製造與服務位於製藥供應鏈，關注客戶委託需求、藥品生產進度及訂單交付。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -4.5278413016687935,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": true,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "營建資產/不動產開發",
-      "stocks": [
-        "潤隆(1808)",
-        "隆大(5519)"
-      ],
-      "story": "不動產開發商的營運節奏取決於建案推進、銷售與交屋認列，關注房市需求及融資環境。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -3.289598436337646,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 27.351028384120085,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 3,
-        "memberCountDelta": 0,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "觀光/餐旅與休閒娛樂",
-      "stocks": [
-        "遠雄來(2712)",
-        "南仁湖(5905)"
-      ],
-      "story": "12/16 查得的公開資料裡，沒有針對遠雄來或南仁湖的當日重訊、法說或政策消息，也沒有觀光族群共通的新利空，下跌原因仍待驗證。可交代的基本面是：遠雄來 11 月營收公告 4,369.80 萬元，月減 8.39%、年增 63.05%，累計營收年增 11.19%。年增仍強，但月減加上 2026 年第 3 季 EPS 0.29 元、前三季累計僅 0.08 元，獲利基礎不厚。這可能讓前期漲幅有獲利了結空間，但這是市場交易的推論，不是已公告事實。當日兩檔差異明顯：遠雄來 −7.4%，南仁湖 −2.9%；族群平均 −5.1%，主要由遠雄來單檔拉低，屬個股修正為主，不像整個觀光題材一起轉弱。南仁湖的零售與資產開發題材沒有新證據。反證與待驗證：若 12 月有未被查到的公司公告或旅遊人流數據，結論可能改變。成員僅兩檔且皆為低流動性，代表性有限，故信心偏低。",
-      "storySource": "worker",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -5.139225757359585,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 1,
-        "memberCountDelta": 1,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "美股指數槓桿ETF",
-      "stocks": [
-        "國泰美國道瓊正2(00852L)",
-        "元大S&P500正2(00647L)"
-      ],
-      "story": "正向槓桿ETF分別追蹤美國道瓊及S&P500指數的槓桿表現，主要觀察美股指數變動與每日槓桿重設效果。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -3.456544260512728,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 1.4945480046737307,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "金融資訊/支付終端",
-      "stocks": [
-        "藍新資訊(6938)"
-      ],
-      "story": "金融資訊與支付終端連接商戶收款及交易系統，後續觀察支付設備導入與商戶服務需求。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -7.452830188679245,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": true,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": true
-      }
+      "story": "沿用過往包裝材料題材，後續關注包材訂單、印刷需求及原料成本。",
+      "confidence": "low"
     },
     {
       "category": "行動支付/平台經濟",
       "stocks": [
-        "綠界科技*(6763)"
+        "大車隊(2640)"
       ],
-      "story": "數位支付平台承接商戶金流與線上交易需求，交易規模及商戶拓展進度為待驗證的營運催化方向。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
+      "story": "數位平台連結交通服務供給與消費需求，後續關注平台使用量、服務收入及用戶經營。",
       "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -3.088235294117647,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 1,
-        "memberCountDelta": 0,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "軟體/資訊服務",
-      "stocks": [
-        "台灣銘板(6593)"
-      ],
-      "story": "資訊服務業務的觀察重點在客戶專案需求與服務收入，具體產品催化方向待確認。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -4.74898236092266,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "電信服務",
-      "stocks": [
-        "遠傳(4904)"
-      ],
-      "story": "電信營運商提供行動通訊及企業連線服務，關注用戶資費結構與企業電信需求。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "signals": {
-        "groupAvgPct": -3.255813953488372,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 42.037273963932066,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "光通訊/CPO矽光子",
-      "stocks": [
-        "聯一光(3441)"
-      ],
-      "story": "光通訊題材聚焦高速光傳輸所需的光學元件。聯一光另有成像元件分類紀錄，光通訊產品驗證與實際供貨關係仍待確認。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -3.0100334448160537,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 1,
-        "memberCountDelta": 0,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "ASIC/IP矽智財",
-      "stocks": [
-        "億而得(6423)"
-      ],
-      "story": "ASIC與矽智財位於晶片設計上游，關注設計授權及客戶開案進度。億而得的主業資料明列矽智財，據此修正歷史生技醫材分類。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -6.046511627906977,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": true,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 3,
-        "memberCountDelta": 0,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "半導體產品待確認",
-      "stocks": [
-        "鈺寶-創(3150)"
-      ],
-      "story": "主業資料僅列半導體業，晶片產品類型與終端應用待確認。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -2.941176470588235,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 36.825630638924686,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 1,
-        "memberCountDelta": 0,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "電子通路/零組件代理",
-      "stocks": [
-        "長華*(8070)"
-      ],
-      "story": "電子通路商連接上游供應商與下游客戶，關注代理產品需求、客戶備貨與庫存調整。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -3.0751708428246016,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": true,
-        "avgDayTradeRatio": 40.641276197702176,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": true
-      }
+      "retreatSignal": true
     },
     {
       "category": "CCL/銅箔基板",
       "stocks": [
         "尚茂(8291)"
       ],
-      "story": "銅箔基板是PCB上游材料，關注板廠備料需求、基板產品組合及原料成本。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "signals": {
-        "groupAvgPct": -7.397260273972603,
-        "instNetDirection": "none",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
+      "story": "銅箔基板位於PCB上游材料端，後續關注板廠拉貨、原材料成本及產品規格升級。",
+      "confidence": "low"
     },
     {
-      "category": "電池/儲能元件",
+      "category": "塑化/化工",
       "stocks": [
-        "西勝(3625)"
+        "亞聚(1308)"
       ],
-      "story": "電池元件位於電子設備供電鏈，關注終端產品備貨及電池相關訂單需求。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "signals": {
-        "groupAvgPct": -4.924242424242424,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
+      "story": "塑化材料業的獲利受原料與成品價差影響，後續關注下游加工需求及產業供需變化。",
+      "confidence": "low"
     },
     {
-      "category": "影像設備/安防與辨識",
+      "category": "雲端AI/企業系統整合",
       "stocks": [
-        "杭特(3297)"
+        "資通(2471)"
       ],
-      "story": "安防影像設備結合影像擷取與辨識應用，觀察監控設備更新及安防專案需求。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
+      "story": "企業系統整合服務承接資訊系統升級與數位化需求，後續關注軟體專案、雲端導入及維護服務收入。",
       "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -6.821963394342761,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 3,
-        "memberCountDelta": 0,
-        "retreatSignal": true
-      }
+      "retreatSignal": true
     },
     {
-      "category": "光學鏡頭/影像模組",
+      "category": "低軌衛星/微波通訊",
       "stocks": [
-        "邑錡(7402)"
+        "環天科(3499)"
       ],
-      "story": "影像模組位於光學成像設備供應鏈，關注終端產品導入與客戶出貨進度。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
+      "story": "衛星通訊設備涉及訊號接收與終端應用，後續關注低軌衛星相關產品驗證及客戶導入進度。",
       "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -5.694444444444444,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 1,
-        "memberCountDelta": -1,
-        "retreatSignal": true
-      }
+      "retreatSignal": true
     },
     {
-      "category": "LED/顯示模組與電子紙",
+      "category": "工業軟體/CAE工程分析",
       "stocks": [
-        "中光電投控(3718)"
+        "虎門科技(6791)"
       ],
-      "story": "顯示模組供應鏈承接終端顯示設備需求，關注產品組合及顯示應用訂單。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -3.485838779956427,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 1,
-        "memberCountDelta": 0,
-        "retreatSignal": true
-      }
+      "story": "工程分析軟體支援產品設計與模擬驗證，後續關注製造業數位化、軟體授權及技術服務需求。",
+      "confidence": "low"
     },
     {
-      "category": "玻璃基板",
+      "category": "環保/廢棄物處理與資源回收",
       "stocks": [
-        "正達(3149)"
+        "中台(6923)"
       ],
-      "story": "玻璃基板涉及光電產品所需的玻璃材料與加工製程，新應用驗證及客戶需求待追蹤。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -3.25077399380805,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 57.35714675424857,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 2,
-        "memberCountDelta": 0,
-        "retreatSignal": true
-      }
+      "story": "環保與資源循環產業的營運取決於處理需求、產能利用及回收材料價值，相關業務進展待確認。",
+      "confidence": "low"
     },
     {
-      "category": "航太/軍工",
+      "category": "AI伺服器散熱/機構件",
       "stocks": [
-        "亞航(2630)"
+        "鑫禾(4999)"
       ],
-      "story": "航太產業鏈的營運催化方向包括航空相關專案、維修需求及合約執行進度。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
+      "story": "沿用過往伺服器機構件題材，後續關注新平台零件驗證、客戶導入及實際出貨貢獻。",
       "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -4.813664596273293,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 60.011544843913825,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 0,
-        "consecutiveDaysInStrong": 1,
-        "memberCountDelta": -1,
-        "retreatSignal": true
-      }
+      "retreatSignal": true
     },
     {
-      "category": "生技新藥/細胞與抗體研發",
+      "category": "美股指數反向ETF",
       "stocks": [
-        "漢康-KY創(7827)"
+        "富邦NASDAQ反1(00671R)"
       ],
-      "story": "細胞與抗體研發位於新藥開發前端，候選藥物研究進度、臨床驗證及授權合作是待追蹤的催化方向。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
+      "story": "美股指數反向ETF提供NASDAQ相關指數的單日反向曝險，主要觀察美股科技類股走勢及產品追蹤差異。",
       "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -5.6537102473498235,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": true,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 1,
-        "memberCountDelta": 0,
-        "retreatSignal": true
-      }
+      "retreatSignal": true
     },
     {
-      "category": "醫療器材/骨科與診療設備",
+      "category": "富邦印度槓桿ETF",
       "stocks": [
-        "安克(4188)"
+        "富邦印度正2(00653L)"
       ],
-      "story": "診療設備的營運動能來自醫療機構採購與產品導入，關注設備驗證及市場拓展。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "signals": {
-        "groupAvgPct": -3.7209302325581395,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "生技醫療/健康照護",
-      "stocks": [
-        "合世(1781)"
-      ],
-      "story": "健康照護產品面向醫療與日常健康管理需求，後續觀察通路訂單及產品導入。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -2.9810298102981028,
-        "instNetDirection": "none",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 1,
-        "memberCountDelta": 0,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "機能性食品/保健原料",
-      "stocks": [
-        "金穎生技(1796)"
-      ],
-      "story": "食品工業主業與歷史健康照護題材交集指向機能性食品，保健原料需求及產品應用仍待驗證。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "signals": {
-        "groupAvgPct": -2.816901408450704,
-        "instNetDirection": "none",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "建材/裝修材料",
-      "stocks": [
-        "綠河-KY(8444)"
-      ],
-      "story": "裝修材料供應鏈受住宅裝修與建材採購需求影響。綠河-KY依裝修材料主業分類，資源循環題材的營運貢獻待確認。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "signals": {
-        "groupAvgPct": -9.311740890688258,
-        "instNetDirection": "none",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
-    },
-    {
-      "category": "水泥工業",
-      "stocks": [
-        "幸福(1108)"
-      ],
-      "story": "水泥位於營建工程上游，關注工程開工、建材需求及能源成本。幸福依水泥工業主業資料修正歷史金屬材料分類。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -4.3269230769230775,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 30.53256882175715,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 1,
-        "memberCountDelta": 0,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "鋼鐵/金屬材料",
-      "stocks": [
-        "佳大(2033)"
-      ],
-      "story": "鋼鐵材料需求連動下游加工及工程備料，觀察鋼材價格、原料成本與客戶庫存。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "retreatSignal": true,
-      "signals": {
-        "groupAvgPct": -3.212290502793296,
-        "instNetDirection": "sell",
-        "instVsPriceDivergence": false,
-        "avgDayTradeRatio": 41.331565260819396,
-        "highDayTrade": true,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 2,
-        "memberCountDelta": 0,
-        "retreatSignal": true
-      }
-    },
-    {
-      "category": "有色金屬/鋁錠貿易",
-      "stocks": [
-        "富榮綱(3115)"
-      ],
-      "story": "鋁錠貿易位於有色金屬流通端，關注鋁價、採購成本及下游備貨需求。主業資料明列鋁錠貿易，可進一步區分歷史金屬材料題材。",
-      "storySource": "preliminary",
-      "needsRewrite": false,
-      "confidence": "low",
-      "signals": {
-        "groupAvgPct": -6.194690265486725,
-        "instNetDirection": "buy",
-        "instVsPriceDivergence": true,
-        "avgDayTradeRatio": null,
-        "highDayTrade": false,
-        "leaderConcentration": "leader-only",
-        "speculativeRatio": 1,
-        "consecutiveDaysInStrong": 0,
-        "memberCountDelta": null,
-        "retreatSignal": false
-      }
+      "story": "印度股市正向槓桿ETF放大對應指數的單日報酬，主要觀察印度股市波動及槓桿複利效果。",
+      "confidence": "low"
     }
   ],
-  "sectorStrength": {
-    "asOf": "2026-12-15",
-    "rows": [
-      {
-        "sector": "工業電腦/嵌入式系統",
-        "short": "工業電腦",
-        "tier": "主流",
-        "rs60": 103.4,
-        "streakDays": 6,
-        "daysCapped": false,
-        "ret20Rel": 20.8,
-        "ret60Rel": 13.21
-      },
-      {
-        "sector": "一般網通/交換器",
-        "short": "網通",
-        "tier": "主流",
-        "rs60": 102.9,
-        "streakDays": 11,
-        "daysCapped": false,
-        "ret20Rel": 18.98,
-        "ret60Rel": 13.22
-      },
-      {
-        "sector": "低軌衛星/微波通訊",
-        "short": "低軌衛星",
-        "tier": "主流",
-        "rs60": 102.2,
-        "streakDays": 12,
-        "daysCapped": false,
-        "ret20Rel": 7.11,
-        "ret60Rel": 12.76
-      },
-      {
-        "sector": "營建資產/不動產開發",
-        "short": "營建資產",
-        "tier": "主流",
-        "rs60": 102.1,
-        "streakDays": 30,
-        "daysCapped": false,
-        "ret20Rel": 7.62,
-        "ret60Rel": 14.24
-      },
-      {
-        "sector": "資安/軟體服務",
-        "short": "資安",
-        "tier": "主流",
-        "rs60": 102.1,
-        "streakDays": 45,
-        "daysCapped": true,
-        "ret20Rel": 22.61,
-        "ret60Rel": 93.88
-      },
-      {
-        "sector": "紡織成衣/化纖",
-        "short": "紡織",
-        "tier": "主流",
-        "rs60": 102,
-        "streakDays": 30,
-        "daysCapped": false,
-        "ret20Rel": 7.75,
-        "ret60Rel": 19.07
-      },
-      {
-        "sector": "鋼鐵/金屬加工",
-        "short": "鋼鐵",
-        "tier": "主流",
-        "rs60": 101.8,
-        "streakDays": 39,
-        "daysCapped": false,
-        "ret20Rel": 6.84,
-        "ret60Rel": 15.53
-      },
-      {
-        "sector": "車用電子/汽車銷售",
-        "short": "車用電子",
-        "tier": "主流",
-        "rs60": 101.8,
-        "streakDays": 3,
-        "daysCapped": false,
-        "ret20Rel": 5.96,
-        "ret60Rel": 4.41
-      },
-      {
-        "sector": "航空",
-        "short": "航空",
-        "tier": "主流",
-        "rs60": 101.8,
-        "streakDays": 30,
-        "daysCapped": false,
-        "ret20Rel": 5.48,
-        "ret60Rel": 17.27
-      },
-      {
-        "sector": "散裝航運",
-        "short": "散裝航運",
-        "tier": "主流",
-        "rs60": 101.6,
-        "streakDays": 43,
-        "daysCapped": false,
-        "ret20Rel": 0.17,
-        "ret60Rel": 4.74
-      },
-      {
-        "sector": "貨櫃航運",
-        "short": "貨櫃航運",
-        "tier": "主流",
-        "rs60": 101.6,
-        "streakDays": 45,
-        "daysCapped": true,
-        "ret20Rel": 4.1,
-        "ret60Rel": 16.57
-      },
-      {
-        "sector": "生技新藥/醫材",
-        "short": "生技醫材",
-        "tier": "主流",
-        "rs60": 101.5,
-        "streakDays": 4,
-        "daysCapped": false,
-        "ret20Rel": 2.88,
-        "ret60Rel": 9.94
-      },
-      {
-        "sector": "消費通路/餐飲觀光",
-        "short": "消費通路",
-        "tier": "主流",
-        "rs60": 101.4,
-        "streakDays": 36,
-        "daysCapped": false,
-        "ret20Rel": 2.86,
-        "ret60Rel": 11.15
-      },
-      {
-        "sector": "IC設計/矽智財",
-        "short": "IC設計",
-        "tier": "主流",
-        "rs60": 100.3,
-        "streakDays": 4,
-        "daysCapped": false,
-        "ret20Rel": 4.48,
-        "ret60Rel": 3.82
-      },
-      {
-        "sector": "電源供應器/UPS",
-        "short": "電源",
-        "tier": "轉強中",
-        "rs60": 99,
-        "streakDays": 45,
-        "daysCapped": true,
-        "ret20Rel": 0.13,
-        "ret60Rel": -14.2
-      },
-      {
-        "sector": "AI伺服器散熱/機構件",
-        "short": "散熱",
-        "tier": "轉強中",
-        "rs60": 98.8,
-        "streakDays": 27,
-        "daysCapped": false,
-        "ret20Rel": 2.37,
-        "ret60Rel": -6.35
-      },
-      {
-        "sector": "連接器/線束",
-        "short": "連接器",
-        "tier": "退潮",
-        "rs60": 101.1,
-        "streakDays": 45,
-        "daysCapped": true,
-        "ret20Rel": -1.06,
-        "ret60Rel": 35.86
-      },
-      {
-        "sector": "綠能/太陽能",
-        "short": "綠能",
-        "tier": "退潮",
-        "rs60": 100.7,
-        "streakDays": 12,
-        "daysCapped": false,
-        "ret20Rel": -2.57,
-        "ret60Rel": 7.09
-      },
-      {
-        "sector": "工具機/工業自動化",
-        "short": "工具機",
-        "tier": "退潮",
-        "rs60": 100.6,
-        "streakDays": 6,
-        "daysCapped": false,
-        "ret20Rel": -0.98,
-        "ret60Rel": 2.28
-      },
-      {
-        "sector": "光學鏡頭/影像模組",
-        "short": "光學鏡頭",
-        "tier": "弱勢",
-        "rs60": 98.2,
-        "streakDays": 28,
-        "daysCapped": false,
-        "ret20Rel": -12.23,
-        "ret60Rel": -14.83
-      },
-      {
-        "sector": "AI伺服器/系統組裝",
-        "short": "AI伺服器",
-        "tier": "弱勢",
-        "rs60": 98.4,
-        "streakDays": 45,
-        "daysCapped": true,
-        "ret20Rel": -3.8,
-        "ret60Rel": -13.52
-      },
-      {
-        "sector": "半導體封測",
-        "short": "封測",
-        "tier": "弱勢",
-        "rs60": 98.5,
-        "streakDays": 30,
-        "daysCapped": false,
-        "ret20Rel": -6.5,
-        "ret60Rel": -11.09
-      },
-      {
-        "sector": "PCB/CCL/載板",
-        "short": "PCB載板",
-        "tier": "弱勢",
-        "rs60": 98.5,
-        "streakDays": 31,
-        "daysCapped": false,
-        "ret20Rel": -8.48,
-        "ret60Rel": -19.49
-      },
-      {
-        "sector": "功率半導體/二極體",
-        "short": "功率半導體",
-        "tier": "弱勢",
-        "rs60": 98.6,
-        "streakDays": 45,
-        "daysCapped": true,
-        "ret20Rel": -8.81,
-        "ret60Rel": -19.61
-      },
-      {
-        "sector": "矽晶圓/半導體基板",
-        "short": "矽晶圓",
-        "tier": "弱勢",
-        "rs60": 98.6,
-        "streakDays": 34,
-        "daysCapped": false,
-        "ret20Rel": -14.2,
-        "ret60Rel": -25.99
-      },
-      {
-        "sector": "被動元件",
-        "short": "被動元件",
-        "tier": "弱勢",
-        "rs60": 98.7,
-        "streakDays": 30,
-        "daysCapped": false,
-        "ret20Rel": -4.95,
-        "ret60Rel": -23.44
-      },
-      {
-        "sector": "光通訊/CPO矽光子",
-        "short": "光通訊CPO",
-        "tier": "弱勢",
-        "rs60": 98.8,
-        "streakDays": 41,
-        "daysCapped": false,
-        "ret20Rel": -10.82,
-        "ret60Rel": -27.38
-      },
-      {
-        "sector": "晶圓代工",
-        "short": "晶圓代工",
-        "tier": "弱勢",
-        "rs60": 98.8,
-        "streakDays": 42,
-        "daysCapped": false,
-        "ret20Rel": -2.87,
-        "ret60Rel": -11.93
-      },
-      {
-        "sector": "半導體設備/測試介面",
-        "short": "半導體設備",
-        "tier": "弱勢",
-        "rs60": 98.8,
-        "streakDays": 45,
-        "daysCapped": true,
-        "ret20Rel": -4.82,
-        "ret60Rel": -25.49
-      },
-      {
-        "sector": "DRAM/NAND記憶體",
-        "short": "記憶體",
-        "tier": "弱勢",
-        "rs60": 98.8,
-        "streakDays": 45,
-        "daysCapped": true,
-        "ret20Rel": -2.97,
-        "ret60Rel": -14.82
-      },
-      {
-        "sector": "化合物半導體/RF射頻",
-        "short": "化合物半導體",
-        "tier": "弱勢",
-        "rs60": 99,
-        "streakDays": 37,
-        "daysCapped": false,
-        "ret20Rel": -4.33,
-        "ret60Rel": -14.31
-      },
-      {
-        "sector": "塑化/化工",
-        "short": "塑化",
-        "tier": "弱勢",
-        "rs60": 99.6,
-        "streakDays": 2,
-        "daysCapped": false,
-        "ret20Rel": -12.47,
-        "ret60Rel": 3.1
-      },
-      {
-        "sector": "金融/證券保險",
-        "short": "金融",
-        "tier": "弱勢",
-        "rs60": 99.9,
-        "streakDays": 8,
-        "daysCapped": false,
-        "ret20Rel": -10.07,
-        "ret60Rel": 0.67
-      }
-    ]
-  },
-  "marketSummary": "",
-  "summary": "",
-  "longTermStrategy": "",
+  "marketSummary": "加權大漲1,400.71點，收38,267.23點，上漲1,760家、下跌374家，102檔漲停，反彈力道明顯。三大法人買超155.8億元，投信買超195.1億元，外資仍賣超96.2億元。指數回到近20日區間37%位置，下降趨勢未改，維持縮手、抱股水位25%。站上季線僅14.2%，市場寬度仍在極端低檔，不宜追空，待加權站回月線且月線轉揚，才上修偏多看法。",
+  "summary": "中期相對強弱截至12月16日，工業電腦、網通、車用電子分別連7、12、4日強於大盤，資安逾45日、營建資產連31日，同屬抗跌主流。電源、記憶體轉強中。光學鏡頭、封測、PCB載板、AI伺服器及矽晶圓最弱。\n\n工業電腦與資安延續主線，凌華、新漢漲停，全景軟體由弱轉強，企業系統整合則見資通翻落，呈現換手。中期主流工業自動化受機器人擴產消息催化，上銀、直得領軍，成為新主線候選。記憶體由補漲升至轉強中。光通訊與銅箔基板中期仍弱，反彈伴隨分化。低軌衛星仍是主流，啟碁獲外資、投信同買，兆赫外資小賣，環天科走弱，籌碼與股價均分化。",
+  "longTermStrategy": "未來一至兩年優先追蹤兩條主線。第一是工業自動化與機器人：12月17日報導美系廠規劃2027年下半年至2028年量產，傳動鏈準備擴產是已知規劃，並非已確認訂單；若量產落實，精密傳動需求可能延續。上銀、全球傳動列核心研究候選，先核對客戶訂單、營收與毛利能否持續，擴產轉營收前等回測；達明等列波段觀察，待成員連續擴散及訂單佐證再升級。\n第二是AI高速互連與材料：資料中心規格升級可能延續光互連與低損耗材料需求。台燿11月自結獲利、騰輝電子11月營收成長已有公告報導，列核心研究候選，仍須驗證高階產品占比、毛利與後續訂單；光通訊列波段觀察，湧德法說只能作需求背景，不能證明其他廠已接單。族群分化先等回測及龍頭止穩，訂單、營收與獲利共同確認後才考慮加碼。\n截至12月16日，資安、營建資產、紡織、航空、鋼鐵及消費通路均連續至少15日強於大盤，是中期相對強勢；除資安外，本次資料不足以驗證各族群未來兩年的需求、獲利與現金流，故不列長線核心。槓桿商品、DR、資產經營權、單一事件、新掛牌籌碼及低基期補漲只列短線輪動。需求或競爭假設證偽、營收轉負、毛利持續惡化或現金流與稀釋風險超預期時應降級退出；短線分化僅作預警。系統歷史擴散樣本後5日平均報酬為負1.97%，不宜把擴散直接當成續漲保證。",
+  "playbook": "可現在介入：今日無。\n需關注：工業電腦的凌華、新漢屬中期主流，截至12月16日連7日強於大盤，近20日轉輸大盤則降級；資安的大綜、中華資安截至12月16日已超過45日強於大盤，近20日轉輸大盤則降級；低軌衛星的啟碁、兆赫截至12月16日連13日強於大盤，但強弱分化，連續擴散且訂單確認再升級。\n避開：光通訊的環宇-KY、華星光中期落後且強弱分化，等轉強中再看；半導體設備的穎崴、家碩中期落後且進入高潮，等轉強中再看。",
   "intl": {
-    "summary": "美股最新收盤（12/15）重挫：道瓊 −1.62%、標普 −1.3%、那指 −0.87%、費半 −0.52%，輝達 −3.56% 領跌；亞股日經 −0.28%、恒生 −0.77%，加權昨日逆勢 +2.12%。\n\n核心 PPI 月增 0.4%、為預期兩倍，屬抬高通膨黏性的資料，Fed 已升息並暗示 2027 再升兩次，1 月升息機率約 85%；美10年殖利率 4.84% 仍高於 4.4–4.5% 紅線，目前偏殺估值而非殺獲利，但高收益債利差 391bps、投等債 103bps 同處一年高位，擴散到信用面需提防。\n\n對台股：國際燈號紅燈，輝達創一年半新低拖累 AI 權值，加權反彈後遇月線反壓；今晚歐英央行與明晨美光財報前，電子權值偏逆風。",
-    "window": "12/16 13:30 → 12/17 00:46（台北時間；美股 12/16 盤中，最新收盤為 12/15）",
+    "summary": "標普 500 漲 1.17%、那斯達克漲 1.48%，費半漲 5.99%；日經漲 2.99%、韓股漲 2.26%，港陸偏弱。\n\n半導體反彈受蘋果與美光 85 億美元合作、美中晶片政策轉寬訊息支撐，屬訊息面與能見度改善，短線偏多，但量產要到 2028 年，仍待財測確認。ECB 升息、Fed 官員示警通膨擴散及油價走高，使利率壓力未解；信用利差月增且處一年高位，風險未退。\n\n台股有費半與台積電 ADR 順風，但國際燈號黃燈、加權與美股大盤在月線下；美 10 年殖利率近 4.9%，電子權值有反彈動能，估值仍受限，觀察美光展望與殖利率。",
+    "window": "12/17 13:30 → 12/18 00:06（台北時間）",
     "events": [
       {
-        "when": "12/16 05:00",
-        "cat": "數據",
-        "title": "美 11 月核心 PPI 月增 0.4%，為預期兩倍；道瓊 −786 點收 47,713，抹平年內漲幅",
-        "impact": "利空",
-        "level": "高",
-        "chain": "PPI 偏熱→Fed 續升息預期→殖利率與估值壓力→電子權值承壓"
-      },
-      {
-        "when": "12/16 05:00",
-        "cat": "科技",
-        "title": "輝達 −3.56% 收 119.22，創 2025 年 5 月以來新低；傳暫停四款 AI 晶片對中出貨",
-        "impact": "利空",
-        "level": "高",
-        "chain": "AI 龍頭破底→AI 供應鏈情緒轉弱→台積電、伺服器代工估值下修"
-      },
-      {
-        "when": "12/16 04:00",
+        "when": "12/18 00:00",
         "cat": "央行",
-        "title": "紐約聯銀官員示警 2027 年恐續升息；明年 1 月升息機率約 85%",
+        "title": "ECB 升息 1 碼至 2.75%，稱能源通膨更持久",
         "impact": "利空",
         "level": "中",
-        "chain": "升息預期延長→美10年殖利率 4.84%→成長股估值與外資匯出壓力"
+        "chain": "能源通膨→利率路徑偏緊→全球殖利率與成長股估值壓力"
       },
       {
-        "when": "12/15 07:00",
-        "cat": "財報",
-        "title": "甲骨文 FQ2 營收 221 億美元年增 38%、OCI 年增 146%；在手訂單由 6640 億降至 6380 億，盤後漲 3–5%",
+        "when": "12/17 22:00",
+        "cat": "央行",
+        "title": "Fed 副主席鮑曼稱通膨壓力仍持續且有擴散跡象",
+        "impact": "利空",
+        "level": "中",
+        "chain": "通膨擴散→Fed 維持緊縮→美債殖利率高檔壓抑台股估值"
+      },
+      {
+        "when": "12/17 21:30",
+        "cat": "央行",
+        "title": "英格蘭銀行意外按兵不動，基準利率維持 4%",
         "impact": "中性",
         "level": "中",
-        "chain": "AI 雲需求仍強但訂單回落、負債升→AI 資本支出可持續性受檢視"
+        "chain": "能源價格回落緩和升息預期→英鎊利率壓力降→全球風險偏好略獲支撐"
       },
       {
-        "when": "12/10 03:00",
-        "cat": "央行",
-        "title": "Fed 一致決議升息 1 碼至 4.00–4.25%，點陣圖暗示 2027 再升兩次",
+        "when": "12/17 21:00",
+        "cat": "原物料",
+        "title": "美國 10 年債殖利率升至 4.97%，布蘭特油漲 3.4% 至 88.99 美元",
         "impact": "利空",
-        "level": "中",
-        "chain": "政策利率走高→美元走強→新興市場資金與台股估值承壓"
+        "level": "高",
+        "chain": "油價與殖利率同升→通膨與折現率壓力→電子權值估值承壓"
+      },
+      {
+        "when": "12/17 21:00",
+        "cat": "財報",
+        "title": "美光公佈財年第一季財報並召開法說，聚焦記憶體需求與展望",
+        "impact": "中性",
+        "level": "高",
+        "chain": "記憶體需求／財測→產業報價與資本支出預期→台灣記憶體供應鏈"
+      },
+      {
+        "when": "12/17 13:30",
+        "cat": "科技",
+        "title": "美光與蘋果擴大合作，約 85 億美元採購美製記憶體",
+        "impact": "利多",
+        "level": "高",
+        "chain": "長約與在地製造需求→記憶體訂單能見度→台灣記憶體族群情緒"
       }
     ],
     "calendar": [
       {
-        "date": "2026-12-17",
-        "time": "20:00",
-        "region": "英國",
-        "cat": "央行",
-        "title": "英國央行利率決議",
-        "level": "中",
-        "note": "市場預期自 4.00% 升至 4.25%"
-      },
-      {
-        "date": "2026-12-17",
-        "time": "21:15",
-        "region": "歐元區",
-        "cat": "央行",
-        "title": "歐洲央行利率決議與拉加德記者會",
-        "level": "高",
-        "note": "路透調查多數預期升息，焦點在新預測"
-      },
-      {
-        "date": "2026-12-17",
+        "date": "2026-12-23",
         "time": "21:30",
         "region": "美國",
         "cat": "數據",
-        "title": "初領失業金、費城聯儲製造業指數、11 月營建許可與新屋開工",
-        "level": "中",
-        "note": "觀察勞動市場是否給 Fed 續升息空間"
-      },
-      {
-        "date": "2026-12-18",
-        "time": "05:30",
-        "region": "美國",
-        "cat": "財報",
-        "title": "美光財報與法說（美股盤後）",
+        "title": "11 月個人所得與支出、PCE 物價指數",
         "level": "高",
-        "note": "財測營收 615 億美元，今年股價已漲約 158%，牽動台灣記憶體族群"
-      },
-      {
-        "date": "2026-12-18",
-        "time": "07:30",
-        "region": "日本",
-        "cat": "數據",
-        "title": "日本 11 月 CPI",
-        "level": "中",
-        "note": "影響日銀升息步調"
-      },
-      {
-        "date": "2026-12-18",
-        "time": "",
-        "region": "日本",
-        "cat": "央行",
-        "title": "日本央行利率決議，下午植田和男記者會（日本時間 15:30）",
-        "level": "高",
-        "note": "市場預期升息；關注後續升息暗示與日圓套利交易"
+        "note": "Fed 偏好的通膨指標；前值核心 PCE 月增 0.3%"
       },
       {
         "date": "2026-12-23",
-        "time": "",
+        "time": "21:30",
         "region": "美國",
         "cat": "數據",
-        "title": "核心 PCE 與第 3 季 GDP（日期據單一來源，待確認）",
-        "level": "高",
-        "note": "Fed 偏好的通膨指標，決定升息預期是否延續"
+        "title": "第三季 GDP 終值與企業獲利",
+        "level": "中",
+        "note": "檢視成長動能是否支撐 Fed 進一步升息"
+      },
+      {
+        "date": "2026-12-24",
+        "time": "",
+        "region": "美國",
+        "cat": "休市",
+        "title": "NYSE 聖誕節前提前收盤（美東 13:00）",
+        "level": "中",
+        "note": "官方交易日曆列為提前收盤"
       }
     ],
-    "fedwatch": "2027/01 FOMC：升息機率約 85%（媒體引述 CME FedWatch，未能直接查證）",
+    "fedwatch": "",
     "indices": [
       {
         "key": "taiex",
         "name": "加權指數",
         "region": "台股",
-        "close": 36866.52,
-        "change": 764.46,
-        "pct": 2.12,
-        "asOfEpoch": 1797399205,
-        "ma20": 38857.7766,
+        "close": 38267.23,
+        "change": 1400.71,
+        "pct": 3.8,
+        "asOfEpoch": 1797485595,
+        "ma20": 38849.7935,
         "aboveMa20": false,
-        "ma20GapPct": -5.12,
+        "ma20GapPct": -1.5,
         "ma20Slope": "down"
       },
       {
         "key": "tpex",
         "name": "櫃買指數",
         "region": "台股",
-        "close": 290.92,
-        "change": 10.15,
-        "pct": 3.62,
+        "close": 303.62,
+        "change": 12.7,
+        "pct": 4.37,
         "asOfEpoch": null,
-        "ma20": 295.2465,
-        "aboveMa20": false,
-        "ma20GapPct": -1.47,
+        "ma20": 296.161,
+        "aboveMa20": true,
+        "ma20GapPct": 2.52,
         "ma20Slope": "down"
       },
       {
         "key": "sp500",
         "name": "標普500",
         "region": "美股",
-        "close": 6893.46,
-        "change": -91.12,
-        "pct": -1.3,
+        "close": 6974.08,
+        "change": 80.62,
+        "pct": 1.17,
         "asOfEpoch": null,
-        "ma20": 7212.531,
+        "ma20": 7194.2085,
         "aboveMa20": false,
-        "ma20GapPct": -4.42,
+        "ma20GapPct": -3.06,
         "ma20Slope": "down"
       },
       {
         "key": "dji",
         "name": "道瓊工業",
         "region": "美股",
-        "close": 47713.51,
-        "change": -786.04,
-        "pct": -1.62,
+        "close": 47916.42,
+        "change": 202.91,
+        "pct": 0.43,
         "asOfEpoch": null,
-        "ma20": 49997.9016,
+        "ma20": 49855.7516,
         "aboveMa20": false,
-        "ma20GapPct": -4.57,
+        "ma20GapPct": -3.89,
         "ma20Slope": "down"
       },
       {
         "key": "nasdaq",
         "name": "那斯達克",
         "region": "美股",
-        "close": 23106.43,
-        "change": -202.32,
-        "pct": -0.87,
+        "close": 23448.5,
+        "change": 342.07,
+        "pct": 1.48,
         "asOfEpoch": null,
-        "ma20": 23948.7336,
+        "ma20": 23904.7396,
         "aboveMa20": false,
-        "ma20GapPct": -3.52,
+        "ma20GapPct": -1.91,
         "ma20Slope": "down"
       },
       {
         "key": "sox",
         "name": "費城半導體",
         "region": "美股",
-        "close": 8840.19,
-        "change": -45.89,
-        "pct": -0.52,
+        "close": 9369.93,
+        "change": 529.74,
+        "pct": 5.99,
         "asOfEpoch": null,
-        "ma20": 9233.1225,
-        "aboveMa20": false,
-        "ma20GapPct": -4.26,
+        "ma20": 9219.475,
+        "aboveMa20": true,
+        "ma20GapPct": 1.63,
         "ma20Slope": "down"
       },
       {
         "key": "sse",
         "name": "上證指數",
         "region": "中國",
-        "close": 3622.14,
-        "change": -5.42,
-        "pct": -0.15,
-        "asOfEpoch": 1797404429,
-        "ma20": 3603.8063,
+        "close": 3616.04,
+        "change": -6.1,
+        "pct": -0.17,
+        "asOfEpoch": 1797490824,
+        "ma20": 3605.7275,
         "aboveMa20": true,
-        "ma20GapPct": 0.51,
+        "ma20GapPct": 0.29,
         "ma20Slope": "up"
       },
       {
         "key": "csi300",
         "name": "滬深300",
         "region": "中國",
-        "close": 3995.2,
-        "change": 3.88,
-        "pct": 0.1,
-        "asOfEpoch": 1797404429
+        "close": 3992.54,
+        "change": -2.66,
+        "pct": -0.07,
+        "asOfEpoch": 1797490824
       },
       {
         "key": "china_adr",
         "name": "中概股(金龍PGJ)",
         "region": "中國",
-        "close": 20.95,
-        "change": -0.21,
-        "pct": -0.99,
+        "close": 20.79,
+        "change": -0.16,
+        "pct": -0.76,
         "asOfEpoch": null,
-        "ma20": 20.4845,
+        "ma20": 20.4895,
         "aboveMa20": true,
-        "ma20GapPct": 2.27,
+        "ma20GapPct": 1.47,
         "ma20Slope": "down"
       },
       {
         "key": "hsi",
         "name": "恒生指數",
         "region": "中國",
-        "close": 21956.81,
-        "change": -169.55,
-        "pct": -0.77,
-        "asOfEpoch": 1797408528,
-        "ma20": 22416.7293,
+        "close": 21872.67,
+        "change": -84.14,
+        "pct": -0.38,
+        "asOfEpoch": 1797494974,
+        "ma20": 22368.2818,
         "aboveMa20": false,
-        "ma20GapPct": -2.05,
+        "ma20GapPct": -2.22,
         "ma20Slope": "down"
       },
       {
         "key": "nikkei",
         "name": "日經225",
         "region": "日韓",
-        "close": 58033.11,
-        "change": -165.1,
-        "pct": -0.28,
-        "asOfEpoch": 1797403503,
-        "ma20": 59033.4912,
-        "aboveMa20": false,
-        "ma20GapPct": -1.69,
+        "close": 59765.96,
+        "change": 1732.85,
+        "pct": 2.99,
+        "asOfEpoch": 1797489903,
+        "ma20": 59070.5751,
+        "aboveMa20": true,
+        "ma20GapPct": 1.18,
         "ma20Slope": "down"
       },
       {
         "key": "kospi",
         "name": "韓國KOSPI",
         "region": "日韓",
-        "close": 5039.69,
-        "change": 29.65,
-        "pct": 0.59,
-        "asOfEpoch": 1797419140,
-        "ma20": 5103.543,
-        "aboveMa20": false,
-        "ma20GapPct": -1.25,
+        "close": 5153.66,
+        "change": 113.97,
+        "pct": 2.26,
+        "asOfEpoch": 1797505540,
+        "ma20": 5104.3315,
+        "aboveMa20": true,
+        "ma20GapPct": 0.97,
         "ma20Slope": "down"
       },
       {
         "key": "wti",
         "name": "西德州原油",
         "region": "原物料/利率",
-        "close": 76.08,
-        "change": -1.44,
-        "pct": -1.86,
+        "close": 78.34,
+        "change": 2.26,
+        "pct": 2.97,
         "asOfEpoch": null,
-        "ma20": 82.3675,
+        "ma20": 81.984,
         "aboveMa20": false,
-        "ma20GapPct": -7.63,
+        "ma20GapPct": -4.44,
         "ma20Slope": "down"
       },
       {
         "key": "gold",
         "name": "黃金",
         "region": "原物料/利率",
-        "close": 3738.1,
-        "change": 48.5,
-        "pct": 1.31,
+        "close": 3638.8,
+        "change": -99.3,
+        "pct": -2.66,
         "asOfEpoch": null,
-        "ma20": 3701.19,
-        "aboveMa20": true,
-        "ma20GapPct": 1,
+        "ma20": 3689.92,
+        "aboveMa20": false,
+        "ma20GapPct": -1.39,
         "ma20Slope": "down"
       },
       {
         "key": "btc",
         "name": "比特幣",
         "region": "原物料/利率",
-        "close": 44234,
-        "change": -1462,
-        "pct": -3.2,
+        "close": 43989,
+        "change": -246,
+        "pct": -0.56,
         "asOfEpoch": null,
-        "ma20": 51463.0357,
+        "ma20": 50637.7271,
         "aboveMa20": false,
-        "ma20GapPct": -14.05,
+        "ma20GapPct": -13.13,
         "ma20Slope": "down"
       },
       {
         "key": "dxy",
         "name": "美元指數",
         "region": "原物料/利率",
-        "close": 105.72,
-        "change": -0.2,
-        "pct": -0.19,
+        "close": 106.62,
+        "change": 0.9,
+        "pct": 0.85,
         "asOfEpoch": null,
-        "ma20": 104.5805,
+        "ma20": 104.737,
         "aboveMa20": true,
-        "ma20GapPct": 1.09,
+        "ma20GapPct": 1.8,
         "ma20Slope": "up"
       },
       {
         "key": "us10y",
         "name": "美10年期殖利率",
         "region": "原物料/利率",
-        "close": 4.84,
-        "change": -0.02,
-        "pct": -0.41,
+        "close": 4.89,
+        "change": 0.06,
+        "pct": 1.16,
         "asOfEpoch": null,
-        "ma20": 4.9673,
+        "ma20": 4.9569,
         "aboveMa20": false,
-        "ma20GapPct": -2.58,
+        "ma20GapPct": -1.25,
         "ma20Slope": "down"
       },
       {
@@ -3641,30 +1735,30 @@
         "key": "usdtwd",
         "name": "美元/台幣",
         "region": "匯率",
-        "close": 33.098,
-        "change": -0.02,
-        "pct": -0.06,
+        "close": 33.12,
+        "change": 0.022,
+        "pct": 0.07,
         "asOfEpoch": null
       }
     ],
     "regime": {
-      "score": 11.11,
-      "signal": "red",
-      "conclusion": "紅燈不宜做多；注意：部分美股指數位於月線下。",
+      "score": 46.03,
+      "signal": "yellow",
+      "conclusion": "黃燈謹慎、減碼或只做強勢；注意：部分美股指數位於月線下。",
       "reasons": [
-        "加權指數在月線下，偏離 -5.12%，月線下彎",
-        "櫃買指數在月線下，偏離 -1.47%，月線下彎",
-        "標普500在月線下，偏離 -4.42%，月線下彎",
-        "那斯達克在月線下，偏離 -3.52%，月線下彎",
-        "道瓊工業在月線下，偏離 -4.57%，月線下彎",
-        "費城半導體在月線下，偏離 -4.26%，月線下彎",
-        "美10年期殖利率在月線下，偏離 -2.58%，月線下彎",
-        "西德州原油在月線下，偏離 -7.63%，月線下彎",
-        "美元指數在月線上，偏離 1.09%，月線上彎",
-        "日經225在月線下，偏離 -1.69%，月線下彎",
-        "韓國KOSPI在月線下，偏離 -1.25%，月線下彎",
-        "恒生指數在月線下，偏離 -2.05%，月線下彎",
-        "中概股(金龍PGJ)在月線上，偏離 2.27%，月線下彎"
+        "加權指數在月線下，偏離 -1.50%，月線下彎",
+        "櫃買指數在月線上，偏離 2.52%，月線下彎",
+        "標普500在月線下，偏離 -3.06%，月線下彎",
+        "那斯達克在月線下，偏離 -1.91%，月線下彎",
+        "道瓊工業在月線下，偏離 -3.89%，月線下彎",
+        "費城半導體在月線上，偏離 1.63%，月線下彎",
+        "美10年期殖利率在月線下，偏離 -1.25%，月線下彎",
+        "西德州原油在月線下，偏離 -4.44%，月線下彎",
+        "美元指數在月線上，偏離 1.80%，月線上彎",
+        "日經225在月線上，偏離 1.18%，月線下彎",
+        "韓國KOSPI在月線上，偏離 0.97%，月線下彎",
+        "恒生指數在月線下，偏離 -2.22%，月線下彎",
+        "中概股(金龍PGJ)在月線上，偏離 1.47%，月線下彎"
       ],
       "missing": [],
       "breakdown": [
@@ -3677,8 +1771,8 @@
         {
           "key": "tpex",
           "weightPct": 22.2,
-          "direction": -1,
-          "points": -11.11
+          "direction": 1,
+          "points": 11.11
         },
         {
           "key": "sp500",
@@ -3701,8 +1795,8 @@
         {
           "key": "sox",
           "weightPct": 9.5,
-          "direction": -1,
-          "points": -4.76
+          "direction": 1,
+          "points": 4.76
         },
         {
           "key": "us10y",
@@ -3725,14 +1819,14 @@
         {
           "key": "nikkei",
           "weightPct": 1.6,
-          "direction": -1,
-          "points": -0.79
+          "direction": 1,
+          "points": 0.79
         },
         {
           "key": "kospi",
           "weightPct": 1.6,
-          "direction": -1,
-          "points": -0.79
+          "direction": 1,
+          "points": 0.79
         },
         {
           "key": "hsi",
@@ -3748,7 +1842,7 @@
         }
       ],
       "base": 50,
-      "itemTotal": -38.89,
+      "itemTotal": -3.97,
       "bonus": 0,
       "capped": false
     },
@@ -3758,10 +1852,10 @@
         "fredId": "BAMLH0A0HYM2",
         "name": "美國高收益債利差",
         "note": "風險偏好溫度計，最先反應",
-        "asOf": "2026-12-15",
-        "bps": 391,
-        "chg1d": 6,
-        "chg1m": 57,
+        "asOf": "2026-12-16",
+        "bps": 389,
+        "chg1d": -2,
+        "chg1m": 46,
         "pctile1y": 100
       },
       {
@@ -3769,10 +1863,10 @@
         "fredId": "BAMLC0A0CM",
         "name": "投資等級公司債利差",
         "note": "擴散到投等債才算真的信用收縮",
-        "asOf": "2026-12-15",
+        "asOf": "2026-12-16",
         "bps": 103,
-        "chg1d": 2,
-        "chg1m": 13,
+        "chg1d": 0,
+        "chg1m": 11,
         "pctile1y": 100
       },
       {
@@ -3780,170 +1874,194 @@
         "fredId": "BAMLC0A1CAAA",
         "name": "AAA 級公司債利差",
         "note": "最頂級信用的溢酬，動了代表壓力進到核心",
-        "asOf": "2026-12-15",
+        "asOf": "2026-12-16",
         "bps": 51,
         "chg1d": 0,
-        "chg1m": 6,
+        "chg1m": 4,
         "pctile1y": 100
       }
     ],
     "movers": [
       {
-        "symbol": "ARM",
-        "name": "安謀",
-        "tag": "IP",
-        "close": 156.44,
-        "change": 4.54,
-        "pct": 2.99
-      },
-      {
         "symbol": "AMD",
         "name": "超微",
         "tag": "AI晶片",
-        "close": 415.79,
-        "change": 7.29,
-        "pct": 1.78
-      },
-      {
-        "symbol": "TSLA",
-        "name": "特斯拉",
-        "tag": "電動車",
-        "close": 366.18,
-        "change": 3.61,
-        "pct": 1
-      },
-      {
-        "symbol": "AVGO",
-        "name": "博通",
-        "tag": "AI晶片",
-        "close": 349.95,
-        "change": 1.83,
-        "pct": 0.53
-      },
-      {
-        "symbol": "MU",
-        "name": "美光",
-        "tag": "記憶體",
-        "close": 743.26,
-        "change": 3.61,
-        "pct": 0.49
-      },
-      {
-        "symbol": "ASML",
-        "name": "艾司摩爾",
-        "tag": "半導體設備",
-        "close": 1271.99,
-        "change": 0.42,
-        "pct": 0.03
-      },
-      {
-        "symbol": "DELL",
-        "name": "戴爾",
-        "tag": "AI伺服器",
-        "close": 298.3,
-        "change": -0.31,
-        "pct": -0.1
-      },
-      {
-        "symbol": "META",
-        "name": "Meta",
-        "tag": "雲端資本支出",
-        "close": 657.72,
-        "change": -1.42,
-        "pct": -0.22
+        "close": 454.45,
+        "change": 38.66,
+        "pct": 9.3,
+        "why": "中國外交部稱川普對習近平表示願增加晶片出口，市場解讀為對中銷售限制有望放寬。",
+        "tw": "台積電、日月光投控"
       },
       {
         "symbol": "SMCI",
         "name": "美超微",
         "tag": "AI伺服器",
-        "close": 21.09,
-        "change": -0.11,
-        "pct": -0.52
+        "close": 23.04,
+        "change": 1.95,
+        "pct": 9.25,
+        "why": "AI 伺服器股隨半導體與 AI 風險偏好反彈。",
+        "tw": "廣達、緯穎、鴻海"
       },
       {
-        "symbol": "AMZN",
-        "name": "亞馬遜",
-        "tag": "雲端資本支出",
-        "close": 250.87,
-        "change": -2.41,
-        "pct": -0.95
+        "symbol": "ARM",
+        "name": "安謀",
+        "tag": "IP",
+        "close": 170.79,
+        "change": 14.35,
+        "pct": 9.17,
+        "why": "市場傳出美中晶片出口限制可能放寬，帶動半導體 IP 股反彈。",
+        "tw": "聯發科"
       },
       {
-        "symbol": "INTC",
-        "name": "英特爾",
-        "tag": "IDM",
-        "close": 51.32,
-        "change": -0.54,
-        "pct": -1.04
+        "symbol": "DELL",
+        "name": "戴爾",
+        "tag": "AI伺服器",
+        "close": 322.7,
+        "change": 24.4,
+        "pct": 8.18,
+        "why": "AI 伺服器與資料中心供應鏈反彈，帶動戴爾走高。",
+        "tw": "廣達、緯穎、鴻海"
       },
       {
-        "symbol": "MSFT",
-        "name": "微軟",
-        "tag": "雲端資本支出",
-        "close": 422.28,
-        "change": -5.91,
-        "pct": -1.38
-      },
-      {
-        "symbol": "AAPL",
-        "name": "蘋果",
-        "tag": "手機/消費",
-        "close": 327.68,
-        "change": -4.99,
-        "pct": -1.5
-      },
-      {
-        "symbol": "GOOGL",
-        "name": "Alphabet",
-        "tag": "雲端資本支出",
-        "close": 262.57,
-        "change": -4.02,
-        "pct": -1.51
+        "symbol": "MU",
+        "name": "美光",
+        "tag": "記憶體",
+        "close": 801.79,
+        "change": 58.53,
+        "pct": 7.87,
+        "why": "受惠與蘋果約 85 億美元記憶體合作，並在財報前獲買盤支撐。",
+        "tw": "南亞科、華邦電、群聯"
       },
       {
         "symbol": "QCOM",
         "name": "高通",
         "tag": "手機/消費",
-        "close": 145.98,
-        "change": -2.37,
-        "pct": -1.6
-      },
-      {
-        "symbol": "TSM",
-        "name": "台積電ADR",
-        "tag": "晶圓代工",
-        "close": 317.41,
-        "change": -5.79,
-        "pct": -1.79
+        "close": 157.21,
+        "change": 11.23,
+        "pct": 7.69,
+        "why": "晶片族群受美中出口限制可能放寬與整體科技股反彈帶動。",
+        "tw": "聯發科"
       },
       {
         "symbol": "AMAT",
         "name": "應用材料",
         "tag": "半導體設備",
-        "close": 290.13,
-        "change": -7.14,
-        "pct": -2.4
+        "close": 304.9,
+        "change": 14.77,
+        "pct": 5.09,
+        "why": "半導體裝置股隨晶片股反彈及 AI 資本支出題材走揚。",
+        "tw": "台積電、日月光投控"
+      },
+      {
+        "symbol": "TSM",
+        "name": "台積電ADR",
+        "tag": "晶圓代工",
+        "close": 333.4,
+        "change": 15.99,
+        "pct": 5.04,
+        "why": "晶片股普遍反彈，市場對 AI 需求及美中供應鏈合作氣氛改善。",
+        "tw": "台積電"
+      },
+      {
+        "symbol": "INTC",
+        "name": "英特爾",
+        "tag": "IDM",
+        "close": 53.65,
+        "change": 2.33,
+        "pct": 4.54,
+        "why": "美中晶片政策可能鬆動與半導體族群反彈帶動。",
+        "tw": "—"
+      },
+      {
+        "symbol": "ASML",
+        "name": "艾司摩爾",
+        "tag": "半導體設備",
+        "close": 1329.46,
+        "change": 57.47,
+        "pct": 4.52,
+        "why": "半導體裝置股隨晶片族群反彈。",
+        "tw": "台積電"
       },
       {
         "symbol": "NVDA",
         "name": "輝達",
         "tag": "AI晶片",
-        "close": 119.22,
-        "change": -4.4,
-        "pct": -3.56,
-        "why": "跌至 2025 年 5 月以來低點，傳暫停四款獲準對中銷售的 AI 晶片出貨，加上 PPI 偏熱壓抑成長股",
-        "tw": "台積電、廣達、緯創、緯穎、技嘉"
+        "close": 123.28,
+        "change": 4.06,
+        "pct": 3.41,
+        "why": "市場風險偏好回升，AI 晶片股反彈；報導亦提及美中出口政策可能轉寬。",
+        "tw": "台積電、鴻海"
+      },
+      {
+        "symbol": "AVGO",
+        "name": "博通",
+        "tag": "AI晶片",
+        "close": 360.68,
+        "change": 10.73,
+        "pct": 3.07,
+        "why": "AI 晶片族群普遍反彈，帶動博通走高。",
+        "tw": "台積電"
+      },
+      {
+        "symbol": "META",
+        "name": "Meta",
+        "tag": "雲端資本支出",
+        "close": 677.91,
+        "change": 20.19,
+        "pct": 3.07,
+        "why": "大型科技股隨 AI 投資情緒修復反彈。",
+        "tw": "台積電、廣達"
+      },
+      {
+        "symbol": "GOOGL",
+        "name": "Alphabet",
+        "tag": "雲端資本支出",
+        "close": 266,
+        "change": 3.43,
+        "pct": 1.31
+      },
+      {
+        "symbol": "MSFT",
+        "name": "微軟",
+        "tag": "雲端資本支出",
+        "close": 422.29,
+        "change": 0.01,
+        "pct": 0
+      },
+      {
+        "symbol": "AMZN",
+        "name": "亞馬遜",
+        "tag": "雲端資本支出",
+        "close": 250.29,
+        "change": -0.58,
+        "pct": -0.23
+      },
+      {
+        "symbol": "AAPL",
+        "name": "蘋果",
+        "tag": "手機/消費",
+        "close": 326.57,
+        "change": -1.11,
+        "pct": -0.34
+      },
+      {
+        "symbol": "TSLA",
+        "name": "特斯拉",
+        "tag": "電動車",
+        "close": 363.56,
+        "change": -2.62,
+        "pct": -0.72
       }
     ],
     "sectors": [
       {
         "symbol": "SMH",
         "name": "半導體",
-        "close": 409.58,
-        "pct": -1.28,
-        "ret1w": -3.15,
-        "ret4w": -11.33,
-        "rsi14": 39.33,
+        "close": 432.29,
+        "pct": 5.54,
+        "ret1w": -0.8,
+        "ret4w": -6.04,
+        "rsi14": 45.4,
         "pe": null,
         "aum": null,
         "shares": null,
@@ -3956,11 +2074,11 @@
       {
         "symbol": "XLK",
         "name": "科技",
-        "close": 152,
-        "pct": -0.78,
-        "ret1w": -4.73,
-        "ret4w": -7.74,
-        "rsi14": 37.97,
+        "close": 156.54,
+        "pct": 2.99,
+        "ret1w": -2.69,
+        "ret4w": -4.12,
+        "rsi14": 43.55,
         "pe": null,
         "aum": null,
         "shares": null,
@@ -3973,11 +2091,11 @@
       {
         "symbol": "XLC",
         "name": "通訊服務",
-        "close": 108.01,
-        "pct": -0.77,
-        "ret1w": -3.36,
-        "ret4w": 1.11,
-        "rsi14": 49.61,
+        "close": 108.8,
+        "pct": 0.73,
+        "ret1w": -2.28,
+        "ret4w": 3.36,
+        "rsi14": 51.65,
         "pe": null,
         "aum": null,
         "shares": null,
@@ -3990,11 +2108,11 @@
       {
         "symbol": "XLY",
         "name": "非必需消費",
-        "close": 113.66,
-        "pct": -1.53,
-        "ret1w": -3.01,
-        "ret4w": -3.8,
-        "rsi14": 39.61,
+        "close": 113.33,
+        "pct": -0.29,
+        "ret1w": -2.9,
+        "ret4w": -3.22,
+        "rsi14": 38.85,
         "pe": null,
         "aum": null,
         "shares": null,
@@ -4007,11 +2125,11 @@
       {
         "symbol": "XLF",
         "name": "金融",
-        "close": 52.81,
-        "pct": -1.58,
-        "ret1w": -6.32,
-        "ret4w": -9.23,
-        "rsi14": 28.8,
+        "close": 53.17,
+        "pct": 0.68,
+        "ret1w": -5.39,
+        "ret4w": -6.83,
+        "rsi14": 32.17,
         "pe": null,
         "aum": null,
         "shares": null,
@@ -4024,11 +2142,11 @@
       {
         "symbol": "XLI",
         "name": "工業",
-        "close": 159.19,
-        "pct": -1.83,
-        "ret1w": -4.55,
-        "ret4w": -3.91,
-        "rsi14": 38.46,
+        "close": 160.12,
+        "pct": 0.58,
+        "ret1w": -5.02,
+        "ret4w": -2.81,
+        "rsi14": 40.39,
         "pe": null,
         "aum": null,
         "shares": null,
@@ -4041,11 +2159,11 @@
       {
         "symbol": "XLV",
         "name": "醫療保健",
-        "close": 175.89,
-        "pct": -1.41,
-        "ret1w": -4.98,
-        "ret4w": -6.38,
-        "rsi14": 37.39,
+        "close": 176.34,
+        "pct": 0.26,
+        "ret1w": -4.06,
+        "ret4w": -4.8,
+        "rsi14": 38.59,
         "pe": null,
         "aum": null,
         "shares": null,
@@ -4058,11 +2176,11 @@
       {
         "symbol": "XLE",
         "name": "能源",
-        "close": 56.96,
-        "pct": -2.26,
-        "ret1w": -9.1,
-        "ret4w": -10.57,
-        "rsi14": 27.31,
+        "close": 57.19,
+        "pct": 0.4,
+        "ret1w": -8.96,
+        "ret4w": -9.74,
+        "rsi14": 28.79,
         "pe": null,
         "aum": null,
         "shares": null,
@@ -4075,11 +2193,11 @@
       {
         "symbol": "XLB",
         "name": "原物料",
-        "close": 48,
-        "pct": -2.24,
-        "ret1w": -6.12,
-        "ret4w": -6.74,
-        "rsi14": 34.14,
+        "close": 47.94,
+        "pct": -0.13,
+        "ret1w": -7.42,
+        "ret4w": -5.7,
+        "rsi14": 33.92,
         "pe": null,
         "aum": null,
         "shares": null,
@@ -4092,11 +2210,11 @@
       {
         "symbol": "XLP",
         "name": "必需消費",
-        "close": 87.9,
-        "pct": -1.29,
-        "ret1w": -4.44,
-        "ret4w": -5.08,
-        "rsi14": 37.83,
+        "close": 87.72,
+        "pct": -0.2,
+        "ret1w": -4.02,
+        "ret4w": -4.09,
+        "rsi14": 37.17,
         "pe": null,
         "aum": null,
         "shares": null,
@@ -4109,11 +2227,11 @@
       {
         "symbol": "XLU",
         "name": "公用事業",
-        "close": 41.89,
-        "pct": -0.62,
-        "ret1w": -4.19,
-        "ret4w": -5.05,
-        "rsi14": 36.14,
+        "close": 41.96,
+        "pct": 0.17,
+        "ret1w": -4.03,
+        "ret4w": -3.36,
+        "rsi14": 37.07,
         "pe": null,
         "aum": null,
         "shares": null,
@@ -4126,11 +2244,11 @@
       {
         "symbol": "XLRE",
         "name": "房地產",
-        "close": 43.51,
-        "pct": -0.07,
-        "ret1w": -1.27,
-        "ret4w": -1.67,
-        "rsi14": 48.33,
+        "close": 43.76,
+        "pct": 0.57,
+        "ret1w": -1,
+        "ret4w": 0.39,
+        "rsi14": 51.53,
         "pe": null,
         "aum": null,
         "shares": null,
@@ -4143,26 +2261,131 @@
     ]
   },
   "kol": {
-    "date": "2026-12-15",
-    "overview": "財女珍妮本集由 12/14「年底仍有反彈機會」轉為「震盪盤、分批買」，認為聯準會購債非股市反彈絕對因素。她點名的神達今日未進漲跌前 100 名，榜單無法判斷是否已反映。",
+    "date": "2026-12-17",
+    "overview": "珍妮延續對 AI 資本支出與輝達議價能力的風險提醒，並稱聖誕節前偏震盪；長線仍看好 AI 客製晶片與光通訊。提及的美股未在今日臺股漲跌前 100 名，榜單不足判斷反映程度；相較近三日歷史摘要，主要是風險焦點加深，未見明顯轉向。",
     "items": [
       {
         "source": "財女珍妮",
         "platform": "youtube",
-        "title": "2026/12/15(二) FED重啟購債，放水了為何還在跌？甲骨文(ORCL)財報",
-        "url": "https://www.youtube.com/watch?v=wa-T3yA7pMY",
-        "publishedAt": "2026-12-15",
+        "title": "2026/12/16(三) 該看空了嗎？輝達一直跌，川普都怕了 #NVDA #NET",
+        "url": "https://www.youtube.com/watch?v=O9AdO9bSQ94",
+        "publishedAt": "2026-12-16",
         "basis": "transcript",
-        "insight": "她認為聯準會重啟購債（RMP，約 224 億美元，主要買短債）不等於量化寬鬆，短線偏正面但非股市反彈主因，建議分批進場、挑現金流穩的大型股。甲骨文營收年增 38%、雲端年增 80%，但本季自由現金流為負 244 億美元，預計 2028 財年下半年才轉正。臺股受惠最直接的是神達（3706）。",
+        "insight": "她認為輝達客戶付款期拉長、應收帳款天數增加，顯示大型客戶議價力提高，也可能反映 AI 業者現金流吃緊；若降價，毛利率恐受壓。她認為輝達估值已低，但監管與需求不確定，宜先評估風險報酬。",
         "tickers": [
-          "ORCL 甲骨文",
-          "3706 神達"
+          "NVDA 輝達",
+          "NET Cloudflare",
+          "AVGO 博通",
+          "ORCL 甲骨文"
         ],
         "stance": "中性",
         "opportunity": {
           "verdict": "觀察",
-          "comment": "甲骨文財報有營收數字，但自由現金流仍為負、RPO 季減，轉正時點要到 2028 財年下半年；神達為臺股最直接受惠者，催化時點不明。今日漲跌前 100 名未見神達，未入榜不代表未反映。"
+          "comment": "輝達估值與 Cloudflare 長約是具體線索，但 AI 客戶現金流、議價及監管風險仍高；Cloudflare 合約貢獻時程未明。相關美股未在臺股漲跌前 100 名，榜單不足判斷是否反映。"
         }
+      },
+      {
+        "source": "財女珍妮",
+        "platform": "youtube",
+        "title": "跟著AI科技紅利佈局抗跌績優股｜林口《亞昕 擎天賦域》賞屋開箱",
+        "url": "https://www.youtube.com/watch?v=trrdcR9DlRA",
+        "publishedAt": "2026-12-11",
+        "basis": "transcript",
+        "insight": "駿哥轉述多份賣方觀點：J.P. Morgan 看好 Astera Labs 交換與光學方案擴客，預期 NPO 於 2027 年下半年放量；Morgan Stanley 看好 Marvell 互連及客製 ASIC 成長。",
+        "tickers": [
+          "ALAB Astera Labs",
+          "MRVL Marvell",
+          "客製 ASIC 族群",
+          "光學互連族群"
+        ],
+        "stance": "中性",
+        "opportunity": {
+          "verdict": "觀察",
+          "comment": "NPO 放量時點明確，但距今仍遠，且未提供營收或獲利數字；未指明臺股受惠者。相關美股未在臺股榜單，且當日榜單不足判斷股價反映程度。"
+        }
+      },
+      {
+        "source": "財女珍妮",
+        "platform": "youtube",
+        "title": "2026/12/17(四) 美光大漲，光通回歸，台股大奇蹟日，反彈是假的嗎？ #MU #STM #AAPL #AMZN",
+        "url": "https://www.youtube.com/watch?v=93SLE1cP2zE",
+        "publishedAt": "2026-12-17",
+        "basis": "transcript",
+        "insight": "她認為聖誕節前美股仍以震盪看待，不宜因反彈就全面出清；看好 AI agent 帶動客製 ASIC、CPU 需求，並認為博通長期基本面佳。她指出 AWS 與液化半導體簽多年雷射晶片合約，但金額、交貨及獲利貢獻時程未明；美光對 Apple 的記憶體合作要到 2028 年量產。",
+        "tickers": [
+          "AVGO 博通",
+          "MU 美光",
+          "STM 意法半導體",
+          "AI 客製晶片族群",
+          "光通訊族群"
+        ],
+        "stance": "偏多",
+        "opportunity": {
+          "verdict": "觀察",
+          "comment": "AI 客製晶片及 AWS 雷射訂單有產業催化，但液化合約交貨與貢獻時點未明，美光合作至 2028 年量產；相關美股未在今日臺股榜單，臺股受惠者與反映程度資料不足。"
+        }
+      }
+    ]
+  },
+  "tradeFocus": {
+    "date": "2026-12-17",
+    "reason": "下降趨勢下多方等主流回測確認，極端低檔反彈不追空，空方也未確認轉弱，今日維持空手觀察。",
+    "items": [
+      {
+        "code": "2395",
+        "name": "研華",
+        "side": "多",
+        "pct": 2.77,
+        "close": 706,
+        "net": 1339,
+        "futures": {
+          "level": "級距1",
+          "margin": "13.50%"
+        },
+        "dayTrade": 33.33478342230665,
+        "basis": "兩週 +10.7%、一月 +27.4%（相對強度前 10%）；族群「工業電腦/嵌入式系統」領先象限；2026-11 YoY 98%、連12月YoY成長、MoM連3月正成長、5年新高、比前三月加速 15pp；2026-11 營收年增率 97.5%",
+        "ma20": "624",
+        "canPrioritize": false,
+        "level": "等待確認",
+        "support": "工業電腦主流，近月漲27.4%，11月營收年增97.5%創5年新高。",
+        "risk": "收706元，距月線624元偏遠，大盤下降趨勢未改。",
+        "confirm": "等量縮回測月線守穩，工業電腦續強且個股放量轉上。"
+      },
+      {
+        "code": "5388",
+        "name": "中磊",
+        "side": "多",
+        "pct": 2.97,
+        "close": 76.3,
+        "net": 2616,
+        "futures": {
+          "level": "級距1",
+          "margin": "13.50%"
+        },
+        "dayTrade": 20.005166413611896,
+        "basis": "兩週 +9.8%、一月 +6.6%（相對強度前 11%）；外資買超 Z=2.21、佔股本 0.863%；族群「一般網通/交換器」領先象限；2026-11 營收年增率 55.0%",
+        "ma20": "69.8",
+        "canPrioritize": false,
+        "level": "等待確認",
+        "support": "網通連12日強於大盤，外資買超占股本0.863%，營收年增55%。",
+        "risk": "網通內部仍有弱股，收76.3元高於月線69.8元，追價有回吐風險。",
+        "confirm": "回測月線不破，外資續買且網通上漲家數擴大。"
+      },
+      {
+        "code": "2471",
+        "name": "資通",
+        "side": "空",
+        "pct": -1.78,
+        "close": 99.2,
+        "net": 320,
+        "dayTrade": 74.44364581529393,
+        "basis": "前 5 日首尾 26.25%，今日 -1.78%，收 99.2 元",
+        "group": "雲端AI/企業系統整合",
+        "canPrioritize": false,
+        "level": "等待確認",
+        "support": "前5日漲26.25%，今日逆勢跌1.78%，由強勢榜翻落。",
+        "risk": "法人仍買超320張，同族群多檔漲停，短線有軋空風險。",
+        "confirm": "反彈至101元遇壓轉弱再評估，收盤站上101元則失效。"
       }
     ]
   }
