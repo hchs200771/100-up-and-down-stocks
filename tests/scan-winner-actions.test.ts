@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { renderHtml, type BrokerReport } from "../scripts/fetch-broker-watch.ts";
+import { renderHtml, withRecent5, withWinnerActions, type BrokerReport } from "../scripts/fetch-broker-watch.ts";
 import {
   buildWinnerActions, resolveMarket, sortWinnerActions, thresholdFor,
   type ListName, type ScanDeps, type WinnerAction, type WinnerActionsReport, type WinnerPair,
@@ -16,7 +16,7 @@ const wide: Record<string, WideRow[]> = Object.fromEntries(days.map((d) => [d, [
 ]]));
 
 const action = (o: Partial<WinnerAction> = {}): WinnerAction => ({
-  list: "futures", stock: "2330", stockName: "台積電", broker: "甲分點", brokerCode: "700b", hq: "7000", rawCode: "700b",
+  list: "futures", stock: "2330", stockName: "台積電", broker: "甲-分點", brokerCode: "700b", hq: "7000", rawCode: "700b",
   geo: "否", geoReason: "", wins: 2, pnl: 1.5, buy: 50, sell: 0, net: 50, side: "買超",
   threshold: 40, thresholdBasis: "formula", close: 1000, amount: 5000, ...o,
 });
@@ -106,23 +106,47 @@ const winners = (tradingDate: string, actions: WinnerAction[]): WinnerActionsRep
   lists: { futures: { pairs: 0, stocks: 0, fetched: 0, cached: 0, failed: [] }, nofutures: { pairs: 0, stocks: 0, fetched: 0, cached: 0, failed: [] } },
 });
 
-test("render: matching date shows section with geo badge and muted empty text per side", () => {
-  const html = renderHtml(emptyReport, undefined, winners(DATE, [action({ geo: "地緣", geoReason: "測試理由" })]));
-  assert.match(html, /A 級贏家分點今日動作/);
+test("merge: A-list hits join the long/short watch lists with geo badge, A grade and no separate section", () => {
+  const merged = withWinnerActions(emptyReport, winners(DATE, [action({ geo: "地緣", geoReason: "測試理由" }), action({ stock: "6488", stockName: "環球晶", net: -30, side: "賣超", threshold: 20, brokerCode: "9A9x", rawCode: undefined, hq: "9A00" })]));
+  assert.equal(merged.items.length, 2);
+  assert.equal(merged.items[1].brokerCode, "0039004100390078"); // wire code for detail links
+  const html = renderHtml(withRecent5(merged, "/nonexistent"));
+  assert.doesNotMatch(html, /A 級贏家分點今日動作/);
+  assert.match(html, /多方：最近觸發為買超/);
+  assert.match(html, /空方：最近觸發為賣超/);
   assert.match(html, /class="chip geo-badge geo-local" title="測試理由"/);
-  assert.match(html, /有個股期貨/);
-  assert.match(html, /沒有個股期貨/);
-  assert.match(html, /今天沒有 A 級分點達門檻/); // 賣超側與沒有個股期貨列表為空
-  assert.match(html, /<div class="tablebox"><table>/);
-  assert.match(html, /<td>1\.50<\/td>/); // 累計損益（億）欄
+  assert.match(html, /等級：A 級名單/);
+  assert.match(html, /A 級名單今日達門檻 2 組/);
 });
 
-test("render: stale date (not the report trading date) is not inserted", () => {
-  const html = renderHtml(emptyReport, undefined, winners("2026-12-16", [action()]));
-  assert.doesNotMatch(html, /A 級贏家分點今日動作/);
+test("merge: stale date or null winners leave the report untouched; watchlist duplicates are not added twice", () => {
+  assert.equal(withWinnerActions(emptyReport, winners("2026-12-16", [action()])), emptyReport);
+  assert.equal(withWinnerActions(emptyReport, null), emptyReport);
+  const watched: BrokerReport = { ...emptyReport, items: [{ pageId: "p", title: "t", stockCode: "2330", stockName: "台積電", broker: "甲分點", brokerCode: "700b", threshold: 10, direction: "雙向", grade: "A", note: "", lastTriggerDate: "", lastTriggerNet: null, status: "ok" }] };
+  assert.equal(withWinnerActions(watched, winners(DATE, [action()])).items.length, 1);
 });
 
-test("render: null winners omits the section", () => {
-  const html = renderHtml(emptyReport, undefined, null);
-  assert.doesNotMatch(html, /A 級贏家分點今日動作/);
+test("detail: off-board pairs are checked only when the 15th rank exceeds the threshold", async () => {
+  const branch = (code: string, net: number) => ({ code, hq: code, name: code, buy: Math.max(net, 0), sell: Math.max(-net, 0), net });
+  const board = (stock: string, nets: number[]): Week => ({ stock, monday: DATE, friday: DATE, fetchedAt: "t", host: "h", branches: nets.map((n, i) => branch(`9${String(i).padStart(3, "0")}`, n)) });
+  const pairs: Record<ListName, WinnerPair[]> = {
+    futures: [
+      { stock: "2330", stockName: "台積電", broker: "榜外", brokerCode: "1234", hq: "1230", wins: 2, pnl: 1 }, // 15th buy 60 > threshold 40 → check
+      { stock: "6488", stockName: "環球晶", broker: "榜外", brokerCode: "1234", hq: "1230", wins: 2, pnl: 1 }, // short board → skip
+    ],
+    nofutures: [],
+  };
+  const checked: string[] = [];
+  const deps: ScanDeps = {
+    readPairs: (l) => pairs[l],
+    readDay: async (stock) => ({ week: stock === "2330" ? board(stock, Array.from({ length: 15 }, () => 60)) : board(stock, [5]), source: "cached" }),
+    wideDates: () => days, readWide: (d) => wide[d] ?? [], readCloses: () => undefined,
+    readDetail: async (pair) => { checked.push(pair.stock); return 45; },
+    workers: 1,
+  };
+  const report = await buildWinnerActions(DATE, deps, () => {});
+  assert.deepEqual(checked, ["2330"]);
+  assert.equal(report.actions.length, 1);
+  assert.equal(report.actions[0].fromDetail, true);
+  assert.equal(report.actions[0].net, 45);
 });

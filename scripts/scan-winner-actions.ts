@@ -7,11 +7,12 @@
  *
  * 門檻＝ceil(max(10 張, 近 20 日均量 × 0.4%, 500 萬元 ÷（收盤價 × 1,000）))；收盤或均量缺就用 10 張（thresholdBasis: fallback）。
  * 每檔股票只抓一次當日分點榜（data/broker-scan/raw-daily/ 有快取就不重抓），單檔失敗只略過該檔。
+ * 榜單只有買賣超前 15 名：若第 15 名已超過門檻，沒上榜的名單分點仍可能達門檻，這些分點改抓個別分點明細補查。
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { E01_HOSTS, displayBrokerCode, tradingDate } from "./fetch-broker-watch";
+import { E01_HOSTS, displayBrokerCode, fetchE01, parseBcdData, tradingDate, wireBrokerCode } from "./fetch-broker-watch";
 import { fetchWeek, readWide, wideDates, type Week, type WideRow } from "./scan-winner-brokers";
 
 export type ListName = "futures" | "nofutures";
@@ -26,6 +27,8 @@ export type WinnerAction = {
   hq?: string; rawCode?: string; geo: string; geoReason: string; wins: number; pnl: number;
   buy: number; sell: number; net: number; side: "買超" | "賣超";
   threshold: number; thresholdBasis: ThresholdBasis; close: number | null; amount: number | null;
+  /** true＝不在前 15 名榜上，由個別分點明細補查（買、賣張數未知，只有淨額） */
+  fromDetail?: boolean;
 };
 export type ListSummary = { pairs: number; stocks: number; fetched: number; cached: number; failed: string[] };
 export type WinnerActionsReport = {
@@ -38,6 +41,8 @@ export type ScanDeps = {
   wideDates(): string[];
   readWide(date: string): WideRow[];
   readCloses(date: string): Record<string, number> | undefined;
+  /** 個別分點明細當日淨買賣超；沒進出回 0，抓不到丟錯。未提供就不補查。 */
+  readDetail?(pair: WinnerPair, date: string, worker: number): Promise<number>;
   workers?: number;
 };
 
@@ -135,6 +140,24 @@ export function matchActions(list: ListName, pairs: WinnerPair[], weeks: Map<str
   return out;
 }
 
+/** 第 15 名的買超／賣超張數（不滿 15 名代表沒上榜的都更小，回 0）。 */
+export function boardCutoff(week: Week): { buy: number; sell: number } {
+  const nth = (ns: number[]) => ns.length >= 15 ? ns.sort((a, b) => b - a)[14] : 0;
+  return { buy: nth(week.branches.filter((b) => b.net > 0).map((b) => b.net)), sell: nth(week.branches.filter((b) => b.net < 0).map((b) => -b.net)) };
+}
+
+/** 榜上找不到、但第 15 名已超過門檻的股票：這些名單分點要補查明細。 */
+export function pairsNeedingDetail(pairs: WinnerPair[], weeks: Map<string, Week>, markets: Map<string, StockMarket>): WinnerPair[] {
+  return pairs.filter((pair) => {
+    const week = weeks.get(pair.stock);
+    const market = markets.get(pair.stock);
+    if (!week || !market || week.branches.some((b) => displayBrokerCode(b.code) === pair.brokerCode)) return false;
+    const { threshold } = thresholdFor(market.avgLots, market.close);
+    const cut = boardCutoff(week);
+    return Math.max(cut.buy, cut.sell) > threshold;
+  });
+}
+
 const geoRank = (geo: string) => geo === "地緣" ? 0 : geo === "同生活圈" ? 1 : 2;
 
 /** 地緣 → 同生活圈 → 其餘；金額由大到小，缺金額排最後。 */
@@ -164,9 +187,35 @@ export async function buildWinnerActions(date: string, deps: ScanDeps, log: (lin
     const fetched = listStocks.filter((s) => status.get(s)?.source === "fetched").length;
     const cached = listStocks.filter((s) => status.get(s)?.source === "cached").length;
     const found = matchActions(list, pairs, weeks, markets);
+    let detailChecked = 0, detailFailed = 0;
+    if (deps.readDetail) {
+      const need = pairsNeedingDetail(pairs, weeks, markets);
+      const queue = [...need];
+      await Promise.all(Array.from({ length: deps.workers ?? E01_HOSTS.length }, async (_, worker) => {
+        for (let pair = queue.shift(); pair !== undefined; pair = queue.shift()) {
+          try {
+            const net = await deps.readDetail!(pair, date, worker);
+            detailChecked++;
+            const market = markets.get(pair.stock)!;
+            const { threshold, thresholdBasis } = thresholdFor(market.avgLots, market.close);
+            if (Math.abs(net) < threshold) continue;
+            found.push({
+              list, stock: pair.stock, stockName: pair.stockName, broker: pair.broker, brokerCode: pair.brokerCode,
+              hq: pair.hq, rawCode: wireBrokerCode(pair.brokerCode), geo: pair.geo ?? "未知", geoReason: pair.geoReason ?? "",
+              wins: pair.wins, pnl: pair.pnl, buy: Math.max(net, 0), sell: Math.max(-net, 0), net,
+              side: net > 0 ? "買超" : "賣超", threshold, thresholdBasis, close: market.close,
+              amount: market.close !== null ? Math.abs(net) * market.close / 10 : null, fromDetail: true,
+            });
+          } catch (error) {
+            detailFailed++;
+            console.warn(`[winner-actions] 明細補查失敗 ${pair.stock} ${pair.brokerCode}（${(error as Error).message}）`);
+          }
+        }
+      }));
+    }
     actions.push(...found);
     lists[list] = { pairs: pairs.length, stocks: listStocks.length, fetched, cached, failed };
-    log(`[winner-actions] ${list}：${pairs.length} 組／${listStocks.length} 檔，新抓 ${fetched}、快取 ${cached}、失敗 ${failed.length}${failed.length ? `（${failed.join(",")}）` : ""}，達門檻 ${found.length} 筆`);
+    log(`[winner-actions] ${list}：${pairs.length} 組／${listStocks.length} 檔，新抓 ${fetched}、快取 ${cached}、失敗 ${failed.length}${failed.length ? `（${failed.join(",")}）` : ""}，達門檻 ${found.length} 筆（榜外補查明細 ${detailChecked} 組${detailFailed ? `、失敗 ${detailFailed}` : ""}）`);
   }
   const sorted = sortWinnerActions(actions);
   log(`[winner-actions] ${date} 合計 ${sorted.length} 筆 A 級分點達門檻`);
@@ -203,6 +252,11 @@ async function realReadDay(stock: string, date: string, worker: number): Promise
   return { week, source: "fetched" };
 }
 
+async function realReadDetail(pair: WinnerPair, date: string, worker: number): Promise<number> {
+  const html = await fetchE01(`/z/zc/zco/zco0/zco0.djhtm?a=${pair.stock}&BHID=${pair.hq}&b=${wireBrokerCode(pair.brokerCode)}`, worker);
+  return parseBcdData(html, date).find((d) => d.date === date)?.net ?? 0;
+}
+
 function realReadCloses(date: string): Record<string, number> | undefined {
   const path = resolve("data/cache", `close-${date.replaceAll("-", "")}.json`);
   return existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : undefined;
@@ -214,7 +268,7 @@ async function main() {
   const date = at >= 0 ? args[at + 1] ?? "" : tradingDate();
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("--date 需為 YYYY-MM-DD");
   const report = await buildWinnerActions(date, {
-    readPairs: realReadPairs, readDay: realReadDay, wideDates, readWide, readCloses: realReadCloses,
+    readPairs: realReadPairs, readDay: realReadDay, wideDates, readWide, readCloses: realReadCloses, readDetail: realReadDetail,
   });
   writeFileSync(resolve("data/winner-actions-latest.json"), JSON.stringify(report, null, 2));
   console.log("[winner-actions] 已寫入 data/winner-actions-latest.json");

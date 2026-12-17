@@ -23,7 +23,7 @@ import { yahooUrl } from "./lib/stock-links";
 import { closesOn, isTradingDay } from "./lib/twse-closes";
 import { fetchStockFuturesMap, type StockFutures } from "./lib/stock-futures";
 import { isHeadOfficeOrForeign } from "./lib/broker-geo";
-import type { ListName, WinnerAction, WinnerActionsReport } from "./scan-winner-actions";
+import type { WinnerActionsReport } from "./scan-winner-actions";
 
 dotenv.config({ path: resolve(process.cwd(), ".env.local"), override: true, quiet: true });
 
@@ -204,7 +204,7 @@ async function fetchBig5(url: string): Promise<string> {
   return new TextDecoder("big5").decode(await response.arrayBuffer());
 }
 
-async function fetchE01(path: string, index: number): Promise<string> {
+export async function fetchE01(path: string, index: number): Promise<string> {
   let lastError: unknown;
   for (let attempt = 0; attempt < E01_HOSTS.length; attempt++) {
     const host = E01_HOSTS[(index + attempt) % E01_HOSTS.length];
@@ -491,51 +491,38 @@ export function loadWinnerActions(path = resolve(process.cwd(), "data/winner-act
   catch { return null; }
 }
 
-const WINNER_LIST_TITLE: Record<ListName, string> = { futures: "有個股期貨", nofutures: "沒有個股期貨" };
-const WINNER_EMPTY = "今天沒有 A 級分點達門檻";
-
-/** 只在日期與報告交易日相同時顯示；過期的動作整段不放。 */
-function winnerActionsSection(winners: WinnerActionsReport | null, date: string): string {
-  if (!winners || winners.tradingDate !== date) return "";
-  const winnerRow = (a: WinnerAction) => {
-    const geo = `<span class="chip geo-badge${a.geo === "地緣" ? " geo-local" : ""}" title="${esc(a.geoReason)}">${esc(a.geo)}</span>`;
-    const detail = detailUrl({ stockCode: a.stock, brokerCode: a.rawCode ?? a.brokerCode, brokerHq: a.hq });
-    const fallback = a.thresholdBasis === "fallback";
-    return `<tr>
-<td><a href="${yahooUrl(a.stock)}" target="_blank" rel="noopener">${esc(a.stockName)} ${esc(a.stock)}</a></td>
-<td><a href="${esc(detail)}" target="_blank" rel="noopener">${esc(a.broker)}</a></td>
-<td>${geo}</td>
-<td>${netCell(a.net, true)} 張</td>
-<td>${a.amount === null ? '<span class="muted">—</span>' : Math.round(a.amount).toLocaleString()}</td>
-<td class="muted"${fallback ? ' title="收盤或近 20 日均量缺，暫用 10 張"' : ""}>${a.threshold.toLocaleString()} 張${fallback ? "（預設）" : ""}</td>
-<td>${a.wins} 次</td>
-<td>${a.pnl.toFixed(2)}</td>
-</tr>`;
-  };
-  const table = (rows: WinnerAction[]) => `<div class="tablebox"><table>
-<tr><th>股票</th><th>分點</th><th>地緣</th><th>張數</th><th>金額（萬元）</th><th>門檻</th><th>大贏次數</th><th>累計損益（億）</th></tr>
-${rows.map(winnerRow).join("\n")}
-</table></div>`;
-  const list = (name: ListName) => {
-    const all = winners.actions.filter((a) => a.list === name);
-    const head = `<h3 class="side-title">${WINNER_LIST_TITLE[name]}（<span class="cnt">${all.length}</span> 組）</h3>`;
-    if (!all.length) return `${head}\n<p class="muted">${WINNER_EMPTY}</p>`;
-    return head + (["買超", "賣超"] as const).map((side) => {
-      const rows = all.filter((a) => a.side === side);
-      return `<p class="side-label ${side === "買超" ? "pos" : "neg"}">${side}（${rows.length} 組）</p>` +
-        (rows.length ? table(rows) : "");
-    }).join("\n");
-  };
-  return `<section class="winner-actions">
-<h2 class="side-title">A 級贏家分點今日動作（${esc(date)}）</h2>
-<p class="muted">A 級＝過去大贏（報酬 ≥15%）≥2 次且從沒虧 ≥20%；門檻＝ max(10 張、近 20 日均量 × 0.4%、500 萬元 ÷（收盤價 × 1,000）) 無條件進位，缺收盤或均量時用 10 張。</p>
-${list("futures")}
-${list("nofutures")}
-</section>`;
+/** 十六進位 wire code（含英文字母的分點代號，如 9A9x → 0039004100390078）；純數字照原樣。 */
+export function wireBrokerCode(display: string): string {
+  return /[A-Za-z]/.test(display) ? [...display].map((c) => c.charCodeAt(0).toString(16).padStart(4, "0")).join("") : display;
 }
 
-/** `item.futures` (withFutures) wins; `futures` is a fallback set of codes, e.g. for tests or offline renders. `winners` defaults to data/winner-actions-latest.json; pass null to omit. */
-export function renderHtml(report: BrokerReport, futures?: Set<string>, winners: WinnerActionsReport | null = loadWinnerActions()): string {
+/**
+ * A 級贏家名單當日達門檻者併入追蹤清單（與分點追蹤名單重複的組合不重複列）；日期不符就不動。
+ * 它們沿用同一套多方／空方分區、期貨標籤與 20 日線篩選，等級顯示「A 級名單」。
+ */
+export function withWinnerActions(report: BrokerReport, winners: WinnerActionsReport | null = loadWinnerActions()): BrokerReport {
+  if (!winners || winners.tradingDate !== report.tradingDate) return report;
+  const key = (stock: string, code: string) => `${stock}/${displayBrokerCode(code)}`;
+  const seen = new Set(report.items.map((i) => key(i.stockCode, i.brokerCode)));
+  const added: ReportItem[] = [];
+  for (const a of winners.actions) {
+    if (seen.has(key(a.stock, a.brokerCode))) continue;
+    seen.add(key(a.stock, a.brokerCode));
+    const day: DayNet = { date: report.tradingDate, close: a.close ?? 0, net: a.net };
+    added.push({
+      pageId: "", title: `${a.stockName} × ${a.broker}`, stockCode: a.stock, stockName: a.stockName,
+      broker: a.broker, brokerCode: a.rawCode ?? wireBrokerCode(a.brokerCode), brokerHq: a.hq,
+      threshold: a.threshold, direction: "雙向", grade: "A 級名單", geo: a.geo as Geo, geoReason: a.geoReason,
+      note: `A 級贏家名單（${a.list === "futures" ? "有個股期貨" : "沒有個股期貨"}）：大贏 ${a.wins} 次、累計 ${a.pnl.toFixed(2)} 億`,
+      lastTriggerDate: report.tradingDate, lastTriggerNet: a.net,
+      status: "ok", net: a.net, triggered: true, lastTrigger: day, recent: [day],
+    });
+  }
+  return { ...report, items: [...report.items, ...added] };
+}
+
+/** `item.futures` (withFutures) wins; `futures` is a fallback set of codes, e.g. for tests or offline renders. */
+export function renderHtml(report: BrokerReport, futures?: Set<string>): string {
   const futOf = (i: ReportItem): StockFutures | null | undefined =>
     i.futures ?? (futures?.has(i.stockCode) ? { level: "", margin: "" } : undefined);
   const items = report.items;
@@ -677,8 +664,7 @@ details.howto li{margin:3px 0}
 <body><div class="wrap">
 ${renderSubpageNav("broker-watch.html")}
 <h1>🕵️ 贏家分點追蹤</h1>
-<p class="sub">交易日 ${report.tradingDate}｜追蹤 ${items.length} 組｜${hits ? `<b class="pos">近 5 日 ${hits} 組觸發</b>` : "近 5 日無觸發"}｜單位：張，正為買超、負為賣超${report.notion ? "" : "｜名單沿用本機快取"}</p>
-${winnerActionsSection(winners, report.tradingDate)}
+<p class="sub">交易日 ${report.tradingDate}｜追蹤 ${items.filter((i) => i.pageId).length} 組${items.some((i) => !i.pageId) ? `＋A 級名單今日達門檻 ${items.filter((i) => !i.pageId).length} 組` : ""}｜${hits ? `<b class="pos">近 5 日 ${hits} 組觸發</b>` : "近 5 日無觸發"}｜單位：張，正為買超、負為賣超${report.notion ? "" : "｜名單沿用本機快取"}</p>
 <details class="howto">
 <summary>📖 本頁說明（點開）</summary>
 <div class="body"><ul>
@@ -776,10 +762,10 @@ async function main() {
     const config: WatchItem[] = existsSync(configPath) ? JSON.parse(readFileSync(configPath, "utf8")).items : [];
     const byPageId = new Map(config.filter((i) => i.pageId).map((i) => [i.pageId, i]));
     const byPair = new Map(config.map((i) => [`${i.stockCode}-${i.brokerCode}`, i]));
-    const report = await withFutures(await withMovingAverages(withRecent5({ ...latest, items: latest.items.map((item) => {
+    const report = await withFutures(await withMovingAverages(withRecent5(withWinnerActions({ ...latest, items: latest.items.filter((item) => item.pageId).map((item) => {
       const cached = byPageId.get(item.pageId) ?? byPair.get(`${item.stockCode}-${item.brokerCode}`);
       return { ...item, geo: item.geo ?? cached?.geo ?? "未知", geoReason: item.geoReason ?? cached?.geoReason ?? "" };
-    }) }), (date) => {
+    }) })), (date) => {
       const cache = resolve(process.cwd(), `data/cache/close-${date}.json`);
       return existsSync(cache) ? JSON.parse(readFileSync(cache, "utf8")) : undefined;
     }));
@@ -863,7 +849,7 @@ async function main() {
     }
   }
 
-  const report = await withFutures(await withMovingAverages(withRecent5({ tradingDate: date, notion: notionOk, items: results })));
+  const report = await withFutures(await withMovingAverages(withRecent5(withWinnerActions({ tradingDate: date, notion: notionOk, items: results }))));
   writeFileSync(resolve(process.cwd(), "data/broker-watch-latest.json"), JSON.stringify(report, null, 2));
   writeFileSync(resolve(process.cwd(), "data/broker-watch.html"), renderHtml(report));
   const hits = triggeredPairs(report.items);
