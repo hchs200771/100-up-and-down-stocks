@@ -40,7 +40,7 @@ test("market regime handles no data and reports every missing expected key", () 
 test("market regime applies US breadth bonuses and downside caps", () => {
   const allUs: MarketRegimeIndex[] = ["sp500", "nasdaq", "dji", "sox"].map((key) => ({ key, aboveMa20: true, ma20GapPct: 1 }));
   const complete = [...allUs, ...["us10y", "wti", "dxy", "nikkei", "kospi", "hsi", "china_adr"].map((key) => ({ key, aboveMa20: false, ma20GapPct: -1 }))];
-  assert.equal(computeMarketRegime(complete).score, 93.57);
+  assert.equal(computeMarketRegime(complete).score, 93.89);
   assert.equal(computeMarketRegime(complete).signal, "green");
 
   const twoDown = [

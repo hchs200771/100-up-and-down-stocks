@@ -1447,7 +1447,7 @@ function renderMarketRegime(intl: IntlBlock | null | undefined): string {
     if (regime.bonus) parts.push(`美股四大全在月線上 +${regime.bonus}`);
     const raw = 50 + (regime.itemTotal ?? 0) + (regime.bonus ?? 0);
     const capNote = regime.capped ? `；因美股轉弱觸發紅燈上限，壓到 ${regime.score}` : "";
-    return `計分：${parts.join(" ＋ ")} ＝ ${Math.min(100, Math.max(0, raw)).toFixed(1)}${capNote}。權重以有資料的項目為分母；單項得分 = 50 × 權重 × 方向（利多 +1、利空 −1、中性 0）。股市指數月線上為利多；殖利率、油價、美元在月線下或月線下彎為利多，月線上且上彎為利空，月線上但走平為中性。`;
+    return `計分：${parts.join(" ＋ ")} ＝ ${Math.min(100, Math.max(0, raw)).toFixed(1)}${capNote}。權重以有資料的項目為分母；單項得分 = 50 × 權重 × 方向（利多 +1、利空 −1、中性 0）。股市指數月線上為利多；殖利率、油價、美元在月線下或月線下彎為利多，月線上且上彎為利空，月線上但走平為中性。總經權重（美債 4、原油 1、美元 3）依 2026-12-19 回測訂定（2022-01-26～2026-11-20，1,166 個台股交易日）：美元判別力最強、原油幾乎無判別力、美債單獨看反向；五組權重差異在噪音內，綠燈門檻 65 保留。`;
   }
   const lights = {
     green: { color: "#16a34a", label: "綠燈 · 適合做多" },
