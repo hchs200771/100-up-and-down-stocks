@@ -1,0 +1,75 @@
+{
+ "tradingDate": "2026-12-18",
+ "universe": {
+  "candidates": 78,
+  "priced": 76
+ },
+ "signals": [
+  {
+   "code": "7765",
+   "name": "中華資安",
+   "market": "twse",
+   "close": 516,
+   "chg": 1.78,
+   "prevHigh": 510,
+   "prevHighDate": "2026-12-16",
+   "gap": 2,
+   "stop": 486.51,
+   "risk": 5.72,
+   "ma20": 380.23,
+   "money20": 4290,
+   "limitUp": false,
+   "dup": true
+  }
+ ],
+ "others": [
+  {
+   "code": "6670",
+   "name": "復盛應用",
+   "market": "twse",
+   "close": 292,
+   "chg": 1.39,
+   "prevHigh": 288,
+   "prevHighDate": "2026-08-31",
+   "gap": 75,
+   "stop": 285.21,
+   "risk": 2.33,
+   "ma20": 274.52,
+   "money20": 82,
+   "limitUp": false,
+   "dup": false
+  },
+  {
+   "code": "2395",
+   "name": "研華",
+   "market": "twse",
+   "close": 776,
+   "chg": 9.92,
+   "prevHigh": 754,
+   "prevHighDate": "2026-09-29",
+   "gap": 56,
+   "stop": 722.28,
+   "risk": 6.92,
+   "ma20": 636.55,
+   "money20": 2352,
+   "limitUp": true,
+   "dup": false
+  },
+  {
+   "code": "3147",
+   "name": "大綜",
+   "market": "tpex",
+   "close": 396.5,
+   "chg": 9.99,
+   "prevHigh": 362,
+   "prevHighDate": "2026-11-11",
+   "gap": 27,
+   "stop": 362.64,
+   "risk": 8.54,
+   "ma20": 293.5,
+   "money20": 509,
+   "limitUp": true,
+   "dup": false
+  }
+ ]
+}
