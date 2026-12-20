@@ -229,6 +229,26 @@ export async function fetchE01(path: string, index: number): Promise<string> {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+/**
+ * 平行抓取工作池：workers 路同時跑，第 w 路固定從 E01_HOSTS[w] 起抓
+ * （fetchE01 的 index 傳 worker，失敗才輪替到下一個主機），
+ * 所以同一時間每個主機最多一條連線。結果依輸入順序回傳，不受完成先後影響。
+ */
+export async function mapBrokerWorkers<T, R>(
+  items: T[],
+  workers: number,
+  fn: (item: T, worker: number) => Promise<R>,
+): Promise<R[]> {
+  const out = new Array<R>(items.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(workers, items.length) }, async (_, worker) => {
+    for (let i = next++; i < items.length; i = next++) {
+      out[i] = await fn(items[i], worker);
+    }
+  }));
+  return out;
+}
+
 // ---------------------------------------------------------------------------
 // 子頁 HTML（data/broker-watch.html → 網站的 broker-watch.html）
 // ---------------------------------------------------------------------------
@@ -797,18 +817,32 @@ async function main() {
   const historyDir = resolve(process.cwd(), "data/broker-watch-history");
   mkdirSync(historyDir, { recursive: true });
 
-  const results = [];
+  // 先解析分點並依「股票 × 分點」分組：同組只抓一次、歷史只寫一次，
+  // 平行時不會兩路同時寫同一個 history 檔。結果依 watchlist 原順序放回。
+  const results = new Array<ReportItem>(watchlist.length);
+  type Resolved = { index: number; item: WatchItem; broker: { code: string; name: string; hq: string } };
+  const groups = new Map<string, Resolved[]>();
   for (const [index, item] of watchlist.entries()) {
     const broker = brokers.get(item.brokerCode) ?? brokers.get(item.brokerCode.toUpperCase()) ?? brokers.get(normalizeBrokerName(item.broker));
     if (!item.stockCode || !broker) {
       console.warn(`[broker-watch] [warn] ${item.title}：${!item.stockCode ? "缺股票代號" : `找不到分點「${item.brokerCode || item.broker}」`}，略過`);
-      results.push({ ...item, status: "unresolved" as const });
+      results[index] = { ...item, status: "unresolved" as const };
       continue;
     }
+    const key = `${item.stockCode}-${broker.code}`;
+    groups.set(key, [...(groups.get(key) ?? []), { index, item, broker }]);
+  }
 
+  const writebacks: { index: number; item: WatchItem; props: Record<string, unknown> }[] = [];
+  const totalToFetch = [...groups.values()].reduce((n, g) => n + g.length, 0);
+  let done = 0;
+  const fetchStarted = Date.now();
+  console.log(`[broker-watch] 平行抓取 ${watchlist.length} 組（${groups.size} 個股票×分點），${E01_HOSTS.length} 路、每路固定一個 e01 主機`);
+  await mapBrokerWorkers([...groups.values()], E01_HOSTS.length, async (group, worker) => {
+    const { item, broker } = group[0];
     let fresh: DayNet[] = [];
     try {
-      fresh = parseBcdData(await fetchE01(`/z/zc/zco/zco0/zco0.djhtm?a=${item.stockCode}&BHID=${broker.hq}&b=${broker.code}`, index), date);
+      fresh = parseBcdData(await fetchE01(`/z/zc/zco/zco0/zco0.djhtm?a=${item.stockCode}&BHID=${broker.hq}&b=${broker.code}`, worker), date);
     } catch (error) {
       console.warn(`[broker-watch] [warn] ${item.title} 抓取失敗：${(error as Error).message}`);
     }
@@ -820,34 +854,45 @@ async function main() {
     writeFileSync(historyPath, JSON.stringify({ stockCode: item.stockCode, broker: broker.name, brokerCode: broker.code, days }, null, 2));
 
     const today = days.find((d) => d.date === date) ?? null;
-    const lastTrigger = [...days].reverse().find((d) => isTriggered(d.net, item.threshold, item.direction)) ?? null;
-    results.push({
-      ...item,
-      broker: broker.name,
-      brokerCode: broker.code,
-      brokerHq: broker.hq,
-      status: today ? ("ok" as const) : ("stale" as const),
-      net: today?.net ?? null,
-      close: today?.close ?? null,
-      triggered: today ? isTriggered(today.net, item.threshold, item.direction) : false,
-      lastTrigger,
-      recent: days.slice(-5),
-    });
+    for (const { index, item: it } of group) {
+      const lastTrigger = [...days].reverse().find((d) => isTriggered(d.net, it.threshold, it.direction)) ?? null;
+      results[index] = {
+        ...it,
+        broker: broker.name,
+        brokerCode: broker.code,
+        brokerHq: broker.hq,
+        status: today ? ("ok" as const) : ("stale" as const),
+        net: today?.net ?? null,
+        close: today?.close ?? null,
+        triggered: today ? isTriggered(today.net, it.threshold, it.direction) : false,
+        lastTrigger,
+        recent: days.slice(-5),
+      };
 
-    // 回寫：最近觸發以歷史推算，重跑冪等；只在值有變時 PATCH。
-    if (!notionOk) continue;
-    const props: Record<string, unknown> = {};
-    if (!item.brokerCode) props["分點代號"] = { rich_text: [{ type: "text", text: { content: displayBrokerCode(broker.code) } }] };
-    if (lastTrigger && (lastTrigger.date !== item.lastTriggerDate || lastTrigger.net !== item.lastTriggerNet)) {
-      props["最近觸發日"] = { date: { start: lastTrigger.date } };
-      props["最近買賣超張數"] = { number: lastTrigger.net };
-    }
-    if (Object.keys(props).length) {
-      try {
-        await notion(`/pages/${item.pageId}`, { method: "PATCH", body: JSON.stringify({ properties: props }) });
-      } catch (error) {
-        console.warn(`[broker-watch] [warn] ${item.title} 回寫 Notion 失敗：${(error as Error).message}`);
+      // 回寫：最近觸發以歷史推算，重跑冪等；只在值有變時 PATCH。
+      // 先收集、抓完再依原順序逐筆回寫，避免平行 PATCH 撞 Notion 限流。
+      if (!notionOk) continue;
+      const props: Record<string, unknown> = {};
+      if (!it.brokerCode) props["分點代號"] = { rich_text: [{ type: "text", text: { content: displayBrokerCode(broker.code) } }] };
+      if (lastTrigger && (lastTrigger.date !== it.lastTriggerDate || lastTrigger.net !== it.lastTriggerNet)) {
+        props["最近觸發日"] = { date: { start: lastTrigger.date } };
+        props["最近買賣超張數"] = { number: lastTrigger.net };
       }
+      if (Object.keys(props).length) writebacks.push({ index, item: it, props });
+    }
+
+    done += group.length;
+    if (done % 50 < group.length || done === totalToFetch) {
+      console.log(`[broker-watch] 抓取進度 ${done}/${totalToFetch} 組（${Math.round((Date.now() - fetchStarted) / 1000)} 秒）`);
+    }
+  });
+  console.log(`[broker-watch] 抓取完成，耗時 ${Math.round((Date.now() - fetchStarted) / 1000)} 秒`);
+
+  for (const { item, props } of writebacks.sort((a, b) => a.index - b.index)) {
+    try {
+      await notion(`/pages/${item.pageId}`, { method: "PATCH", body: JSON.stringify({ properties: props }) });
+    } catch (error) {
+      console.warn(`[broker-watch] [warn] ${item.title} 回寫 Notion 失敗：${(error as Error).message}`);
     }
   }
 

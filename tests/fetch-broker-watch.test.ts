@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { parseBcdData, parseBrokerList, normalizeBrokerName, isTriggered, mergeHistory, ma20Position, ma20SideTitle } from "../scripts/fetch-broker-watch.ts";
+import { parseBcdData, parseBrokerList, normalizeBrokerName, isTriggered, mergeHistory, ma20Position, ma20SideTitle, mapBrokerWorkers } from "../scripts/fetch-broker-watch.ts";
 
 test("parseBcdData: 解析日期、收盤、買賣超，跨年的月日歸到去年", () => {
   const html = `GetBcdData('1230,0102 50,51.5 -12,400');`;
@@ -406,9 +406,11 @@ test("當日分點 × 月線: side lists, conflicts, unique counts, toggle, empt
   assert.equal(empty.hidden, false);
   assert.match(empty.textContent!, /目前篩選條件下沒有多方分點/);
 
-  const headers = [...doc.querySelectorAll("details.others th")].map((n) => n.textContent);
+  // P1 定義按鈕會在表頭文字後加一個「i」，比對前先拿掉
+  const headerText = (n: Element | null) => n?.textContent?.replace(/i$/, "");
+  const headers = [...doc.querySelectorAll("details.others th")].map(headerText);
   assert.equal(headers[headers.indexOf("10日線") - 1], "20日線");
-  assert.equal(doc.querySelector("details.others th:last-child")?.textContent, "10日線");
+  assert.equal(headerText(doc.querySelector("details.others th:last-child")), "10日線");
 });
 
 test("geo: head offices and foreign brokers are never 地緣/同生活圈", () => {
@@ -419,4 +421,28 @@ test("geo: head offices and foreign brokers are never 地緣/同生活圈", () =
   ];
   const out = withRecent5({ tradingDate: "2027-01-04", notion: false, items }, "/nonexistent").items;
   assert.deepEqual(out.map((i) => i.geo), ["否", "否", "地緣"]);
+});
+
+test("mapBrokerWorkers: 平行跑、結果依原順序、同時不超過 workers 路", async () => {
+  const items = Array.from({ length: 30 }, (_, i) => i);
+  let running = 0;
+  let maxRunning = 0;
+  const workersSeen = new Set<number>();
+  const out = await mapBrokerWorkers(items, 7, async (item, worker) => {
+    workersSeen.add(worker);
+    running++;
+    maxRunning = Math.max(maxRunning, running);
+    // 前面的故意慢一點，驗證完成順序不影響結果順序
+    await new Promise((r) => setTimeout(r, (30 - item) % 7));
+    running--;
+    return item * 2;
+  });
+  assert.deepEqual(out, items.map((i) => i * 2));
+  assert.equal(maxRunning, 7);
+  assert.deepEqual([...workersSeen].sort((a, b) => a - b), [0, 1, 2, 3, 4, 5, 6]);
+});
+
+test("mapBrokerWorkers: 項目比 workers 少、或空清單都不出錯", async () => {
+  assert.deepEqual(await mapBrokerWorkers([1, 2], 7, async (n) => n + 1), [2, 3]);
+  assert.deepEqual(await mapBrokerWorkers([], 7, async (n: number) => n), []);
 });
