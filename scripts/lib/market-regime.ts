@@ -7,19 +7,10 @@ const TW_KEYS = ["taiex", "tpex"] as const;
 const EQUITY_KEYS = new Set<string>([...TW_KEYS, ...US_KEYS, "nikkei", "kospi", "hsi", "china_adr"]);
 const MACRO_KEYS = new Set(["us10y", "wti", "dxy"]);
 // 使用者以台股交易為主：台股合計 28 > 美股合計 24 > 其他。
-// 總經三項權重（美債 4、原油 1、美元 3）依 2026-12-19 回測訂定
-// （2022-01-26～2026-11-20、1,166 個台股交易日，詳見 factor-lab
-// 2026-12-20-market-regime-weights）：美元指數單獨判別力最強
-// （有利時台股後 20 日 +2.40%／勝率 69.6%，不利時 +0.36%／53.2%），
-// 原油幾乎無判別力（差距 0.14 個百分點），美債殖利率單獨看甚至反向
-// （不利時 +2.13% > 有利時 +1.05%），故不拉高美債、把原油權重移給美元。
-// 五組權重方案整體差異都在噪音內（20 日相關性 0.083～0.091），
-// 改權重是修正分配、不是追求最佳化；綠燈門檻 65 經回測保留
-// （60～70 分只有 49 天，門檻 60/65/70 結果幾乎不變）。
 const WEIGHTS: Readonly<Record<string, number>> = {
   taiex: 14, tpex: 14,
   sp500: 6, nasdaq: 6, dji: 6, sox: 6,
-  us10y: 4, wti: 1, dxy: 3,
+  us10y: 3, wti: 3, dxy: 1,
   nikkei: 1, kospi: 1, hsi: 1, china_adr: 1,
 };
 const GREEN_THRESHOLD = 65;
