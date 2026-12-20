@@ -1,0 +1,1805 @@
+{
+  "generatedAt": "2026-12-20T03:33:22.607Z",
+  "period": [
+    "2020-01-14",
+    "2026-09-30"
+  ],
+  "recentFrom": "2021-10-01",
+  "cost": 0.006,
+  "minMoney": 30000000,
+  "daysLoaded": 3358,
+  "signals": {
+    "all": 2486,
+    "recent": 1684
+  },
+  "baseline": {
+    "ma20": {
+      "recent": {
+        "n": 1683,
+        "win": 25.13,
+        "avg": 2.06,
+        "payoff": 5,
+        "excess": 1.31,
+        "avgR": 0.61,
+        "hold": 13.4,
+        "stopRate": 62.8,
+        "yearsPosEx": "4/6"
+      },
+      "all": {
+        "n": 2483,
+        "win": 26.34,
+        "avg": 2,
+        "payoff": 4.66,
+        "excess": 1.41,
+        "avgR": 0.58,
+        "hold": 12.6,
+        "stopRate": 62.75,
+        "yearsPosEx": "6/7"
+      }
+    },
+    "d60": {
+      "recent": {
+        "n": 1683,
+        "win": 20.56,
+        "avg": 3.12,
+        "payoff": 7.26,
+        "excess": 1.95,
+        "avgR": 0.89,
+        "hold": 19.3,
+        "stopRate": 78.19,
+        "yearsPosEx": "6/6"
+      },
+      "all": {
+        "n": 2483,
+        "win": 19.69,
+        "avg": 3.4,
+        "payoff": 7.92,
+        "excess": 2.37,
+        "avgR": 0.96,
+        "hold": 19,
+        "stopRate": 79.1,
+        "yearsPosEx": "7/7"
+      }
+    }
+  },
+  "buckets": {
+    "breakoutPct": [
+      {
+        "label": "<0.5%",
+        "share": 0.242,
+        "ma20": {
+          "n": 408,
+          "win": 18.87,
+          "avg": -0.19,
+          "payoff": 3.96,
+          "excess": -0.74,
+          "avgR": 0.05,
+          "hold": 10.8,
+          "stopRate": 69.61,
+          "yearsPosEx": "2/6"
+        },
+        "d60": {
+          "n": 408,
+          "win": 15.2,
+          "avg": 0.44,
+          "payoff": 6.43,
+          "excess": -0.45,
+          "avgR": 0.46,
+          "hold": 16.4,
+          "stopRate": 83.82,
+          "yearsPosEx": "3/6"
+        }
+      },
+      {
+        "label": "0.5-1%",
+        "share": 0.207,
+        "ma20": {
+          "n": 348,
+          "win": 22.41,
+          "avg": 2.63,
+          "payoff": 6.6,
+          "excess": 2.21,
+          "avgR": 1.37,
+          "hold": 13,
+          "stopRate": 68.68,
+          "yearsPosEx": "5/6"
+        },
+        "d60": {
+          "n": 348,
+          "win": 18.39,
+          "avg": 2.7,
+          "payoff": 8.21,
+          "excess": 1.81,
+          "avgR": 1.25,
+          "hold": 16.8,
+          "stopRate": 80.17,
+          "yearsPosEx": "5/6"
+        }
+      },
+      {
+        "label": "1-2%",
+        "share": 0.249,
+        "ma20": {
+          "n": 419,
+          "win": 27.21,
+          "avg": 2.21,
+          "payoff": 4.75,
+          "excess": 1.1,
+          "avgR": 0.55,
+          "hold": 13.9,
+          "stopRate": 60.38,
+          "yearsPosEx": "3/6"
+        },
+        "d60": {
+          "n": 419,
+          "win": 24.11,
+          "avg": 4.34,
+          "payoff": 7.27,
+          "excess": 2.84,
+          "avgR": 1.2,
+          "hold": 20.6,
+          "stopRate": 74.94,
+          "yearsPosEx": "5/6"
+        }
+      },
+      {
+        "label": "2-4%",
+        "share": 0.22,
+        "ma20": {
+          "n": 369,
+          "win": 30.62,
+          "avg": 3.49,
+          "payoff": 4.58,
+          "excess": 2.66,
+          "avgR": 0.64,
+          "hold": 14.6,
+          "stopRate": 56.64,
+          "yearsPosEx": "5/6"
+        },
+        "d60": {
+          "n": 369,
+          "win": 22.49,
+          "avg": 3.74,
+          "payoff": 6.46,
+          "excess": 2.55,
+          "avgR": 0.62,
+          "hold": 21.5,
+          "stopRate": 76.69,
+          "yearsPosEx": "5/6"
+        }
+      },
+      {
+        "label": ">=4%",
+        "share": 0.083,
+        "ma20": {
+          "n": 139,
+          "win": 29.5,
+          "avg": 2.97,
+          "payoff": 3.99,
+          "excess": 2.11,
+          "avgR": 0.4,
+          "hold": 17.3,
+          "stopRate": 51.8,
+          "yearsPosEx": "3/6"
+        },
+        "d60": {
+          "n": 139,
+          "win": 25.9,
+          "avg": 6.71,
+          "payoff": 6.49,
+          "excess": 5.1,
+          "avgR": 1.05,
+          "hold": 24.5,
+          "stopRate": 70.5,
+          "yearsPosEx": "4/6"
+        }
+      }
+    ],
+    "moneyRatio": [
+      {
+        "label": "<1x",
+        "share": 0.119,
+        "ma20": {
+          "n": 201,
+          "win": 17.91,
+          "avg": 0.51,
+          "payoff": 5.38,
+          "excess": 0.39,
+          "avgR": 0.19,
+          "hold": 10.4,
+          "stopRate": 73.63,
+          "yearsPosEx": "3/6"
+        },
+        "d60": {
+          "n": 201,
+          "win": 15.42,
+          "avg": 0.83,
+          "payoff": 6.92,
+          "excess": 0.45,
+          "avgR": 0.47,
+          "hold": 14,
+          "stopRate": 83.08,
+          "yearsPosEx": "4/6"
+        }
+      },
+      {
+        "label": "1-1.5x",
+        "share": 0.195,
+        "ma20": {
+          "n": 328,
+          "win": 22.56,
+          "avg": 1.24,
+          "payoff": 5.12,
+          "excess": 0.37,
+          "avgR": 0.38,
+          "hold": 13.6,
+          "stopRate": 68.9,
+          "yearsPosEx": "4/6"
+        },
+        "d60": {
+          "n": 328,
+          "win": 18.29,
+          "avg": 2.38,
+          "payoff": 8.15,
+          "excess": 1.58,
+          "avgR": 1.01,
+          "hold": 16.9,
+          "stopRate": 80.79,
+          "yearsPosEx": "5/6"
+        }
+      },
+      {
+        "label": "1.5-2.5x",
+        "share": 0.336,
+        "ma20": {
+          "n": 566,
+          "win": 27.56,
+          "avg": 3.36,
+          "payoff": 5.79,
+          "excess": 2.38,
+          "avgR": 1.03,
+          "hold": 14.3,
+          "stopRate": 60.07,
+          "yearsPosEx": "5/6"
+        },
+        "d60": {
+          "n": 566,
+          "win": 22.61,
+          "avg": 3.86,
+          "payoff": 7.4,
+          "excess": 2.35,
+          "avgR": 1.06,
+          "hold": 20.5,
+          "stopRate": 76.33,
+          "yearsPosEx": "6/6"
+        }
+      },
+      {
+        "label": ">=2.5x",
+        "share": 0.35,
+        "ma20": {
+          "n": 588,
+          "win": 26.7,
+          "avg": 1.79,
+          "payoff": 4.13,
+          "excess": 1.12,
+          "avgR": 0.47,
+          "hold": 13.3,
+          "stopRate": 58.33,
+          "yearsPosEx": "3/6"
+        },
+        "d60": {
+          "n": 588,
+          "win": 21.6,
+          "avg": 3.6,
+          "payoff": 6.69,
+          "excess": 2.29,
+          "avgR": 0.8,
+          "hold": 21.3,
+          "stopRate": 76.87,
+          "yearsPosEx": "5/6"
+        }
+      }
+    ],
+    "distLowPct": [
+      {
+        "label": "<50%",
+        "share": 0.345,
+        "ma20": {
+          "n": 581,
+          "win": 24.61,
+          "avg": 0.99,
+          "payoff": 4.49,
+          "excess": 0.42,
+          "avgR": 0.67,
+          "hold": 13.1,
+          "stopRate": 61.62,
+          "yearsPosEx": "4/6"
+        },
+        "d60": {
+          "n": 581,
+          "win": 21.51,
+          "avg": 2.46,
+          "payoff": 7.29,
+          "excess": 1.21,
+          "avgR": 1.24,
+          "hold": 19.6,
+          "stopRate": 77.28,
+          "yearsPosEx": "5/6"
+        }
+      },
+      {
+        "label": "50-100%",
+        "share": 0.372,
+        "ma20": {
+          "n": 626,
+          "win": 26.84,
+          "avg": 1.79,
+          "payoff": 4.25,
+          "excess": 0.99,
+          "avgR": 0.45,
+          "hold": 13,
+          "stopRate": 61.5,
+          "yearsPosEx": "4/6"
+        },
+        "d60": {
+          "n": 626,
+          "win": 19.65,
+          "avg": 2.79,
+          "payoff": 7.07,
+          "excess": 1.7,
+          "avgR": 0.62,
+          "hold": 19.6,
+          "stopRate": 78.91,
+          "yearsPosEx": "4/6"
+        }
+      },
+      {
+        "label": "100-200%",
+        "share": 0.193,
+        "ma20": {
+          "n": 325,
+          "win": 24.62,
+          "avg": 3.93,
+          "payoff": 6.34,
+          "excess": 2.89,
+          "avgR": 0.9,
+          "hold": 14.4,
+          "stopRate": 63.08,
+          "yearsPosEx": "4/6"
+        },
+        "d60": {
+          "n": 325,
+          "win": 20.92,
+          "avg": 3.74,
+          "payoff": 6.99,
+          "excess": 2.59,
+          "avgR": 0.68,
+          "hold": 20,
+          "stopRate": 78.15,
+          "yearsPosEx": "4/6"
+        }
+      },
+      {
+        "label": ">=200%",
+        "share": 0.09,
+        "ma20": {
+          "n": 151,
+          "win": 21.19,
+          "avg": 3.26,
+          "payoff": 6.46,
+          "excess": 2.64,
+          "avgR": 0.38,
+          "hold": 13.8,
+          "stopRate": 72.19,
+          "yearsPosEx": "3/6"
+        },
+        "d60": {
+          "n": 151,
+          "win": 19.87,
+          "avg": 5.65,
+          "payoff": 8.86,
+          "excess": 4.48,
+          "avgR": 1.09,
+          "hold": 15.4,
+          "stopRate": 78.81,
+          "yearsPosEx": "4/6"
+        }
+      }
+    ],
+    "rangeWidthPct": [
+      {
+        "label": "<40%",
+        "share": 0.247,
+        "ma20": {
+          "n": 416,
+          "win": 24.28,
+          "avg": 0.89,
+          "payoff": 4.53,
+          "excess": 0.34,
+          "avgR": 0.71,
+          "hold": 12.7,
+          "stopRate": 60.34,
+          "yearsPosEx": "3/6"
+        },
+        "d60": {
+          "n": 416,
+          "win": 21.88,
+          "avg": 2,
+          "payoff": 6.66,
+          "excess": 0.75,
+          "avgR": 1.14,
+          "hold": 19.7,
+          "stopRate": 76.92,
+          "yearsPosEx": "5/6"
+        }
+      },
+      {
+        "label": "40-80%",
+        "share": 0.379,
+        "ma20": {
+          "n": 638,
+          "win": 26.8,
+          "avg": 1.6,
+          "payoff": 4.21,
+          "excess": 0.94,
+          "avgR": 0.55,
+          "hold": 13.4,
+          "stopRate": 61.76,
+          "yearsPosEx": "3/6"
+        },
+        "d60": {
+          "n": 638,
+          "win": 20.22,
+          "avg": 3.24,
+          "payoff": 7.62,
+          "excess": 2.19,
+          "avgR": 0.96,
+          "hold": 19.7,
+          "stopRate": 78.53,
+          "yearsPosEx": "3/6"
+        }
+      },
+      {
+        "label": "80-150%",
+        "share": 0.232,
+        "ma20": {
+          "n": 390,
+          "win": 26.41,
+          "avg": 2.91,
+          "payoff": 5.11,
+          "excess": 1.93,
+          "avgR": 0.53,
+          "hold": 13.4,
+          "stopRate": 62.56,
+          "yearsPosEx": "4/6"
+        },
+        "d60": {
+          "n": 390,
+          "win": 21.54,
+          "avg": 3.57,
+          "payoff": 6.74,
+          "excess": 2.2,
+          "avgR": 0.58,
+          "hold": 20.3,
+          "stopRate": 77.18,
+          "yearsPosEx": "4/6"
+        }
+      },
+      {
+        "label": ">=150%",
+        "share": 0.142,
+        "ma20": {
+          "n": 239,
+          "win": 20.08,
+          "avg": 3.92,
+          "payoff": 7.59,
+          "excess": 2.95,
+          "avgR": 0.71,
+          "hold": 14.6,
+          "stopRate": 70.29,
+          "yearsPosEx": "3/6"
+        },
+        "d60": {
+          "n": 239,
+          "win": 17.57,
+          "avg": 3.99,
+          "payoff": 8.57,
+          "excess": 3,
+          "avgR": 0.75,
+          "hold": 15.8,
+          "stopRate": 81.17,
+          "yearsPosEx": "4/6"
+        }
+      }
+    ],
+    "gap": [
+      {
+        "label": "2-4日",
+        "share": 0.525,
+        "ma20": {
+          "n": 883,
+          "win": 23.78,
+          "avg": 2.29,
+          "payoff": 5.69,
+          "excess": 1.53,
+          "avgR": 0.61,
+          "hold": 13,
+          "stopRate": 64.89,
+          "yearsPosEx": "4/6"
+        },
+        "d60": {
+          "n": 883,
+          "win": 19.03,
+          "avg": 2.88,
+          "payoff": 7.85,
+          "excess": 1.85,
+          "avgR": 0.87,
+          "hold": 18,
+          "stopRate": 79.61,
+          "yearsPosEx": "6/6"
+        }
+      },
+      {
+        "label": "5-9日",
+        "share": 0.245,
+        "ma20": {
+          "n": 413,
+          "win": 24.7,
+          "avg": 1.39,
+          "payoff": 4.36,
+          "excess": 0.9,
+          "avgR": 0.43,
+          "hold": 14.1,
+          "stopRate": 61.99,
+          "yearsPosEx": "5/6"
+        },
+        "d60": {
+          "n": 413,
+          "win": 21.79,
+          "avg": 3.19,
+          "payoff": 6.66,
+          "excess": 2.28,
+          "avgR": 0.99,
+          "hold": 20.6,
+          "stopRate": 76.76,
+          "yearsPosEx": "4/6"
+        }
+      },
+      {
+        "label": "10-19日",
+        "share": 0.23,
+        "ma20": {
+          "n": 387,
+          "win": 28.68,
+          "avg": 2.24,
+          "payoff": 4.36,
+          "excess": 1.24,
+          "avgR": 0.8,
+          "hold": 13.6,
+          "stopRate": 58.91,
+          "yearsPosEx": "5/6"
+        },
+        "d60": {
+          "n": 387,
+          "win": 22.74,
+          "avg": 3.58,
+          "payoff": 6.72,
+          "excess": 1.84,
+          "avgR": 0.82,
+          "hold": 20.9,
+          "stopRate": 76.49,
+          "yearsPosEx": "4/6"
+        }
+      }
+    ],
+    "dayRetPct": [
+      {
+        "label": "<1%",
+        "share": 0.078,
+        "ma20": {
+          "n": 132,
+          "win": 14.39,
+          "avg": -0.55,
+          "payoff": 3.82,
+          "excess": -0.88,
+          "avgR": -0.19,
+          "hold": 8,
+          "stopRate": 74.24,
+          "yearsPosEx": "2/6"
+        },
+        "d60": {
+          "n": 132,
+          "win": 12.12,
+          "avg": -0.05,
+          "payoff": 7.03,
+          "excess": -0.91,
+          "avgR": 0.45,
+          "hold": 12.9,
+          "stopRate": 87.88,
+          "yearsPosEx": "3/6"
+        }
+      },
+      {
+        "label": "1-3%",
+        "share": 0.348,
+        "ma20": {
+          "n": 586,
+          "win": 21.84,
+          "avg": 1.41,
+          "payoff": 5.89,
+          "excess": 0.86,
+          "avgR": 0.79,
+          "hold": 12.2,
+          "stopRate": 67.75,
+          "yearsPosEx": "5/6"
+        },
+        "d60": {
+          "n": 586,
+          "win": 19.28,
+          "avg": 2.18,
+          "payoff": 7.94,
+          "excess": 1.17,
+          "avgR": 1.05,
+          "hold": 17.6,
+          "stopRate": 79.52,
+          "yearsPosEx": "4/6"
+        }
+      },
+      {
+        "label": "3-6%",
+        "share": 0.349,
+        "ma20": {
+          "n": 587,
+          "win": 27.43,
+          "avg": 2.7,
+          "payoff": 4.82,
+          "excess": 1.85,
+          "avgR": 0.71,
+          "hold": 14.2,
+          "stopRate": 61.5,
+          "yearsPosEx": "4/6"
+        },
+        "d60": {
+          "n": 587,
+          "win": 20.44,
+          "avg": 3.36,
+          "payoff": 7.22,
+          "excess": 2.19,
+          "avgR": 0.87,
+          "hold": 19.7,
+          "stopRate": 78.36,
+          "yearsPosEx": "4/6"
+        }
+      },
+      {
+        "label": ">=6%",
+        "share": 0.224,
+        "ma20": {
+          "n": 378,
+          "win": 30.42,
+          "avg": 2.99,
+          "payoff": 3.82,
+          "excess": 1.93,
+          "avgR": 0.45,
+          "hold": 15.8,
+          "stopRate": 53.17,
+          "yearsPosEx": "4/6"
+        },
+        "d60": {
+          "n": 378,
+          "win": 25.66,
+          "avg": 5.31,
+          "payoff": 5.77,
+          "excess": 3.79,
+          "avgR": 0.82,
+          "hold": 23.5,
+          "stopRate": 72.49,
+          "yearsPosEx": "4/6"
+        }
+      }
+    ],
+    "closePos": [
+      {
+        "label": "<0.5",
+        "share": 0.1,
+        "ma20": {
+          "n": 167,
+          "win": 14.97,
+          "avg": 1.17,
+          "payoff": 8.49,
+          "excess": 0.16,
+          "avgR": 0.25,
+          "hold": 9.6,
+          "stopRate": 80.24,
+          "yearsPosEx": "3/6"
+        },
+        "d60": {
+          "n": 167,
+          "win": 13.17,
+          "avg": 1.32,
+          "payoff": 10.05,
+          "excess": 0.09,
+          "avgR": 0.91,
+          "hold": 12.4,
+          "stopRate": 86.83,
+          "yearsPosEx": "2/6"
+        }
+      },
+      {
+        "label": "0.5-0.8",
+        "share": 0.356,
+        "ma20": {
+          "n": 600,
+          "win": 25,
+          "avg": 2.73,
+          "payoff": 5.65,
+          "excess": 2.11,
+          "avgR": 0.81,
+          "hold": 12.9,
+          "stopRate": 64,
+          "yearsPosEx": "5/6"
+        },
+        "d60": {
+          "n": 600,
+          "win": 20,
+          "avg": 3.59,
+          "payoff": 8.03,
+          "excess": 2.4,
+          "avgR": 0.94,
+          "hold": 18.1,
+          "stopRate": 78.67,
+          "yearsPosEx": "5/6"
+        }
+      },
+      {
+        "label": ">=0.8",
+        "share": 0.544,
+        "ma20": {
+          "n": 916,
+          "win": 27.07,
+          "avg": 1.78,
+          "payoff": 4.24,
+          "excess": 0.99,
+          "avgR": 0.54,
+          "hold": 14.4,
+          "stopRate": 58.84,
+          "yearsPosEx": "4/6"
+        },
+        "d60": {
+          "n": 916,
+          "win": 22.27,
+          "avg": 3.14,
+          "payoff": 6.42,
+          "excess": 2,
+          "avgR": 0.85,
+          "hold": 21.3,
+          "stopRate": 76.31,
+          "yearsPosEx": "5/6"
+        }
+      }
+    ],
+    "ma20DistPct": [
+      {
+        "label": "<5%",
+        "share": 0.202,
+        "ma20": {
+          "n": 340,
+          "win": 23.24,
+          "avg": 1.36,
+          "payoff": 6.12,
+          "excess": 0.77,
+          "avgR": 0.78,
+          "hold": 11.3,
+          "stopRate": 62.06,
+          "yearsPosEx": "4/6"
+        },
+        "d60": {
+          "n": 340,
+          "win": 20.59,
+          "avg": 2,
+          "payoff": 7.91,
+          "excess": 0.91,
+          "avgR": 1.05,
+          "hold": 19.1,
+          "stopRate": 78.82,
+          "yearsPosEx": "4/6"
+        }
+      },
+      {
+        "label": "5-10%",
+        "share": 0.313,
+        "ma20": {
+          "n": 527,
+          "win": 24.29,
+          "avg": 0.09,
+          "payoff": 3.22,
+          "excess": -0.22,
+          "avgR": 0.16,
+          "hold": 10.7,
+          "stopRate": 62.81,
+          "yearsPosEx": "1/6"
+        },
+        "d60": {
+          "n": 527,
+          "win": 19.35,
+          "avg": 1.85,
+          "payoff": 6.51,
+          "excess": 0.88,
+          "avgR": 0.73,
+          "hold": 18.4,
+          "stopRate": 79.89,
+          "yearsPosEx": "2/6"
+        }
+      },
+      {
+        "label": "10-20%",
+        "share": 0.302,
+        "ma20": {
+          "n": 507,
+          "win": 27.61,
+          "avg": 1.81,
+          "payoff": 3.98,
+          "excess": 1.25,
+          "avgR": 0.33,
+          "hold": 11.1,
+          "stopRate": 59.17,
+          "yearsPosEx": "5/6"
+        },
+        "d60": {
+          "n": 507,
+          "win": 19.53,
+          "avg": 3.87,
+          "payoff": 7.75,
+          "excess": 2.66,
+          "avgR": 0.8,
+          "hold": 20,
+          "stopRate": 78.3,
+          "yearsPosEx": "6/6"
+        }
+      },
+      {
+        "label": ">=20%",
+        "share": 0.091,
+        "ma20": {
+          "n": 154,
+          "win": 23.38,
+          "avg": 1.72,
+          "payoff": 4.52,
+          "excess": 1.25,
+          "avgR": 0.04,
+          "hold": 9.4,
+          "stopRate": 65.58,
+          "yearsPosEx": "2/6"
+        },
+        "d60": {
+          "n": 154,
+          "win": 18.18,
+          "avg": 3.48,
+          "payoff": 7.47,
+          "excess": 2.67,
+          "avgR": 0.36,
+          "hold": 16.7,
+          "stopRate": 79.87,
+          "yearsPosEx": "3/6"
+        }
+      }
+    ],
+    "riskPct": [
+      {
+        "label": "<3%",
+        "share": 0.416,
+        "ma20": {
+          "n": 699,
+          "win": 20.6,
+          "avg": 1.01,
+          "payoff": 5.88,
+          "excess": 0.45,
+          "avgR": 0.6,
+          "hold": 11.6,
+          "stopRate": 71.1,
+          "yearsPosEx": "4/6"
+        },
+        "d60": {
+          "n": 699,
+          "win": 17.31,
+          "avg": 1.78,
+          "payoff": 8.78,
+          "excess": 0.92,
+          "avgR": 1,
+          "hold": 16.4,
+          "stopRate": 82.12,
+          "yearsPosEx": "4/6"
+        }
+      },
+      {
+        "label": "3-5%",
+        "share": 0.298,
+        "ma20": {
+          "n": 501,
+          "win": 26.95,
+          "avg": 3.27,
+          "payoff": 5.59,
+          "excess": 2.39,
+          "avgR": 0.88,
+          "hold": 13.9,
+          "stopRate": 61.08,
+          "yearsPosEx": "3/6"
+        },
+        "d60": {
+          "n": 501,
+          "win": 20.96,
+          "avg": 3.69,
+          "payoff": 7.59,
+          "excess": 2.32,
+          "avgR": 0.99,
+          "hold": 19.4,
+          "stopRate": 77.64,
+          "yearsPosEx": "4/6"
+        }
+      },
+      {
+        "label": "5-8%",
+        "share": 0.236,
+        "ma20": {
+          "n": 397,
+          "win": 29.72,
+          "avg": 1.7,
+          "payoff": 3.29,
+          "excess": 0.8,
+          "avgR": 0.28,
+          "hold": 14.8,
+          "stopRate": 54.66,
+          "yearsPosEx": "3/6"
+        },
+        "d60": {
+          "n": 397,
+          "win": 23.93,
+          "avg": 3.41,
+          "payoff": 5.27,
+          "excess": 2.09,
+          "avgR": 0.55,
+          "hold": 22.4,
+          "stopRate": 74.06,
+          "yearsPosEx": "5/6"
+        }
+      },
+      {
+        "label": ">=8%",
+        "share": 0.051,
+        "ma20": {
+          "n": 86,
+          "win": 30.23,
+          "avg": 5.21,
+          "payoff": 4.43,
+          "excess": 4.34,
+          "avgR": 0.6,
+          "hold": 18.4,
+          "stopRate": 43.02,
+          "yearsPosEx": "4/6"
+        },
+        "d60": {
+          "n": 86,
+          "win": 29.07,
+          "avg": 9.26,
+          "payoff": 5.65,
+          "excess": 7.52,
+          "avgR": 1.02,
+          "hold": 28.1,
+          "stopRate": 68.6,
+          "yearsPosEx": "5/6"
+        }
+      }
+    ],
+    "lowAge": [
+      {
+        "label": "<60日",
+        "share": 0.029,
+        "ma20": {
+          "n": 48,
+          "win": 18.75,
+          "avg": 0.72,
+          "payoff": 5.1,
+          "excess": 0.02,
+          "avgR": -0.43,
+          "hold": 10,
+          "stopRate": 72.92,
+          "yearsPosEx": "1/5"
+        },
+        "d60": {
+          "n": 48,
+          "win": 14.58,
+          "avg": 3,
+          "payoff": 9.65,
+          "excess": 1.95,
+          "avgR": -0.06,
+          "hold": 15.1,
+          "stopRate": 85.42,
+          "yearsPosEx": "1/5"
+        }
+      },
+      {
+        "label": "60-150日",
+        "share": 0.204,
+        "ma20": {
+          "n": 343,
+          "win": 27.11,
+          "avg": 3.23,
+          "payoff": 5.66,
+          "excess": 1.78,
+          "avgR": 1.13,
+          "hold": 15.8,
+          "stopRate": 61.81,
+          "yearsPosEx": "3/6"
+        },
+        "d60": {
+          "n": 343,
+          "win": 23.91,
+          "avg": 4.05,
+          "payoff": 6.98,
+          "excess": 2.14,
+          "avgR": 1.23,
+          "hold": 21.2,
+          "stopRate": 74.93,
+          "yearsPosEx": "4/6"
+        }
+      },
+      {
+        "label": ">=150日",
+        "share": 0.768,
+        "ma20": {
+          "n": 1292,
+          "win": 24.85,
+          "avg": 1.8,
+          "payoff": 4.83,
+          "excess": 1.23,
+          "avgR": 0.51,
+          "hold": 12.9,
+          "stopRate": 62.69,
+          "yearsPosEx": "5/6"
+        },
+        "d60": {
+          "n": 1292,
+          "win": 19.89,
+          "avg": 2.88,
+          "payoff": 7.29,
+          "excess": 1.9,
+          "avgR": 0.83,
+          "hold": 19,
+          "stopRate": 78.79,
+          "yearsPosEx": "6/6"
+        }
+      }
+    ]
+  },
+  "combos": {
+    "breakoutPct>=0.5": {
+      "share": 0.758,
+      "ma20": {
+        "n": 1275,
+        "win": 27.14,
+        "avg": 2.78,
+        "payoff": 5.02,
+        "excess": 1.96,
+        "avgR": 0.78,
+        "hold": 14.2,
+        "stopRate": 60.63,
+        "yearsPosEx": "5/6"
+      },
+      "d60": {
+        "n": 1275,
+        "win": 22.27,
+        "avg": 3.98,
+        "payoff": 7.17,
+        "excess": 2.72,
+        "avgR": 1.03,
+        "hold": 20.2,
+        "stopRate": 76.39,
+        "yearsPosEx": "6/6"
+      },
+      "allMa20": {
+        "n": 1877,
+        "win": 28.4,
+        "avg": 2.56,
+        "payoff": 4.55,
+        "excess": 1.89,
+        "avgR": 0.73,
+        "hold": 13.4,
+        "stopRate": 60.63,
+        "yearsPosEx": "7/7"
+      },
+      "allD60": {
+        "n": 1877,
+        "win": 21.2,
+        "avg": 4.08,
+        "payoff": 7.65,
+        "excess": 2.98,
+        "avgR": 1.04,
+        "hold": 20,
+        "stopRate": 77.52,
+        "yearsPosEx": "7/7"
+      },
+      "half1Ma20": {
+        "n": 528,
+        "win": 28.79,
+        "avg": 2.44,
+        "payoff": 4.57,
+        "excess": 2.06,
+        "avgR": 0.96,
+        "hold": 14.3,
+        "stopRate": 57.95,
+        "yearsPosEx": "2/3"
+      },
+      "half2Ma20": {
+        "n": 747,
+        "win": 25.97,
+        "avg": 3.02,
+        "payoff": 5.36,
+        "excess": 1.89,
+        "avgR": 0.66,
+        "hold": 14.1,
+        "stopRate": 62.52,
+        "yearsPosEx": "3/3"
+      },
+      "half1D60": {
+        "n": 528,
+        "win": 23.11,
+        "avg": 4.69,
+        "payoff": 7.85,
+        "excess": 4.08,
+        "avgR": 1.47,
+        "hold": 21.6,
+        "stopRate": 76.14,
+        "yearsPosEx": "3/3"
+      },
+      "half2D60": {
+        "n": 747,
+        "win": 21.69,
+        "avg": 3.47,
+        "payoff": 6.75,
+        "excess": 1.76,
+        "avgR": 0.71,
+        "hold": 19.3,
+        "stopRate": 76.57,
+        "yearsPosEx": "3/3"
+      }
+    },
+    "breakoutPct>=1": {
+      "share": 0.551,
+      "ma20": {
+        "n": 927,
+        "win": 28.91,
+        "avg": 2.84,
+        "payoff": 4.56,
+        "excess": 1.87,
+        "avgR": 0.56,
+        "hold": 14.7,
+        "stopRate": 57.61,
+        "yearsPosEx": "4/6"
+      },
+      "d60": {
+        "n": 927,
+        "win": 23.73,
+        "avg": 4.46,
+        "payoff": 6.8,
+        "excess": 3.06,
+        "avgR": 0.94,
+        "hold": 21.5,
+        "stopRate": 74.97,
+        "yearsPosEx": "6/6"
+      },
+      "allMa20": {
+        "n": 1392,
+        "win": 29.96,
+        "avg": 2.63,
+        "payoff": 4.19,
+        "excess": 1.9,
+        "avgR": 0.58,
+        "hold": 13.7,
+        "stopRate": 58.19,
+        "yearsPosEx": "6/7"
+      },
+      "allD60": {
+        "n": 1392,
+        "win": 22.41,
+        "avg": 4.74,
+        "payoff": 7.47,
+        "excess": 3.56,
+        "avgR": 1.05,
+        "hold": 21,
+        "stopRate": 76.29,
+        "yearsPosEx": "7/7"
+      },
+      "half1Ma20": {
+        "n": 363,
+        "win": 31.13,
+        "avg": 2.04,
+        "payoff": 3.69,
+        "excess": 1.61,
+        "avgR": 0.56,
+        "hold": 15.2,
+        "stopRate": 53.72,
+        "yearsPosEx": "2/3"
+      },
+      "half2Ma20": {
+        "n": 564,
+        "win": 27.48,
+        "avg": 3.34,
+        "payoff": 5.18,
+        "excess": 2.04,
+        "avgR": 0.57,
+        "hold": 14.4,
+        "stopRate": 60.11,
+        "yearsPosEx": "2/3"
+      },
+      "half1D60": {
+        "n": 363,
+        "win": 25.34,
+        "avg": 5.55,
+        "payoff": 7.28,
+        "excess": 4.92,
+        "avgR": 1.5,
+        "hold": 23.6,
+        "stopRate": 73.83,
+        "yearsPosEx": "3/3"
+      },
+      "half2D60": {
+        "n": 564,
+        "win": 22.7,
+        "avg": 3.75,
+        "payoff": 6.5,
+        "excess": 1.87,
+        "avgR": 0.59,
+        "hold": 20.2,
+        "stopRate": 75.71,
+        "yearsPosEx": "3/3"
+      }
+    },
+    "moneyRatio>=1.5": {
+      "share": 0.686,
+      "ma20": {
+        "n": 1154,
+        "win": 27.12,
+        "avg": 2.56,
+        "payoff": 4.85,
+        "excess": 1.74,
+        "avgR": 0.74,
+        "hold": 13.8,
+        "stopRate": 59.19,
+        "yearsPosEx": "4/6"
+      },
+      "d60": {
+        "n": 1154,
+        "win": 22.1,
+        "avg": 3.73,
+        "payoff": 6.98,
+        "excess": 2.32,
+        "avgR": 0.93,
+        "hold": 20.9,
+        "stopRate": 76.6,
+        "yearsPosEx": "6/6"
+      },
+      "allMa20": {
+        "n": 1769,
+        "win": 28.26,
+        "avg": 2.46,
+        "payoff": 4.52,
+        "excess": 1.81,
+        "avgR": 0.72,
+        "hold": 13,
+        "stopRate": 59.98,
+        "yearsPosEx": "6/7"
+      },
+      "allD60": {
+        "n": 1769,
+        "win": 20.97,
+        "avg": 3.8,
+        "payoff": 7.49,
+        "excess": 2.63,
+        "avgR": 1,
+        "hold": 20.3,
+        "stopRate": 77.78,
+        "yearsPosEx": "7/7"
+      },
+      "half1Ma20": {
+        "n": 515,
+        "win": 26.21,
+        "avg": 1.88,
+        "payoff": 4.61,
+        "excess": 1.48,
+        "avgR": 0.77,
+        "hold": 13.3,
+        "stopRate": 58.64,
+        "yearsPosEx": "1/3"
+      },
+      "half2Ma20": {
+        "n": 639,
+        "win": 27.86,
+        "avg": 3.11,
+        "payoff": 4.97,
+        "excess": 1.94,
+        "avgR": 0.72,
+        "hold": 14.2,
+        "stopRate": 59.62,
+        "yearsPosEx": "3/3"
+      },
+      "half1D60": {
+        "n": 515,
+        "win": 21.55,
+        "avg": 3.73,
+        "payoff": 7.51,
+        "excess": 2.95,
+        "avgR": 1.09,
+        "hold": 21.3,
+        "stopRate": 77.28,
+        "yearsPosEx": "3/3"
+      },
+      "half2D60": {
+        "n": 639,
+        "win": 22.54,
+        "avg": 3.73,
+        "payoff": 6.6,
+        "excess": 1.81,
+        "avgR": 0.79,
+        "hold": 20.7,
+        "stopRate": 76.06,
+        "yearsPosEx": "3/3"
+      }
+    },
+    "breakout>=0.5 & money>=1.5": {
+      "share": 0.569,
+      "ma20": {
+        "n": 958,
+        "win": 28.71,
+        "avg": 3.21,
+        "payoff": 4.93,
+        "excess": 2.38,
+        "avgR": 0.92,
+        "hold": 14.3,
+        "stopRate": 57.93,
+        "yearsPosEx": "5/6"
+      },
+      "d60": {
+        "n": 958,
+        "win": 23.49,
+        "avg": 4.42,
+        "payoff": 6.96,
+        "excess": 2.98,
+        "avgR": 1.11,
+        "hold": 21.6,
+        "stopRate": 75.16,
+        "yearsPosEx": "6/6"
+      },
+      "allMa20": {
+        "n": 1458,
+        "win": 29.9,
+        "avg": 2.87,
+        "payoff": 4.43,
+        "excess": 2.18,
+        "avgR": 0.82,
+        "hold": 13.5,
+        "stopRate": 58.37,
+        "yearsPosEx": "7/7"
+      },
+      "allD60": {
+        "n": 1458,
+        "win": 22.09,
+        "avg": 4.1,
+        "payoff": 7.18,
+        "excess": 2.9,
+        "avgR": 1.01,
+        "hold": 21,
+        "stopRate": 76.61,
+        "yearsPosEx": "7/7"
+      },
+      "half1Ma20": {
+        "n": 411,
+        "win": 28.71,
+        "avg": 2.8,
+        "payoff": 4.79,
+        "excess": 2.43,
+        "avgR": 1.1,
+        "hold": 14.2,
+        "stopRate": 56.45,
+        "yearsPosEx": "2/3"
+      },
+      "half2Ma20": {
+        "n": 547,
+        "win": 28.7,
+        "avg": 3.51,
+        "payoff": 5.02,
+        "excess": 2.33,
+        "avgR": 0.79,
+        "hold": 14.5,
+        "stopRate": 59.05,
+        "yearsPosEx": "3/3"
+      },
+      "half1D60": {
+        "n": 411,
+        "win": 23.84,
+        "avg": 5.03,
+        "payoff": 7.65,
+        "excess": 4.26,
+        "avgR": 1.49,
+        "hold": 22.5,
+        "stopRate": 75.18,
+        "yearsPosEx": "3/3"
+      },
+      "half2D60": {
+        "n": 547,
+        "win": 23.22,
+        "avg": 3.95,
+        "payoff": 6.5,
+        "excess": 2.02,
+        "avgR": 0.82,
+        "hold": 20.8,
+        "stopRate": 75.14,
+        "yearsPosEx": "3/3"
+      }
+    },
+    "breakout>=1 & money>=1.5": {
+      "share": 0.442,
+      "ma20": {
+        "n": 743,
+        "win": 30.15,
+        "avg": 3.01,
+        "payoff": 4.42,
+        "excess": 2.1,
+        "avgR": 0.61,
+        "hold": 14.6,
+        "stopRate": 55.72,
+        "yearsPosEx": "4/6"
+      },
+      "d60": {
+        "n": 743,
+        "win": 24.63,
+        "avg": 4.87,
+        "payoff": 6.75,
+        "excess": 3.37,
+        "avgR": 1.01,
+        "hold": 22.7,
+        "stopRate": 74.29,
+        "yearsPosEx": "5/6"
+      },
+      "allMa20": {
+        "n": 1149,
+        "win": 31.16,
+        "avg": 2.72,
+        "payoff": 4.02,
+        "excess": 2.04,
+        "avgR": 0.61,
+        "hold": 13.7,
+        "stopRate": 56.66,
+        "yearsPosEx": "6/7"
+      },
+      "allD60": {
+        "n": 1149,
+        "win": 23.06,
+        "avg": 4.6,
+        "payoff": 7.04,
+        "excess": 3.38,
+        "avgR": 1,
+        "hold": 21.8,
+        "stopRate": 75.81,
+        "yearsPosEx": "6/7"
+      },
+      "half1Ma20": {
+        "n": 305,
+        "win": 30.49,
+        "avg": 2.13,
+        "payoff": 3.82,
+        "excess": 1.77,
+        "avgR": 0.6,
+        "hold": 14.6,
+        "stopRate": 53.44,
+        "yearsPosEx": "2/3"
+      },
+      "half2Ma20": {
+        "n": 438,
+        "win": 29.91,
+        "avg": 3.62,
+        "payoff": 4.82,
+        "excess": 2.33,
+        "avgR": 0.63,
+        "hold": 14.6,
+        "stopRate": 57.31,
+        "yearsPosEx": "2/3"
+      },
+      "half1D60": {
+        "n": 305,
+        "win": 25.25,
+        "avg": 5.56,
+        "payoff": 7.22,
+        "excess": 4.84,
+        "avgR": 1.43,
+        "hold": 23.9,
+        "stopRate": 73.77,
+        "yearsPosEx": "3/3"
+      },
+      "half2D60": {
+        "n": 438,
+        "win": 24.2,
+        "avg": 4.38,
+        "payoff": 6.43,
+        "excess": 2.34,
+        "avgR": 0.71,
+        "hold": 21.8,
+        "stopRate": 74.66,
+        "yearsPosEx": "2/3"
+      }
+    },
+    "breakout>=0.5 & closePos>=0.5": {
+      "share": 0.681,
+      "ma20": {
+        "n": 1147,
+        "win": 28.6,
+        "avg": 2.93,
+        "payoff": 4.72,
+        "excess": 2.1,
+        "avgR": 0.85,
+        "hold": 14.8,
+        "stopRate": 58.15,
+        "yearsPosEx": "5/6"
+      },
+      "d60": {
+        "n": 1147,
+        "win": 23.45,
+        "avg": 4.29,
+        "payoff": 6.85,
+        "excess": 3.01,
+        "avgR": 1.09,
+        "hold": 21.2,
+        "stopRate": 75.07,
+        "yearsPosEx": "6/6"
+      },
+      "allMa20": {
+        "n": 1688,
+        "win": 29.68,
+        "avg": 2.66,
+        "payoff": 4.29,
+        "excess": 2.01,
+        "avgR": 0.76,
+        "hold": 13.9,
+        "stopRate": 58.35,
+        "yearsPosEx": "7/7"
+      },
+      "allD60": {
+        "n": 1688,
+        "win": 22.27,
+        "avg": 4.32,
+        "payoff": 7.27,
+        "excess": 3.21,
+        "avgR": 1.08,
+        "hold": 20.9,
+        "stopRate": 76.3,
+        "yearsPosEx": "7/7"
+      },
+      "half1Ma20": {
+        "n": 473,
+        "win": 29.6,
+        "avg": 2.55,
+        "payoff": 4.42,
+        "excess": 2.17,
+        "avgR": 0.96,
+        "hold": 14.8,
+        "stopRate": 56.24,
+        "yearsPosEx": "2/3"
+      },
+      "half2Ma20": {
+        "n": 674,
+        "win": 27.89,
+        "avg": 3.19,
+        "payoff": 4.94,
+        "excess": 2.04,
+        "avgR": 0.78,
+        "hold": 14.9,
+        "stopRate": 59.5,
+        "yearsPosEx": "3/3"
+      },
+      "half1D60": {
+        "n": 473,
+        "win": 23.89,
+        "avg": 4.73,
+        "payoff": 7.4,
+        "excess": 4.17,
+        "avgR": 1.34,
+        "hold": 22.4,
+        "stopRate": 75.26,
+        "yearsPosEx": "3/3"
+      },
+      "half2D60": {
+        "n": 674,
+        "win": 23.15,
+        "avg": 3.98,
+        "payoff": 6.52,
+        "excess": 2.2,
+        "avgR": 0.91,
+        "hold": 20.4,
+        "stopRate": 74.93,
+        "yearsPosEx": "3/3"
+      }
+    },
+    "breakout>=0.5 & distLow>=50": {
+      "share": 0.537,
+      "ma20": {
+        "n": 903,
+        "win": 27.13,
+        "avg": 3.43,
+        "payoff": 5.26,
+        "excess": 2.51,
+        "avgR": 0.78,
+        "hold": 14.4,
+        "stopRate": 61.68,
+        "yearsPosEx": "4/6"
+      },
+      "d60": {
+        "n": 903,
+        "win": 22.15,
+        "avg": 4.47,
+        "payoff": 7.25,
+        "excess": 3.24,
+        "avgR": 0.95,
+        "hold": 20,
+        "stopRate": 76.74,
+        "yearsPosEx": "5/6"
+      },
+      "allMa20": {
+        "n": 1414,
+        "win": 28.71,
+        "avg": 3.08,
+        "payoff": 4.69,
+        "excess": 2.28,
+        "avgR": 0.75,
+        "hold": 13.4,
+        "stopRate": 61.32,
+        "yearsPosEx": "6/7"
+      },
+      "allD60": {
+        "n": 1414,
+        "win": 20.79,
+        "avg": 4.62,
+        "payoff": 7.98,
+        "excess": 3.5,
+        "avgR": 1.03,
+        "hold": 19.8,
+        "stopRate": 78.01,
+        "yearsPosEx": "7/7"
+      },
+      "half1Ma20": {
+        "n": 348,
+        "win": 27.01,
+        "avg": 2.1,
+        "payoff": 4.39,
+        "excess": 1.72,
+        "avgR": 0.64,
+        "hold": 13.7,
+        "stopRate": 60.34,
+        "yearsPosEx": "1/3"
+      },
+      "half2Ma20": {
+        "n": 555,
+        "win": 27.21,
+        "avg": 4.26,
+        "payoff": 5.75,
+        "excess": 3,
+        "avgR": 0.87,
+        "hold": 14.8,
+        "stopRate": 62.52,
+        "yearsPosEx": "3/3"
+      },
+      "half1D60": {
+        "n": 348,
+        "win": 22.13,
+        "avg": 4.76,
+        "payoff": 7.76,
+        "excess": 4.18,
+        "avgR": 1.24,
+        "hold": 20.8,
+        "stopRate": 77.3,
+        "yearsPosEx": "2/3"
+      },
+      "half2D60": {
+        "n": 555,
+        "win": 22.16,
+        "avg": 4.28,
+        "payoff": 6.96,
+        "excess": 2.66,
+        "avgR": 0.78,
+        "hold": 19.6,
+        "stopRate": 76.4,
+        "yearsPosEx": "3/3"
+      }
+    },
+    "dayRet>=3": {
+      "share": 0.574,
+      "ma20": {
+        "n": 965,
+        "win": 28.6,
+        "avg": 2.81,
+        "payoff": 4.37,
+        "excess": 1.88,
+        "avgR": 0.61,
+        "hold": 14.8,
+        "stopRate": 58.24,
+        "yearsPosEx": "4/6"
+      },
+      "d60": {
+        "n": 965,
+        "win": 22.49,
+        "avg": 4.12,
+        "payoff": 6.62,
+        "excess": 2.82,
+        "avgR": 0.85,
+        "hold": 21.2,
+        "stopRate": 76.06,
+        "yearsPosEx": "5/6"
+      },
+      "allMa20": {
+        "n": 1462,
+        "win": 29.48,
+        "avg": 2.58,
+        "payoff": 4.07,
+        "excess": 1.86,
+        "avgR": 0.57,
+        "hold": 13.9,
+        "stopRate": 58.41,
+        "yearsPosEx": "6/7"
+      },
+      "allD60": {
+        "n": 1462,
+        "win": 21.61,
+        "avg": 4.12,
+        "payoff": 6.94,
+        "excess": 2.95,
+        "avgR": 0.89,
+        "hold": 20.8,
+        "stopRate": 76.95,
+        "yearsPosEx": "7/7"
+      },
+      "half1Ma20": {
+        "n": 364,
+        "win": 29.4,
+        "avg": 2.19,
+        "payoff": 3.89,
+        "excess": 1.57,
+        "avgR": 0.65,
+        "hold": 14.9,
+        "stopRate": 54.67,
+        "yearsPosEx": "1/3"
+      },
+      "half2Ma20": {
+        "n": 601,
+        "win": 28.12,
+        "avg": 3.18,
+        "payoff": 4.66,
+        "excess": 2.07,
+        "avgR": 0.58,
+        "hold": 14.8,
+        "stopRate": 60.4,
+        "yearsPosEx": "3/3"
+      },
+      "half1D60": {
+        "n": 364,
+        "win": 23.9,
+        "avg": 4.69,
+        "payoff": 6.71,
+        "excess": 3.77,
+        "avgR": 1.26,
+        "hold": 23.1,
+        "stopRate": 74.45,
+        "yearsPosEx": "2/3"
+      },
+      "half2D60": {
+        "n": 601,
+        "win": 21.63,
+        "avg": 3.78,
+        "payoff": 6.58,
+        "excess": 2.24,
+        "avgR": 0.6,
+        "hold": 20,
+        "stopRate": 77.04,
+        "yearsPosEx": "3/3"
+      }
+    }
+  }
+}
