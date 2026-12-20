@@ -23,6 +23,7 @@ import { yahooUrl } from "./lib/stock-links";
 import { closesOn, isTradingDay } from "./lib/twse-closes";
 import { fetchStockFuturesMap, type StockFutures } from "./lib/stock-futures";
 import { isHeadOfficeOrForeign } from "./lib/broker-geo";
+import { p1UiSnippet } from "./lib/p1-ui";
 import type { WinnerActionsReport } from "./scan-winner-actions";
 
 dotenv.config({ path: resolve(process.cwd(), ".env.local"), override: true, quiet: true });
@@ -750,6 +751,7 @@ ${rows}
   apply();
 })();
 </script>
+${p1UiSnippet()}
 </body></html>
 `;
 }

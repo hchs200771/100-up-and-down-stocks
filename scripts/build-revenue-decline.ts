@@ -33,6 +33,7 @@ import { futuresLabel, type StockFutures } from "./lib/stock-futures";
 import { resolve } from "node:path";
 import { twIso, twDate, fmtTw } from "./lib/time";
 import { renderSubpageNav } from "./lib/nav";
+import { p1UiSnippet } from "./lib/p1-ui";
 import { monthsBack } from "./fetch-monthly-revenue";
 import { loadFinancials, newestQuarter, latestMarginQuarter, marginOf, prevQuarter } from "./lib/gross-margin";
 import { loadSnapshots, coverageOf, lastCompleteMonth, MIN_BASE, MIN_COVERAGE, SKIP_INDUSTRIES, isTib } from "./lib/revenue-factors";
@@ -369,6 +370,7 @@ $('months').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 document.querySelectorAll('th').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=1;}render();}));
 render();
 </script>
+${p1UiSnippet()}
 </body>
 </html>
 `;

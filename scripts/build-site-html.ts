@@ -12,6 +12,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { HOME_LABEL, NAV_BLOCK_RE, SUBPAGES, navText, renderSiteNav } from "./lib/nav";
 import { renderWorldMarketsPanel } from "./lib/world-markets-panel";
+import { p1UiSnippet } from "./lib/p1-ui";
 
 const SITE_URL = "https://hchs200771.github.io/100-up-and-down-stocks/";
 
@@ -134,6 +135,7 @@ const doc = `<!DOCTYPE html>
 </head>
 <body>
 ${fragment}
+${p1UiSnippet()}
 </body>
 </html>
 `;

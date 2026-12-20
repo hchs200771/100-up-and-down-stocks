@@ -47,6 +47,7 @@ import { futuresLabel, type StockFutures } from "./lib/stock-futures";
 import { resolve } from "node:path";
 import { twIso, twDate, fmtTw } from "./lib/time";
 import { renderSubpageNav } from "./lib/nav";
+import { p1UiSnippet } from "./lib/p1-ui";
 import { monthsBack } from "./fetch-monthly-revenue";
 import { loadFinancials, newestQuarter, latestMarginQuarter, marginSeries } from "./lib/gross-margin";
 import {
@@ -890,6 +891,7 @@ document.getElementById("fReset").onclick = () => setF("核心·動能,核心", 
 document.getElementById("fAll").onclick = () => setF("核心·動能,核心,動能,門檻", "", false);
 view();
 </script>
+${p1UiSnippet()}
 </body></html>`;
 }
 

@@ -6,6 +6,7 @@
 import { INDUSTRY_GROUPS } from "./investor-conf-industries";
 import { fmtTw } from "./time";
 import { renderSubpageNav } from "./nav";
+import { p1UiSnippet } from "./p1-ui";
 import { yahooUrl } from "./stock-links";
 import {
   ARTICLE_WAIT_STATUS, LEGACY_ARTICLE_WAIT_STATUS, STATEMENTDOG_DESCRIPTION, isArticleWaitStatus,
@@ -218,5 +219,6 @@ function apply(){
 }
 ['fS','fD','fM','fI','fSignal'].forEach(id=>$(id).addEventListener('change',apply));$('fQ').addEventListener('input',apply);
 document.querySelectorAll('.tones button').forEach(b=>b.addEventListener('click',()=>{tone=b.dataset.tone;document.querySelectorAll('.tones button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));apply();}));apply();
-</script></body></html>`;
+</script>${p1UiSnippet()}
+</body></html>`;
 }

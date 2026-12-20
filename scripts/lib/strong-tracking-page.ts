@@ -1,5 +1,6 @@
 import { fmtTw } from "./time";
 import { renderSubpageNav } from "./nav";
+import { p1UiSnippet } from "./p1-ui";
 
 const STYLE = `<style>
 :root{--bg:#f7f8fa;--card:#fff;--fg:#1a202c;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;--up:#c2410c;--down:#15803d;--chip:#eef2f7}
@@ -167,7 +168,8 @@ ${renderSubpageNav("strong-tracking.html")}<h1>💪 強勢追蹤</h1>
 <p class="sub">累計部位按進場計算；創新高兩種出場分開統計，平均僅計已平倉且有結果者。<a href="#new-high">創新高</a> · <a href="#pullback">回檔買進</a></p>
 ${newHigh ? section("new-high", renderNewHighHtml(newHigh)) : '<section id="new-high"><h2>創新高</h2><p>尚無掃描資料</p></section>'}
 ${pullback ? section("pullback", renderPullbackHtml(pullback)) : '<section id="pullback"><h2>回檔買進</h2><p>尚無掃描資料</p></section>'}
-</div></body></html>`;
+</div>${p1UiSnippet()}
+</body></html>`;
 }
 
 export function renderStrategyRedirect(anchor: "new-high" | "pullback"): string {
