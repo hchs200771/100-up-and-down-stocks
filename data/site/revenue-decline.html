@@ -157,8 +157,6 @@ render();
 .p1-sigbar .p1-siglabel{font-size:13px;font-weight:700;opacity:.75}
 .p1-sig{border:1px solid #c7d2fe;background:transparent;color:inherit;border-radius:999px;padding:3px 12px;font-size:13px;cursor:pointer}
 .p1-sig.on{background:#4338ca;border-color:#4338ca;color:#fff;font-weight:700}
-.p1-badge{display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:99px;padding:0 8px;font-size:11px;font-weight:700;margin-left:6px;white-space:nowrap}
-@media(prefers-color-scheme:dark){.p1-badge{background:#3a2f12;color:#fcd34d;border-color:#92600e}}
 .p1-share{margin-left:auto;font-size:12px;font-weight:600}
 </style>
 <script>
@@ -282,8 +280,8 @@ function syncUrl(){
 /* 3) 訊號徽章篩選：只用頁面現有文字/屬性判定 */
 var SIGNALS=[
  {id:"ma20up",label:"20日線上",test:function(t){return /20日線上|站上月線/.test(t);}},
- {id:"small",label:"小型期貨",test:function(t,el){return /小型/.test(t)||el.dataset.small==="1";}},
- {id:"futures",label:"有個股期貨",test:function(t,el){return /個股期貨|期貨\(/.test(t)||el.dataset.fut==="1";}},
+ {id:"small",label:"小型期貨",test:function(t,el){if(el.dataset.small!==undefined)return el.dataset.small==="1";return /小型/.test(t.replace(/沒有小型|無小型/g,""));}},
+ {id:"futures",label:"有個股期貨",test:function(t,el){if(el.dataset.fut!==undefined)return el.dataset.fut==="1";return /個股期貨|期貨\(/.test(t.replace(/沒有個股期貨|無個股期貨/g,""));}},
  {id:"foreign",label:"外資連買",test:function(t){return /外資連買/.test(t);}},
  {id:"trust",label:"投信連買",test:function(t){return /投信連買/.test(t);}},
  {id:"geo",label:"地緣分點",test:function(t){return /地緣|同生活圈/.test(t);}},
@@ -324,18 +322,6 @@ if(avail.length&&h1){
   });
   var anchor=document.querySelector(".p1-databar")||h1;
   anchor.insertAdjacentElement("afterend",sigbar);
-  /* 徽章：broker 卡片標出命中的訊號（其餘頁已有徽章文字不重複加） */
-  if(document.querySelector(".stock-group")){
-    sigItems.forEach(function(el){
-      var head=el.querySelector(".stock-header")||el;
-      avail.forEach(function(s){
-        if(s.test(txt(el),el)&&!head.querySelector("[data-p1-badge='"+s.id+"']")){
-          var bd=document.createElement("span");bd.className="p1-badge";bd.dataset.p1Badge=s.id;bd.textContent=s.label;bd.title=DEFS[s.label]||s.label;
-          head.appendChild(bd);
-        }
-      });
-    });
-  }
 }
 /* 還原 URL 篩選（在頁面自身 JS 跑完後） */
 restoring=true;
