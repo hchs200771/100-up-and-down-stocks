@@ -41031,7 +41031,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 20 百萬元，YoY -19%，MoM +224%，累計 YoY -14%",
@@ -43045,7 +43045,7 @@
    "imageHeavy": true
   },
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 351 百萬元，YoY -11%，MoM +1%，累計 YoY +7%",
@@ -43106,9 +43106,9 @@
   },
   "transcript": {
    "minutes": 0,
-   "chars": 3549,
-   "source": "fugle",
-   "url": "https://blog.fugle.tw/post/earnings-call-4174-2026-12-16"
+   "chars": 17068,
+   "source": "statementdog",
+   "url": "https://statementdog.com/analysis/4174/earnings-calls/660"
   },
   "videoStatus": "ok",
   "deckStatus": "ok",
@@ -43172,12 +43172,13 @@
    "tone": "無法判斷",
    "evidence": "富果整理"
   },
+  "analysisError": "sonnet exit 1: ",
   "analyzedAt": "2026-12-18T00:15:09+08:00",
   "model": "sonnet",
   "analyzedEvidence": 3,
   "firstSeen": "2026-12-17T00:23:29+08:00",
-  "state": "done",
-  "pendingNote": ""
+  "state": "partial",
+  "pendingNote": "財報狗整理待重新判讀"
  },
  "4584-2026-12-16": {
   "key": "4584-2026-12-16",
@@ -43642,9 +43643,10 @@
    "move": "2026-12-22 跌幅前 100（-4.615384615384615%）"
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-17T00:23:29+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀"
+  "pendingNote": "判讀失敗，下次重試"
  },
  "5475-2026-12-16": {
   "key": "5475-2026-12-16",
@@ -43666,7 +43668,7 @@
    "imageHeavy": true
   },
   "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 405 百萬元，YoY +357%，MoM +5%，累計 YoY +220%，YoY 357%，連12月YoY成長，MoM連5月正成長，5年新高，比前三月加速 61pp",
@@ -43749,9 +43751,10 @@
    "move": "2026-12-22 漲幅前 100（+7.924528301886793%）"
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-17T00:23:29+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀"
+  "pendingNote": "判讀失敗，下次重試"
  },
  "5534-2026-12-16": {
   "key": "5534-2026-12-16",
@@ -43785,9 +43788,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-17T00:23:29+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀"
+  "pendingNote": "判讀失敗，下次重試"
  },
  "5603-2026-12-16": {
   "key": "5603-2026-12-16",
@@ -43821,9 +43825,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-17T00:23:29+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀"
+  "pendingNote": "判讀失敗，下次重試"
  },
  "5607-2026-12-16": {
   "key": "5607-2026-12-16",
@@ -43844,63 +43849,78 @@
    "chars": 5208,
    "imageHeavy": false
   },
-  "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "transcript": {
+   "minutes": 32,
+   "chars": 7258
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 526 百萬元，YoY +42%，MoM +3%，累計 YoY +37%，YoY 42%，連12月YoY成長，MoM連3月正成長，5年新高，比前三月加速 7pp",
    "move": null
   },
   "analysis": {
-   "industry": "航運與物流",
-   "subIndustry": "航空貨運與自由貿易港區物流",
-   "direction": "利多",
-   "headline": "前三季營收增36%、毛利率升至54%，公司稱AI貨量動能可望延續",
-   "score": 3,
-   "verdict": "一般",
-   "reason": "利多：前三季獲利明顯成長，管理層稱AI與半導體貨量動能可望延續，但未提出量化財測或新增訂單時程。",
+   "headline": "估2027貨量增6.1%、國泰進駐，毛利率看升",
+   "score": 4,
+   "verdict": "值得留意",
+   "reason": "利多：公司在問答中給出2027年貨量、租金、新客戶與毛利率方向的新資訊，但貨量增幅由今年約18%放緩至6.1%，且未提供營收或獲利財測。",
    "keyNumbers": [
     {
-     "label": "2026年前三季營收年增",
-     "value": "36.1%"
+     "label": "115年前三季營收",
+     "value": "40.8億元，年增36.1%"
     },
     {
-     "label": "2026年前三季毛利率",
-     "value": "54%，去年同期51%"
+     "label": "115年前三季毛利率",
+     "value": "54%（去年同期51%）"
     },
     {
-     "label": "2026年前三季營業利益年增",
-     "value": "68.2%"
-    },
-    {
-     "label": "2026年前三季EPS",
+     "label": "115年前三季EPS",
      "value": "3.58元，年增68.1%"
     },
     {
-     "label": "2026年11月營收年增",
-     "value": "42%"
+     "label": "2027年貨量預估",
+     "value": "87.8萬噸增至93.2萬噸（+6.1%）"
+    },
+    {
+     "label": "國泰航空新增貨量",
+     "value": "每月約2,000～3,000噸（12/13進駐）"
+    },
+    {
+     "label": "倉儲量能擴充",
+     "value": "原約60萬噸，明年至少達100萬噸"
     }
    ],
-   "guidance": "未提供明確展望；簡報稱受惠AI供應鏈與半導體上下游需求，業績可望持續成長、榮景將維持一段較長時間，但未量化或提供時程。",
+   "guidance": "預估2027年貨量93.2萬噸、年增約6.1%，第一季包機及進出口量明顯成長；租金單價約增2%；毛利率可望續升（目前約55%）。未提供營收或EPS財測。",
    "drivers": [
-    "公司表示AI供應鏈與半導體產品需求帶動電子業出貨，推升港區貨量與業績。",
-    "公司稱中美關稅與香港政策變化促使部分生產、組裝及物流倉儲需求移回台灣。",
-    "星宇運籌中心、整合型國際物流中心、冷鏈倉及加值園區等設施已陸續啟用；簡報列出聯邦快遞與順豐進駐。"
+    "AI與半導體供應鏈出貨暢旺，帶動空運貨量",
+    "國泰航空進駐，新增進口小件貨；公司稱進口貨單價與毛利率最高",
+    "廠房全數滿租，到期約調漲約3.5%，另擬爭取倉儲單價調漲、明年下半年調整管理費",
+    "倉儲擴容與自動化、AI打盤；負債下降使利息費用減少"
    ],
    "risks": [
-    "未提供未來營收、獲利、毛利率或出租率的量化目標，成長延續性缺少可驗證指標。",
-    "簡報所述回流及AI貨量需求未揭露客戶、貨量或租賃貢獻金額，實際效益仍待後續營運數據驗證。"
+    "2027年貨量成長預估6.1%，明顯低於今年約18%",
+    "今年營收增幅高於貨量，部分來自貨物提早進倉、停留較久產生的倉租，持續性需觀察",
+    "廠房已滿租且全區開發完畢，租賃面積成長空間有限，主要靠調價",
+    "前三季營業費用年減24.6%，簡報與問答未說明原因"
    ],
-   "qaHighlights": [],
-   "tone": "無法判斷",
-   "evidence": "僅簡報"
+   "qaHighlights": [
+    "2027年貨量估年增約6.1%；租金單價估增約2%，管理費擬於下半年調整",
+    "毛利率可望提升：高單價進口貨與國泰小件貨增加，利息費用下降",
+    "今年貨量增約18%、營收增逾三成，差異主因倉儲停留時間拉長、單價提高",
+    "配息率過去約65%，公司稱將評估資本支出與現金流後盡量提高，未承諾七至八成；負債比已接近五成出頭（簡報9/30為約57%）"
+   ],
+   "tone": "持平",
+   "evidence": "簡報+影音",
+   "industry": "航運與物流",
+   "subIndustry": "航空貨運站與自由貿易港區",
+   "direction": "利多"
   },
-  "analyzedAt": "2026-12-18T00:10:34+08:00",
+  "analyzedAt": "2026-12-23T00:44:41+08:00",
   "model": "sonnet",
-  "analyzedEvidence": 1,
+  "analyzedEvidence": 3,
   "firstSeen": "2026-12-17T00:23:29+08:00",
-  "state": "partial",
-  "pendingNote": "等待財報狗／富果整理"
+  "state": "done",
+  "pendingNote": ""
  },
  "5706-2026-12-16": {
   "key": "5706-2026-12-16",
@@ -43933,10 +43953,68 @@
    "revenue": "2026-11 月營收 248 百萬元，YoY +12%，MoM -29%，累計 YoY -2%",
    "move": null
   },
-  "analysis": null,
+  "analysis": {
+   "headline": "2027年主打包船與企業獎旅，已握大型案但未量化",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "輕微利多：2027年有包船與大型獎勵旅遊案可期，但沒有金額、毛利率或財測；Q3本業獲利仍年減，不足以明確改變獲利預期。",
+   "keyNumbers": [
+    {
+     "label": "2026年前三季營收",
+     "value": "23.48億元，年減1.68%"
+    },
+    {
+     "label": "2026年前三季稅後淨利／EPS",
+     "value": "2.55億元（年增11.14%）／2.99元"
+    },
+    {
+     "label": "2026年Q3營收",
+     "value": "8.17億元，年增5.7%"
+    },
+    {
+     "label": "2026年Q3營業利益",
+     "value": "5,189萬元，年減16.5%"
+    },
+    {
+     "label": "2026年Q3 EPS",
+     "value": "1.20元（去年同期1.37元）"
+    },
+    {
+     "label": "2026年11月營收",
+     "value": "2.48億元，年增12%、月減29%"
+    }
+   ],
+   "guidance": "未提供量化財測。依富果整理，2027年適逢70週年，將強化包機、包船、企業獎勵旅遊及高端差異化產品，並已掌握數個數百至上千人規模的包船與企業專案。",
+   "drivers": [
+    "2027年已掌握數個大型包船與企業獎勵旅遊專案",
+    "以基隆、高雄為母港的MSC與麗星郵輪包船，以及歐洲河輪產品",
+    "日本賞櫻、賞楓等季節性包機",
+    "70週年行銷與「金鳳凰」高端深度產品"
+   ],
+   "risks": [
+    "Q3營收年增但營業利益年減16.5%，本業獲利轉弱，資料未見明確原因",
+    "富果整理指前三季淨利成長主要來自業外收益，成長品質需留意",
+    "中東局勢可能影響歐洲長程線轉機與出遊意願",
+    "燃油成本、航空運力與通膨可能壓縮團費毛利"
+   ],
+   "qaHighlights": [
+    "富果整理未列出法人問答，以下為簡報未涵蓋的公司說法",
+    "中東戰爭影響歐亞長程線，拖累前三季營收",
+    "2027年包船主要合作MSC地中海榮耀號與麗星郵輪",
+    "已掌握數個數百至上千人的包船及企業專案，未揭露金額與認列時程"
+   ],
+   "tone": "持平",
+   "evidence": "富果整理",
+   "industry": "觀光餐飲與零售",
+   "subIndustry": "旅行社",
+   "direction": "利多"
+  },
+  "analyzedAt": "2026-12-23T00:44:40+08:00",
+  "model": "sonnet",
+  "analyzedEvidence": 3,
   "firstSeen": "2026-12-17T00:23:29+08:00",
-  "state": "pending",
-  "pendingNote": "尚未判讀"
+  "state": "done",
+  "pendingNote": ""
  },
  "6128-2026-12-16": {
   "key": "6128-2026-12-16",
@@ -43969,10 +44047,68 @@
    "revenue": "2026-11 月營收 463 百萬元，YoY +13%，MoM -3%，累計 YoY -0%",
    "move": null
   },
-  "analysis": null,
+  "analysis": {
+   "headline": "本業營益年增21.5%，全年營收估持平，Katun虧損收斂無時程",
+   "score": 3,
+   "verdict": "一般",
+   "reason": "中性：展望僅為全年營收接近去年、毛利率約40%，2027年的Arivia與酒店規劃未量化，前三季轉盈主要來自去年減損的低基期。",
+   "keyNumbers": [
+    {
+     "label": "2026前三季營收",
+     "value": "38.85億元，年減1.8%"
+    },
+    {
+     "label": "前三季營業利益",
+     "value": "1.52億元，年增21.5%（營益率3.92%）"
+    },
+    {
+     "label": "前三季EPS",
+     "value": "0.55元（去年同期-9.50元，含13.47億元減損）"
+    },
+    {
+     "label": "2026Q3毛利率／營益率",
+     "value": "37.5%／1.0%（Q2為42.5%／6.0%）"
+    },
+    {
+     "label": "Arivia前三季營收",
+     "value": "1.36億元，已超過2025全年0.88億元"
+    },
+    {
+     "label": "剔除Katun虧損後EPS（管理層口頭估算）",
+     "value": "約1.21元"
+    }
+   ],
+   "guidance": "依富果整理：2026全年營收估與2025年相近，毛利率維持約40%，本業營業利益可望成長。2027年持續經營耗材與Arivia，並進行台中港酒店客房及設施更新，未提供量化目標。",
+   "drivers": [
+    "Arivia自有品牌事務機放量，期望帶動後續耗材銷售",
+    "營業費用控管，前三季年減約2,400萬元",
+    "管理層口頭指出部分耗材同業淡出，競爭趨緩",
+    "台中港酒店餐廳已改裝開幕，2027年更新客房設施"
+   ],
+   "risks": [
+    "Arivia銷售未達預期，Katun費用沉重，損益兩平時間難估",
+    "Q3營益率僅1.0%、淨利率-1.1%；毛利率37.5%低於整理所稱的38～42%區間",
+    "IDC預期2027年起印表機及MFP出貨量溫和下滑",
+    "前三季業外淨損失約6,400萬元，富果整理歸因於匯損（簡報未拆分）"
+   ],
+   "qaHighlights": [
+    "Katun本業體質無虞，虧損主因Arivia人事與行銷費用；需再觀察半年至一、兩年，損益兩平時點無法估計",
+    "管理層估算，若加回Katun虧損影響，前三季EPS約1.21元",
+    "被問及股價創新低與庫藏股，公司未表態，僅稱若有規劃將發重訊",
+    "Arivia是切入原廠事務機的起點，目標帶動原廠耗材銷售，管理層審慎樂觀並請股東給予時間"
+   ],
+   "tone": "持平",
+   "evidence": "富果整理",
+   "industry": "AI伺服器與電腦硬體",
+   "subIndustry": "影印機／印表機相容耗材",
+   "direction": "中性"
+  },
+  "analyzedAt": "2026-12-23T00:44:41+08:00",
+  "model": "sonnet",
+  "analyzedEvidence": 3,
   "firstSeen": "2026-12-17T00:23:29+08:00",
-  "state": "pending",
-  "pendingNote": "尚未判讀"
+  "state": "done",
+  "pendingNote": ""
  },
  "6150-2026-12-16": {
   "key": "6150-2026-12-16",
@@ -46218,8 +46354,11 @@
    "chars": 3958,
    "imageHeavy": true
   },
-  "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "transcript": {
+   "minutes": 48,
+   "chars": 9071
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 86 百萬元，YoY -71%，MoM -19%，累計 YoY -5%",
@@ -46266,12 +46405,13 @@
    "tone": "無法判斷",
    "evidence": "簡報多為圖片"
   },
+  "analysisError": "sonnet exit 1: ",
   "analyzedAt": "2026-12-18T00:05:20+08:00",
   "model": "sonnet",
   "analyzedEvidence": 1,
   "firstSeen": "2026-12-18T00:02:29+08:00",
-  "state": "partial",
-  "pendingNote": "等待財報狗／富果整理"
+  "state": "done",
+  "pendingNote": ""
  },
  "2250-2026-12-17": {
   "key": "2250-2026-12-17",
@@ -46646,7 +46786,7 @@
    "imageHeavy": true
   },
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 31 百萬元，YoY +4%，MoM +25%，累計 YoY +8%",
@@ -46975,7 +47115,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 18 百萬元，YoY +7%，MoM -51%，累計 YoY +4%",
@@ -48127,7 +48267,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 116 百萬元，YoY -20%，MoM -33%，累計 YoY +50%",
@@ -48186,9 +48326,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-18T00:02:29+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待財報狗／富果整理"
+  "pendingNote": "判讀失敗，下次重試；等待財報狗／富果整理"
  },
  "4938-2026-12-17": {
   "key": "4938-2026-12-17",
@@ -48768,7 +48909,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 40 百萬元，YoY -25%，MoM -7%，累計 YoY +14%",
@@ -48957,7 +49098,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 31 百萬元，YoY -1%，MoM +2%，累計 YoY -2%",
@@ -49324,9 +49465,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-18T00:02:29+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待財報狗／富果整理"
+  "pendingNote": "判讀失敗，下次重試；等待財報狗／富果整理"
  },
  "8482-2026-12-17": {
   "key": "8482-2026-12-17",
@@ -50742,16 +50884,17 @@
   "note": "完整財務業務資訊請至公開資訊觀測站之法人說明會項目下查閱。",
   "deck": null,
   "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "尚未上傳",
   "context": {
    "revenue": "2026-11 月營收 147 百萬元，YoY -7%，MoM +16%，累計 YoY +8%",
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-19T22:20:34+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待財報狗／富果整理"
+  "pendingNote": "判讀失敗，下次重試；等待財報狗／富果整理"
  },
  "2254-2026-12-18": {
   "key": "2254-2026-12-18",
@@ -50773,7 +50916,7 @@
    "imageHeavy": true
   },
   "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 11 百萬元，YoY -40%，MoM -6%，累計 YoY -79%",
@@ -51333,8 +51476,11 @@
    "chars": 2973,
    "imageHeavy": true
   },
-  "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "transcript": {
+   "minutes": 39,
+   "chars": 6693
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 689 百萬元，YoY +575%，MoM +338%，累計 YoY +86%",
@@ -51391,12 +51537,13 @@
    "subIndustry": "住宅建設與都更",
    "direction": "中性"
   },
+  "analysisError": "sonnet exit 1: ",
   "analyzedAt": "2026-12-19T22:22:46+08:00",
   "model": "sonnet",
   "analyzedEvidence": 1,
   "firstSeen": "2026-12-19T22:20:34+08:00",
-  "state": "partial",
-  "pendingNote": "等待財報狗／富果整理"
+  "state": "done",
+  "pendingNote": ""
  },
  "3294-2026-12-18": {
   "key": "3294-2026-12-18",
@@ -51514,7 +51661,7 @@
    "move": null
   },
   "analysis": null,
-  "analysisError": "sonnet exit 1:  Node.js v24.22.3",
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-19T22:20:34+08:00",
   "state": "pending",
   "pendingNote": "判讀失敗，下次重試"
@@ -51533,17 +51680,21 @@
   "videoUrl": "http://irconference.twse.com.tw/3349_4_20261218_ch.mp4",
   "note": "無",
   "deck": null,
-  "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "transcript": {
+   "minutes": 24,
+   "chars": 4854
+  },
+  "videoStatus": "ok",
   "deckStatus": "尚未上傳",
   "context": {
    "revenue": "2026-11 月營收 26 百萬元，YoY +1%，MoM +16%，累計 YoY -37%",
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-19T22:20:34+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待財報狗／富果整理"
+  "pendingNote": "判讀失敗，下次重試"
  },
  "3362-2026-12-18": {
   "key": "3362-2026-12-18",
@@ -52364,12 +52515,13 @@
    "subIndustry": "疫苗與CDMO",
    "direction": "中性"
   },
+  "analysisError": "sonnet exit 1: ",
   "analyzedAt": "2026-12-19T22:23:47+08:00",
   "model": "sonnet",
   "analyzedEvidence": 1,
   "firstSeen": "2026-12-19T22:20:34+08:00",
-  "state": "partial",
-  "pendingNote": "等待財報狗／富果整理"
+  "state": "done",
+  "pendingNote": ""
  },
  "4166-2026-12-18": {
   "key": "4166-2026-12-18",
@@ -52563,8 +52715,11 @@
    "chars": 10044,
    "imageHeavy": false
   },
-  "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "transcript": {
+   "minutes": 23,
+   "chars": 7273
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 551 百萬元，YoY +114%，MoM +13%，累計 YoY +14%，YoY 114%，比前三月加速 85pp",
@@ -52574,7 +52729,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-19T22:20:34+08:00",
   "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；等待財報狗／富果整理"
+  "pendingNote": "判讀失敗，下次重試"
  },
  "4530-2026-12-18": {
   "key": "4530-2026-12-18",
@@ -52750,6 +52905,7 @@
    "subIndustry": "高階工具機／航太加工設備",
    "direction": "利多"
   },
+  "analysisError": "sonnet exit 1: ",
   "analyzedAt": "2026-12-19T22:24:10+08:00",
   "model": "sonnet",
   "analyzedEvidence": 2,
@@ -52934,8 +53090,11 @@
    "chars": 7008,
    "imageHeavy": false
   },
-  "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "transcript": {
+   "minutes": 28,
+   "chars": 5457
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 533 百萬元，YoY +20%，MoM +10%，累計 YoY +104%",
@@ -52945,7 +53104,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-19T22:20:34+08:00",
   "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；等待財報狗／富果整理"
+  "pendingNote": "判讀失敗，下次重試"
  },
  "5388-2026-12-18": {
   "key": "5388-2026-12-18",
@@ -53225,8 +53384,11 @@
    "chars": 3147,
    "imageHeavy": true
   },
-  "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "transcript": {
+   "minutes": 34,
+   "chars": 5320
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 116 百萬元，YoY +21%，MoM -8%，累計 YoY +17%，YoY 21%，連5月YoY成長",
@@ -53236,7 +53398,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-19T22:20:34+08:00",
   "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；等待財報狗／富果整理"
+  "pendingNote": "判讀失敗，下次重試"
  },
  "6208-2026-12-18": {
   "key": "6208-2026-12-18",
@@ -53326,17 +53488,21 @@
   "videoUrl": "https://www.youtube.com/watch?v=u5ViWd4Udj8",
   "note": "無。",
   "deck": null,
-  "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "transcript": {
+   "minutes": 10,
+   "chars": 2523
+  },
+  "videoStatus": "ok",
   "deckStatus": "尚未上傳",
   "context": {
    "revenue": "2026-11 月營收 18 百萬元，YoY -12%，MoM +27%，累計 YoY +50%",
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-19T22:20:34+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待財報狗／富果整理"
+  "pendingNote": "判讀失敗，下次重試"
  },
  "6597-2026-12-18": {
   "key": "6597-2026-12-18",
@@ -53432,7 +53598,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "videoStatus": "無影片",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 97 百萬元，YoY -11%，MoM +4%，累計 YoY -5%",
@@ -53575,7 +53741,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 27 百萬元，YoY +91%，MoM +10%，累計 YoY -22%",
@@ -53639,7 +53805,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "videoStatus": "無影片",
   "deckStatus": "ok",
   "context": {
    "revenue": null,
@@ -53671,7 +53837,7 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 4 百萬元，YoY +345%，MoM -32%，累計 YoY -69%",
@@ -53703,7 +53869,7 @@
    "imageHeavy": true
   },
   "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 101 百萬元，YoY -1%，MoM -20%，累計 YoY +14%",
@@ -53873,7 +54039,7 @@
    "imageHeavy": true
   },
   "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "videoStatus": "影音在公司網頁，未轉",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 64 百萬元，YoY +16%，MoM +9%，累計 YoY +14%",
@@ -55184,8 +55350,9 @@
   "model": "sonnet",
   "analyzedEvidence": 1,
   "firstSeen": "2026-12-22T23:19:46+08:00",
-  "state": "partial",
-  "pendingNote": "影音轉文字中"
+  "state": "done",
+  "pendingNote": "",
+  "analysisError": "sonnet exit 1: "
  },
  "3018-2026-12-22": {
   "key": "3018-2026-12-22",
@@ -58857,7 +59024,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "8444-2026-12-22": {
   "key": "8444-2026-12-22",
@@ -58943,7 +59110,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "9929-2026-12-22": {
   "key": "9929-2026-12-22",
@@ -58975,7 +59142,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "1340-2026-12-21": {
   "key": "1340-2026-12-21",
@@ -59007,7 +59174,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "1536-2026-12-21": {
   "key": "1536-2026-12-21",
@@ -59039,7 +59206,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "1538-2026-12-21": {
   "key": "1538-2026-12-21",
@@ -59071,7 +59238,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "1563-2026-12-21": {
   "key": "1563-2026-12-21",
@@ -59157,7 +59324,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "2023-2026-12-21": {
   "key": "2023-2026-12-21",
@@ -59216,7 +59383,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "2740-2026-12-21": {
   "key": "2740-2026-12-21",
@@ -59248,7 +59415,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "2889-2026-12-21": {
   "key": "2889-2026-12-21",
@@ -59280,7 +59447,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "2892-2026-12-21": {
   "key": "2892-2026-12-21",
@@ -59312,7 +59479,7 @@
   "analysisError": "sonnet exit 1:  Node.js v24.22.3",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "2939-2026-12-21": {
   "key": "2939-2026-12-21",
@@ -59371,7 +59538,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "3130-2026-12-21": {
   "key": "3130-2026-12-21",
@@ -59403,7 +59570,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "3167-2026-12-21": {
   "key": "3167-2026-12-21",
@@ -59462,7 +59629,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "3322-2026-12-21": {
   "key": "3322-2026-12-21",
@@ -59494,7 +59661,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；等待財報狗／富果整理"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "3346-2026-12-21": {
   "key": "3346-2026-12-21",
@@ -59526,7 +59693,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "3379-2026-12-21": {
   "key": "3379-2026-12-21",
@@ -59585,7 +59752,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "4128-2026-12-21": {
   "key": "4128-2026-12-21",
@@ -59617,7 +59784,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "4416-2026-12-21": {
   "key": "4416-2026-12-21",
@@ -59649,7 +59816,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "4503-2026-12-21": {
   "key": "4503-2026-12-21",
@@ -59681,7 +59848,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "4590-2026-12-21": {
   "key": "4590-2026-12-21",
@@ -59724,17 +59891,23 @@
   "videoUrl": "http://irconference.twse.com.tw/4720_21_20261221_ch.mp4",
   "note": "無。",
   "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 3104,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-4720-2026-12-21"
+  },
+  "videoStatus": "ok",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": "2026-11 月營收 356 百萬元，YoY +8%，MoM +2%，累計 YoY +15%",
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "4726-2026-12-21": {
   "key": "4726-2026-12-21",
@@ -59751,16 +59924,17 @@
   "note": "報名請洽國票綜合證券 汪先生Email: a00263@ibfs.com.tw",
   "deck": null,
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "等待財報狗／富果整理",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": "2026-11 月營收 123 百萬元，YoY +40%，MoM +25%，累計 YoY +52%，YoY 40%，同期歷史新高",
    "move": "2026-12-22 漲幅前 100（+9.927360774818402%）"
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待財報狗／富果整理"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；等待財報狗／富果整理"
  },
  "4737-2026-12-21": {
   "key": "4737-2026-12-21",
@@ -59777,16 +59951,17 @@
   "note": "無",
   "deck": null,
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "等待財報狗／富果整理",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": "2026-11 月營收 148 百萬元，YoY +15%，MoM -4%，累計 YoY -4%",
    "move": "2026-12-22 跌幅前 100（-5.475040257648954%）"
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待財報狗／富果整理"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；等待財報狗／富果整理"
  },
  "5227-2026-12-21": {
   "key": "5227-2026-12-21",
@@ -59802,17 +59977,23 @@
   "videoUrl": "https://www.youtube.com/watch?v=z6KSIHWXjjY",
   "note": "無",
   "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 2539,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-5227-2026-12-21"
+  },
+  "videoStatus": "ok",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": null,
    "move": "2026-12-22 跌幅前 100（-6.4%）"
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "5230-2026-12-21": {
   "key": "5230-2026-12-21",
@@ -59855,16 +60036,17 @@
   "note": "無。",
   "deck": null,
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "等待財報狗／富果整理",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": "2026-11 月營收 0 百萬元，YoY -48%，MoM +4400%，累計 YoY -4%",
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；等待財報狗／富果整理"
  },
  "6165-2026-12-21": {
   "key": "6165-2026-12-21",
@@ -59880,17 +60062,23 @@
   "videoUrl": "http://irconference.twse.com.tw/6165_12_20261221_ch.MP4",
   "note": "無",
   "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 3076,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-6165-2026-12-21"
+  },
+  "videoStatus": "ok",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": "2026-11 月營收 254 百萬元，YoY -1%，MoM -25%，累計 YoY +8%",
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "6194-2026-12-21": {
   "key": "6194-2026-12-21",
@@ -59919,9 +60107,10 @@
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；簡報還沒上傳；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報還沒上傳"
  },
  "6199-2026-12-21": {
   "key": "6199-2026-12-21",
@@ -59937,17 +60126,23 @@
   "videoUrl": "http://irconference.twse.com.tw/6199_6_20261221_ch.mp4",
   "note": "無",
   "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 4257,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-6199-2026-12-21"
+  },
+  "videoStatus": "ok",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": "2026-11 月營收 94 百萬元，YoY +117%，MoM +2%，累計 YoY +319%",
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "6217-2026-12-21": {
   "key": "6217-2026-12-21",
@@ -59964,16 +60159,17 @@
   "note": "報名請洽國票綜合證券王小姐02-25286999#658 , email: vivianwang@ibfs.com.tw",
   "deck": null,
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "等待財報狗／富果整理",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": "2026-11 月營收 320 百萬元，YoY -10%，MoM +14%，累計 YoY +22%",
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；等待財報狗／富果整理"
  },
  "6222-2026-12-21": {
   "key": "6222-2026-12-21",
@@ -59989,17 +60185,23 @@
   "videoUrl": "http://irconference.twse.com.tw/6222_3_20261221_ch.mp4",
   "note": "無",
   "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 2290,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-6222-2026-12-21"
+  },
+  "videoStatus": "ok",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": "2026-11 月營收 0 百萬元，YoY +17%，MoM +46%，累計 YoY -31%",
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "6243-2026-12-21": {
   "key": "6243-2026-12-21",
@@ -60016,16 +60218,17 @@
   "note": "無",
   "deck": null,
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "等待財報狗／富果整理",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": "2026-11 月營收 34 百萬元，YoY -6%，MoM +66%，累計 YoY -46%",
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；等待財報狗／富果整理"
  },
  "6272-2026-12-21": {
   "key": "6272-2026-12-21",
@@ -60042,16 +60245,17 @@
   "note": "無",
   "deck": null,
   "transcript": null,
-  "videoStatus": "無影片",
+  "videoStatus": "等待財報狗／富果整理",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": "2026-11 月營收 302 百萬元，YoY -11%，MoM +3%，累計 YoY -18%",
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待財報狗／富果整理"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；等待財報狗／富果整理"
  },
  "6432-2026-12-21": {
   "key": "6432-2026-12-21",
@@ -60067,17 +60271,23 @@
   "videoUrl": "https://www.youtube.com/watch?v=KbzfqCrRgwY",
   "note": "無",
   "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 3509,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-6432-2026-12-21"
+  },
+  "videoStatus": "ok",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": "2026-11 月營收 61 百萬元，YoY -24%，MoM -3%，累計 YoY +1%",
    "move": "2026-12-22 漲幅前 100（+6.6834804539722565%）"
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1:  Node.js v24.22.3",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "6523-2026-12-21": {
   "key": "6523-2026-12-21",
@@ -60093,17 +60303,23 @@
   "videoUrl": "http://irconference.twse.com.tw/6523_34_20261221_ch.MP4",
   "note": "無。",
   "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 3533,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-6523-2026-12-21"
+  },
+  "videoStatus": "ok",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": "2026-11 月營收 117 百萬元，YoY +3%，MoM +23%，累計 YoY -10%",
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "6589-2026-12-21": {
   "key": "6589-2026-12-21",
@@ -60119,17 +60335,23 @@
   "videoUrl": "http://irconference.twse.com.tw/6589_38_20261221_ch.mp4",
   "note": "無",
   "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 5590,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-6589-2026-12-21"
+  },
+  "videoStatus": "ok",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": "2026-11 月營收 134 百萬元，YoY -1%，MoM -51%，累計 YoY +79%",
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試"
  },
  "6666-2026-12-21": {
   "key": "6666-2026-12-21",
@@ -60146,16 +60368,17 @@
   "note": "無",
   "deck": null,
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "等待財報狗／富果整理",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": null,
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；等待財報狗／富果整理"
  },
  "6842-2026-12-21": {
   "key": "6842-2026-12-21",
@@ -60172,16 +60395,17 @@
   "note": "",
   "deck": null,
   "transcript": null,
-  "videoStatus": "無影片",
+  "videoStatus": "等待財報狗／富果整理",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": null,
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待財報狗／富果整理"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；等待財報狗／富果整理"
  },
  "7818-2026-12-21": {
   "key": "7818-2026-12-21",
@@ -60198,16 +60422,17 @@
   "note": "報名連結：https://forms.gle/6atfaUde7NzPntUd7",
   "deck": null,
   "transcript": null,
-  "videoStatus": "無影片",
+  "videoStatus": "等待財報狗／富果整理",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": "2026-11 月營收 1,149 百萬元，YoY +25%，MoM +14%，累計 YoY -2%，YoY 25%，比前三月加速 18pp",
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待財報狗／富果整理"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；等待財報狗／富果整理"
  },
  "7823-2026-12-21": {
   "key": "7823-2026-12-21",
@@ -60224,16 +60449,17 @@
   "note": "無。",
   "deck": null,
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "等待財報狗／富果整理",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": null,
    "move": "2026-12-22 漲幅前 100（+10%）"
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待財報狗／富果整理"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；等待財報狗／富果整理"
  },
  "8462-2026-12-21": {
   "key": "8462-2026-12-21",
@@ -60255,16 +60481,17 @@
    "imageHeavy": false
   },
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "等待財報狗／富果整理",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 625 百萬元，YoY +16%，MoM -0%，累計 YoY +18%",
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待財報狗／富果整理"
+  "pendingNote": "判讀失敗，下次重試；等待財報狗／富果整理"
  },
  "8929-2026-12-21": {
   "key": "8929-2026-12-21",
@@ -60285,16 +60512,22 @@
    "chars": 10402,
    "imageHeavy": false
   },
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 2552,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-8929-2026-12-21"
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 63 百萬元，YoY +10%，MoM -5%，累計 YoY -1%",
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試"
  }
 }
