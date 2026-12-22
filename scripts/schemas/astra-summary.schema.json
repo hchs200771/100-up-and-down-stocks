@@ -1,0 +1,71 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "date": {
+      "type": "string"
+    },
+    "marketSummary": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "tradeReason": {
+      "type": "string"
+    },
+    "trades": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "多",
+              "空"
+            ]
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "優先評估",
+              "等待確認",
+              "提前觀察",
+              "放棄交易"
+            ]
+          },
+          "support": {
+            "type": "string"
+          },
+          "risk": {
+            "type": "string"
+          },
+          "confirm": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "side",
+          "level",
+          "support",
+          "risk",
+          "confirm"
+        ]
+      }
+    }
+  },
+  "required": [
+    "date",
+    "marketSummary",
+    "summary",
+    "tradeReason",
+    "trades"
+  ]
+}

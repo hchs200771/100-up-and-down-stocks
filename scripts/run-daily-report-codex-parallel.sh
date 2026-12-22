@@ -26,20 +26,6 @@ START_STAGE="${CODEX_REPORT_START_STAGE:-fetch}"
 CHECKPOINT_FILE="$TMP_DIR/report-checkpoint"
 AUX_DONE_FILE="$TMP_DIR/report-aux-done"
 RESUME_MAX_AGE_MINUTES="${CODEX_REPORT_RESUME_MAX_AGE_MINUTES:-360}"
-CONTROLLER_MODEL="${CODEX_CONTROLLER_MODEL:-gpt-6.2-sol}"
-CONTROLLER_SPLIT="${CODEX_CONTROLLER_SPLIT:-1}"
-FINALIZER_MODEL="${CODEX_FINALIZER_MODEL:-gpt-6.2-sol}"
-CONTROLLER_ENGINE="${CODEX_CONTROLLER_ENGINE:-claude}"   # claude|codex
-FINALIZER_ENGINE="${CODEX_FINALIZER_ENGINE:-claude}"
-CLAUDE_CONTROLLER_MODEL="${CLAUDE_CONTROLLER_MODEL:-claude-opus-5-5}"
-CLAUDE_FINALIZER_MODEL="${CLAUDE_FINALIZER_MODEL:-claude-opus-5-5}"
-CLAUDE_CONTROLLER_EFFORT="${CLAUDE_CONTROLLER_EFFORT:-medium}"   # max 實測 887~904s，會撞 900s 逾時
-# 國際情勢 worker：與族群 research 同級的輕量模型（搜尋＋短文）
-INTL_MODEL="${CODEX_INTL_MODEL:-${CODEX_GROUP_WORKER_MODEL:-gpt-6.1-terra}}"
-INTL_TIMEOUT_SECONDS="${CODEX_INTL_TIMEOUT_SECONDS:-600}"
-# KOL worker：讀逐字稿寫摘要，屬輕量工作，跟國際情勢 worker 用同級模型
-KOL_PROMPT="$PROJECT_DIR/scripts/prompts/kol-brief-worker.md"
-KOL_MODEL="${CODEX_KOL_MODEL:-$INTL_MODEL}"
 REFINE_GROUP_TASKS="${CODEX_REFINE_GROUP_TASKS:-1}"
 CONTROLLER_TIMEOUT_SECONDS="${CODEX_CONTROLLER_TIMEOUT_SECONDS:-900}"
 # 族群研究 worker 的同時執行數。研究階段是「一個族群一個 codex 子行程」，
@@ -95,6 +81,10 @@ timed() {
 # 用空白分隔字串而不是陣列：macOS 內建 bash 3.2 對空陣列 + set -u 會炸。
 AUX_PIDS=""
 RRG_PID=""
+TREND_PID=""
+WIDE_PID=""
+DRAFT_PID=""
+DRAFT_FILE=""
 
 
 kill_tree() {
@@ -146,11 +136,17 @@ fallback_controller_side() {
   run_tsx scripts/generate-group-tasks-fallback.ts "$TASK_DIR" "$codes"
 }
 
-run_codex_prompt() {
-  local model="$1"
-  local prompt_file="$2"
-  codex exec --approve-for-me -m "$model" -C "$PROJECT_DIR" - < "$prompt_file" >> "$LOG_FILE" 2>&1
-}
+# 新版 Node 可能裝了較舊的 Codex，無法辨識 Astra。僅為本流程選取較新的 CLI。
+CODEX_CLI="$(command -v codex || true)"
+for candidate in "$HOME"/.nvm/versions/node/*/bin/codex; do
+  [ -x "$candidate" ] && [ "$candidate" != "$CODEX_CLI" ] || continue
+  current_version="$("$CODEX_CLI" --version 2>/dev/null | awk 'NR==1 {print $2}')"
+  candidate_version="$("$candidate" --version 2>/dev/null | awk 'NR==1 {print $2}')"
+  if [ -n "$candidate_version" ] && [ "$candidate_version" != "$current_version" ] &&
+     [ "$(printf '%s\n' "$current_version" "$candidate_version" | sort -V | tail -1)" = "$candidate_version" ]; then
+    CODEX_CLI="$candidate"
+  fi
+done
 
 run_codex_prompt_with_timeout() {
   local model="$1"
@@ -158,7 +154,8 @@ run_codex_prompt_with_timeout() {
   local timeout_seconds="$3"
   local pid started_at now
 
-  codex exec --approve-for-me -m "$model" -C "$PROJECT_DIR" - < "$prompt_file" >> "$LOG_FILE" 2>&1 &
+  local effort="${4:-$BRAIN_EFFORT}"
+  "$CODEX_CLI" exec --approve-for-me -c "model_reasoning_effort=\"$effort\"" -m "$model" -C "$PROJECT_DIR" - < "$prompt_file" >> "$LOG_FILE" 2>&1 &
   pid="$!"
   started_at="$(date +%s)"
 
@@ -186,11 +183,12 @@ run_codex_structured_with_timeout() {
   local timeout_seconds="$3"
   local schema_file="$4"
   local output_file="$5"
-  local pid started_at now
+  local pid started_at now work rc
+  work="$(mktemp -d)" || return 1
 
-  codex exec --approve-for-me --ephemeral --color never \
-    --output-schema "$schema_file" -o "$output_file" \
-    -m "$model" -C "$PROJECT_DIR" - < "$prompt_file" >> "$LOG_FILE" 2>&1 &
+  "$CODEX_CLI" exec --sandbox read-only --ephemeral --skip-git-repo-check --color never \
+    -c "model_reasoning_effort=\"$BRAIN_EFFORT\"" --output-schema "$schema_file" -o "$output_file" \
+    -m "$model" -C "$work" - < "$prompt_file" >> "$LOG_FILE" 2>&1 &
   pid="$!"
   started_at="$(date +%s)"
 
@@ -204,12 +202,16 @@ run_codex_structured_with_timeout() {
       pkill -KILL -P "$pid" 2>/dev/null || true
       kill -9 "$pid" 2>/dev/null || true
       wait "$pid" 2>/dev/null || true
+      rmdir "$work" 2>/dev/null || true
       return 124
     fi
     sleep 5
   done
 
   wait "$pid"
+  rc=$?
+  rmdir "$work" 2>/dev/null || true
+  return "$rc"
 }
 
 run_claude_prompt_with_timeout() {
@@ -428,19 +430,33 @@ if [ -f "$PROJECT_DIR/.env.local" ]; then
   set +a
 fi
 
+CONTROLLER_MODEL="${CODEX_CONTROLLER_MODEL:-gpt-6.3-astra}"
+CONTROLLER_SPLIT="${CODEX_CONTROLLER_SPLIT:-1}"
+SUMMARY_MODEL="${CODEX_SUMMARY_MODEL:-gpt-6.3-astra}"
+FINALIZER_MODEL="${CODEX_FINALIZER_MODEL:-gpt-6-luna}"
+CONTROLLER_ENGINE="${CODEX_CONTROLLER_ENGINE:-codex}"   # claude|codex
+FINALIZER_ENGINE="${CODEX_FINALIZER_ENGINE:-claude}"
+CLAUDE_CONTROLLER_MODEL="${CLAUDE_CONTROLLER_MODEL:-claude-opus-5-5}"
+CLAUDE_FINALIZER_MODEL="${CLAUDE_FINALIZER_MODEL:-claude-opus-5-5}"
+CLAUDE_CONTROLLER_EFFORT="${CLAUDE_CONTROLLER_EFFORT:-medium}"   # max 實測 887~904s，會撞 900s 逾時
+# 國際情勢 worker：與族群 research 同級的輕量模型（搜尋＋短文）
+export CODEX_GROUP_WORKER_MODEL="${CODEX_GROUP_WORKER_MODEL:-sonnet}"
+export REPORT_CLAUDE_WORKERS=1
+export INVESTOR_CONF_READ_MODEL=sonnet INVESTOR_CONF_MODEL=claude-opus-5-5 AUDIO_SCRIPT_MODEL=haiku
+BRAIN_EFFORT="${CODEX_BRAIN_EFFORT:-medium}"
+DRAFT_MODEL="${CODEX_CLAUDE_DRAFT_MODEL:-sonnet}"
+INTL_MODEL="${CODEX_INTL_MODEL:-sonnet}"
+INTL_TIMEOUT_SECONDS="${CODEX_INTL_TIMEOUT_SECONDS:-600}"
+# KOL worker：讀逐字稿寫摘要，屬輕量工作，跟國際情勢 worker 用同級模型
+KOL_PROMPT="$PROJECT_DIR/scripts/prompts/kol-brief-worker.md"
+KOL_MODEL="${CODEX_KOL_MODEL:-haiku}"
+
 log "run-daily-report-codex-parallel.sh start"
 resume_from_checkpoint
 log "START_STAGE=$START_STAGE"
-# Claude CLI 不可用時只退回對應階段，其他 worker 維持 codex。
 if ! command -v claude >/dev/null 2>&1; then
-  if [ "$CONTROLLER_ENGINE" = "claude" ]; then
-    log "[warn] 找不到 claude 指令，controller 改用 codex"
-    CONTROLLER_ENGINE="codex"
-  fi
-  if [ "$FINALIZER_ENGINE" = "claude" ]; then
-    log "[warn] 找不到 claude 指令，finalizer 改用 codex"
-    FINALIZER_ENGINE="codex"
-  fi
+  log "[error] 找不到 Claude，停止執行，避免將大量工作轉給 Astra"
+  exit 1
 fi
 CONTROLLER_STRUCTURED_RUNNER=run_codex_structured_with_timeout
 CONTROLLER_PROMPT_RUNNER=run_codex_prompt_with_timeout
@@ -455,7 +471,7 @@ if [ "$FINALIZER_ENGINE" = "claude" ]; then
   FINALIZER_MODEL="$CLAUDE_FINALIZER_MODEL"
   FINALIZER_RUNNER=run_claude_prompt_with_timeout
 fi
-log "CONTROLLER_ENGINE=$CONTROLLER_ENGINE CONTROLLER_MODEL=$CONTROLLER_MODEL FINALIZER_ENGINE=$FINALIZER_ENGINE FINALIZER_MODEL=$FINALIZER_MODEL CODEX_GROUP_WORKER_MODEL=${CODEX_GROUP_WORKER_MODEL:-gpt-6.1-terra} CONTROLLER_SPLIT=$CONTROLLER_SPLIT"
+log "CONTROLLER_ENGINE=$CONTROLLER_ENGINE CONTROLLER_MODEL=$CONTROLLER_MODEL FINALIZER_ENGINE=$FINALIZER_ENGINE FINALIZER_MODEL=$FINALIZER_MODEL BRAIN_EFFORT=$BRAIN_EFFORT CODEX_GROUP_WORKER_MODEL=$CODEX_GROUP_WORKER_MODEL SUMMARY_MODEL=$SUMMARY_MODEL INTL_MODEL=$INTL_MODEL KOL_MODEL=$KOL_MODEL CONTROLLER_SPLIT=$CONTROLLER_SPLIT"
 log "CONTROLLER_TIMEOUT_SECONDS=$CONTROLLER_TIMEOUT_SECONDS GROUP_CONCURRENCY=$GROUP_CONCURRENCY"
 
 if ! command -v codex >/dev/null 2>&1; then
@@ -465,6 +481,7 @@ if ! command -v codex >/dev/null 2>&1; then
 fi
 
 if stage_enabled fetch; then
+  log "Codex CLI $CODEX_CLI $("$CODEX_CLI" --version)"
   log "進度 1/5：開始抓上市/上櫃市場資料"
   if ! timed fetch-market run_tsx scripts/fetch-market-data.ts; then
     log "fetch-market-data.ts exited non-zero"
@@ -514,6 +531,7 @@ if stage_enabled fetch || ! aux_done_today; then
   AUX_PIDS="$AUX_PIDS $!"
   timed taiex-trend run_tsx scripts/build-taiex-trend.ts \
     || log "[warn] build-taiex-trend.ts failed; 大盤趨勢區塊略過，不影響其他區塊" &
+  TREND_PID=$!
   AUX_PIDS="$AUX_PIDS $!"
   timed margin-options run_tsx scripts/fetch-margin-options.ts \
     || log "[warn] fetch-margin-options.ts failed; 融資與外資選擇權區塊略過，不影響其他區塊" &
@@ -531,6 +549,7 @@ if stage_enabled fetch || ! aux_done_today; then
   # 原本是一次性快照，停在 2026-09-30 沒人更新。每天增量補，失敗只 warn，隔天自動補齊。
   timed wide-market-daily bash "$PROJECT_DIR/scripts/update-wide-market-daily.sh" \
     || log "[warn] update-wide-market-daily.sh failed; 全市場研究資料今天沒更新，明天會補" &
+  WIDE_PID=$!
   AUX_PIDS="$AUX_PIDS $!"
   # 板塊熱圖：每天都要跑，因為 ETF 淨流量是靠自己累積的股數快照跨日相減算出來的，
   # 漏跑一天就少一筆基準（fetch-sector-flows.ts）。
@@ -657,10 +676,15 @@ if stage_enabled classify; then
     GAINER_OUTPUT="$TMP_DIR/controller-gainer.json"
     LOSER_OUTPUT="$TMP_DIR/controller-loser.json"
     rm -f "$GAINER_OUTPUT" "$LOSER_OUTPUT"
-    cat "$STRUCTURED_CONTROLLER_PROMPT" > "$GAINER_PROMPT"
-    printf '\n\n本次只處理 direction=gainer，只使用輸入的 gainers；JSON 的 direction 固定為 gainer。\n' >> "$GAINER_PROMPT"
-    cat "$STRUCTURED_CONTROLLER_PROMPT" > "$LOSER_PROMPT"
-    printf '\n\n本次只處理 direction=loser，只使用輸入的 losers；JSON 的 direction 固定為 loser。\n' >> "$LOSER_PROMPT"
+    if [ "$CONTROLLER_ENGINE" = codex ]; then
+      node --import tsx scripts/astra-summary.ts gainers > "$GAINER_PROMPT" || exit 1
+      node --import tsx scripts/astra-summary.ts losers > "$LOSER_PROMPT" || exit 1
+    else
+      cat "$STRUCTURED_CONTROLLER_PROMPT" > "$GAINER_PROMPT"
+      printf '\n\n本次只處理 direction=gainer，只使用輸入的 gainers；JSON 的 direction 固定為 gainer。\n' >> "$GAINER_PROMPT"
+      cat "$STRUCTURED_CONTROLLER_PROMPT" > "$LOSER_PROMPT"
+      printf '\n\n本次只處理 direction=loser，只使用輸入的 losers；JSON 的 direction 固定為 loser。\n' >> "$LOSER_PROMPT"
+    fi
 
     timed controller-gainer "$CONTROLLER_STRUCTURED_RUNNER" "$CONTROLLER_MODEL" "$GAINER_PROMPT" "$CONTROLLER_TIMEOUT_SECONDS" "$CONTROLLER_SCHEMA" "$GAINER_OUTPUT" &
     GAINER_PID="$!"
@@ -736,18 +760,25 @@ if stage_enabled research; then
 
   clear_dir_json "$RESULT_DIR"
 
+  # 僅本次執行的底稿可供定稿使用。從 finalize 續跑時直接由骨架定稿。
+  if [ "${CODEX_CLAUDE_DRAFT:-0}" = 1 ]; then
+    if command -v claude >/dev/null 2>&1 && DRAFT_FILE="$(mktemp "$TMP_DIR/claude-draft-XXXXXX")"; then
+      log "Claude 同步整理族群底稿（model=$DRAFT_MODEL，最多 90 秒）"
+      timed claude-draft run_tsx scripts/codex-report-brief.ts draft "$DRAFT_FILE" "$DRAFT_MODEL" &
+      DRAFT_PID=$!
+    else
+      log "[warn] Claude 底稿不可用，直接使用研究結果"
+    fi
+  fi
+
   # 國際情勢 worker：與族群 research 平行跑（Claude runner 同樣做法）。prompt 共用
-  # intl-brief-worker.md，前面加一段 Codex 用的工具對照。先刪舊檔：attach-intl 也會擋過期檔，
+  # intl-brief-worker.md，先刪舊檔：attach-intl 也會擋過期檔，
   # 但這裡刪掉才不會讓「worker 失敗」看起來像成功。
   rm -f "$TMP_DIR/intl-brief.txt" "$TMP_DIR/intl-events.json"
   INTL_PROMPT_FILE="$(mktemp "$TMP_DIR/codex-intl-prompt-XXXXXX")"
-  {
-    echo "（執行環境：Codex。下文的「Write 工具」改用 shell 或 apply_patch 寫檔；WebSearch 即你的 web search。可讀取專案內檔案，包含 .claude/skills/ 底下的分析框架。）"
-    echo
-    cat "$INTL_PROMPT"
-  } > "$INTL_PROMPT_FILE"
+  cp "$INTL_PROMPT" "$INTL_PROMPT_FILE" || exit 1
   log "進度 3/5：背景平行啟動國際情勢 worker (model=$INTL_MODEL)"
-  timed intl-brief run_codex_prompt_with_timeout "$INTL_MODEL" "$INTL_PROMPT_FILE" "$INTL_TIMEOUT_SECONDS" &
+  timed intl-brief run_claude_prompt_with_timeout "$INTL_MODEL" "$INTL_PROMPT_FILE" "$INTL_TIMEOUT_SECONDS" &
   INTL_PID="$!"
 
   log "進度 3/5：開始做各分類/族群的個別研究報告"
@@ -784,7 +815,7 @@ if stage_enabled finalize; then
   # 先把 task + result 機械合併成單一骨架檔。finalizer prompt 已改成只讀這一份，
   # 不再逐一 Read 一百多個檔（每個 Read 都是一次 API round-trip）。骨架缺席的話
   # finalizer 會找不到任何族群資料，所以這裡直接當致命錯誤中止，不要放它產出半份報告。
-  # 族群強弱分級（tw-rrg-alerts.json 的 sectorStrength）要進骨架給 finalizer 寫「資金流向」，
+  # 族群強弱分級（tw-rrg-alerts.json 的 sectorStrength）要進骨架給 finalizer 判讀中期相對強弱，
   # 所以 RRG 子行程必須在組骨架前結束。它通常早就藏在 research 底下跑完；從 finalize 斷點續跑時
   # 沒有 PID，就直接用現有檔案（skeleton 會檢查 asOf 是否為當日）。
   if [ -n "$RRG_PID" ]; then
@@ -798,6 +829,26 @@ if stage_enabled finalize; then
     exit 1
   fi
 
+  {
+    for pid in "$TREND_PID" "$WIDE_PID"; do
+      [ -z "$pid" ] || wait "$pid" || log "[warn] 盤勢輔助資料缺漏"
+    done
+    if [ -n "$DRAFT_PID" ] && ! wait "$DRAFT_PID"; then
+      log "[warn] Claude 底稿失敗，直接使用研究結果"
+      rm -f "$DRAFT_FILE"
+      DRAFT_FILE=""
+    fi
+    combined="$(mktemp "$TMP_DIR/codex-final-XXXXXX")" || exit 1
+    if ! cat "$FINALIZER_PROMPT" > "$combined" ||
+       ! node --import tsx scripts/codex-report-brief.ts final "$DRAFT_FILE" >> "$combined" 2>> "$LOG_FILE"; then
+      log "[error] 定稿輸入組裝失敗，停止發布"
+      rm -f "$combined"
+      exit 1
+    fi
+    FINALIZER_PROMPT="$combined"
+    if [ -n "$DRAFT_FILE" ]; then rm -f "$DRAFT_FILE"; fi
+  }
+
   log "進度 4/5：開始 finalizer 組裝盤後分析"
   FINALIZER_OK=1
   if ! timed finalizer "$FINALIZER_RUNNER" "$FINALIZER_MODEL" "$FINALIZER_PROMPT" "$CONTROLLER_TIMEOUT_SECONDS"; then
@@ -805,6 +856,7 @@ if stage_enabled finalize; then
     FINALIZER_OK=0
   fi
 
+  rm -f "$combined"
   if [ ! -f "$PROJECT_DIR/data/analysis-latest.json" ]; then
     log "analysis-latest.json missing after finalizer"
     notify "每日股市報告 ❌" "分析結果檔沒有產出，請看 log: $LOG_FILE"
@@ -862,18 +914,28 @@ if stage_enabled send; then
   run_tsx scripts/snapshot-kol.ts || log "[warn] KOL snapshot failed; using history"
   if [ -f "$TMP_DIR/kol-items.json" ]; then
     KOL_PROMPT_FILE="$(mktemp "$TMP_DIR/codex-kol-prompt-XXXXXX")"
-    {
-      echo "（執行環境：Codex。下文的「Write 工具」改用 shell 或 apply_patch 寫檔。）"
-      echo
-      cat "$KOL_PROMPT"
-    } > "$KOL_PROMPT_FILE"
-    timed kol-brief run_codex_prompt_with_timeout "$KOL_MODEL" "$KOL_PROMPT_FILE" 600 \
+    cp "$KOL_PROMPT" "$KOL_PROMPT_FILE" || exit 1
+    timed kol-brief run_claude_prompt_with_timeout "$KOL_MODEL" "$KOL_PROMPT_FILE" 600 \
       || { rm -f "$TMP_DIR/kol-brief.json"; log "[warn] KOL worker 失敗；沿用最近歷史摘要"; }
     rm -f "$KOL_PROMPT_FILE"
   fi
   run_tsx scripts/attach-kol.ts || log "[warn] attach-kol.ts failed"
 
   timed stock-picks run_tsx scripts/build-stock-picks.ts || log "[warn] build-stock-picks.ts failed; 觀察名單分頁略過，不影響其他區塊"
+  # 等到 Opus 操作建議、選股池與當日 KOL 齊備，才做一次總結。
+  if [ "${FINALIZER_OK:-1}" = 1 ]; then
+    SUMMARY_FILE="$TMP_DIR/astra-summary.json"
+    SUMMARY_PROMPT="$(mktemp "$TMP_DIR/astra-input-XXXXXX")" || exit 1
+    rm -f "$SUMMARY_FILE"
+    log "進度 4/5：市場、產業總結與多空交易判讀 ($SUMMARY_MODEL)"
+    if ! node --import tsx scripts/astra-summary.ts prompt > "$SUMMARY_PROMPT" ||
+       ! timed summary run_codex_structured_with_timeout "$SUMMARY_MODEL" "$SUMMARY_PROMPT" "$CONTROLLER_TIMEOUT_SECONDS" "$PROJECT_DIR/scripts/schemas/astra-summary.schema.json" "$SUMMARY_FILE" ||
+       ! node --import tsx scripts/astra-summary.ts apply "$SUMMARY_FILE"; then
+      log "[warn] Astra 總結失敗，保留 Opus 原稿，略過綜合交易名單"
+      rm -f "$SUMMARY_FILE"
+    fi
+    rm -f "$SUMMARY_PROMPT"
+  fi
   # 選股池前 5 檔深挖（新聞／公告／YouTube／社群）：背景跑、不等它，跑完自己重新發佈
   bash "$PROJECT_DIR/scripts/start-pick-deepdive.sh" --date "$(market_trading_date)" | tee -a "$LOG_FILE" \
     || log "[warn] pick-deepdive launcher failed"
@@ -897,8 +959,6 @@ if stage_enabled publish; then
   if ! timed publish bash "$PROJECT_DIR/scripts/publish-github-pages.sh" > >(tee -a "$LOG_FILE") 2>&1; then
     log "[warn] publish-github-pages.sh 失敗（不中斷整體流程）"
   fi
-  bash "$PROJECT_DIR/scripts/start-audio-brief.sh" --date "$(market_trading_date)" | tee -a "$LOG_FILE" \
-    || log "[warn] 盤後語音背景工作啟動失敗"
   [ "${FINALIZER_OK:-1}" = 1 ] && mark_stage_done publish
 fi
 

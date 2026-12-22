@@ -1,12 +1,13 @@
 你是台股盤後報告的「財經 KOL 觀點」整理員。請在目前專案目錄，把追蹤中的財經 Podcast／YouTube 新節目與 Telegram／X 新貼文，整理成精簡重點並「寫成檔案」。
 
 ## 輸入
-- `data/tmp/kol-items.json`：新內容清單。每筆有 `id`、`source`（來源名）、`title`、`publishedAt`、`basis`、`notes`（節目說明）、`text`。`basis: "transcript"` 的 `text` 是逐字稿（自動字幕，沒有標點、專有名詞和股名常聽錯，請依上下文判斷）。
-- `basis: "posts"` 的項目是一個來源的多則貼文包，`text` 依時間由舊到新，每則有台北時間與原文連結。股癌 Telegram 是短筆記；駿哥（X）分享外資／賣方／產業報告，可能涉及任何市場，不限台股或美股。`圖片內容：` 行是附圖報告的重點轉錄（評等、目標價、關鍵數字），可與貼文正文一起整理；`[圖片貼文]` 沒有可讀內容時不要猜。
-- `data/market-latest.json`：今天的 `tradingDate` 與漲跌幅前 100 名（`gainers` / `losers`）。先看前 20 名的 `name`、`code`、`pct`，機會評估涉及的股票也檢查是否已在完整漲跌榜中。
-- `data/kol/history/` 底下最近 3 個檔案（如果有）：之前幾天各 KOL 的重點，用來判斷看法有沒有轉向。
+先檢查 `data/tmp/kol-items.json` 是否存在及 `items` 是否為空；可只讀檔案開頭確認 `tradingDate`、`generatedAt` 和是否有項目。不存在或為空時，直接寫出 `{"overview":"","items":[]}` 然後結束。
 
-`kol-items.json` 不存在或 `items` 為空時，直接寫出 `{"overview":"","items":[]}` 然後結束。
+優先讀 `data/tmp/kol-brief-input.json`：只有其 `tradingDate` 和 `snapshotGeneratedAt` 與 `kol-items.json` 開頭的 `tradingDate`、`generatedAt` 完全相同，且 `items`、`market.gainers`、`market.losers`、`history` 都有效時才使用；否則讀原始檔。精簡輸入包含同一快照的項目、完整前 100 名漲跌榜（只留代號、名稱、漲跌幅）及交易日前最近三份歷史摘要，無須再讀整份市場檔和歷史檔。先看漲跌榜前 20 名，涉及的股票則比對完整榜單。
+
+`textCompacted: true` 表示逐字稿為原文片段，位置以字串位置標示，可能有遺漏；只有觀點、否定、風險或上下文有疑義時，才依項目 `id` 與標示位置從 `data/tmp/kol-items.json` 回讀原始 `text` 附近的上下文，不可憑片段猜測。需要時也可回讀任何原文。其他逐字稿、短文及貼文保持原文。
+
+精簡輸入缺失、失效或無法讀取時，回讀 `data/tmp/kol-items.json`、`data/market-latest.json` 的 `tradingDate` 和 `gainers` / `losers`，以及 `data/kol/history/` 交易日前最近三個日期檔；這些是原始來源。每筆項目有 `id`、`source`、`title`、`publishedAt`、`basis`、`notes`、`text`；`basis: "transcript"` 是自動字幕，可能聽錯。`basis: "posts"` 是一個來源按時間排序的多則貼文；駿哥（X）涵蓋任何市場。`圖片內容：` 是附圖轉錄，`[圖片貼文]` 沒有可讀內容時不要猜。
 
 不要上網搜尋，只根據上面的檔案。
 

@@ -1,3 +1,4 @@
+import { classifier, generic, instrument } from "./lib/stock-classification.ts";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -146,7 +147,7 @@ function normalizeTask(task: GroupTask): GroupTask {
   };
 }
 
-function regroup(direction: GroupTask["direction"], tasks: GroupTask[]): GroupTask[] {
+function regroup(direction: GroupTask["direction"], tasks: GroupTask[], lookup: ReturnType<typeof classifier>): GroupTask[] {
   const output = new Map<string, GroupTask>();
 
   function upsert(base: GroupTask, member: Member, rule?: OverrideRule) {
@@ -180,11 +181,24 @@ function regroup(direction: GroupTask["direction"], tasks: GroupTask[]): GroupTa
 
   for (const task of tasks) {
     for (const member of task.members) {
-      upsert(task, member, OVERRIDES[member.code]);
+      const category = instrument(member) ?? (generic(task.category) || /ETF|ETN/i.test(task.category)
+        ? lookup(member).category ?? "待確認" : undefined);
+      if (category && category !== task.category) {
+        upsert({ ...task, category, queryHints:[category], preliminaryStory:"" },member,OVERRIDES[member.code]);
+      } else {
+        upsert(task, member, OVERRIDES[member.code]);
+      }
     }
   }
 
-  return [...output.values()].map(normalizeTask);
+  return [...output.values()].map(t => {
+    const retained = tasks.find(original=>original.category===t.category && original.members.every(m=>t.members.some(x=>x.code===m.code)));
+    if (!retained && !t.members.some(m=>OVERRIDES[m.code])) {
+      t.queryHints = [t.category];
+      t.preliminaryStory = t.members.map(m=>m.name+" "+m.pct.toFixed(2)+"%").join("、")+"。";
+    }
+    return normalizeTask(t);
+  });
 }
 
 // Resolve taxonomy path relative to the script file so it works regardless of cwd
@@ -552,9 +566,10 @@ function main() {
   const files = readdirSync(taskDir).filter((file) => file.endsWith(".json")).sort();
   const tasks: GroupTask[] = files.map((file) => JSON.parse(readFileSync(join(taskDir, file), "utf8")));
 
+  const lookup = classifier(tasks[0]?.tradingDate ?? "");
   const refined = [
-    ...regroup("gainer", tasks.filter((task) => task.direction === "gainer")),
-    ...regroup("loser", tasks.filter((task) => task.direction === "loser")),
+    ...regroup("gainer", tasks.filter((task) => task.direction === "gainer"), lookup),
+    ...regroup("loser", tasks.filter((task) => task.direction === "loser"), lookup),
   ];
 
   // Taxonomy normalization (skipped gracefully if taxonomy file is absent)
@@ -563,6 +578,7 @@ function main() {
     const taxonomy = loadTaxonomy(TAXONOMY_PATH);
     let taxonomyDirty = false;
     for (const task of refined) {
+      if (instrument(task.members[0]) || task.category === "待確認") continue;
       const result = normalizeCategory(task.category, taxonomy);
       if (result.isNew) {
         console.log(`new category: ${result.canonical}`);
@@ -582,7 +598,7 @@ function main() {
     const memoryDir = resolve(process.cwd(), "data/memory");
     if (existsSync(memoryDir)) {
       const memFiles = readdirSync(memoryDir)
-        .filter((f) => f.endsWith(".md"))
+        .filter((f) => f.endsWith(".md") && f.slice(0,10) < tasks[0]?.tradingDate)
         .sort()
         .slice(-3);
       recentMemoryMds = memFiles.map((f) => readFileSync(join(memoryDir, f), "utf8"));

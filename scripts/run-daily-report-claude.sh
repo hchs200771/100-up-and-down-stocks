@@ -944,8 +944,6 @@ if stage_enabled publish && [ "${REPORT_DRY_RUN:-0}" != "1" ]; then
   if ! timed publish bash "$PROJECT_DIR/scripts/publish-github-pages.sh" > >(tee -a "$LOG_FILE") 2>&1; then
     log "[warn] publish-github-pages.sh 失敗（不中斷整體流程）"
   fi
-  bash "$PROJECT_DIR/scripts/start-audio-brief.sh" --date "$(market_trading_date)" | tee -a "$LOG_FILE" \
-    || log "[warn] 盤後語音背景工作啟動失敗"
   [ "${FINALIZER_OK:-1}" = 1 ] && mark_stage_done publish
 fi
 

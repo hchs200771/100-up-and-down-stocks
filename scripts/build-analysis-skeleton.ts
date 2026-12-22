@@ -10,7 +10,7 @@ import { resolve } from "node:path";
  * 這裡把可機械化的部分全部搬到腳本：
  *
  *   - task + result 依 direction|category 配對，story 三層 fallback
- *   - 弱勢族群「前 3 大 ∪ retreatSignal」出 story，其餘併成「其他弱勢」
+ *   - 弱勢族群「前 3 大 ∪ retreatSignal」出 story，其餘保留族群與成員
  *   - stage 依 prompt 的客觀規則判定
  *   - entryScore 四軸中的 timing / chips / risk 三軸（規則已經是查表）
  *   - 標出含模板廢話、需要改寫的 story
@@ -53,6 +53,37 @@ const BANNED_PHRASES = [
   "報告應",
   "fallback",
 ];
+
+/**
+ * 空洞填充句型：純統計模板、組內成交額／占比／排名、唯一龍頭、行情、法人家數、
+ * 機械式股名漲跌幅列舉。這些不是新聞也不是產業邏輯，命中就標記 needsRewrite，不能原樣貼上。
+ */
+const FILLER_PATTERNS: RegExp[] = [
+  /平均(漲跌幅|漲幅|跌幅|報酬)|(上漲|下跌|漲停|跌停)\s*\d+\s*檔/,
+  /(組內|本榜)[^。；]{0,12}(成交|占比|佔比|排名|比重)/,
+  /(成交額|成交金額|成交值)[^。；]{0,8}[占佔]/,
+  /唯一(的)?(龍頭|領頭羊)/,
+  /(今日|當日|今天|本日)行情|行情(強勢|轉強|轉弱|熱絡|火熱)/,
+  /法人家數|(外資|投信|自營商?|法人)[^。；]{0,4}\d+\s*家/,
+  /[（(]?\d{4}[)）]?\s*(漲|跌)?[+＋−-]?\d+(\.\d+)?%[^。；]{0,20}[、，,][^。；]{0,20}\d{4}[)）]?\s*(漲|跌)?[+＋−-]?\d+(\.\d+)?%/,
+];
+
+/**
+ * 兩支 fallback 腳本產生的機械句，逐句比對（以 。／； 切句，不切逗號，才能認出前綴）：
+ *   - generate-group-tasks-fallback.ts：「xx在漲幅榜有 2 檔，甲 1.20%、乙 2.30%。」
+ *   - refine-group-tasks.ts preliminaryStory：「甲 1.20%、乙 -2.30%。」（純股名、無代號、可單檔）
+ * 句中只要有一句完全是這種格式，就不能原樣貼上；含真實事件的其他句子不會因此被誤判。
+ */
+const MECHANICAL_SENTENCE =
+  /^(?:[^。；]{0,20}在(?:漲幅|跌幅)榜有\s*\d+\s*檔，)?[^\s、。，；（()）%\d]{1,6}\s*[+＋−-]?\d+(?:\.\d+)?%(?:、[^\s、。，；（()）%\d]{1,6}\s*[+＋−-]?\d+(?:\.\d+)?%)*$/;
+
+function isHollow(text: string): boolean {
+  if (BANNED_PHRASES.some((p) => text.includes(p)) || FILLER_PATTERNS.some((re) => re.test(text))) return true;
+  return text
+    .split(/[。；]/)
+    .map((s) => s.trim())
+    .some((s) => s !== "" && MECHANICAL_SENTENCE.test(s));
+}
 
 type Direction = "gainer" | "loser";
 
@@ -242,24 +273,23 @@ function pickStory(
     return {
       story: workerStory,
       storySource: "worker",
-      needsRewrite: BANNED_PHRASES.some((p) => workerStory.includes(p)),
+      needsRewrite: isHollow(workerStory),
       confidence: result?.confidence ?? "medium",
     };
   }
   const prelim = (task.preliminaryStory ?? "").trim();
   if (prelim) {
-    // controller 已被要求把 preliminaryStory 寫成可直接刊出的短分析；沒有禁句時直接沿用，
+    // controller 已被要求把 preliminaryStory 寫成可直接刊出的短分析；沒有空洞填充時直接沿用，
     // 避免未派 worker 的小族群全部轉由昂貴 finalizer 重寫。
     return {
       story: prelim,
       storySource: "preliminary",
-      needsRewrite: BANNED_PHRASES.some((p) => prelim.includes(p)),
+      needsRewrite: isHollow(prelim),
       confidence: "low",
     };
   }
-  // 走到這裡代表 worker 掛了、task 也沒有草稿。這種族群是被「需要分析」的規則挑進來的
-  // （強勢全部，弱勢前 3 大 ∪ retreatSignal），不能留空白，一定要 finalizer 自己寫。
-  // 「其他弱勢」不經過這個函式，它的空 story 是刻意的。
+  // 走到這裡代表 worker 掛了、task 也沒有草稿。story 留空、needsRewrite 標 true；
+  // finalizer 只有在能核實的產業邏輯時才寫短段，否則保留空字串（與 group-finalizer.md 的 none 規則一致）。
   return { story: "", storySource: "none", needsRewrite: true, confidence: "low" };
 }
 
@@ -332,45 +362,32 @@ function main() {
     };
   });
 
-  // 弱勢：前 N 大（依成員數）∪ 任何 retreatSignal 要寫完整 story，其餘併成「其他弱勢」。
-  // 成員數相同時維持 task 檔原順序，所以用 index 當 tie-breaker。
-  // controller 自己就會產一個 catch-all task（「其他弱勢個股事件整理」之類），它成員最多、
-  // 會擠進前 3 名，但它本來就是雜項集合，要直接併走而不是給它一段 story。
-  const isCatchAll = (t: Task) => t.category.includes("其他弱勢");
+  // 長篇研究有數量限制，族群與成員完整保留。
   const rankedIdx = loserTasks
-    .map((t, i) => ({ i, n: isCatchAll(t) ? -1 : t.members.length }))
+    .map((t, i) => ({ i, n: t.members.length }))
     .sort((a, b) => b.n - a.n || a.i - b.i)
     .slice(0, LOSER_ANALYZE_TOP)
     .map((x) => x.i);
   const topIdx = new Set(rankedIdx);
 
   const losers: SkeletonGroup[] = [];
-  const mergedStocks: string[] = [];
   loserTasks.forEach((t, i) => {
     const retreat = t.stageSignals?.retreatSignal === true;
-    if (isCatchAll(t) || (!topIdx.has(i) && !retreat)) {
-      mergedStocks.push(...t.stocks);
-      return;
+    const result = resultBy.get(key("loser", t.category));
+    const story = pickStory(t, result);
+    if (!topIdx.has(i) && !retreat && !result && story.needsRewrite) {
+      story.story = "";
+      story.needsRewrite = false;
+      story.storySource = "none";
     }
     losers.push({
       category: t.category,
       stocks: t.stocks,
-      ...pickStory(t, resultBy.get(key("loser", t.category))),
+      ...story,
       ...(retreat ? { retreatSignal: true } : {}),
       signals: t.stageSignals,
     });
   });
-  if (mergedStocks.length) {
-    // 其他弱勢的 story 必須是空字串，不補原因、註解或風險提示
-    losers.push({
-      category: "其他弱勢",
-      stocks: mergedStocks,
-      story: "",
-      storySource: "none",
-      needsRewrite: false,
-      confidence: "low",
-    });
-  }
 
   const sectorStrength = loadSectorStrength(market.tradingDate);
   const out = {
@@ -389,7 +406,7 @@ function main() {
   const rewrite = [...gainers, ...losers].filter((g) => g.needsRewrite);
   console.log(
     `analysis-skeleton.json: ${gainers.length} gainer / ${losers.length} loser groups ` +
-      `(${mergedStocks.length} 檔併入其他弱勢), 交易日 ${out.date}`,
+      `交易日 ${out.date}`,
   );
   console.log(
     `  stage 已判定 ${gainers.filter((g) => g.stage).length}/${gainers.length}, ` +

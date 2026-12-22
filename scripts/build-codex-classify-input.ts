@@ -1,3 +1,4 @@
+import { classifier } from "./lib/stock-classification.ts";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -11,11 +12,13 @@ if (!existsSync(marketPath)) throw new Error(`market data missing: ${marketPath}
 if (!existsSync(taxonomyPath)) throw new Error(`taxonomy missing: ${taxonomyPath}`);
 
 const market = JSON.parse(readFileSync(marketPath, "utf8"));
+const lookup = classifier(market.tradingDate);
 const compactStocks = (items: unknown[]) =>
   (Array.isArray(items) ? items : []).map((item: any) => ({
     code: String(item.code),
     name: String(item.name),
     pct: Number(item.pct),
+    ...lookup(item),
   }));
 
 const memory = existsSync(memoryDir)

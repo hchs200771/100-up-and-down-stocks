@@ -23,6 +23,7 @@ interface TradeReviewItem {
   stopStatus?: string;
   /** 距月線（MA20）%，取自 holdings-tech-check 的 ma20Pct，例如「+3.2%」「−5.8%」；回測顯示月線出場是主要報酬來源 */
   ma20?: string;
+  exitWarning?: string;
   note: string;
 }
 interface TradeReview {
@@ -62,11 +63,11 @@ function disciplineHtml(d: TradeDiscipline | null): string {
     items?.length ? `<${tag}>${items.map((s) => `<li>${esc(s)}</li>`).join("")}</${tag}>` : "";
   const box = (title: string, inner: string) =>
     inner ? `<div class="card"><div class="t">${esc(title)}</div><div class="body">${inner}</div></div>` : "";
-  return `<h2>${esc(d.title)}</h2>
+  return `<details><summary style="cursor:pointer;font-size:16px;font-weight:bold">${esc(d.title)}</summary>
 ${box("我犯的錯", list("ul", d.lessons))}
 ${box("交易紀律（每天對照）", list("ol", d.rules))}
 ${(d.checks ?? []).map((c) => box(c.title, list("ul", c.items))).join("")}
-${d.quote ? `<p class="note">${esc(d.quote)}</p>` : ""}`;
+${d.quote ? `<p class="note">${esc(d.quote)}</p>` : ""}</details>`;
 }
 
 function reviewHtml(r: TradeReview | null, d: TradeDiscipline | null): string {
@@ -78,13 +79,16 @@ function reviewHtml(r: TradeReview | null, d: TradeDiscipline | null): string {
     it.stopStatus?.includes("觸發") ? "hit" : !it.stop || it.stop === "未設" || it.stopStatus?.includes("未設") ? "none" : "ok";
   const stopBadge = (it: TradeReviewItem) =>
     it.stop || it.stopStatus
-      ? `<span class="stop stop-${stopLevel(it)}">停損 ${esc(it.stop ?? "未設")}${it.stopStatus ? `｜${esc(it.stopStatus)}` : ""}</span>`
+      ? `<span class="chip">停損 ${esc(it.stop ?? "未設")}${it.stopStatus ? `｜${esc(it.stopStatus)}` : ""}</span>`
       : "";
   const card = (it: TradeReviewItem) => {
-    const tags = [it.kind, it.side, it.status, it.ma20 && `月線 ${it.ma20}`].filter(Boolean).map((t) => `<span class="chip">${esc(t!)}</span>`).join("");
-    return `<div class="card stopcard-${stopLevel(it)}"><div class="t">${stopBadge(it)}${esc(it.name)}${tags}</div><div class="body">${para(it.note)}</div></div>`;
+    const futuresMonth = /(?:^|\s)(\d{4}[/-]\d{2}|\d{2,3}[年月])/u.exec(it.name)?.[1];
+    const ma20Text = it.ma20 ? `月線（MA20） ${it.ma20.startsWith("-") || it.ma20.startsWith("−") ? "低於" : "高於"} ${it.ma20}` : "";
+    const tags = [it.kind, it.side, it.status, futuresMonth && `合約月份 ${futuresMonth}`, ma20Text, it.exitWarning && `出場警示 ${it.exitWarning}`].filter(Boolean).map((t, i) => `<span class="${i >= 3 ? "chip emph-chip" : "chip"}">${esc(t!)}</span>`).join("");
+    const note = para(it.note).replaceAll("距二十日支撐", "距近 20 個交易日最低收盤價").replaceAll("距二十日壓力", "距近 20 個交易日最高收盤價");
+    return `<div class="card stopcard-${stopLevel(it)}"><div class="t">${stopBadge(it)}${esc(it.name)}${tags}</div><div class="body">${note}</div></div>`;
   };
-  // 停損一覽放最上面：已觸發 → 未設 → 其他，上班時一眼看到哪檔該出場
+  // 區塊順序：置頂紀律 → 持倉健檢 → 停損一覽 → 摘要 → 本期進出場；停損列依已觸發、未設、其他排序。
   const order = { hit: 0, none: 1, ok: 2 } as const;
   const stops = (r.holdings ?? []).filter((it) => it.stop || it.stopStatus)
     .sort((a, b) => order[stopLevel(a)] - order[stopLevel(b)]);
@@ -97,10 +101,11 @@ function reviewHtml(r: TradeReview | null, d: TradeDiscipline | null): string {
   return `${RELOCK}<h1>📒 交易檢討</h1>
 <p class="sub">${esc(r.date)}</p>
 ${pinned}
+${block("持倉健檢", r.holdings)}
 ${stopTable}
 ${r.summary ? `<div class="card"><div class="body">${para(r.summary)}</div></div>` : ""}
 ${block("本期進出場", r.trades)}
-${block("持倉健檢", r.holdings)}`;
+`;
 }
 
 async function main() {

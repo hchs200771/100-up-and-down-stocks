@@ -289,6 +289,7 @@ async function actualHomeRenderer(hedgeSnapshot: unknown = null) {
   const ts = await import("typescript");
   const { computeMarketRegime } = await import("../scripts/lib/market-regime.ts");
   const { WATCH_LEVEL_LABELS, summarizeWatch } = await import("../scripts/lib/hedge-fund-watch.ts");
+  const { renderFocus } = await import("../scripts/lib/trade-focus.ts");
   const source = readFileSync(new URL("../scripts/send-report.ts", import.meta.url), "utf8");
   const ast = ts.createSourceFile("send-report.ts", source, ts.ScriptTarget.Latest, true);
   const wanted = new Set(["renderHome", "renderSummaryParagraphs", "renderMarketRegime", "renderMoneyFlow", "escHtml"]);
@@ -300,10 +301,17 @@ async function actualHomeRenderer(hedgeSnapshot: unknown = null) {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
   }).outputText;
   return runInNewContext(`${js}\nrenderHome`, {
-    computeMarketRegime, WATCH_LEVEL_LABELS, summarizeWatch, renderHoldingLevel: () => "",
+    computeMarketRegime, WATCH_LEVEL_LABELS, summarizeWatch, renderFocus, renderHoldingLevel: () => "", renderDecisionBoard: (date: string) => date ? `盤勢測試-${date}` : "",
     readDataJson: (path: string) => path === "data/hedge-fund-watch-latest.json" ? hedgeSnapshot : null,
   });
 }
+
+test("actual renderHome: decision board uses report date and precedes global signals", async () => {
+  const render = await actualHomeRenderer();
+  const html = render({ a: { date: "2026-12-10", summary: "摘要" }, tabs: [] });
+  const position = html.indexOf("盤勢測試-2026-12-10");
+  assert.ok(position >= 0 && position < html.indexOf("<!--WORLD_MARKETS-->"));
+});
 
 test("actual renderHome: money flow chips toggle and link to member technical analysis", async () => {
   const { JSDOM } = await import("jsdom");
@@ -541,7 +549,7 @@ async function actualSummaryReport(picksHtml = "") {
     renderIntl: (intl: { summary: string }) => intl ? `<h3>🌐 國際情勢</h3><p>${intl.summary}</p>` : "",
     renderKol: blank, renderRrg: blank, renderIndexContribution: blank, renderTdcc: blank,
     renderLegend: blank, renderScoringRubric: blank, renderPicks: () => picksHtml,
-    renderMarketRegime: blank, renderHoldingLevel: blank, renderMoneyFlow: blank, readDataJson: () => null,
+    renderMarketRegime: blank, renderHoldingLevel: blank, renderMoneyFlow: blank, renderDecisionBoard: blank, renderFocus: blank, readDataJson: () => null,
   });
 }
 

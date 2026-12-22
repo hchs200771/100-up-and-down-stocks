@@ -207,10 +207,19 @@ async function telegramPosts(feed: string, cutoff: number): Promise<PostItem[]> 
   return [...posts.values()];
 }
 
+function warnXCaptureUnconfirmed(name: string, capturedAt: string): void {
+  console.warn(`fetch-kol-feeds: ${name} X inbox 上次擷取時間：${capturedAt || "未知"}；本次擷取未確認，無法判定帳號是否有新貼文。請檢查 Chrome「顯示方式→開發人員（部分版本稱檢視）」並勾選包含 Apple 事件與 JavaScript 的選項。`);
+}
+
 /** X 只能讀互動瀏覽器留下的 inbox；缺檔／格式不符由來源層 warn 並略過。 */
-function xPosts(feed: string, handle: string | undefined): PostItem[] {
+function xPosts(feed: string, handle: string | undefined, tradingDate: string): PostItem[] {
   const inbox = JSON.parse(readFileSync(resolve(cwd, feed), "utf8"));
   if (!handle || inbox?.handle !== handle || !Array.isArray(inbox.posts)) throw new Error("invalid X inbox");
+  const capturedAt = typeof inbox.capturedAt === "string" ? inbox.capturedAt : "";
+  const captured = new Date(capturedAt);
+  if (!Number.isFinite(captured.getTime()) || taipeiDate(captured) < tradingDate) {
+    warnXCaptureUnconfirmed(handle, capturedAt);
+  }
   const posts = new Map<string, PostItem>();
   for (const post of inbox.posts) {
     const published = new Date(typeof post?.postedAt === "string" ? post.postedAt : "");
@@ -557,7 +566,7 @@ async function main() {
   for (const src of [...SOURCES].sort((a, b) => Number(b.platform === "telegram" || b.platform === "x") - Number(a.platform === "telegram" || a.platform === "x"))) {
     if (src.platform === "telegram" || src.platform === "x") {
       try {
-        const posts = src.platform === "telegram" ? await telegramPosts(src.feed, cutoff) : xPosts(src.feed, src.handle);
+        const posts = src.platform === "telegram" ? await telegramPosts(src.feed, cutoff) : xPosts(src.feed, src.handle, tradingDate);
         const bundle = bundlePosts(src, posts, seen, tradingDate, cutoff);
         if (bundle) {
           ready(bundle);
@@ -565,6 +574,7 @@ async function main() {
         }
       } catch (err) {
         console.warn(`fetch-kol-feeds: ${src.name} posts failed: ${(err as Error).message}`);
+        if (src.platform === "x") warnXCaptureUnconfirmed(src.name, "未知");
       }
       continue;
     }

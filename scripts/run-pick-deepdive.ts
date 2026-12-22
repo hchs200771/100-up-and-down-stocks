@@ -111,6 +111,8 @@ function acquireLock(file: string): boolean {
   }
 }
 
+const useClaude = process.env.REPORT_CLAUDE_WORKERS === "1";
+const pickModel = useClaude ? "sonnet" : "gpt-6.1-terra";
 const active = new Set<number>();
 function killGroup(pid: number, signal: NodeJS.Signals) {
   try { process.kill(-pid, signal); } catch { /* already exited */ }
@@ -121,7 +123,9 @@ async function runWorker(prompt: string, output: string, logFile: string): Promi
   try {
     await new Promise<void>((ok, fail) => {
       // Argument array avoids shell interpolation; ignored stdin is /dev/null.
-      const child = spawn("codex", ["--search", "exec", "--skip-git-repo-check", "-s", "read-only", "-m", "gpt-6.1-terra",
+      const child = spawn(useClaude ? process.execPath : "codex", useClaude
+        ? ["--import", "tsx", "scripts/claude-report-worker.ts", pickModel, SCHEMA, output, "search", prompt]
+        : ["--search", "exec", "--skip-git-repo-check", "-s", "read-only", "-m", pickModel,
         "--output-schema", SCHEMA, "-o", output, prompt], { cwd: ROOT, detached: true, stdio: ["ignore", logFd, logFd] });
       let timedOut = false;
       let killTimer: ReturnType<typeof setTimeout> | undefined;
@@ -172,7 +176,7 @@ export async function main(): Promise<void> {
       items: selectTopPicks(input).map((pick) => ({ pick, status: "pending", analysis: null, error: "" })) };
     const save = () => { snapshot.generatedAt = new Date().toISOString(); saveSnapshot(snapshot, dataDir); };
     save();
-    console.log(`[pick-deepdive] ${date} 開始 ${snapshot.items.length} 檔，模型 gpt-6.1-terra`);
+    console.log(`[pick-deepdive] ${date} 開始 ${snapshot.items.length} 檔，模型 ${pickModel}`);
     heartbeat = setInterval(() => console.log(`[pick-deepdive] ${snapshot.items.filter((i) => i.status !== "pending").length}/${snapshot.items.length} 已結束`), 60_000);
     const outcomes = await Promise.allSettled(snapshot.items.map(async (item, index) => {
       const base = resolve(workDir, `${date}-${index + 1}-${item.pick.side}-${item.pick.code}`);

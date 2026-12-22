@@ -1,3 +1,4 @@
+import { classifier, instrument, primaryGroup } from "./lib/stock-classification.ts";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
@@ -121,21 +122,12 @@ function opticalRule(): Rule {
   return rule("光通訊/CPO矽光子", "CPO 光通訊 矽光子 台股", "800G 光模組");
 }
 
-function inferRule(stock: Stock, direction: Direction): Rule {
+function inferRule(stock: Stock, lookup: ReturnType<typeof classifier>): Rule {
+  const product = instrument(stock) ?? primaryGroup(stock.code);
+  if (product) return rule(product, stock.name);
   if (STOCK_RULES[stock.code]) return STOCK_RULES[stock.code];
-
-  const name = stock.name;
-  if (/光|LED|晶|鼎元|宏齊|佰鴻|光鋐|GIS/.test(name)) return rule("LED/顯示與光電", "LED 顯示 光電 台股");
-  if (/化|塑|材料|樹脂|達興|聚和|德淵|華夏/.test(name)) return rule("化工/塑化與特用材料", "化工 塑化 特用材料 台股");
-  if (/建|營|工|開發|愛山林|名軒/.test(name)) return rule("營建/不動產與工程承攬", "營建 不動產 工程 台股");
-  if (/生|藥|醫|康|喬山|三顧/.test(name)) return rule("生技醫療/健康照護", "生技 醫療 健康照護 台股");
-  if (/機|鋼|金|車|精|川湖|南俊|晟銘/.test(name)) return rule("機械/車用與金屬加工", "機械 車用 金屬加工 台股");
-  if (/訊|網|通|電腦|資訊|資|創|軟|遊戲/.test(name)) return rule("資訊服務/網通與工業電腦", "資訊服務 網通 工業電腦 台股");
-  if (/電|科|半|矽|晶|封|測/.test(name)) return rule("電子零組件/半導體個股整理", "電子零組件 半導體 台股");
-
-  return direction === "gainer"
-    ? rule("其他強勢個股事件整理", "台股 強勢 個股 事件")
-    : rule("其他弱勢個股事件整理", "台股 弱勢 個股 事件");
+  const category = lookup(stock).category ?? "待確認";
+  return rule(category, stock.name, category);
 }
 
 function stockLabel(stock: Stock): string {
@@ -143,16 +135,8 @@ function stockLabel(stock: Stock): string {
 }
 
 function preliminaryStory(category: string, direction: Direction, members: Stock[]): string {
-  const names = members.slice(0, 3).map((stock) => stock.name).join("、");
-  const focus = category
-    .replace(/個股事件整理/g, "題材輪動")
-    .replace(/與/g, "、")
-    .replace(/\//g, "、");
-
-  if (direction === "gainer") {
-    return `${focus}的市場焦點在需求升級、規格提升或報價預期改善，${names}是這組最容易被資金辨識的代表股。若短線沒有單一新聞，仍要從產業鏈位置、接單能見度、法人資金與同題材延伸來寫清楚交易邏輯。`;
-  }
-  return `${focus}的賣壓通常來自前波漲多後籌碼調節、報價或庫存預期降溫、長假前資金收斂，${names}是觀察這條線的代表股。故事要保留產業亮點，同時交代市場為何降低追價意願。`;
+  const leaders = members.slice(0, 3).map(s => `${s.name} ${s.pct.toFixed(2)}%`).join("、");
+  return `${category}在${direction === "gainer" ? "漲幅" : "跌幅"}榜有 ${members.length} 檔，${leaders}。`;
 }
 
 function slugify(input: string): string {
@@ -164,10 +148,10 @@ function slugify(input: string): string {
     .slice(0, 64) || "group";
 }
 
-function buildTasks(market: MarketData, direction: Direction, stocks: Stock[]) {
+function buildTasks(market: MarketData, direction: Direction, stocks: Stock[], lookup: ReturnType<typeof classifier>) {
   const groups = new Map<string, { rule: Rule; members: Stock[] }>();
   for (const stock of stocks) {
-    const stockRule = inferRule(stock, direction);
+    const stockRule = inferRule(stock, lookup);
     const existing = groups.get(stockRule.category);
     if (existing) {
       existing.members.push(stock);
@@ -197,9 +181,10 @@ function main() {
   const gainerStocks = onlyCodes ? market.gainers.filter((s) => onlyCodes.has(s.code)) : market.gainers;
   const loserStocks = onlyCodes ? market.losers.filter((s) => onlyCodes.has(s.code)) : market.losers;
 
+  const lookup = classifier(market.tradingDate);
   const tasks = [
-    ...buildTasks(market, "gainer", gainerStocks),
-    ...buildTasks(market, "loser", loserStocks),
+    ...buildTasks(market, "gainer", gainerStocks, lookup),
+    ...buildTasks(market, "loser", loserStocks, lookup),
   ];
 
   if (onlyCodes) {

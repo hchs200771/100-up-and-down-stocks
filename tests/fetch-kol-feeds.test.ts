@@ -22,9 +22,9 @@ test("X inboxes produce independent bundles and an unavailable inbox only warns"
     publishedAt: "2026-11-20",
     postIds: ["x:QQ_Timmy/123"],
   }]);
-  const writeInbox = (filename: string, handle: string, name: string) => {
-    const posts = [{ id: "123", url: "https://example.com/", postedAt, text: "Test post", images: "" }];
-    writeFileSync(resolve(dir, `data/kol/x-inbox/${filename}.json`), JSON.stringify({ handle, name, capturedAt: postedAt, posts }));
+  const writeInbox = (filename: string, handle: string, name: string, capturedAt = postedAt, empty = false) => {
+    const posts = empty ? [] : [{ id: "123", url: "https://example.com/", postedAt, text: "Test post", images: "" }, { id: "123", url: "https://example.com/", postedAt, text: "Test post", images: "" }];
+    writeFileSync(resolve(dir, `data/kol/x-inbox/${filename}.json`), JSON.stringify({ handle, name, capturedAt, posts }));
   };
   const emptyFeeds = "data:text/javascript," + encodeURIComponent('globalThis.fetch = async () => new Response("");');
   const runFetch = () => {
@@ -44,7 +44,10 @@ test("X inboxes produce independent bundles and an unavailable inbox only warns"
   };
 
   writeInbox("QQ_Timmy", "QQ_Timmy", "駿哥");
-  assert.match(runFetch(), /Bill Ackman（X） posts failed: ENOENT/);
+  const missingInboxWarning = runFetch();
+  assert.match(missingInboxWarning, /Bill Ackman（X） posts failed: ENOENT/);
+  assert.match(missingInboxWarning, /Bill Ackman（X） X inbox 上次擷取時間：未知；本次擷取未確認/);
+  assert.match(missingInboxWarning, /顯示方式→開發人員（部分版本稱檢視）.*勾選包含 Apple 事件與 JavaScript 的選項/);
   assert.deepEqual(readKolProgress(progress).map((item) => item.id), [`x:QQ_Timmy@${tradingDate}`]);
 
   writeInbox("BillAckman", "QQ_Timmy", "Bill Ackman");
@@ -61,4 +64,18 @@ test("X inboxes produce independent bundles and an unavailable inbox only warns"
     assert.equal(bundles[index].url, `https://x.com/${handle}`);
     assert.ok(String(bundles[index].text).includes(`https://x.com/${handle}/status/123`));
   }
+
+  writeInbox("QQ_Timmy", "QQ_Timmy", "駿哥", "2026-11-22T15:59:59Z");
+  let warning = runFetch();
+  assert.match(warning, /QQ_Timmy X inbox 上次擷取時間：2026-11-22T15:59:59Z；本次擷取未確認/);
+  assert.match(warning, /顯示方式→開發人員（部分版本稱檢視）.*勾選包含 Apple 事件與 JavaScript 的選項/);
+  assert.deepEqual(readKolProgress(progress)[0].postIds, ["x:QQ_Timmy/123"]);
+
+  writeInbox("QQ_Timmy", "QQ_Timmy", "駿哥", "2026-11-22T16:00:00Z");
+  assert.doesNotMatch(runFetch(), /QQ_Timmy X inbox 上次擷取時間/);
+
+  writeInbox("QQ_Timmy", "QQ_Timmy", "駿哥", "invalid", true);
+  warning = runFetch();
+  assert.match(warning, /上次擷取時間：invalid；本次擷取未確認，無法判定帳號是否有新貼文/);
+  assert.deepEqual(readKolProgress(progress)[0].postIds, ["x:QQ_Timmy/123"]);
 });

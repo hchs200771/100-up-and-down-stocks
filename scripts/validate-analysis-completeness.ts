@@ -1,9 +1,11 @@
+import { generic, instrument } from "./lib/stock-classification.ts";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 interface Group { category: string; stocks: string[] }
 interface Analysis { date?: string; gainers?: Group[]; losers?: Group[] }
-interface Market { tradingDate?: string; gainers?: unknown[]; losers?: unknown[] }
+interface Stock {code:string; name:string}
+interface Market { tradingDate?: string; gainers?: Stock[]; losers?: Stock[] }
 
 const analysisPath = resolve(process.argv[2] ?? "data/analysis-latest.json");
 const skeletonPath = resolve(process.argv[3] ?? "data/tmp/analysis-skeleton.json");
@@ -25,6 +27,19 @@ for (const side of ["gainers", "losers"] as const) {
   if (marketCount > 0 && skeletonGroups.length === 0) errors.push(`${side}: market has ${marketCount} stocks but skeleton is empty`);
   if (skeletonGroups.length > 0 && analysisGroups.length === 0) errors.push(`${side}: skeleton has ${skeletonGroups.length} groups but analysis is empty`);
 
+  const remaining = new Map((market[side] ?? []).map(s=>[s.code,s]));
+  for(const group of analysisGroups){
+    if(generic(group.category) && group.category!=="待確認") errors.push(side+" 未拆分大類 "+group.category);
+    for(const label of group.stocks){
+      const code=label.match(/\((\w+)\)$/)?.[1]??"";
+      const row=remaining.get(code);
+      if(!row || label!==row.name+"("+row.code+")") { errors.push(side+" 非原榜成員、重複或名稱錯誤 "+label); continue; }
+      remaining.delete(code);
+      const product=instrument(row);
+      if(product ? product!==group.category : /ETF|ETN/.test(group.category)) errors.push(side+" 商品分類不符 "+label+" "+group.category);
+    }
+  }
+  if(remaining.size)errors.push(side+" 缺漏 "+[...remaining.keys()].join(","));
   const expected = new Map(skeletonGroups.map((group) => [group.category, JSON.stringify(group.stocks)]));
   const actual = new Map(analysisGroups.map((group) => [group.category, JSON.stringify(group.stocks)]));
   for (const [category, stocks] of expected) {

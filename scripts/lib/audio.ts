@@ -87,8 +87,14 @@ export async function writeScript(promptFile: string, input: unknown, output: st
   // 不讀取工作區、不呼叫工具，持倉資料僅透過本次明確提供的輸入。
   for (let attempt = 0; attempt < 2; attempt++) {
     if (existsSync(output)) unlinkSync(output);
-    await command("codex", ["exec", "--skip-git-repo-check", "-s", "read-only", "-m", AUDIO_SCRIPT_MODEL, "-o", output,
-      prompt + (attempt ? `\n上次字數不合，務必寫 ${min} 到 ${max} 字元。` : "")], output + ".log");
+    const request = prompt + (attempt ? `\n上次字數不合，務必寫 ${min} 到 ${max} 字元。` : "");
+    if (process.env.REPORT_CLAUDE_WORKERS === "1") {
+      await command(process.execPath, ["--import", "tsx", "scripts/claude-report-worker.ts",
+        AUDIO_SCRIPT_MODEL, "-", output, "read", request], output + ".log");
+    } else {
+      await command("codex", ["exec", "--skip-git-repo-check", "-s", "read-only", "-m", AUDIO_SCRIPT_MODEL,
+        "-o", output, request], output + ".log");
+    }
     const script = readFileSync(output, "utf8").trim();
     if (script.length >= min && script.length <= max && !/https?:\/\/|```|^#{1,6} /m.test(script)) {
       writeFileSync(output, script + "\n", { mode: 0o600 });

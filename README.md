@@ -26,7 +26,7 @@
 
 ## 快速開始
 
-需要 Node.js 20 以上，以及 [Codex CLI](https://github.com/openai/codex) 或 [Claude Code](https://claude.com/claude-code) 其中之一（已登入）。
+需要 Node.js 20 以上，以及 [Codex CLI](https://github.com/openai/codex) 與 [Claude Code](https://claude.com/claude-code) 均需登入。獨立 Claude 流程可只登入 Claude Code。
 
 ```bash
 npm install
@@ -36,7 +36,7 @@ npm run report
 
 報告只發布到網頁（GitHub Pages），2026-10-07 起不再寄信，`.env.local` 沒有必填的變數。
 
-`npm run report` 會自動選引擎：本機有 `codex` 就用 Codex，沒有就用 Claude Code。
+`npm run report` 會自動選引擎：本機有 `codex` 且已登入就用 Codex，沒有就用 Claude Code。
 要指定時用 `npm run report:codex` 或 `npm run report:claude`，也可以設 `DAILY_REPORT_ENGINE=codex|claude`。
 
 ## 每日流程
@@ -75,11 +75,16 @@ CODEX_REPORT_START_STAGE=research npm run report:codex
 
 ### 模型與並行數
 
+Codex 流程預設使用 Astra Medium 三次，漲跌各一次分類、一次市場與產業總結。每次分類只提供單側名單及標準族群名稱。總結使用當日行情、首頁判讀、研究骨架與近期記憶摘要。Opus 5.5 先完成分析、操作建議與記憶。選股池和 KOL 整理後，Astra 在同一次總結挑出最多三檔多空觀察股，程式核對日期與方向後同步兩段總結至記憶。若 Astra 分類失敗，該側沿用規則分類。總結失敗則保留 Opus 原稿並略過交易重點，日誌會標明。Sonnet 負責族群、國際、逐場法說及選股研究，Opus 負責法說總覽，Haiku 負責 KOL 與公開口播。獨立 Claude 流程維持原設定。
+
 | 變數 | 預設值 | 用途 |
 | --- | --- | --- |
-| `CODEX_CONTROLLER_MODEL` | `gpt-6.1-sol`（目前最強） | 切族群任務 |
-| `CODEX_GROUP_WORKER_MODEL` | `gpt-5.6-luna` | 族群新聞研究 |
-| `CODEX_FINALIZER_MODEL` | `gpt-5.6-sol` | 彙總與盤後總結 |
+| `CODEX_CONTROLLER_ENGINE`、`CODEX_FINALIZER_ENGINE` | `codex`、`claude` | 分類與報告組裝引擎 |
+| `CODEX_CONTROLLER_MODEL`、`CODEX_SUMMARY_MODEL` | `gpt-6.3-astra` | 分類與兩段總結 |
+| `CODEX_BRAIN_EFFORT` | `medium` | 分類及總結推理用量 |
+| `CLAUDE_FINALIZER_MODEL` | `claude-opus-5-5` | 報告組裝、策略與記憶 |
+| `CODEX_GROUP_WORKER_MODEL`、`CODEX_INTL_MODEL`、`CODEX_KOL_MODEL` | `sonnet`、`sonnet`、`haiku` | Claude 族群研究、國際與 KOL 摘要 |
+| `CODEX_CLAUDE_DRAFT`、`CODEX_CLAUDE_DRAFT_MODEL` | `0`、`sonnet` | 設為 `1` 可另產生平行底稿 |
 | `CODEX_GROUP_MAX_CONCURRENCY` | `10` | 同時跑幾個 worker |
 | `CODEX_REFINE_GROUP_TASKS` | `1` | 設 `0` 停用固定規則修正 |
 | `CLAUDE_CONTROLLER_MODEL` | `opus`（最新 Opus） | Claude 版的切族群任務 |
@@ -110,7 +115,9 @@ npm run positions        # 分析凱基期貨持倉（見下方）
 
 **進版控**（其他機器 clone 下來就有）：
 
-- `data/taxonomy.json`：族群標準名稱與別名
+- `data/taxonomy.json` 保存族群標準名稱與別名。
+- `scripts/lib/stock-classification.ts` 按代號提供主業參考。每日分類會比對固定族群、月營收產業別與交易日前最近 40 份歷史分析。歷史題材可能變動或誤分，僅供輔助。備援不靠公司名稱單字推測產業，查無依據會標「待確認」。
+- 漲跌榜保留小族群。ETF 與 ETN 分區列出，發布前逐檔比對原榜成員與商品類別。可在兩個族群分頁搜尋代號、名稱或族群。
 - `data/sector-baskets.json`：RRG 固定族群籃子。改完一定要跑 `npx tsx scripts/verify-baskets.ts` 對帳代號
 - `data/tdcc-history/`、`data/cb-pledge-history/`：集保與設質的週快照（官方只提供最新一週，要自己累積）
 - `data/stock-picks-history/`：每日選股池快照
@@ -168,3 +175,10 @@ npm run lint     # TypeScript 型別檢查
 - `.claude/skills/`：Claude Code 手動流程（`daily-stock-report`）與維護說明（`stock-report-maintenance`）
 - `docs/wide-market-scan-conclusion.md`：全台股因子掃描的結論（17 條規則、81 個窗口）
 - [新因子研究判讀](docs/novel-factor-backtest-review.md)：包含沒有改善的結果、限制、尚未測的項目與重跑方式
+
+
+### 首頁交易重點
+
+綜合判讀與價格反轉初篩分開顯示。多方來源為反轉名單、多方操作建議及長短線選股池，空方從跌幅榜與有個股期的股票找出前五日走高、靠近區間高點後轉跌者。排除成交不足 5,000 萬元、當日漲跌達 8%、低流動性、注意與處置股。資料以總結當時已完成的快照為限，背景個股深挖及未完成法說不納入。
+
+「優先評估」是尚未回測的保守分級。五日急跌達 7%、趨勢資料缺失、當沖比超過 40% 時不升級。多方需綠燈、操作建議已列可介入、族群啟動或擴散且行動為核心加碼或標準持有、當日上漲與法人買超。空方需紅燈、個股期標記、當日下跌與法人賣超。符合仍須模型核對反證，可全部從缺。未核實實際期貨流動性與券源。

@@ -1,3 +1,7 @@
+import { instrument } from "./lib/stock-classification";
+import { renderFuturesBadge } from "./lib/futures-badge";
+import { renderFocus, type Focus } from "./lib/trade-focus";
+import { renderDecisionBoard } from "./lib/decision-board";
 import { renderForeignSpotSignal } from "./lib/foreign-spot-card";
 import { summarizeWatch, WATCH_LEVEL_LABELS, type WatchSnapshot } from "./lib/hedge-fund-watch";
 import type { ForeignSpotReport } from "./fetch-foreign-spot-signal";
@@ -303,6 +307,7 @@ interface Analysis {
   summary: string;
   marketSummary?: string;
   longTermStrategy?: string;
+  tradeFocus?: Focus;
   playbook?: string;
   intl?: IntlBlock;
   kol?: KolBlock;
@@ -341,12 +346,6 @@ function resolveStock(stockStr: string, stockMap: Record<string, StockMeta>, cod
     name: rawName,
     meta: code ? stockMap[code] : undefined,
   };
-}
-
-function renderFuturesBadge(meta?: StockMeta): string {
-  if (!meta?.futures) return "";
-  const label = futuresLabel(meta.futures);
-  return `<span style="font-size: 12px; background-color: #e0e7ff; color: #4338ca; padding: 2px 4px; border-radius: 4px; margin-left: 4px;">期貨(${label})</span>`;
 }
 
 function renderStockChipBadges(meta?: StockMeta): string {
@@ -457,7 +456,7 @@ function renderCategoryBlock(
   const pctColor = kind === "gainer" ? "#dc2626" : "#16a34a";
   const storyLabelColor = kind === "gainer" ? "#991b1b" : "#166534";
   const storyBorder = kind === "gainer" ? "#fecaca" : "#bbf7d0";
-  const storyLabel =
+  const storyLabel = /ETF|ETN/.test(g.category) ? "商品追蹤方向" :
     kind === "gainer" ? "💡 產業故事與上漲原因：" : "💡 產業故事與下跌原因：";
 
   // Header badges
@@ -2148,7 +2147,7 @@ const relText = (n: number | null | undefined) =>
   n == null ? "—" : `<span style="color:${upDown(n)}; font-weight:bold;">${n > 0 ? "+" : ""}${n.toFixed(1)}pp</span>`;
 
 /**
- * 首頁「資金流向：主流與弱勢」卡片。漲跌幅前 100 名偏向波動大的小型股，穩定走強的族群
+ * 首頁「中期相對強弱」卡片。漲跌幅前 100 名偏向波動大的小型股，穩定走強的族群
  * （例：2026-10～11 的紡織、資安）常擠不進榜；這張卡片用固定籃子的中期相對強度補上這個盲點。
  */
 function renderMoneyFlow(rrg: RrgBlock | null | undefined, link: string): string {
@@ -2186,7 +2185,7 @@ function renderMoneyFlow(rrg: RrgBlock | null | undefined, link: string): string
   }).join("");
   return `<div style="background:#fff; border:2px solid #c7d2fe; border-radius:10px; padding:12px 14px; margin-bottom:12px;">
       <style>.money-flow-chip > summary::-webkit-details-marker{display:none}</style>
-      <div style="margin-bottom:8px;"><span style="font-size:15px; font-weight:800; color:#111827;">🧭 資金流向：主流與弱勢</span>
+      <div style="margin-bottom:8px;"><span style="font-size:15px; font-weight:800; color:#111827;">🧭 中期相對強弱</span>
         <span style="font-size:11px; color:#9ca3af;"> 資料至 ${escHtml(rrg!.asOf)}</span>
         ${link ? `<span style="float:right;">${link}</span>` : ""}</div>
       ${cols}
@@ -2991,7 +2990,7 @@ function renderHome(h: HomeInput): string {
           )
           .join("")
       : `<p style="margin:0; font-size:13px; line-height:1.8;">${escHtml(a.playbook).replace(/\n/g, "<br>")}</p>`;
-    playbook = card("🎯 今天怎麼做", body, more(tabHref("🎯 操作建議"), "含長線策略"));
+    playbook = card("🎯 多方操作建議", body, more(tabHref("🎯 操作建議"), "含長線策略"));
   }
 
   // 4. 各名單今天的狀態。右側標資料日期：日資料若不是今天，標橘色提醒是舊的。
@@ -3088,7 +3087,7 @@ function renderHome(h: HomeInput): string {
   line("🎙️ KOL", a.kol?.overview, tabHref("🎙️ KOL 觀點"));
   const context = ctx.length ? card("🧭 背景", `<div style="margin-top:-7px;">${ctx.join("")}</div>`) : "";
 
-  return `<div style="margin-bottom:20px;">${audioPlayer}<!--WORLD_MARKETS-->${renderMarketRegime(a.intl)}${renderHoldingLevel(h.taiexTrend, h.mo)}${renderMoneyFlow(a.rrg, more(tabHref("🔄 族群輪動"), "族群輪動"))}${summary}${gauges}${playbook}${lists}${context}</div>`;
+  return `<div style="margin-bottom:20px;">${audioPlayer}${renderFocus(a.date,a.tradeFocus)}${renderDecisionBoard(a.date)}<!--WORLD_MARKETS-->${renderMarketRegime(a.intl)}${renderHoldingLevel(h.taiexTrend, h.mo)}${renderMoneyFlow(a.rrg, more(tabHref("🔄 族群輪動"), "族群輪動"))}${summary}${gauges}${playbook}${lists}${context}</div>`;
 }
 
 function sortGroupsByMemberCount(groups: CategoryGroup[]): CategoryGroup[] {
@@ -3103,10 +3102,40 @@ function sortGroupsByMemberCount(groups: CategoryGroup[]): CategoryGroup[] {
 }
 
 function renderHtml(a: Analysis, stockMap: Record<string, StockMeta>, codeByName: Map<string, string>, market?: MarketBlock | null, retailHistory?: MarketHistoryEntry[], contrib?: IndexContribution | null, tdcc?: DivergenceReport | null, marginHistory?: MarginHistoryEntry[], mo?: MarginOptionsReport | null, picks?: PicksReport | null, sentiment?: SentimentHistory, taiexTrend?: TaiexTrend | null, foreignSpot?: ForeignSpotReport | null): string {
-  const sortedGainers = sortGroupsByMemberCount(a.gainers);
-  const gainersHtml = sortedGainers.map((g) => renderCategoryBlock(g, stockMap, codeByName, "gainer")).join("");
-  const losersHtml = sortGroupsByMemberCount(a.losers)
-    .map((g) => renderCategoryBlock(g, stockMap, codeByName, "loser")).join("");
+  const groupList = (groups: CategoryGroup[], kind: "gainer" | "loser") => {
+    const ordered = sortGroupsByMemberCount(groups);
+    const funds = new Set(ordered.filter(g=>g.stocks.length && g.stocks.every(label=>instrument(resolveStock(label,stockMap,codeByName)))));
+    const section = (title:string, rows: CategoryGroup[]) => {
+      if (!rows.length) return "";
+      const count = rows.reduce((n,g)=>n+g.stocks.length,0);
+      return `<section data-asset-section><h3>${title} · ${rows.length} 組 / ${count} 檔</h3>${rows.map(g=>
+        `<div data-sector-key="${escHtml([g.category,...g.stocks].join(" ")).replaceAll('"',"&quot;")}">${renderCategoryBlock(g,stockMap,codeByName,kind)}</div>`
+      ).join("")}</section>`;
+    };
+    return `<div class="sector-directory">
+      <input type="search" aria-label="搜尋本榜代號、名稱或族群" placeholder="搜尋本榜代號、名稱或族群" style="box-sizing:border-box;width:100%;padding:10px 12px;border-radius:8px;border:1px solid #94a3b8;font-size:16px">
+      <p hidden data-no-sector>本榜沒有符合的族群或標的。</p>
+      ${section("個股族群",ordered.filter(g=>!funds.has(g)))}
+      ${section("ETF 與 ETN",ordered.filter(g=>funds.has(g)))}
+      <script>
+      (function(root){
+        root.querySelector('input').addEventListener('input',function(){
+          var query=this.value.toLowerCase().trim(), found=false;
+          root.querySelectorAll('[data-asset-section]').forEach(function(section){
+            var visible=false;
+            section.querySelectorAll('[data-sector-key]').forEach(function(row){
+              row.hidden=!row.dataset.sectorKey.toLowerCase().includes(query);
+              if(!row.hidden) visible=found=true;
+            });
+            section.hidden=!visible;
+          });
+          root.querySelector('[data-no-sector]').hidden=found;
+        });
+      })(document.currentScript.parentElement);
+      </script></div>`;
+  };
+  const gainersHtml = groupList(a.gainers,"gainer");
+  const losersHtml = groupList(a.losers,"loser");
   const longTermStrategyHtml = a.longTermStrategy
     ? `<div style="background-color: #eef6ff; border: 1px solid #bfdbfe; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
       <h3 style="margin-top: 0; color: #1d4ed8;">🧭 長線策略與進出場</h3>
@@ -3115,7 +3144,7 @@ function renderHtml(a: Analysis, stockMap: Record<string, StockMeta>, codeByName
     : "";
   const playbookHtml = a.playbook
     ? `<div style="background-color: #fff7ed; border: 1px solid #fed7aa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
-      <h3 style="margin-top: 0; color: #c2410c;">🎯 操作建議</h3>
+      <h3 style="margin-top: 0; color: #c2410c;">🎯 多方操作建議</h3>
       <p style="line-height: 1.7; margin-bottom: 0; color: #7c2d12;">${escHtml(a.playbook).replace(/\n/g, "<br>")}</p>
     </div>`
     : "";

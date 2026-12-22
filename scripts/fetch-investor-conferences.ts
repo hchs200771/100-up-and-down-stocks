@@ -664,10 +664,12 @@ function loadContext() {
 
 // ───────────── 5. Codex 判讀 ─────────────
 
-function runCodex(promptFile: string, outFile: string, schema = SCHEMA_FILE, search = false, effort = EFFORT, model = MODEL): Promise<void> {
+function runAnalysisModel(promptFile: string, outFile: string, schema = SCHEMA_FILE, search = false, effort = EFFORT, model = MODEL): Promise<void> {
   return new Promise((ok, fail) => {
+    const claude = process.env.REPORT_CLAUDE_WORKERS === "1";
     const p = spawn(
-      "codex",
+      claude ? process.execPath : "codex",
+      claude ? ["--import", "tsx", resolve(ROOT, "scripts/claude-report-worker.ts"), model, schema, outFile, search ? "search" : "read"] :
       [...(search ? ["--search"] : []), "exec", "--ephemeral", "--color", "never", "--sandbox", "read-only", "-c", `model_reasoning_effort="${effort}"`,
         "--output-schema", schema, "-o", outFile, "-m", model, "-C", ROOT, "-"],
       { stdio: ["pipe", "ignore", "pipe"] },
@@ -680,7 +682,7 @@ function runCodex(promptFile: string, outFile: string, schema = SCHEMA_FILE, sea
     const timer = setTimeout(() => p.kill("SIGKILL"), CODEX_TIMEOUT_MS);
     p.on("close", (code) => {
       clearTimeout(timer);
-      code === 0 && existsSync(outFile) ? ok() : fail(new Error(`codex exit ${code}: ${err.trim().split("\n").slice(-2).join(" ")}`));
+      code === 0 && existsSync(outFile) ? ok() : fail(new Error(`${model} exit ${code}: ${err.trim().split("\n").slice(-2).join(" ")}`));
     });
   });
 }
@@ -717,7 +719,7 @@ async function analyze(item: ConfResult, deckText: string, transcript: string, p
     try {
       rmSync(outFile, { force: true });
       const t0 = Date.now();
-      await runCodex(promptFile, outFile, SCHEMA_FILE, false, EFFORT, READ_MODEL);
+      await runAnalysisModel(promptFile, outFile, SCHEMA_FILE, false, EFFORT, READ_MODEL);
       item.analysis = JSON.parse(readFileSync(outFile, "utf8"));
       item.analyzedAt = twIso();
       item.model = READ_MODEL;
@@ -840,7 +842,7 @@ async function structured<T>(name: string, input: unknown, search = false, effor
   try {
     writeAtomic(prompt, readFileSync(resolve(ROOT, `scripts/prompts/investor-conf-${name}-codex.md`), "utf8") + "\n\n## 輸入資料\n" + JSON.stringify(input));
     rmSync(out, { force: true });
-    await runCodex(prompt, out, resolve(ROOT, `scripts/schemas/codex-investor-conf-${name}.schema.json`), search, effort);
+    await runAnalysisModel(prompt, out, resolve(ROOT, `scripts/schemas/codex-investor-conf-${name}.schema.json`), search, effort);
     return JSON.parse(readFileSync(out, "utf8")) as T;
   } finally {
     rmSync(prompt, { force: true });

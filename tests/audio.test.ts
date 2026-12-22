@@ -24,14 +24,19 @@ test("podcast RSS is valid XML, escapes URLs, and retains seven unique episodes"
   const kept = keepEpisodes([...episodes, duplicate]);
   assert.equal(kept.length, 7);
   assert.equal(kept[0].url, duplicate.url);
-  const doc = new JSDOM(podcastRss([...episodes, duplicate]), { contentType: "text/xml" }).window.document;
-  assert.equal(doc.querySelector("parsererror"), null);
-  assert.equal(doc.documentElement.getAttribute("version"), "2.0");
-  assert.equal(doc.querySelectorAll("item").length, 7);
-  assert.equal(doc.querySelector("channel > language")?.textContent, "zh-tw");
-  assert.equal(doc.querySelectorAll("item")[1].querySelector("enclosure")?.getAttribute("url"), episodes[8].url);
-  assert.equal(doc.querySelector("item > guid")?.textContent, "2026-11-10");
-  assert.ok(Number.isFinite(Date.parse(doc.querySelector("pubDate")!.textContent!)));
+  const dom = new JSDOM(podcastRss([...episodes, duplicate]), { contentType: "text/xml" });
+  try {
+    const doc = dom.window.document;
+    assert.equal(doc.querySelector("parsererror"), null);
+    assert.equal(doc.documentElement.getAttribute("version"), "2.0");
+    assert.equal(doc.querySelectorAll("item").length, 7);
+    assert.equal(doc.querySelector("channel > language")?.textContent, "zh-tw");
+    assert.equal(doc.querySelectorAll("item")[1].querySelector("enclosure")?.getAttribute("url"), episodes[8].url);
+    assert.equal(doc.querySelector("item > guid")?.textContent, "2026-11-10");
+    assert.ok(Number.isFinite(Date.parse(doc.querySelector("pubDate")!.textContent!)));
+  } finally {
+    dom.window.close();
+  }
 });
 
 function home() {
@@ -42,34 +47,41 @@ function home() {
   const links = ast.statements.filter((n) => ts.isVariableStatement(n) && /^const (YAHOO_QUOTE|CHART_LINKS)\b/.test(n.getText(ast)));
   const summary = ast.statements.find((n) => ts.isFunctionDeclaration(n) && n.name?.text === "renderSummaryParagraphs")!;
   const js = ts.transpileModule([...links, summary, node].map((n) => n.getText(ast)).join("\n"), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
-  const render = runInNewContext(`${js}\nrenderHome`, { escHtml: (s: string) => s, readDataJson: () => null, renderMarketRegime: () => "", renderHoldingLevel: () => "" });
+  const render = runInNewContext(`${js}\nrenderHome`, { escHtml: (s: string) => s, readDataJson: () => null, renderMarketRegime: () => "", renderHoldingLevel: () => "", renderDecisionBoard: () => "", renderMoneyFlow: () => "", renderFocus: () => "" });
   return render({ a: { date: "2026-11-03", summary: "摘要" }, tabs: [] });
 }
 
 test("rendered home includes top audio player, subscription and Media Session support", async () => {
   const html = home();
   const dom = new JSDOM(html);
-  const audio = dom.window.document.querySelector("audio")!;
-  assert.equal(audio.preload, "none");
-  assert.equal(audio.controls, true);
-  assert.equal(dom.window.document.querySelector("#daily-audio-feed")?.getAttribute("href"), "podcast.xml");
-  assert.ok(html.indexOf('id="daily-audio"') < html.indexOf("今天的結論"));
-  assert.ok(html.includes("mediaSession"));
+  try {
+    const audio = dom.window.document.querySelector("audio")!;
+    assert.equal(audio.preload, "none");
+    assert.equal(audio.controls, true);
+    assert.equal(dom.window.document.querySelector("#daily-audio-feed")?.getAttribute("href"), "podcast.xml");
+    assert.ok(html.indexOf('id="daily-audio"') < html.indexOf("今天的結論"));
+    assert.ok(html.includes("mediaSession"));
+  } finally {
+    dom.window.close();
+  }
 });
 
-test("home audio shows only matching date and reports missing current audio as not started", async () => {
+test("home audio shows only matching date and reports missing current audio as no audio today", async () => {
   for (const state of ["current", "old", "future", "failed"]) {
     const dom = new JSDOM(home(), { url: "https://example.org/", runScripts: "outside-only" });
-    Object.assign(dom.window, { fetch: async () => {
-      if (state === "failed") throw new Error("offline");
-      return { ok: true, json: async () => ({ date: state === "old" ? "2026-11-02" : state === "future" ? "2026-11-04" : "2026-11-03", url: "https://example.org/market.mp3", durationSec: 720 }) };
-    } });
-    dom.window.eval(dom.window.document.querySelector("script")!.textContent!);
-    await new Promise((r) => setTimeout(r, 0));
-    const box = dom.window.document.querySelector<HTMLElement>("#daily-audio")!;
-    if (state === "current") { assert.equal(box.hidden, false); assert.ok(box.textContent?.includes("約 12 分鐘")); }
-    else { assert.equal(box.hidden, false); assert.ok(box.textContent?.includes("語音版尚未啟動")); assert.equal(dom.window.document.querySelector("audio")!.hidden, true); }
-    dom.window.close();
+    try {
+      Object.assign(dom.window, { fetch: async () => {
+        if (state === "failed") throw new Error("offline");
+        return { ok: true, json: async () => ({ date: state === "old" ? "2026-11-02" : state === "future" ? "2026-11-04" : "2026-11-03", url: "https://example.org/market.mp3", durationSec: 720 }) };
+      } });
+      dom.window.eval(dom.window.document.querySelector("script")!.textContent!);
+      await new Promise((r) => setTimeout(r, 0));
+      const box = dom.window.document.querySelector<HTMLElement>("#daily-audio")!;
+      if (state === "current") { assert.equal(box.hidden, false); assert.ok(box.textContent?.includes("約 12 分鐘")); }
+      else { assert.equal(box.hidden, false); assert.ok(box.textContent?.includes("今天沒有語音版")); assert.equal(dom.window.document.querySelector("audio")!.hidden, true); }
+    } finally {
+      dom.window.close();
+    }
   }
 });
 

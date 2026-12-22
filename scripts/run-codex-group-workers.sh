@@ -12,13 +12,15 @@ RESULT_DIR="${CODEX_GROUP_RESULT_DIR:-$PROJECT_DIR/data/tmp/group-results}"
 PROMPT_DIR="$PROJECT_DIR/scripts/prompts"
 WORKER_TEMPLATE="$PROMPT_DIR/group-research-worker-codex.md"
 RESULT_SCHEMA="$PROJECT_DIR/scripts/schemas/codex-group-research.schema.json"
-MODEL="${CODEX_GROUP_WORKER_MODEL:-gpt-6.1-terra}"
-REASONING_EFFORT="${CODEX_GROUP_WORKER_REASONING_EFFORT:-low}"
+MODEL="${CODEX_GROUP_WORKER_MODEL:-sonnet}"
 MAX_WORKERS="${CODEX_GROUP_MAX_WORKERS:-20}"  # 2026-12-05 由 30 降到 20 省 Codex 額度；其餘沿用 controller preliminaryStory
 MAX_CONCURRENCY="${1:-6}"
 POLL_INTERVAL="${CODEX_GROUP_POLL_INTERVAL:-1}"
 WORKER_TIMEOUT_SECONDS="${CODEX_GROUP_WORKER_TIMEOUT_SECONDS:-180}"
 WORKER_MAX_ATTEMPTS="${CODEX_GROUP_WORKER_MAX_ATTEMPTS:-2}"
+BATCH_ENABLED="${CODEX_GROUP_BATCH_ENABLED:-1}"
+BATCH_HELPER="$SCRIPT_DIR/group-research-batch.mjs"
+BATCH_SCHEMA="$SCRIPT_DIR/schemas/codex-group-research-batch.schema.json"
 
 cd "$PROJECT_DIR" || exit 1
 
@@ -131,7 +133,11 @@ run_worker() {
   local task_file="$1"
   local base_name task_json prompt_file output_file
   base_name="$(basename "$task_file" .json)"
-  task_json="$(cat "$task_file")"
+  if [ "$BATCH_ENABLED" = "1" ]; then
+    task_json="$(node "$BATCH_HELPER" compact "$task_file")" || task_json="$(cat "$task_file")"
+  else
+    task_json="$(cat "$task_file")"
+  fi
   prompt_file="$(mktemp)"
   output_file="$RESULT_DIR/${base_name}.json"
 
@@ -149,10 +155,7 @@ run_worker() {
     exit_code=0
     echo "進度 3/5：${base_name} worker attempt ${attempt}/${WORKER_MAX_ATTEMPTS}，timeout ${WORKER_TIMEOUT_SECONDS}s"
     rm -f "$output_file"
-    codex exec --approve-for-me --ephemeral --color never \
-      -c "model_reasoning_effort=\"$REASONING_EFFORT\"" \
-      --output-schema "$RESULT_SCHEMA" -o "$output_file" \
-      -m "$MODEL" -C "$PROJECT_DIR" - < "$prompt_file" &
+    node --import tsx scripts/claude-report-worker.ts "$MODEL" "$RESULT_SCHEMA" "$output_file" search < "$prompt_file" &
     pid="$!"
     elapsed=0
 
@@ -192,36 +195,86 @@ run_worker() {
   return 0
 }
 
+run_batch() {
+  local first="$1" second="$2" prompt_file output_file pid elapsed exit_code
+  prompt_file="$(mktemp)"
+  output_file="$(mktemp)"
+  if ! node "$BATCH_HELPER" prompt "$WORKER_TEMPLATE" "$first" "$second" > "$prompt_file"; then
+    rm -f "$prompt_file" "$output_file"
+    run_worker "$first"; run_worker "$second"; return
+  fi
+  echo "進度 3/5：合併研究 $(basename "$first") + $(basename "$second")"
+  node --import tsx scripts/claude-report-worker.ts "$MODEL" "$BATCH_SCHEMA" "$output_file" search < "$prompt_file" &
+  pid="$!"; elapsed=0; exit_code=0
+  while kill -0 "$pid" 2>/dev/null; do
+    if [ "$elapsed" -ge "$WORKER_TIMEOUT_SECONDS" ]; then
+      pkill -TERM -P "$pid" 2>/dev/null || true
+      kill "$pid" 2>/dev/null || true
+      sleep 2
+      pkill -KILL -P "$pid" 2>/dev/null || true
+      kill -9 "$pid" 2>/dev/null || true
+      wait "$pid" 2>/dev/null || true
+      exit_code=124; break
+    fi
+    sleep "$POLL_INTERVAL"
+    elapsed=$((elapsed + POLL_INTERVAL))
+  done
+  if [ "$exit_code" -eq 0 ]; then wait "$pid" || exit_code="$?"; fi
+  if [ "$exit_code" -ne 0 ] || ! node "$BATCH_HELPER" split "$output_file" "$RESULT_DIR" "$first" "$second"; then
+    echo "進度 3/5：合併研究失敗或結果不完整，回退單組研究"
+    run_worker "$first"
+    run_worker "$second"
+  fi
+  rm -f "$prompt_file" "$output_file"
+}
+
 declare -a running_pids=()
 
 compact_running_pids() {
   local next_pids=()
   local pid
-  for pid in "${running_pids[@]-}"; do
+  for pid in ${running_pids[@]+"${running_pids[@]}"}; do
     if kill -0 "$pid" 2>/dev/null; then
       next_pids+=("$pid")
     fi
   done
-  running_pids=("${next_pids[@]-}")
+  running_pids=()
+  running_pids+=( ${next_pids[@]+"${next_pids[@]}"} )
 }
 
 TOTAL_SELECTED="${#SELECTED_TASK_FILES[@]}"
 TASK_INDEX=0
 
-for task_file in "${SELECTED_TASK_FILES[@]}"; do
+BATCH_PLAN="$(mktemp)"
+if [ "$BATCH_ENABLED" = "1" ]; then
+  if ! node "$BATCH_HELPER" plan "${SELECTED_TASK_FILES[@]}" > "$BATCH_PLAN"; then
+    echo "進度 3/5：配對規劃失敗，回退單組研究"
+    printf '%s\n' "${SELECTED_TASK_FILES[@]}" > "$BATCH_PLAN"
+  fi
+else
+  printf '%s\n' "${SELECTED_TASK_FILES[@]}" > "$BATCH_PLAN"
+fi
+while IFS=$'\t' read -r task_file paired_file; do
+  [ -n "$task_file" ] || continue
   TASK_INDEX=$((TASK_INDEX + 1))
   compact_running_pids
   while [ "${#running_pids[@]}" -ge "$MAX_CONCURRENCY" ]; do
     sleep "$POLL_INTERVAL"
     compact_running_pids
   done
-
-  echo "進度 3/5：開始第 ${TASK_INDEX}/${TOTAL_SELECTED} 個族群個別報告：$(task_progress_label "$task_file")"
-  run_worker "$task_file" &
+  echo "進度 3/5：開始族群研究 ${TASK_INDEX}/${TOTAL_SELECTED}：$(task_progress_label "$task_file")"
+  if [ -n "$paired_file" ]; then
+    TASK_INDEX=$((TASK_INDEX + 1))
+    run_batch "$task_file" "$paired_file" &
+  else
+    run_worker "$task_file" &
+  fi
   running_pids+=("$!")
-done
+done < "$BATCH_PLAN"
+rm -f "$BATCH_PLAN"
 
-for pid in "${running_pids[@]-}"; do
+for pid in ${running_pids[@]+"${running_pids[@]}"}; do
+  [ -n "$pid" ] || continue
   wait "$pid"
 done
 
