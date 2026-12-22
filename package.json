@@ -14,6 +14,7 @@
     "backtest:expanded": "node --import tsx scripts/backtest-price-market-events.ts",
     "report": "bash scripts/run-daily-report-auto.sh",
     "report:codex": "bash scripts/run-daily-report-codex.sh",
+    "report:opus": "bash scripts/run-daily-report-opus.sh",
     "report:claude": "bash scripts/run-daily-report-claude.sh",
     "report:fetch": "tsx scripts/fetch-market-data.ts",
     "report:send": "tsx scripts/send-report.ts",

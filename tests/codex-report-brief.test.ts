@@ -30,10 +30,12 @@ test("Codex role defaults and opt-in overrides are resolved without starting a r
   const defaults = shell.slice(shell.indexOf("CONTROLLER_MODEL="), shell.indexOf('log "run-daily-report-codex-parallel.sh start"'));
   const roles = (env: Record<string, string>) => execFileSync("/bin/bash", ["-uc", defaults +
     'echo "$CONTROLLER_ENGINE $CONTROLLER_MODEL $SUMMARY_MODEL $FINALIZER_ENGINE $CLAUDE_FINALIZER_MODEL $BRAIN_EFFORT $CODEX_GROUP_WORKER_MODEL $INTL_MODEL $KOL_MODEL $INVESTOR_CONF_READ_MODEL $INVESTOR_CONF_MODEL $AUDIO_SCRIPT_MODEL"'],
-    { env: { PROJECT_DIR: ".", ...env }, encoding: "utf8" }).trim();
+    { env: { PROJECT_DIR: ".", REPORT_BRAIN: "astra", ...env }, encoding: "utf8" }).trim();
   assert.equal(roles({}), "codex gpt-6.3-astra gpt-6.3-astra claude claude-opus-5-5 medium sonnet sonnet haiku sonnet claude-opus-5-5 haiku");
   assert.match(roles({ CODEX_CONTROLLER_ENGINE: "claude", CODEX_GROUP_WORKER_MODEL: "custom" }), /^claude .* custom sonnet haiku /);
-  assert.match(shell, /timed summary run_codex_structured_with_timeout/);
+  assert.equal(roles({ REPORT_BRAIN: "opus" }).split(" ").slice(0, 6).join(" "), "claude gpt-6.3-astra claude-opus-5-6 claude claude-opus-5-6 medium");
+  assert.match(defaults, /SUMMARY_RUNNER=run_codex_structured_with_timeout\nif/);
+  assert.match(shell, /timed summary "\$SUMMARY_RUNNER"/);
   assert.match(shell, /timed kol-brief run_claude_prompt_with_timeout/);
   assert.match(shell, /timed intl-brief run_claude_prompt_with_timeout/);
 });

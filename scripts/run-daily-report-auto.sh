@@ -10,7 +10,7 @@ export PATH="${_nvm_bin:+$_nvm_bin:}$HOME/.asdf/shims:$HOME/.local/bin:/opt/home
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
-# DAILY_REPORT_ENGINE=codex|claude 可強制指定，預設 auto。
+# DAILY_REPORT_ENGINE=codex|opus|claude 可強制指定，預設 auto。
 ENGINE="${DAILY_REPORT_ENGINE:-auto}"
 if [ "$ENGINE" = "auto" ]; then
   if command -v codex >/dev/null 2>&1 && codex login status >/dev/null 2>&1; then
@@ -22,8 +22,9 @@ fi
 
 case "$ENGINE" in
   codex)  RUNNER="$SCRIPT_DIR/run-daily-report-codex.sh" ;;
+  opus)   RUNNER="$SCRIPT_DIR/run-daily-report-opus.sh" ;;
   claude) RUNNER="$SCRIPT_DIR/run-daily-report-claude.sh" ;;
-  *) echo "unknown DAILY_REPORT_ENGINE=$ENGINE (expect codex|claude|auto)" >&2; exit 1 ;;
+  *) echo "unknown DAILY_REPORT_ENGINE=$ENGINE (expect codex|opus|claude|auto)" >&2; exit 1 ;;
 esac
 
 echo "[$(date '+%Y-%m-%d %H:%M:%S')] engine=$ENGINE runner=$(basename "$RUNNER")"

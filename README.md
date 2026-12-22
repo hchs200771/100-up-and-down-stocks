@@ -37,7 +37,7 @@ npm run report
 報告只發布到網頁（GitHub Pages），2026-10-07 起不再寄信，`.env.local` 沒有必填的變數。
 
 `npm run report` 會自動選引擎：本機有 `codex` 且已登入就用 Codex，沒有就用 Claude Code。
-要指定時用 `npm run report:codex` 或 `npm run report:claude`，也可以設 `DAILY_REPORT_ENGINE=codex|claude`。
+要指定時用 `npm run report:codex`（Astra 版）、`npm run report:opus`（同一套流程，Astra 的步驟改由 Opus 5.6 做）或 `npm run report:claude`（獨立 Claude 流程），也可以設 `DAILY_REPORT_ENGINE=codex|opus|claude`。
 
 ## 每日流程
 

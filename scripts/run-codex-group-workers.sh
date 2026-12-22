@@ -13,7 +13,8 @@ PROMPT_DIR="$PROJECT_DIR/scripts/prompts"
 WORKER_TEMPLATE="$PROMPT_DIR/group-research-worker-codex.md"
 RESULT_SCHEMA="$PROJECT_DIR/scripts/schemas/codex-group-research.schema.json"
 MODEL="${CODEX_GROUP_WORKER_MODEL:-sonnet}"
-MAX_WORKERS="${CODEX_GROUP_MAX_WORKERS:-20}"  # 2026-12-05 由 30 降到 20 省 Codex 額度；其餘沿用 controller preliminaryStory
+MAX_WORKERS="${CODEX_GROUP_MAX_WORKERS:-8}"  # 2026-12-22 由 20 降到 8；其餘沿用 controller preliminaryStory
+MAX_LOSER_WORKERS="${CODEX_GROUP_MAX_LOSER_WORKERS:-2}"  # 弱勢族群最多佔幾個名額
 MAX_CONCURRENCY="${1:-6}"
 POLL_INTERVAL="${CODEX_GROUP_POLL_INTERVAL:-1}"
 WORKER_TIMEOUT_SECONDS="${CODEX_GROUP_WORKER_TIMEOUT_SECONDS:-180}"
@@ -46,11 +47,12 @@ if [ "${#TASK_FILES[@]}" -eq 0 ]; then
   exit 1
 fi
 
-FILTERED_TASKS_JSON="$(node - "$MAX_WORKERS" "${TASK_FILES[@]}" <<'NODE'
+FILTERED_TASKS_JSON="$(node - "$MAX_WORKERS" "$MAX_LOSER_WORKERS" "${TASK_FILES[@]}" <<'NODE'
 const fs = require('fs');
 
-const maxWorkers = Math.max(1, Number(process.argv[2]) || 30);
-const files = process.argv.slice(3);
+const maxWorkers = Math.max(1, Number(process.argv[2]) || 8);
+const maxLosers = Math.max(0, Number(process.argv[3]) || 0);
+const files = process.argv.slice(4);
 const tasks = files.map((file, index) => {
   const task = JSON.parse(fs.readFileSync(file, 'utf8'));
   const memberCount = Array.isArray(task.members) ? task.members.length : 0;
@@ -76,7 +78,9 @@ const eligible = tasks
     priority: task.memberCount * 100 + (task.retreatSignal ? 120 : 0) + Math.min(50, task.avgPct * 5),
   }))
   .sort((a, b) => b.priority - a.priority || a.index - b.index);
+let losers = 0;
 const selected = eligible
+  .filter((task) => task.direction !== 'loser' || ++losers <= maxLosers)
   .slice(0, maxWorkers)
   .map((task) => ({
     file: task.file,

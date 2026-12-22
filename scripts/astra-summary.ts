@@ -21,6 +21,9 @@ export function sideInput(input: Input, side: "gainers" | "losers") {
     taxonomy: input.taxonomy.categories.map((c) => c.canonical),
   };
 }
+/** 十幾位小數沒有資訊量，還會被本機的敏感資料檢查誤認成卡號。 */
+export const compactJson = (value: unknown) =>
+  JSON.stringify(value, (_, v) => (typeof v === "number" && !Number.isInteger(v) ? Math.round(v * 1e4) / 1e4 : v));
 export function checkedSummary(value: Record<string, unknown>, date: string) {
   if (value.date !== date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) throw Error("總結日期不符");
   const { marketSummary, summary } = value;
@@ -89,7 +92,7 @@ function summaryPrompt(input: Input) {
     `另回答今天最值得考慮交易的是哪幾檔。依盤勢、水位、成交集中、族群、個股量價、法人、營收與風險交叉判斷。playbook 是既有多方操作建議，不可矛盾。KOL 僅供佐證。
 tradeReason 用一句話說明雙向取捨與空手理由。trades 限 candidates 的 code 與 side，依優先順序最多三檔，禁止湊數，可空陣列。逐股給 support 具體支持證據、risk 最強反證、confirm 可觀察的確認條件。各欄最多 55 字。不得編造數字、宣稱券源或保證獲利。
 只有 canPrioritize 為 true 且多項獨立證據同向、確認條件已達成才可列優先評估。等待確認代表尚缺條件；提前觀察只有初步線索；放棄交易只用於說明容易誤判的熱門股。急跌不追空，反彈不等於翻多，同等條件優先有個股期者。\n` +
-    JSON.stringify({
+    compactJson({
       date,
       candidates,
       playbook: analysis.playbook,
@@ -115,7 +118,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       /^.*?，依本 prompt/,
       "只使用下方 JSON，禁止讀檔與使用工具。依本 prompt",
     );
-    console.log(prompt, "\n指定 direction=" + mode.slice(0, -1), JSON.stringify(sideInput(input, mode)));
+    console.log(prompt, "\n指定 direction=" + mode.slice(0, -1), compactJson(sideInput(input, mode)));
   } else if (mode === "prompt") console.log(summaryPrompt(input));
   else if (mode === "apply") {
     const date = input.tradingDate;

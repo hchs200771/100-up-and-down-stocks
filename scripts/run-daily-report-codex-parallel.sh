@@ -21,6 +21,9 @@ TASK_DIR="$TMP_DIR/group-tasks"
 TASK_SNAPSHOT_DIR="$TMP_DIR/group-tasks-backup"
 RESULT_DIR="$TMP_DIR/group-results"
 START_STAGE="${CODEX_REPORT_START_STAGE:-fetch}"
+# astra：分類與總結用 Codex Astra；opus：同樣的步驟改用 Claude Opus 5.6（run-daily-report-opus.sh）。
+REPORT_BRAIN="${REPORT_BRAIN:-astra}"
+case "$REPORT_BRAIN" in astra|opus) ;; *) echo "unknown REPORT_BRAIN=$REPORT_BRAIN (expect astra|opus)" >&2; exit 1 ;; esac
 # 斷點續跑：每段完成就記「交易日 段名」，同一交易日的中斷執行會從下一段接著跑，
 # 不重抓資料、不重跑已完成的 worker。CODEX_REPORT_FRESH=1 強制從頭。
 CHECKPOINT_FILE="$TMP_DIR/report-checkpoint"
@@ -38,6 +41,16 @@ cd "$PROJECT_DIR" || exit 1
 LOG_DIR="$PROJECT_DIR/data/logs"
 mkdir -p "$LOG_DIR"
 LOG_FILE="$LOG_DIR/$(date +%Y-%m-%d_%H%M%S)-codex-parallel.log"
+[ "$REPORT_BRAIN" = astra ] || LOG_FILE="${LOG_FILE%-codex-parallel.log}-$REPORT_BRAIN-parallel.log"
+
+# Astra 版與 Opus 版共用 data/tmp，同時跑會互相覆寫。
+RUN_LOCK="$TMP_DIR/report-run.pid"
+mkdir -p "$TMP_DIR"
+if [ -f "$RUN_LOCK" ] && ps -p "$(cat "$RUN_LOCK")" -o command= 2>/dev/null | grep -q run-daily-report; then
+  echo "已有每日報告在執行（pid $(cat "$RUN_LOCK")），請等它結束" >&2
+  exit 1
+fi
+echo "$$" > "$RUN_LOCK"
 
 notify() {
   local title="$1"
@@ -260,22 +273,29 @@ run_claude_structured_with_timeout() {
   local timeout_seconds="$3"
   local schema_file="$4"
   local output_file="$5"
-  local pid elapsed rc raw_file schema_json
+  local pid elapsed rc raw_file schema_json work="$PROJECT_DIR"
+  local system_prompt='你是台股盤後分類器。只讀指定輸入檔，嚴格依使用者 prompt 與 JSON Schema 回傳結果；不要搜尋、寫檔或延伸執行其他工作。'
+  if [ -z "$CLAUDE_STRUCTURED_TOOLS" ]; then
+    work="${TMPDIR:-/tmp}"   # 不載入專案指示
+    system_prompt='你是台股盤後分析師。只根據使用者訊息內的資料，嚴格依 prompt 與 JSON Schema 回傳結果。'
+  fi
   raw_file="$(mktemp "$TMP_DIR/claude-json-XXXXXX")"
   schema_json="$(cat "$schema_file")"
 
+  cd "$work" || return 1
   claude -p \
     --model "$model_arg" \
     --effort "$CLAUDE_CONTROLLER_EFFORT" \
     --no-session-persistence \
     --disable-slash-commands \
-    --system-prompt '你是台股盤後分類器。只讀指定輸入檔，嚴格依使用者 prompt 與 JSON Schema 回傳結果；不要搜尋、寫檔或延伸執行其他工作。' \
+    --system-prompt "$system_prompt" \
     --output-format json \
     --json-schema "$schema_json" \
-    --tools Read \
-    --allowedTools Read \
+    --tools "$CLAUDE_STRUCTURED_TOOLS" \
+    ${CLAUDE_STRUCTURED_TOOLS:+--allowedTools "$CLAUDE_STRUCTURED_TOOLS"} \
     < "$prompt_file" > "$raw_file" 2>>"$LOG_FILE" &
   pid="$!"
+  cd "$PROJECT_DIR" || return 1
   elapsed=0
 
   while kill -0 "$pid" 2>/dev/null; do
@@ -298,6 +318,7 @@ run_claude_structured_with_timeout() {
   wait "$pid"
   rc=$?
   cat "$raw_file" >> "$LOG_FILE" 2>/dev/null || true
+  node "$PROJECT_DIR/scripts/lib/token-usage.mjs" "$(basename "$output_file")" "$model_arg" "$raw_file" || true
   if [ "$rc" -eq 0 ]; then
     node -e '
       const fs = require("fs");
@@ -364,7 +385,7 @@ read_json_date() {
 }
 
 mark_stage_done() {
-  printf '%s %s\n' "$(market_trading_date)" "$1" > "$CHECKPOINT_FILE"
+  printf '%s %s %s\n' "$(market_trading_date)" "$1" "$REPORT_BRAIN" > "$CHECKPOINT_FILE"
 }
 
 aux_done_today() {
@@ -377,8 +398,8 @@ resume_from_checkpoint() {
   [ "${CODEX_REPORT_FRESH:-0}" = "1" ] && { rm -f "$CHECKPOINT_FILE"; return 0; }
   [ -f "$CHECKPOINT_FILE" ] && [ -f "$PROJECT_DIR/data/market-latest.json" ] || return 0
   [ -n "$(find "$CHECKPOINT_FILE" -mmin "-$RESUME_MAX_AGE_MINUTES" 2>/dev/null)" ] || return 0
-  local cp_date cp_stage next
-  read -r cp_date cp_stage < "$CHECKPOINT_FILE"
+  local cp_date cp_stage cp_brain next
+  read -r cp_date cp_stage cp_brain < "$CHECKPOINT_FILE"
   [ "$cp_date" = "$(market_trading_date)" ] || return 0
   case "$cp_stage" in
     fetch) next=classify ;;
@@ -388,6 +409,8 @@ resume_from_checkpoint() {
     send) next=publish ;;
     *) return 0 ;;
   esac
+  # 另一個版本留下的進度只沿用已抓的資料，分類之後全部自己重做。
+  [ "${cp_brain:-astra}" = "$REPORT_BRAIN" ] || next=classify
   START_STAGE="$next"
   log "從上次中斷處續跑：$cp_date 已完成 ${cp_stage}，START_STAGE=${START_STAGE}（CODEX_REPORT_FRESH=1 可強制從頭）"
 }
@@ -445,6 +468,20 @@ export CODEX_GROUP_WORKER_MODEL="${CODEX_GROUP_WORKER_MODEL:-sonnet}"
 export REPORT_CLAUDE_WORKERS=1
 export INVESTOR_CONF_READ_MODEL=sonnet INVESTOR_CONF_MODEL=claude-opus-5-5 AUDIO_SCRIPT_MODEL=haiku
 BRAIN_EFFORT="${CODEX_BRAIN_EFFORT:-medium}"
+CLAUDE_STRUCTURED_TOOLS=Read
+SUMMARY_RUNNER=run_codex_structured_with_timeout
+if [ "$REPORT_BRAIN" = opus ]; then
+  CONTROLLER_ENGINE=claude
+  FINALIZER_ENGINE=claude
+  OPUS_MODEL="${REPORT_OPUS_MODEL:-claude-opus-5-6}"
+  CLAUDE_CONTROLLER_MODEL="$OPUS_MODEL"
+  CLAUDE_FINALIZER_MODEL="$OPUS_MODEL"
+  SUMMARY_MODEL="$OPUS_MODEL"
+  export INVESTOR_CONF_MODEL="$OPUS_MODEL"
+  CLAUDE_CONTROLLER_EFFORT="$BRAIN_EFFORT"
+  CLAUDE_STRUCTURED_TOOLS=""   # 與 Astra 相同：資料全在 prompt 內，不給工具
+  SUMMARY_RUNNER=run_claude_structured_with_timeout
+fi
 DRAFT_MODEL="${CODEX_CLAUDE_DRAFT_MODEL:-sonnet}"
 INTL_MODEL="${CODEX_INTL_MODEL:-sonnet}"
 INTL_TIMEOUT_SECONDS="${CODEX_INTL_TIMEOUT_SECONDS:-600}"
@@ -475,14 +512,14 @@ fi
 log "CONTROLLER_ENGINE=$CONTROLLER_ENGINE CONTROLLER_MODEL=$CONTROLLER_MODEL FINALIZER_ENGINE=$FINALIZER_ENGINE FINALIZER_MODEL=$FINALIZER_MODEL BRAIN_EFFORT=$BRAIN_EFFORT CODEX_GROUP_WORKER_MODEL=$CODEX_GROUP_WORKER_MODEL SUMMARY_MODEL=$SUMMARY_MODEL INTL_MODEL=$INTL_MODEL KOL_MODEL=$KOL_MODEL CONTROLLER_SPLIT=$CONTROLLER_SPLIT"
 log "CONTROLLER_TIMEOUT_SECONDS=$CONTROLLER_TIMEOUT_SECONDS GROUP_CONCURRENCY=$GROUP_CONCURRENCY"
 
-if ! command -v codex >/dev/null 2>&1; then
+if [ "$REPORT_BRAIN" = astra ] && ! command -v codex >/dev/null 2>&1; then
   log "codex command not found"
   notify "每日股市報告 ❌" "找不到 codex 指令，請先安裝並登入。Log: $LOG_FILE"
   exit 1
 fi
 
 if stage_enabled fetch; then
-  log "Codex CLI $CODEX_CLI $("$CODEX_CLI" --version)"
+  [ "$REPORT_BRAIN" != astra ] || log "Codex CLI $CODEX_CLI $("$CODEX_CLI" --version)"
   log "進度 1/5：開始抓上市/上櫃市場資料"
   if ! timed fetch-market run_tsx scripts/fetch-market-data.ts; then
     log "fetch-market-data.ts exited non-zero"
@@ -677,7 +714,7 @@ if stage_enabled classify; then
     GAINER_OUTPUT="$TMP_DIR/controller-gainer.json"
     LOSER_OUTPUT="$TMP_DIR/controller-loser.json"
     rm -f "$GAINER_OUTPUT" "$LOSER_OUTPUT"
-    if [ "$CONTROLLER_ENGINE" = codex ]; then
+    if [ "$CONTROLLER_ENGINE" = codex ] || [ "$REPORT_BRAIN" = opus ]; then
       node --import tsx scripts/astra-summary.ts gainers > "$GAINER_PROMPT" || exit 1
       node --import tsx scripts/astra-summary.ts losers > "$LOSER_PROMPT" || exit 1
     else
@@ -933,7 +970,7 @@ if stage_enabled send; then
     rm -f "$SUMMARY_FILE"
     log "進度 4/5：市場、產業總結與多空交易判讀 ($SUMMARY_MODEL)"
     if ! node --import tsx scripts/astra-summary.ts prompt > "$SUMMARY_PROMPT" ||
-       ! timed summary run_codex_structured_with_timeout "$SUMMARY_MODEL" "$SUMMARY_PROMPT" "$CONTROLLER_TIMEOUT_SECONDS" "$PROJECT_DIR/scripts/schemas/astra-summary.schema.json" "$SUMMARY_FILE" ||
+       ! timed summary "$SUMMARY_RUNNER" "$SUMMARY_MODEL" "$SUMMARY_PROMPT" "$CONTROLLER_TIMEOUT_SECONDS" "$PROJECT_DIR/scripts/schemas/astra-summary.schema.json" "$SUMMARY_FILE" ||
        ! node --import tsx scripts/astra-summary.ts apply "$SUMMARY_FILE"; then
       log "[warn] Astra 總結失敗，保留 Opus 原稿，略過綜合交易名單"
       rm -f "$SUMMARY_FILE"
