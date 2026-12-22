@@ -26,6 +26,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { twNow } from "./lib/time";
+import { MIN_PRICE_DAYS } from "./lib/price-days";
 
 const ROOT = process.cwd();
 const args = process.argv.slice(2);
@@ -57,8 +58,11 @@ function datesOfArray(path: string): Set<string> {
   }
 }
 
-// 1. 先補收盤價：補完後 price-history 就是「這段期間的交易日曆」，其他序列拿它對帳
-run("backfill-price-history.ts", "--days", String(DAYS));
+// 1. 先補收盤價：補完後 price-history 就是「這段期間的交易日曆」，其他序列拿它對帳。
+// 換到新機器時 price-history 是空的，只補 30 個日曆天只有約 21 根 K 棒，MA60 永遠算不出來、
+// 選股追蹤也沒有 T+20。不足 MIN_PRICE_DAYS 時一次補 120 天；補過有快取，之後回到平常的範圍。
+const priceDays = datesIn(resolve(ROOT, "data/price-history")).length < MIN_PRICE_DAYS ? Math.max(DAYS, 120) : DAYS;
+run("backfill-price-history.ts", "--days", String(priceDays));
 const tradingDays = datesIn(resolve(ROOT, "data/price-history")).filter((d) => d >= since).sort();
 if (!tradingDays.length) {
   console.warn(`[warn] ${since} 之後沒有任何交易日收盤，可能是 API 失敗；略過其餘回補`);

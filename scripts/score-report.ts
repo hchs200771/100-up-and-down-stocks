@@ -37,7 +37,13 @@ interface AnalysisGroup {
   stocks: string[];
   story?: string;
   stage?: string;
+  /** 舊版判斷（順勢／觀察／反轉），9 月底以前的快照才有 */
   call?: string;
+  /** 新版判斷（核心加碼／標準持有／觀察不追／不碰減碼） */
+  entryAction?: string;
+  /** 規則檢查改過 entryAction 時，這裡保留 AI 原本的判斷 */
+  aiEntryAction?: string;
+  entryScore?: number;
 }
 
 interface AnalysisSnapshot {
@@ -60,9 +66,13 @@ interface ScorecardRecord {
   direction: "gainer" | "loser";
   stage?: string;
   call?: string;
+  entryScore?: number;
   members: number;
   t1?: number;
   t5?: number;
+  /** 減去同期全市場等權報酬，避免把大盤漲跌當成判斷力 */
+  x1?: number;
+  x5?: number;
 }
 
 interface DirectionStats {
@@ -71,6 +81,12 @@ interface DirectionStats {
   avgT5: number;
   winRateT1: number;
   winRateT5: number;
+}
+
+interface CallStats extends DirectionStats {
+  /** 相對全市場等權的平均超額報酬（百分點） */
+  avgExcessT1: number;
+  avgExcessT5: number;
 }
 
 interface StageStats {
@@ -88,7 +104,7 @@ interface Scorecard {
       loser: DirectionStats;
     };
     byStage: Record<string, StageStats>;
-    byCall: Record<string, DirectionStats>;
+    byCall: Record<string, CallStats>;
   };
 }
 
@@ -119,6 +135,27 @@ export function computeGroupReturn(
     const t0 = t0Prices[code];
     const tN = tNPrices[code];
     if (t0 === undefined || tN === undefined || t0 === 0) continue;
+    sum += ((tN - t0) / t0) * 100;
+    count++;
+  }
+  return count > 0 ? sum / count : null;
+}
+
+/** AI 當天對族群的判斷。計分對象是 AI，所以優先用規則檢查前的原始判斷。 */
+export function groupCall(group: Pick<AnalysisGroup, "call" | "entryAction" | "aiEntryAction">): string | undefined {
+  return group.aiEntryAction || group.entryAction || group.call || undefined;
+}
+
+/** 全市場等權報酬（%）；兩個日期都有價格的股票才算。 */
+export function computeMarketReturn(
+  t0Prices: Record<string, number>,
+  tNPrices: Record<string, number>,
+): number | null {
+  let sum = 0;
+  let count = 0;
+  for (const [code, t0] of Object.entries(t0Prices)) {
+    const tN = tNPrices[code];
+    if (!(t0 > 0) || !(tN > 0)) continue;
     sum += ((tN - t0) / t0) * 100;
     count++;
   }
@@ -183,7 +220,7 @@ export function buildAggregates(records: ScorecardRecord[]): Scorecard["aggregat
   };
   type StageAcc = { t1s: number[]; t5s: number[] };
   const stageAcc: Record<string, StageAcc> = {};
-  const callAcc: Record<string, DirAcc> = {};
+  const callAcc: Record<string, DirAcc & { x1s: number[]; x5s: number[] }> = {};
 
   for (const r of records) {
     const dir = r.direction;
@@ -211,9 +248,11 @@ export function buildAggregates(records: ScorecardRecord[]): Scorecard["aggregat
 
     if (r.call) {
       if (!callAcc[r.call]) {
-        callAcc[r.call] = { t1s: [], t5s: [], t1Wins: 0, t1Total: 0, t5Wins: 0, t5Total: 0 };
+        callAcc[r.call] = { t1s: [], t5s: [], x1s: [], x5s: [], t1Wins: 0, t1Total: 0, t5Wins: 0, t5Total: 0 };
       }
       const ca = callAcc[r.call];
+      if (r.x1 !== undefined) ca.x1s.push(r.x1);
+      if (r.x5 !== undefined) ca.x5s.push(r.x5);
       if (r.t1 !== undefined) {
         ca.t1s.push(r.t1);
         ca.t1Total++;
@@ -257,16 +296,18 @@ export function buildAggregates(records: ScorecardRecord[]): Scorecard["aggregat
     };
   }
 
-  const byCall: Record<string, DirectionStats> = {};
+  const byCall: Record<string, CallStats> = {};
   for (const [call, acc] of Object.entries(callAcc)) {
     byCall[call] = {
       n: acc.t1Total || acc.t5Total,
       avgT1: avg(acc.t1s),
       avgT5: avg(acc.t5s),
-      // call 一律標在強勢族群上：win = 續漲（>0）。
-      // 「順勢」勝率該高、「反轉」勝率該低，落差就是判斷力的成績單。
+      // 判斷一律標在強勢族群上：win = 續漲（>0）。
+      // 「核心加碼／順勢」該高、「不碰減碼／反轉」該低，落差就是判斷力的成績單。
       winRateT1: rate(acc.t1Wins, acc.t1Total),
       winRateT5: rate(acc.t5Wins, acc.t5Total),
+      avgExcessT1: avg(acc.x1s),
+      avgExcessT5: avg(acc.x5s),
     };
   }
 
@@ -371,6 +412,9 @@ function main() {
     const t1Prices = t1Date ? readJson<Record<string, number>>(resolve(PRICE_HISTORY_DIR, `${t1Date}.json`)) : null;
     const t5Prices = t5Date ? readJson<Record<string, number>>(resolve(PRICE_HISTORY_DIR, `${t5Date}.json`)) : null;
 
+    const m1 = t1Prices ? computeMarketReturn(t0Prices, t1Prices) : null;
+    const m5 = t5Prices ? computeMarketReturn(t0Prices, t5Prices) : null;
+
     for (const direction of ["gainers", "losers"] as const) {
       const groups: AnalysisGroup[] = snap[direction] ?? [];
       for (const group of groups) {
@@ -396,9 +440,14 @@ function main() {
           const stage = tl ? mechanicalStage(tl.strongDates, snapDates, baseDate) : null;
           if (stage) record.stage = stage;
         }
-        if (group.call) record.call = group.call;
+        // 弱勢族群沒有進場判斷，只有強勢族群才記
+        const call = direction === "gainers" ? groupCall(group) : undefined;
+        if (call) record.call = call;
+        if (typeof group.entryScore === "number") record.entryScore = group.entryScore;
         if (t1 !== null && t1 !== undefined) record.t1 = parseFloat(t1.toFixed(2));
         if (t5 !== null && t5 !== undefined) record.t5 = parseFloat(t5.toFixed(2));
+        if (t1 !== null && t1 !== undefined && m1 !== null) record.x1 = parseFloat((t1 - m1).toFixed(2));
+        if (t5 !== null && t5 !== undefined && m5 !== null) record.x5 = parseFloat((t5 - m5).toFixed(2));
 
         records.push(record);
       }
@@ -445,7 +494,7 @@ function main() {
     console.log(`[score] byStage ${stage}: n=${s.n} avgT1=${s.avgT1} avgT5=${s.avgT5}`);
   }
   for (const [call, s] of Object.entries(aggregates.byCall)) {
-    console.log(`[score] byCall ${call}: n=${s.n} avgT1=${s.avgT1} avgT5=${s.avgT5} winT1=${s.winRateT1}% winT5=${s.winRateT5}%`);
+    console.log(`[score] byCall ${call}: n=${s.n} avgT1=${s.avgT1} avgT5=${s.avgT5} excessT5=${s.avgExcessT5} winT1=${s.winRateT1}% winT5=${s.winRateT5}%`);
   }
 
   // ---- Step 5: Upsert market history ----

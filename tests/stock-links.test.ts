@@ -32,6 +32,10 @@ test("stock names use the latest snapshot and theme links escape names and prese
     assert.equal(yahooUrl("9999"), "https://tw.stock.yahoo.com/quote/9999.TW");
     assert.ok(linkifyStocks("舊名稱、聯亞").includes('rel="noopener">舊名稱</a>'));
 
+    // 券商分點與一般用詞不連；名稱後面接漲跌幅仍要連
+    assert.ok(!linkifyStocks("聯亞-中壢大買").includes("<a"));
+    assert.ok(linkifyStocks("聯亞-1.2%").includes(">聯亞</a>"));
+
     assert.equal(stockCode("康友"), "6452");
     assert.equal(stockCode("不存在公司"), undefined);
     const theme = { id: "cpo", name: "光學", recentShare: 0, baselineShare: 0, ratio: 1, z: 0, recentMentions: 0, accelerating: false, tickers: ["3081", "3105", "9998", "9999"] };

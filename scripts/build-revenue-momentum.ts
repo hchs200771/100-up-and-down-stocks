@@ -42,7 +42,9 @@
  *   npx tsx scripts/build-revenue-momentum.ts            # 最新月份（可能還在公布中）
  *   npx tsx scripts/build-revenue-momentum.ts --month 2026-05   # 指定月份（回測用）
  */
+import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { futuresLabel, type StockFutures } from "./lib/stock-futures";
 import { resolve } from "node:path";
 import { twIso, twDate, fmtTw } from "./lib/time";
@@ -324,6 +326,15 @@ const out = {
 if (!explicit) writeFileSync(resolve(ROOT, OUT_LATEST), JSON.stringify(out, null, 2));
 mkdirSync(resolve(ROOT, OUT_HISTORY_DIR), { recursive: true });
 writeFileSync(histPath, JSON.stringify(out, null, 2));
+
+// 月初公布中時，選股池要沿用上個月名單（lib/revenue-carry.ts）。換到新機器沒有那份檔案，補算一次。
+if (!explicit && partial) {
+  const prevMonth = monthsBack(target, 1);
+  if (snaps.has(prevMonth) && !existsSync(resolve(ROOT, OUT_HISTORY_DIR, `${prevMonth}.json`))) {
+    const r = spawnSync(process.execPath, ["--import", "tsx", fileURLToPath(import.meta.url), "--month", prevMonth], { cwd: ROOT, stdio: "inherit" });
+    if (r.status !== 0) console.warn(`[warn] 補算 ${prevMonth} 名單失敗，月初長線榜可能偏少`);
+  }
+}
 
 
 // ---------- 子頁 ----------

@@ -6,6 +6,8 @@ import {
   computeGroupReturn,
   findForwardDates,
   buildAggregates,
+  computeMarketReturn,
+  groupCall,
 } from "../scripts/score-report.ts";
 
 // ---------------------------------------------------------------------------
@@ -127,4 +129,25 @@ test("buildAggregates groups by stage", () => {
   assert.ok(agg.byStage["啟動"]);
   assert.equal(agg.byStage["啟動"].n, 2);
   assert.equal(agg.byStage["啟動"].avgT1, 15);
+});
+
+// ---------------------------------------------------------------------------
+// 新版 entryAction 計分
+// ---------------------------------------------------------------------------
+
+test("groupCall reads entryAction, prefers the AI's original call and still supports old snapshots", () => {
+  assert.equal(groupCall({ entryAction: "標準持有" }), "標準持有");
+  assert.equal(groupCall({ entryAction: "觀察不追", aiEntryAction: "標準持有" }), "標準持有");
+  assert.equal(groupCall({ call: "順勢" }), "順勢");
+  assert.equal(groupCall({}), undefined);
+});
+
+test("byCall reports excess over the equal-weight market so a falling market is not scored as bad judgement", () => {
+  assert.equal(computeMarketReturn({ a: 100, b: 100, gone: 50 }, { a: 90, b: 80 }), -15);
+  assert.equal(computeMarketReturn({}, {}), null);
+  const { byCall } = buildAggregates([
+    { date: "2026-12-01", category: "甲", direction: "gainer", call: "標準持有", members: 3, t1: -1, t5: -5, x1: 1, x5: 4 },
+    { date: "2026-12-02", category: "乙", direction: "gainer", call: "標準持有", members: 3, t1: 3, t5: 1, x1: 2, x5: 2 },
+  ]);
+  assert.deepEqual(byCall["標準持有"], { n: 2, avgT1: 1, avgT5: -2, winRateT1: 50, winRateT5: 50, avgExcessT1: 1.5, avgExcessT5: 3 });
 });

@@ -365,7 +365,7 @@ test("actual renderHome: international signal precedes daily figures and support
   assert.ok(html.includes('class="market-regime"'));
   assert.ok(html.indexOf("國際多空燈號") < html.indexOf("今天的結論"));
   assert.ok(html.includes("資料缺"));
-  assert.ok(html.includes("綠＝可做多"));
+  assert.ok(html.includes("綠＝偏多"));
   assert.ok(html.includes("table-layout:fixed"));
   assert.ok(!html.includes("NaN"));
 });

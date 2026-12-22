@@ -831,6 +831,9 @@ if stage_enabled finalize; then
   fi
   log "進度 4/5：finalizer 已產出 data/analysis-latest.json"
 
+  # 弱勢族群不得列為可介入：要在選股池與網站之前改，三處才會一致
+  run_tsx scripts/enforce-sector-tier.ts || log "[warn] enforce-sector-tier.ts failed; 操作建議可能與族群分級矛盾"
+
   # finalizer 自己寫 analysis-latest.json、不帶 intl；與 Claude runner 一樣在這裡併入國際情勢
   # （數字表 + 若有 data/tmp/intl-brief.txt 則含判讀）。缺這步時國際情勢分頁會整個消失。
   run_tsx scripts/attach-intl.ts || log "[warn] attach-intl.ts failed; 報告將沒有國際區塊"
