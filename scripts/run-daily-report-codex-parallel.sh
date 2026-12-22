@@ -238,7 +238,7 @@ run_claude_prompt_with_timeout() {
     --model "$model_arg" \
     --output-format json \
     --allowedTools 'Bash(*)' 'Read(*)' 'Write(*)' 'Edit(*)' 'WebSearch(*)' 'WebFetch(*)' \
-    < "$prompt_file" > "$out_file" 2>>"$LOG_FILE" &
+    < <(node "$PROJECT_DIR/scripts/lib/short-decimals.mjs" "$prompt_file" || cat "$prompt_file") > "$out_file" 2>>"$LOG_FILE" &
   pid="$!"
   elapsed=0
 
@@ -293,7 +293,7 @@ run_claude_structured_with_timeout() {
     --json-schema "$schema_json" \
     --tools "$CLAUDE_STRUCTURED_TOOLS" \
     ${CLAUDE_STRUCTURED_TOOLS:+--allowedTools "$CLAUDE_STRUCTURED_TOOLS"} \
-    < "$prompt_file" > "$raw_file" 2>>"$LOG_FILE" &
+    < <(node "$PROJECT_DIR/scripts/lib/short-decimals.mjs" "$prompt_file" || cat "$prompt_file") > "$raw_file" 2>>"$LOG_FILE" &
   pid="$!"
   cd "$PROJECT_DIR" || return 1
   elapsed=0

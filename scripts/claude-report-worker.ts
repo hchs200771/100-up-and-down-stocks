@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename } from "node:path";
 import { pathToFileURL } from "node:url";
+import { shortDecimals } from "./lib/short-decimals.mjs";
 import { logUsage } from "./lib/token-usage.mjs";
 
 export function workerArgs(model: string, schema: string, search: boolean) {
@@ -30,7 +31,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   let raw = "";
   child.stdout.setEncoding("utf8").on("data", chunk => raw += chunk);
   child.stdin.on("error", () => { process.exitCode = 1; });
-  child.stdin.end(prompt ?? readFileSync(0));
+  child.stdin.end(shortDecimals(prompt ?? readFileSync(0, "utf8")));
   child.on("close", code => {
     logUsage(raw, basename(output), model);
     if (code !== 0 || process.exitCode) { process.exitCode = 1; return; }

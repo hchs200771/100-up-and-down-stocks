@@ -310,6 +310,8 @@ async function fetchCbBoard(): Promise<{ boardDate: string; bonds: CbInfo[] }> {
       avgUnits: null,
     });
   }
+  // 來源偶爾回空檔（2026-12-22）；當成失敗，由流程沿用上次結果，不要用 0 檔覆蓋。
+  if (!bonds.length) throw new Error(`CB 資訊看板 ${boardDate} 沒有任何債券`);
   return { boardDate, bonds };
 }
 

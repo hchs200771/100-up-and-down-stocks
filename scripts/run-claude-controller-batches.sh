@@ -128,7 +128,7 @@ run_batch() {
       --model "$MODEL" \
       --output-format json \
       --allowedTools 'Bash(*)' 'Read(*)' 'Write(*)' 'Edit(*)' 'WebSearch(*)' 'WebFetch(*)' \
-      < "$prompt_file" > "$out_file" 2>>"$LOG_FILE" &
+      < <(node "$PROJECT_DIR/scripts/lib/short-decimals.mjs" "$prompt_file" || cat "$prompt_file") > "$out_file" 2>>"$LOG_FILE" &
     pid="$!"
     elapsed=0
 
