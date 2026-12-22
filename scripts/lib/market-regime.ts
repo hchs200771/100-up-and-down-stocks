@@ -147,7 +147,7 @@ export function computeMarketRegime(indices: readonly MarketRegimeIndex[] = []):
   let color: MarketRegimeColor = score >= GREEN_THRESHOLD ? "green" : score >= YELLOW_THRESHOLD ? "yellow" : "red";
   if ((usBelow >= 2 || missing.some((key) => US_KEYS.includes(key as typeof US_KEYS[number]))) && color === "green") color = "yellow";
 
-  const label = color === "green" ? "綠燈適合做多" : color === "yellow" ? "黃燈謹慎、減碼或只做強勢" : "紅燈不宜做多";
+  const label = color === "green" ? "綠燈，市場環境偏多" : color === "yellow" ? "黃燈，市場環境轉弱" : "紅燈，市場環境偏空";
   const reasons = expected.map((key) => description(key, byKey.get(key)));
   const caution = usBelow > 0 ? "注意：部分美股指數位於月線下。" : "";
   const missingNote = missing.length ? `缺少資料：${missing.map((key) => NAMES[key]).join("、")}。` : "";
