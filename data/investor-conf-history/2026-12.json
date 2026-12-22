@@ -59478,8 +59478,13 @@
   "videoUrl": "https://www.youtube.com/playlist?list=PLK2JcS6OP9fE",
   "note": "無",
   "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 3529,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-3322-2026-12-21"
+  },
+  "videoStatus": "ok",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": "2026-11 月營收 229 百萬元，YoY +8%，MoM +5%，累計 YoY +2%",
@@ -59505,8 +59510,13 @@
   "videoUrl": "http://irconference.twse.com.tw/3346_33_20261221_ch.mp4",
   "note": "無",
   "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 2825,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-3346-2026-12-21"
+  },
+  "videoStatus": "ok",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": "2026-11 月營收 636 百萬元，YoY -13%，MoM -3%，累計 YoY -12%",
@@ -59516,7 +59526,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
  },
  "3379-2026-12-21": {
   "key": "3379-2026-12-21",
@@ -59533,7 +59543,7 @@
   "note": "無",
   "deck": null,
   "transcript": null,
-  "videoStatus": "處理中",
+  "videoStatus": "等待財報狗／富果整理",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": "2026-11 月營收 65 百萬元，YoY -70%，MoM -27%，累計 YoY -56%",
@@ -59543,7 +59553,7 @@
   "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；等待財報狗／富果整理"
  },
  "3708-2026-12-21": {
   "key": "3708-2026-12-21",
@@ -59559,17 +59569,23 @@
   "videoUrl": "https://youtu.be/qAyGoLfBq64?si=xJHtvgmNvvd15upB",
   "note": "無",
   "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 4205,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-3708-2026-12-21"
+  },
+  "videoStatus": "ok",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": "2026-11 月營收 176 百萬元，YoY +137%，MoM +4%，累計 YoY +45%，YoY 137%，連3月YoY成長，比前三月加速 33pp",
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
  },
  "4128-2026-12-21": {
   "key": "4128-2026-12-21",
@@ -59585,17 +59601,23 @@
   "videoUrl": "http://irconference.twse.com.tw/4128_29_20261221_ch.mp4",
   "note": "簡報資料將依規定公告於公開資訊觀測站;法說會QA將於會後公開於中天官網。",
   "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 4071,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-4128-2026-12-21"
+  },
+  "videoStatus": "ok",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": "2026-11 月營收 155 百萬元，YoY -10%，MoM -9%，累計 YoY +2%",
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
  },
  "4416-2026-12-21": {
   "key": "4416-2026-12-21",
@@ -59611,17 +59633,23 @@
   "videoUrl": "http://irconference.twse.com.tw/4416_5_20261221_ch.MP4",
   "note": "無",
   "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 2484,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-4416-2026-12-21"
+  },
+  "videoStatus": "ok",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": "2026-11 月營收 288 百萬元，YoY +3074%，MoM +11%，累計 YoY +354%",
    "move": "2026-12-22 跌幅前 100（-4.210526315789474%）"
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
  },
  "4503-2026-12-21": {
   "key": "4503-2026-12-21",
@@ -59637,17 +59665,23 @@
   "videoUrl": "http://irconference.twse.com.tw/4503_6_20261221_ch.mp4",
   "note": "會議簡報等資料將依規定於期限前揭露於公開資訊觀測站。",
   "deck": null,
-  "transcript": null,
-  "videoStatus": "處理中",
+  "transcript": {
+   "minutes": 0,
+   "chars": 3208,
+   "source": "fugle",
+   "url": "https://blog.fugle.tw/post/earnings-call-4503-2026-12-21"
+  },
+  "videoStatus": "ok",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": "2026-11 月營收 27 百萬元，YoY -12%，MoM +1%，累計 YoY -24%",
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；影音轉文字中"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；影音轉文字中"
  },
  "4590-2026-12-21": {
   "key": "4590-2026-12-21",
@@ -59664,16 +59698,17 @@
   "note": "無",
   "deck": null,
   "transcript": null,
-  "videoStatus": "無影片",
+  "videoStatus": "等待財報狗／富果整理",
   "deckStatus": "下載失敗",
   "context": {
    "revenue": "2026-11 月營收 152 百萬元，YoY +81%，MoM -5%，累計 YoY +5%",
    "move": null
   },
   "analysis": null,
+  "analysisError": "sonnet exit 1: ",
   "firstSeen": "2026-12-22T23:19:46+08:00",
   "state": "pending",
-  "pendingNote": "尚未判讀；等待財報狗／富果整理"
+  "pendingNote": "判讀失敗，下次重試；簡報下載失敗，下次重試；等待財報狗／富果整理"
  },
  "4720-2026-12-21": {
   "key": "4720-2026-12-21",
