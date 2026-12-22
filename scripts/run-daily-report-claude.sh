@@ -879,6 +879,9 @@ if stage_enabled finalize; then
   fi
   log "進度 4/5：finalizer 已產出 data/analysis-latest.json"
 
+  # 弱勢族群不得列為可介入：要在選股池與網站之前改，三處才會一致
+  run_tsx scripts/enforce-sector-tier.ts || log "[warn] enforce-sector-tier.ts failed; 操作建議可能與族群分級矛盾"
+
   # finalizer 自己寫 analysis-latest.json、不走 assemble，所以這裡再把國際情勢併進 intl 欄位
   run_tsx scripts/attach-intl.ts || log "[warn] attach-intl.ts failed; 報告將沒有國際區塊"
   # 用 skeleton 頂替的報告照樣發布，但不記 finalize 完成：下次執行會從 finalize 補跑完整版

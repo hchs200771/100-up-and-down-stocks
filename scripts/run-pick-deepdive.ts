@@ -1,8 +1,8 @@
 import { spawn } from "node:child_process";
-import { closeSync, existsSync, mkdirSync, openSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { closeSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { renderPickDeepdivePage } from "./lib/pick-deepdive-page.ts";
+import { renderPickDeepdivePage, snapshotToShow } from "./lib/pick-deepdive-page.ts";
 
 export interface Pick {
   code: string;
@@ -88,7 +88,15 @@ export function saveSnapshot(snapshot: DeepdiveSnapshot, dataDir: string) {
   const json = JSON.stringify(snapshot, null, 2) + "\n";
   atomicWrite(resolve(dataDir, "pick-deepdive-latest.json"), json);
   atomicWrite(resolve(dataDir, "pick-deepdive-history", `${snapshot.date}.json`), json);
-  atomicWrite(resolve(dataDir, "pick-deepdive.html"), renderPickDeepdivePage(snapshot));
+  const { data, notice } = snapshotToShow(snapshot, loadHistory(resolve(dataDir, "pick-deepdive-history")));
+  atomicWrite(resolve(dataDir, "pick-deepdive.html"), renderPickDeepdivePage(data, notice));
+}
+
+function loadHistory(dir: string): DeepdiveSnapshot[] {
+  return readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).flatMap((f) => {
+    try { return [JSON.parse(readFileSync(resolve(dir, f), "utf8")) as DeepdiveSnapshot]; }
+    catch { return []; /* 壞檔跳過 */ }
+  });
 }
 
 function acquireLock(file: string): boolean {

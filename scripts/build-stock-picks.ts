@@ -9,6 +9,7 @@
  *  - data/tdcc-divergence-latest.json   集保大戶背離/同向（週資料，含 z-score）
  *  - data/cb-pledge-latest.json         CB＋設質事件觀察池（CB 日頻、設質月頻，含 0-100 分）
  *  - data/revenue-momentum-latest.json  月營收與毛利率資料（長線榜的基本面門檻）
+ *  - data/revenue-momentum-history/     上個月名單：還沒公布新月份的公司沿用（lib/revenue-carry.ts）
  *  - data/price-history/*.json          每日收盤序列 → MA10/MA20/20日高/動能
  *
  * 寫：data/stock-picks-latest.json ＋ data/stock-picks-history/<date>.json（供日後回測權重）
@@ -27,6 +28,9 @@ import { significantInstitutionalBuys, STRENGTH_DEFAULTS } from "./institutional
 import { twIso } from "./lib/time";
 import { computeStockPickRisk } from "./lib/stock-pick-risk";
 import { themesByTicker, type ThemeSignal } from "./lib/theme-radar";
+import { carryRevenueEntries, monthsApart } from "./lib/revenue-carry";
+import { MIN_PRICE_DAYS } from "./lib/price-days";
+import { monthsBack } from "./fetch-monthly-revenue";
 const ROOT = process.cwd();
 const j = <T = any>(p: string): T | null => {
   const full = resolve(ROOT, p);
@@ -146,18 +150,25 @@ type RevSig = {
   marginQoq: number | null;
   marginHigh4: boolean | null;
   quiet: boolean;
+  /** 新月份還沒公布，沿用上個月的結果 */
+  carried: boolean;
 };
 const revMap = new Map<string, RevSig>();
+let carriedCount = 0;
 {
-  const month: string = rev?.month ?? "";
-  const staleMonths = month
-    ? (+tradingDate.slice(0, 4) * 12 + +tradingDate.slice(5, 7)) - (+month.slice(0, 4) * 12 + +month.slice(5, 7))
-    : 99;
-  if (month && staleMonths <= 2) {
-    for (const e of rev.entries ?? []) {
+  const latestMonth: string = rev?.month ?? "";
+  const staleMonths = latestMonth ? monthsApart(tradingDate, latestMonth) : 99;
+  if (latestMonth && staleMonths <= 2) {
+    const prevMonth = monthsBack(latestMonth, 1);
+    const previous = rev.partial && monthsApart(tradingDate, prevMonth) <= 2
+      ? j<any>(`data/revenue-momentum-history/${prevMonth}.json`) : null;
+    if (rev.partial && !previous) console.warn(`[warn] ${latestMonth} 還在公布中，但沒有 ${prevMonth} 名單可沿用，長線榜會偏少`);
+    const published = new Set(Object.keys(j<any>(`data/revenue-history/${latestMonth}.json`)?.stocks ?? {}));
+    for (const { entry: e, month, carried } of carryRevenueEntries<any>(rev, previous, published)) {
       const core = e.tier === "核心";
       const momentum = e.momentum === true;
       if (!core && !momentum) continue;
+      if (carried) carriedCount++;
       noteName(e.code, e.name);
       revMap.set(e.code, {
         core,
@@ -176,10 +187,11 @@ const revMap = new Map<string, RevSig>();
         // 一個月漲幅分五桶，最弱那桶之後一個月超額 +1.75pp，最強那桶 +3.65pp，
         // 動能是延續的不是均值回歸。留這個欄位只為了在報告上標示狀態，不進分數。
         quiet: e.price?.aboveMa20 === false || (typeof e.price?.r20 === "number" && e.price.r20 < 0.05),
+        carried,
       });
     }
-  } else if (month) {
-    console.warn(`[warn] 月營收名單是 ${month}（距今 ${staleMonths} 個月），太舊，本次不採用`);
+  } else if (latestMonth) {
+    console.warn(`[warn] 月營收名單是 ${latestMonth}（距今 ${staleMonths} 個月），太舊，本次不採用`);
   }
 }
 
@@ -283,6 +295,11 @@ for (const code of universe) {
   const win20 = arr.slice(-20);
   const high20 = win20.length >= 10 ? Math.max(...win20) : null;
   const ma20 = maN(20);
+  const r20 = ret(20);
+  const aboveMa20 = ma20 !== null ? close > ma20 : null;
+  // 沿用上個月的營收名單時，附註裡的價格位置也是上個月的，改用今天的價格重算
+  const revSig = revMap.get(code) ?? null;
+  if (revSig?.carried) revSig.quiet = aboveMa20 === false || (r20 !== null && r20 < 0.05);
   feats.push({
     code,
     name: names.get(code) ?? code,
@@ -293,18 +310,18 @@ for (const code of universe) {
     futures: meta.futures ?? null,
     tdcc: tdccMap.get(code) ?? null,
     cb: cbMap.get(code) ?? null,
-    rev: revMap.get(code) ?? null,
+    rev: revSig,
     sector: sectorOf.get(code) ?? null,
     quadrant: sectorOf.get(code) ? quadrantOf.get(sectorOf.get(code)!) ?? null : null,
     group: groupOf.get(code) ?? null,
     r10: ret(10),
-    r20: ret(20),
+    r20,
     rAll: arr.length >= 15 ? last / arr[0] - 1 : null,
     ma10: maN(10),
     ma20,
     ma60: maN(60),
     high20,
-    aboveMa20: ma20 !== null ? close > ma20 : null,
+    aboveMa20,
     distHigh: high20 !== null ? close / high20 - 1 : null,
     pctToday: Number.parseFloat(meta.pct) || todayMove.get(code)?.pct || 0,
   });
@@ -502,10 +519,16 @@ function scoreShort(f: Feat): Scored {
 
 // ---------- 選股 ----------
 
-const eligible = feats.filter((f) => !inLoserGroup.has(f.code));
+// 停損價要算得出來才上榜：長線看 MA60、短線看 MA20。價格歷史整體不足時（例如剛換機器），
+// 均線與相對強度都不可信，直接不出榜，也不寫進 history 汙染之後的回測。
+const priceDays = phFiles.length;
+const blocked = priceDays < MIN_PRICE_DAYS
+  ? `價格歷史只有 ${priceDays} 個交易日，至少需要 ${MIN_PRICE_DAYS} 天才算得出停損價，今天不出榜` : null;
+if (blocked) console.warn(`[warn] ${blocked}；先跑 npx tsx scripts/backfill-price-history.ts --days 120`);
+const eligible = blocked ? [] : feats.filter((f) => !inLoserGroup.has(f.code));
 // 長線必須有基本面門票；集保與 CB 不計入兩個獨立確認來源。
-const longAll = eligible.map(scoreLong).filter((x) => x.feat.rev && x.sources >= 2 && x.score > 0).sort((a, b) => b.score - a.score);
-const shortAll = eligible.map(scoreShort).filter((x) => x.sources >= 2 && x.score > 0).sort((a, b) => b.score - a.score);
+const longAll = eligible.map(scoreLong).filter((x) => x.feat.rev && x.feat.ma60 !== null && x.sources >= 2 && x.score > 0).sort((a, b) => b.score - a.score);
+const shortAll = eligible.map(scoreShort).filter((x) => x.feat.ma20 !== null && x.sources >= 2 && x.score > 0).sort((a, b) => b.score - a.score);
 const longPicks = longAll.slice(0, 10);
 const shortPicks = shortAll.slice(0, 10);
 
@@ -601,11 +624,14 @@ const out = {
     cbWeek: cb?.isoWeek ?? null,
     cbAsOf: cb?.boardDate ?? cb?.generatedAt?.slice(0, 10) ?? null,
     revenueMonth: revMap.size ? rev?.month ?? null : null,
+    /** 還沒公布新月份、沿用上個月營收的檔數 */
+    revenueCarried: carriedCount,
     themeRadarAsOf: themeSnapshot?.date === tradingDate ? tradingDate : null,
     rrgAsOf: rrgAlerts?.asOf ?? null,
-    priceHistoryDays: phFiles.length,
+    priceHistoryDays: priceDays,
     institutionalStrength: { normalization: "daily-market-net-zscore", ...STRENGTH_DEFAULTS },
   },
+  blocked,
   regimeNotes,
   themeRadar: themeSnapshot?.date === tradingDate ? {
     signals: themeSnapshot.signals.filter((signal) => signal.accelerating),
@@ -616,12 +642,14 @@ const out = {
 };
 
 writeFileSync(resolve(ROOT, "data/stock-picks-latest.json"), JSON.stringify(out, null, 2), "utf-8");
-const histDir = resolve(ROOT, "data/stock-picks-history");
-mkdirSync(histDir, { recursive: true });
-writeFileSync(resolve(histDir, `${tradingDate}.json`), JSON.stringify(out, null, 2), "utf-8");
+if (!blocked) {
+  const histDir = resolve(ROOT, "data/stock-picks-history");
+  mkdirSync(histDir, { recursive: true });
+  writeFileSync(resolve(histDir, `${tradingDate}.json`), JSON.stringify(out, null, 2), "utf-8");
+}
 
 console.log(
-  `終極選股池：候選 ${eligible.length} 檔（大戶 ${tdccMap.size}、CB ${cbMap.size}、族群 ${groupOf.size}、營收 ${revMap.size}）→ 長線 ${out.long.length} 檔、短線 ${out.short.length} 檔`,
+  `終極選股池：候選 ${eligible.length} 檔（大戶 ${tdccMap.size}、CB ${cbMap.size}、族群 ${groupOf.size}、營收 ${revMap.size}${carriedCount ? `，其中 ${carriedCount} 檔沿用上月` : ""}）→ 長線 ${out.long.length} 檔、短線 ${out.short.length} 檔`,
 );
 console.log(`長線：${out.long.map((p) => `${p.name}(${p.code})${p.score}`).join("、")}`);
 console.log(`短線：${out.short.map((p) => `${p.name}(${p.code})${p.score}`).join("、")}`);

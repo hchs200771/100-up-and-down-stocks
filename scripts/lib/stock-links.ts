@@ -25,7 +25,7 @@ const AMBIGUOUS = new Set([
   "晶華", "中台", "全台", "國建", "宏觀", "光環", "光譜", "全域", "全科", "尖點", "是方", "三星", "惠普",
   "花王", "佳能", "安克", "大塚", "櫻花", "聯合", "華東", "太子", "能率", "及成", "中天", "大成", "全家",
   "日揚", "生合", "直得", "得力", "力新", "高技", "雷虎", "王座", "橙的", "零壹", "雙喜", "首利", "華安",
-  "東華", "大華", "中工", "亞航", "東森", "三商", "八貫", "國統", "大亞", "台產", "天良", "長聖", "新產", "加高",
+  "東華", "大華", "中工", "亞航", "東森", "三商", "八貫", "突破", "綠能", "國統", "大亞", "台產", "天良", "長聖", "新產", "加高",
 ]);
 
 /**
@@ -138,6 +138,8 @@ export function linkifyStocks(html: string, cls = "stk"): string {
     }
     if (!text || skipStack.length) return whole;
     return text.replace(re, (name: string, offset: number) => {
+      // 「永豐金-中壢」「凱基-信義」是券商分點，不是在講這家公司；「-KY」「-1.2%」不受影響
+      if (/^[-－][\u4e00-\u9fff]/.test(text.slice(offset + name.length))) return name;
       const traps = TRAPS[name];
       if (traps?.some((t) => {
         const at = t.indexOf(name);

@@ -61,7 +61,8 @@ test("schema validation rejects missing fields, enums, extra keys, malformed URL
 test("renderer includes shared nav, research sections, safe links and partial failure states", () => {
   const html = renderPickDeepdivePage(snapshot());
   assert.ok(html.includes(renderSubpageNav("pick-deepdive.html")));
-  for (const text of ["短期（1–4 週）", "長期（1–4 季）", "已反映", "未反映", "波動帶", "方向與部位態度", "失效條件", "社群／YouTube", "來源涵蓋與限制", "研究中", "研究失敗", "worker timeout", "完成 1/3", "整理他人觀點與公開資訊，不是投資建議", "prefers-color-scheme:dark"]) assert.ok(html.includes(text), text);
+  for (const text of ["短期（1–4 週）", "長期（1–4 季）", "已反映", "未反映", "波動帶", "方向與部位態度", "失效條件", "社群／YouTube", "來源涵蓋與限制", "研究中", "研究失敗", "今天沒有完成研究", "完成 1/3", "整理他人觀點與公開資訊，不是投資建議", "prefers-color-scheme:dark"]) assert.ok(html.includes(text), text);
+  assert.ok(!html.includes("worker timeout"), "內部錯誤訊息不可公開");
   assert.ok(html.includes("https://example.com/ir?a=1&amp;b=2"));
   assert.ok(html.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
   assert.ok(!html.includes("<script>alert(1)</script>"));
@@ -81,6 +82,15 @@ test("fixture snapshot writes latest, dated history and refreshed partial HTML w
     data.items[1].status = "failed";
     data.items[1].error = "fixture failure";
     saveSnapshot(data, dir);
-    assert.ok(readFileSync(resolve(dir, "pick-deepdive.html"), "utf8").includes("fixture failure"));
+    const page = readFileSync(resolve(dir, "pick-deepdive.html"), "utf8");
+    assert.ok(page.includes("今天沒有完成研究") && !page.includes("fixture failure"));
+    // 隔天全部失敗：頁面沿用前一天有結果的內容，歷史檔仍照實記錄失敗
+    const next = { ...snapshot(), date: "2026-11-03" };
+    next.items = next.items.map((item) => ({ ...item, status: "failed" as const, analysis: null, error: "worker exit 1" }));
+    saveSnapshot(next, dir);
+    const fallback = readFileSync(resolve(dir, "pick-deepdive.html"), "utf8");
+    assert.ok(fallback.includes("2026-11-03 的研究沒有完成，以下是 2026-11-02 的結果"));
+    assert.ok(fallback.includes("交易日 2026-11-02") && !fallback.includes("worker exit 1"));
+    assert.deepEqual(JSON.parse(readFileSync(resolve(dir, "pick-deepdive-history/2026-11-03.json"), "utf8")), next);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
