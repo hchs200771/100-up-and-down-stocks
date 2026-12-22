@@ -37,7 +37,8 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SCHEMA = resolve(ROOT, "scripts/schemas/pick-deepdive.schema.json");
 
 export function selectTopPicks(input: { long?: unknown[]; short?: unknown[] }): Pick[] {
-  return (["long", "short"] as const).flatMap((side) => {
+  // 兩張榜分數尺度不同，不能直接混排：短線取 3、長線取 2，一邊不足由另一邊補。
+  const [long, short] = (["long", "short"] as const).map((side) => {
     const rows = input[side] ?? [];
     if (!Array.isArray(rows)) throw new Error(`Invalid ${side} picks`);
     return rows.map((row) => {
@@ -45,8 +46,10 @@ export function selectTopPicks(input: { long?: unknown[]; short?: unknown[] }): 
       if (!p || typeof p.code !== "string" || !/^[a-zA-Z0-9]+$/.test(p.code) || typeof p.name !== "string" ||
         typeof p.score !== "number" || !Number.isFinite(p.score) || !Array.isArray(p.signals)) throw new Error("Invalid pick");
       return { ...p, side };
-    });
-  }).sort((a, b) => b.score - a.score).slice(0, 5);
+    }).sort((a, b) => b.score - a.score);
+  });
+  const nShort = Math.min(short.length, Math.max(3, 5 - long.length));
+  return [...long.slice(0, 5 - nShort), ...short.slice(0, nShort)].sort((a, b) => b.score - a.score);
 }
 
 export function buildPickPrompt(template: string, pick: Pick, date: string): string {

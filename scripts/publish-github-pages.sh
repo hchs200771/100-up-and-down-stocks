@@ -136,6 +136,7 @@ HISTORY_PATHS=(
   data/financials-history
   data/revenue-decline-history
   data/stock-picks-history
+  data/stock-picks-v2-history
   data/stock-picks-backtest.json
   data/tdcc-history
   data/cb-pledge-history

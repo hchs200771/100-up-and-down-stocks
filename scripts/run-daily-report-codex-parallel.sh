@@ -249,6 +249,7 @@ run_claude_prompt_with_timeout() {
   wait "$pid"
   rc=$?
   cat "$out_file" >> "$LOG_FILE" 2>/dev/null || true
+  node "$PROJECT_DIR/scripts/lib/token-usage.mjs" "$(basename "$prompt_file")" "$model_arg" "$out_file" || true
   rm -f "$out_file"
   return $rc
 }

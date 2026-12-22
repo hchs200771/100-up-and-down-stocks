@@ -30,6 +30,7 @@ import { computeStockPickRisk } from "./lib/stock-pick-risk";
 import { themesByTicker, type ThemeSignal } from "./lib/theme-radar";
 import { carryRevenueEntries, monthsApart } from "./lib/revenue-carry";
 import { MIN_PRICE_DAYS } from "./lib/price-days";
+import { selectV2, V2_RULE, type TierInfo } from "./lib/stock-picks-v2";
 import { monthsBack } from "./fetch-monthly-revenue";
 const ROOT = process.cwd();
 const j = <T = any>(p: string): T | null => {
@@ -646,6 +647,20 @@ if (!blocked) {
   const histDir = resolve(ROOT, "data/stock-picks-history");
   mkdirSync(histDir, { recursive: true });
   writeFileSync(resolve(histDir, `${tradingDate}.json`), JSON.stringify(out, null, 2), "utf-8");
+
+  // v2 影子版：只記錄供 backtest-stock-picks.ts 比較，不上網頁
+  const tiers = new Map<string, TierInfo>(rrgAlerts?.asOf === tradingDate
+    ? (rrgAlerts.sectorStrength ?? []).map((r: any) => [r.sector, r] as [string, TierInfo]) : []);
+  const v2 = selectV2(eligible, tiers);
+  const trend = j<any>("data/taiex-trend-latest.json");
+  const holdingLevelPct = trend?.tradingDate === tradingDate && typeof trend.level === "number" ? trend.level * 25 : null;
+  const v2Dir = resolve(ROOT, "data/stock-picks-v2-history");
+  mkdirSync(v2Dir, { recursive: true });
+  writeFileSync(resolve(v2Dir, `${tradingDate}.json`), JSON.stringify({
+    date: tradingDate, rule: V2_RULE, holdingLevelPct,
+    weightPct: holdingLevelPct !== null && v2.length ? Math.round(100 * holdingLevelPct / v2.length) / 100 : null, long: v2,
+  }, null, 2), "utf-8");
+  console.log(`v2 影子版：${v2.length} 檔`);
 }
 
 console.log(

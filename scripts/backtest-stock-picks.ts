@@ -133,6 +133,23 @@ for (const file of readdirSync(PICKS_DIR).filter((name) => name.endsWith(".json"
   }
 }
 
+// v2 影子版：同一進場日，比較 v1 長線榜與 v2 的日平均超額（兩邊成本相同，差值不受成本影響）。
+const V2_DIR = resolve(ROOT, "data/stock-picks-v2-history");
+function trackV2(days: number) {
+  const rows: Array<{ v1: number; v2: number }> = [];
+  for (const file of existsSync(V2_DIR) ? readdirSync(V2_DIR).filter((f) => f.endsWith(".json")).sort() : []) {
+    const snap = readJson<{ date: string; long: Array<{ code: string }> }>(resolve(V2_DIR, file));
+    const v1 = observations.filter((r) => r.date === snap.date && r.horizon === "long" && r.days === days);
+    if (!v1.length) continue;
+    const entry = prices.get(v1[0].entryDate)!, exit = prices.get(v1[0].exitDate)!;
+    const v2 = avg(snap.long.filter((p) => entry[p.code] > 0 && exit[p.code] > 0)
+      .map((p) => 100 * (exit[p.code] / entry[p.code] - 1) - v1[0].marketPct));
+    if (v2 !== null) rows.push({ v1: avg(v1.map((r) => r.excessPct))!, v2 });
+  }
+  return { entryDates: rows.length, v1AvgExcessPct: round(avg(rows.map((r) => r.v1))), v2AvgExcessPct: round(avg(rows.map((r) => r.v2))),
+    v2NetExcessPct: round(rows.length ? avg(rows.map((r) => r.v2))! - IMPLEMENTATION_COST_PCT : null), v2WinDates: rows.filter((r) => r.v2 > r.v1).length };
+}
+
 const byHorizon: Record<string, ReturnType<typeof summarize>> = {};
 for (const horizon of ["long", "short"] as const) {
   for (const days of HOLDING_DAYS) {
@@ -202,6 +219,7 @@ const result = {
   minimumRecommendedEntryDates: 20,
   byHorizon,
   topFiveTracking,
+  v2Tracking: { minimumEntryDates: 60, ...Object.fromEntries(HOLDING_DAYS.map((d) => [`T+${d}`, trackV2(d)])) },
   topFiveTrackingNote: "前 5 名 vs 第 6–10 名；avgDateExcessDiffPct 為同進場日兩組平均超額之差（前 5 減後 5）的日平均，正值代表前 5 名較好",
   t5ByScore: byScore,
   t5BySignal: bySignal,
