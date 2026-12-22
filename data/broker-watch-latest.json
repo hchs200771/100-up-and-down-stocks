@@ -715,11 +715,7 @@
       "net": 2,
       "close": 524,
       "triggered": false,
-      "lastTrigger": {
-        "date": "2026-11-03",
-        "close": 488.5,
-        "net": 60
-      },
+      "lastTrigger": null,
       "recent": [
         {
           "date": "2026-12-14",
@@ -1064,11 +1060,7 @@
       "net": -109,
       "close": 346.5,
       "triggered": false,
-      "lastTrigger": {
-        "date": "2026-11-03",
-        "close": 453,
-        "net": -266
-      },
+      "lastTrigger": null,
       "recent": [
         {
           "date": "2026-12-14",
@@ -1155,10 +1147,36 @@
       "close": 194,
       "triggered": false,
       "lastTrigger": null,
-      "recent": [],
+      "recent": [
+        {
+          "date": "2026-11-12",
+          "close": 183,
+          "net": 0
+        },
+        {
+          "date": "2026-11-13",
+          "close": 186.5,
+          "net": 0
+        },
+        {
+          "date": "2026-11-16",
+          "close": 178.5,
+          "net": 0
+        },
+        {
+          "date": "2026-11-17",
+          "close": 178,
+          "net": 0
+        },
+        {
+          "date": "2026-11-18",
+          "close": 177.5,
+          "net": 0
+        }
+      ],
       "net20": 0,
-      "net20Days": 0,
-      "net20Partial": true,
+      "net20Days": 20,
+      "net20Partial": false,
       "recent5": [
         {
           "date": "2026-12-14",
@@ -1901,8 +1919,8 @@
       "aboveMa20": true,
       "ma20Pct": 30.8,
       "futures": {
-        "level": "",
-        "margin": "40.50%",
+        "level": "級距3",
+        "margin": "20.25%",
         "small": true
       }
     },
@@ -2528,11 +2546,7 @@
       "net": -1,
       "close": 137.5,
       "triggered": false,
-      "lastTrigger": {
-        "date": "2026-11-03",
-        "close": 143.5,
-        "net": -450
-      },
+      "lastTrigger": null,
       "recent": [
         {
           "date": "2026-12-14",
@@ -3028,8 +3042,8 @@
       "aboveMa20": true,
       "ma20Pct": 30.8,
       "futures": {
-        "level": "",
-        "margin": "40.50%",
+        "level": "級距3",
+        "margin": "20.25%",
         "small": true
       }
     },
@@ -7354,8 +7368,8 @@
       "aboveMa20": true,
       "ma20Pct": 30.8,
       "futures": {
-        "level": "",
-        "margin": "40.50%",
+        "level": "級距3",
+        "margin": "20.25%",
         "small": true
       }
     },
@@ -10852,11 +10866,7 @@
       "net": 1,
       "close": 49.2,
       "triggered": false,
-      "lastTrigger": {
-        "date": "2026-11-03",
-        "close": 59.4,
-        "net": 142
-      },
+      "lastTrigger": null,
       "recent": [
         {
           "date": "2026-12-14",
@@ -18863,8 +18873,8 @@
       "aboveMa20": true,
       "ma20Pct": 30.8,
       "futures": {
-        "level": "",
-        "margin": "40.50%",
+        "level": "級距3",
+        "margin": "20.25%",
         "small": true
       }
     },
@@ -20333,8 +20343,8 @@
       "aboveMa20": true,
       "ma20Pct": 30.8,
       "futures": {
-        "level": "",
-        "margin": "40.50%",
+        "level": "級距3",
+        "margin": "20.25%",
         "small": true
       }
     },
@@ -24557,6 +24567,3318 @@
       "ma20": 60.94000000000001,
       "aboveMa20": false,
       "ma20Pct": -1.4,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "大綜 × 元大-博愛",
+      "stockCode": "3147",
+      "stockName": "大綜",
+      "broker": "元大-博愛",
+      "brokerCode": "0039003800320042",
+      "brokerHq": "9800",
+      "threshold": 13,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "地緣",
+      "geoReason": "總部：高雄市；分點：高雄市左營區（同縣市）；工廠清冊未匹配",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 6 次、累計 0.31 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -114,
+      "status": "ok",
+      "net": -114,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 396.5,
+        "net": -114
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 396.5,
+          "net": -114
+        }
+      ],
+      "net20": -114,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -114
+        }
+      ],
+      "triggered5": true,
+      "close": 396.5,
+      "ma10": 316.9,
+      "aboveMa10": true,
+      "ma10Pct": 25.1,
+      "ma20": 293.5,
+      "aboveMa20": true,
+      "ma20Pct": 35.1,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "大綜 × 土銀-建國",
+      "stockCode": "3147",
+      "stockName": "大綜",
+      "broker": "土銀-建國",
+      "brokerCode": "0031003000330041",
+      "brokerHq": "1030",
+      "threshold": 13,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "地緣",
+      "geoReason": "總部：高雄市；分點：高雄市（同縣市）；工廠清冊未匹配",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 3 次、累計 0.35 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -38,
+      "status": "ok",
+      "net": -38,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 396.5,
+        "net": -38
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 396.5,
+          "net": -38
+        }
+      ],
+      "net20": -38,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -38
+        }
+      ],
+      "triggered5": true,
+      "close": 396.5,
+      "ma10": 316.9,
+      "aboveMa10": true,
+      "ma10Pct": 25.1,
+      "ma20": 293.5,
+      "aboveMa20": true,
+      "ma20Pct": 35.1,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "麗臺 × 凱基-城中",
+      "stockCode": "2465",
+      "stockName": "麗臺",
+      "broker": "凱基-城中",
+      "brokerCode": "9227",
+      "brokerHq": "9200",
+      "threshold": 45,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "同生活圈",
+      "geoReason": "總部：新北市中和區；分點：台北市中正區（同生活圈）",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 2 次、累計 0.05 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -760,
+      "status": "ok",
+      "net": -760,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 112.5,
+        "net": -760
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 112.5,
+          "net": -760
+        }
+      ],
+      "net20": -760,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -760
+        }
+      ],
+      "triggered5": true,
+      "close": 112.5,
+      "ma10": 103.59,
+      "aboveMa10": true,
+      "ma10Pct": 8.6,
+      "ma20": 112.07000000000001,
+      "aboveMa20": true,
+      "ma20Pct": 0.4,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "禾伸堂 × 台新-台北",
+      "stockCode": "3026",
+      "stockName": "禾伸堂",
+      "broker": "台新-台北",
+      "brokerCode": "0039004200320030",
+      "brokerHq": "9B00",
+      "threshold": 43,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "同生活圈",
+      "geoReason": "總部：台北市內湖區；分點：台北市大安區（同生活圈）",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 2 次、累計 2.58 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 52,
+      "status": "ok",
+      "net": 52,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 349,
+        "net": 52
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 349,
+          "net": 52
+        }
+      ],
+      "net20": 52,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 52
+        }
+      ],
+      "triggered5": true,
+      "close": 349,
+      "ma10": 365.2,
+      "aboveMa10": false,
+      "ma10Pct": -4.4,
+      "ma20": 377.55,
+      "aboveMa20": false,
+      "ma20Pct": -7.6,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "光寶科 × 永豐金-匯立",
+      "stockCode": "2301",
+      "stockName": "光寶科",
+      "broker": "永豐金-匯立",
+      "brokerCode": "0039004100380031",
+      "brokerHq": "9A00",
+      "threshold": 66,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "同生活圈",
+      "geoReason": "總部：台北市內湖區；分點：台北市大安區（同生活圈）",
+      "note": "A 級贏家名單（有個股期貨）：大贏 2 次、累計 3.53 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 86,
+      "status": "ok",
+      "net": 86,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 211,
+        "net": 86
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 211,
+          "net": 86
+        }
+      ],
+      "net20": 86,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 86
+        }
+      ],
+      "triggered5": true,
+      "close": 211,
+      "ma10": 203.05,
+      "aboveMa10": true,
+      "ma10Pct": 3.9,
+      "ma20": 204.3,
+      "aboveMa20": true,
+      "ma20Pct": 3.3,
+      "futures": {
+        "level": "級距3",
+        "margin": "20.25%"
+      }
+    },
+    {
+      "pageId": "",
+      "title": "潤弘 × 中國信託-忠孝",
+      "stockCode": "2597",
+      "stockName": "潤弘",
+      "broker": "中國信託-忠孝",
+      "brokerCode": "6162",
+      "brokerHq": "6160",
+      "threshold": 27,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "同生活圈",
+      "geoReason": "總部：台北市中山區；分點：台北市中正區（同生活圈）",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 2 次、累計 0.36 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -36,
+      "status": "ok",
+      "net": -36,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 189,
+        "net": -36
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 189,
+          "net": -36
+        }
+      ],
+      "net20": -36,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -36
+        }
+      ],
+      "triggered5": true,
+      "close": 189,
+      "ma10": 196.5,
+      "aboveMa10": false,
+      "ma10Pct": -3.8,
+      "ma20": 195.25,
+      "aboveMa20": false,
+      "ma20Pct": -3.2,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "遠百 × 元大-和平",
+      "stockCode": "2903",
+      "stockName": "遠百",
+      "broker": "元大-和平",
+      "brokerCode": "9863",
+      "brokerHq": "9800",
+      "threshold": 260,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "同生活圈",
+      "geoReason": "總部：新北市板橋區；分點：台北市（同生活圈）；工廠清冊未匹配",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 2 次、累計 0.20 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -316,
+      "status": "ok",
+      "net": -316,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 19.3,
+        "net": -316
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 19.3,
+          "net": -316
+        }
+      ],
+      "net20": -316,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -316
+        }
+      ],
+      "triggered5": true,
+      "close": 19.3,
+      "ma10": 19.380000000000003,
+      "aboveMa10": false,
+      "ma10Pct": -0.4,
+      "ma20": 19.697499999999998,
+      "aboveMa20": false,
+      "ma20Pct": -2,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "亞翔 × 中國信託-三重",
+      "stockCode": "6139",
+      "stockName": "亞翔",
+      "broker": "中國信託-三重",
+      "brokerCode": "6161",
+      "brokerHq": "6160",
+      "threshold": 10,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "同生活圈",
+      "geoReason": "總部：新北市汐止區；分點：新北市三重區（同生活圈）",
+      "note": "A 級贏家名單（有個股期貨）：大贏 2 次、累計 0.28 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -10,
+      "status": "ok",
+      "net": -10,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 575,
+        "net": -10
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 575,
+          "net": -10
+        }
+      ],
+      "net20": -10,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -10
+        }
+      ],
+      "triggered5": true,
+      "close": 575,
+      "ma10": 555.6,
+      "aboveMa10": true,
+      "ma10Pct": 3.5,
+      "ma20": 577.4,
+      "aboveMa20": false,
+      "ma20Pct": -0.4,
+      "futures": {
+        "level": "級距3",
+        "margin": "20.25%",
+        "small": true
+      }
+    },
+    {
+      "pageId": "",
+      "title": "緯穎 × 香港上海匯豐",
+      "stockCode": "6669",
+      "stockName": "緯穎",
+      "broker": "香港上海匯豐",
+      "brokerCode": "8960",
+      "brokerHq": "8960",
+      "threshold": 20,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（有個股期貨）：大贏 4 次、累計 44.94 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 1207,
+      "status": "ok",
+      "net": 1207,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 1600,
+        "net": 1207
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 1600,
+          "net": 1207
+        }
+      ],
+      "net20": 1207,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 1207
+        }
+      ],
+      "triggered5": true,
+      "close": 1600,
+      "ma10": 1474.5,
+      "aboveMa10": true,
+      "ma10Pct": 8.5,
+      "ma20": 1522,
+      "aboveMa20": true,
+      "ma20Pct": 5.1,
+      "futures": {
+        "level": "級距3",
+        "margin": "20.25%",
+        "small": true
+      }
+    },
+    {
+      "pageId": "",
+      "title": "緯穎 × 犇亞證券",
+      "stockCode": "6669",
+      "stockName": "緯穎",
+      "broker": "犇亞證券",
+      "brokerCode": "6010",
+      "brokerHq": "6010",
+      "threshold": 20,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（有個股期貨）：大贏 2 次、累計 10.54 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 237,
+      "status": "ok",
+      "net": 237,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 1600,
+        "net": 237
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 1600,
+          "net": 237
+        }
+      ],
+      "net20": 237,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 237
+        }
+      ],
+      "triggered5": true,
+      "close": 1600,
+      "ma10": 1474.5,
+      "aboveMa10": true,
+      "ma10Pct": 8.5,
+      "ma20": 1522,
+      "aboveMa20": true,
+      "ma20Pct": 5.1,
+      "futures": {
+        "level": "級距3",
+        "margin": "20.25%",
+        "small": true
+      }
+    },
+    {
+      "pageId": "",
+      "title": "長榮航 × 玉山證券",
+      "stockCode": "2618",
+      "stockName": "長榮航",
+      "broker": "玉山證券",
+      "brokerCode": "8840",
+      "brokerHq": "8840",
+      "threshold": 190,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（有個股期貨）：大贏 2 次、累計 1.62 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -6996,
+      "status": "ok",
+      "net": -6996,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 45.05,
+        "net": -6996
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 45.05,
+          "net": -6996
+        }
+      ],
+      "net20": -6996,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -6996
+        }
+      ],
+      "triggered5": true,
+      "close": 45.05,
+      "ma10": 44.209999999999994,
+      "aboveMa10": true,
+      "ma10Pct": 1.9,
+      "ma20": 45.42000000000001,
+      "aboveMa20": false,
+      "ma20Pct": -0.8,
+      "futures": {
+        "level": "級距1",
+        "margin": "13.50%"
+      }
+    },
+    {
+      "pageId": "",
+      "title": "世芯-KY × 港商麥格理",
+      "stockCode": "3661",
+      "stockName": "世芯-KY",
+      "broker": "港商麥格理",
+      "brokerCode": "1360",
+      "brokerHq": "1360",
+      "threshold": 17,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（有個股期貨）：大贏 3 次、累計 3.30 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 59,
+      "status": "ok",
+      "net": 59,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 4585,
+        "net": 59
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 4585,
+          "net": 59
+        }
+      ],
+      "net20": 59,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 59
+        }
+      ],
+      "triggered5": true,
+      "close": 4585,
+      "ma10": 4190,
+      "aboveMa10": true,
+      "ma10Pct": 9.4,
+      "ma20": 4042,
+      "aboveMa20": true,
+      "ma20Pct": 13.4,
+      "futures": {
+        "level": "級距3",
+        "margin": "20.25%",
+        "small": true
+      }
+    },
+    {
+      "pageId": "",
+      "title": "聯發科 × 法銀巴黎",
+      "stockCode": "2454",
+      "stockName": "聯發科",
+      "broker": "法銀巴黎",
+      "brokerCode": "8900",
+      "brokerHq": "8900",
+      "threshold": 45,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（有個股期貨）：大贏 3 次、累計 38.18 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 46,
+      "status": "ok",
+      "net": 46,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 3630,
+        "net": 46
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 3630,
+          "net": 46
+        }
+      ],
+      "net20": 46,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 46
+        }
+      ],
+      "triggered5": true,
+      "close": 3630,
+      "ma10": 3594,
+      "aboveMa10": true,
+      "ma10Pct": 1,
+      "ma20": 3731.5,
+      "aboveMa20": false,
+      "ma20Pct": -2.7,
+      "futures": {
+        "level": "級距3",
+        "margin": "20.25%",
+        "small": true
+      }
+    },
+    {
+      "pageId": "",
+      "title": "高力 × 港商麥格理",
+      "stockCode": "8996",
+      "stockName": "高力",
+      "broker": "港商麥格理",
+      "brokerCode": "1360",
+      "brokerHq": "1360",
+      "threshold": 10,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 6 次、累計 3.47 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 111,
+      "status": "ok",
+      "net": 111,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 1360,
+        "net": 111
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 1360,
+          "net": 111
+        }
+      ],
+      "net20": 111,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 111
+        }
+      ],
+      "triggered5": true,
+      "close": 1360,
+      "ma10": 1212.5,
+      "aboveMa10": true,
+      "ma10Pct": 12.2,
+      "ma20": 1132.9,
+      "aboveMa20": true,
+      "ma20Pct": 20,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "華通 × 港商麥格理",
+      "stockCode": "2313",
+      "stockName": "華通",
+      "broker": "港商麥格理",
+      "brokerCode": "1360",
+      "brokerHq": "1360",
+      "threshold": 167,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（有個股期貨）：大贏 2 次、累計 5.32 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -804,
+      "status": "ok",
+      "net": -804,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 187,
+        "net": -804
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 187,
+          "net": -804
+        }
+      ],
+      "net20": -804,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -804
+        }
+      ],
+      "triggered5": true,
+      "close": 187,
+      "ma10": 198.25,
+      "aboveMa10": false,
+      "ma10Pct": -5.7,
+      "ma20": 195.775,
+      "aboveMa20": false,
+      "ma20Pct": -4.5,
+      "futures": {
+        "level": "級距3",
+        "margin": "20.25%"
+      }
+    },
+    {
+      "pageId": "",
+      "title": "矽力*-KY × 港商麥格理",
+      "stockCode": "6415",
+      "stockName": "矽力*-KY",
+      "broker": "港商麥格理",
+      "brokerCode": "1360",
+      "brokerHq": "1360",
+      "threshold": 16,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 3 次、累計 2.82 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 437,
+      "status": "ok",
+      "net": 437,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 330.5,
+        "net": 437
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 330.5,
+          "net": 437
+        }
+      ],
+      "net20": 437,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 437
+        }
+      ],
+      "triggered5": true,
+      "close": 330.5,
+      "ma10": 310.65,
+      "aboveMa10": true,
+      "ma10Pct": 6.4,
+      "ma20": 320.625,
+      "aboveMa20": true,
+      "ma20Pct": 3.1,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "玉晶光 × 花旗環球",
+      "stockCode": "3406",
+      "stockName": "玉晶光",
+      "broker": "花旗環球",
+      "brokerCode": "1590",
+      "brokerHq": "1590",
+      "threshold": 18,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（有個股期貨）：大贏 5 次、累計 7.16 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -198,
+      "status": "ok",
+      "net": -198,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 676,
+        "net": -198
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 676,
+          "net": -198
+        }
+      ],
+      "net20": -198,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -198
+        }
+      ],
+      "triggered5": true,
+      "close": 676,
+      "ma10": 662.9,
+      "aboveMa10": true,
+      "ma10Pct": 2,
+      "ma20": 712.6,
+      "aboveMa20": false,
+      "ma20Pct": -5.1,
+      "futures": {
+        "level": "級距2",
+        "margin": "16.20%",
+        "small": true
+      }
+    },
+    {
+      "pageId": "",
+      "title": "聯強 × 國泰證券",
+      "stockCode": "2347",
+      "stockName": "聯強",
+      "broker": "國泰證券",
+      "brokerCode": "8880",
+      "brokerHq": "8880",
+      "threshold": 68,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（有個股期貨）：大贏 2 次、累計 6.18 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 1493,
+      "status": "ok",
+      "net": 1493,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 73.9,
+        "net": 1493
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 73.9,
+          "net": 1493
+        }
+      ],
+      "net20": 1493,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 1493
+        }
+      ],
+      "triggered5": true,
+      "close": 73.9,
+      "ma10": 71.97999999999999,
+      "aboveMa10": true,
+      "ma10Pct": 2.7,
+      "ma20": 72.25999999999999,
+      "aboveMa20": true,
+      "ma20Pct": 2.3,
+      "futures": {
+        "level": "級距1",
+        "margin": "13.50%"
+      }
+    },
+    {
+      "pageId": "",
+      "title": "穎崴 × 港商麥格理",
+      "stockCode": "6515",
+      "stockName": "穎崴",
+      "broker": "港商麥格理",
+      "brokerCode": "1360",
+      "brokerHq": "1360",
+      "threshold": 10,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 2 次、累計 6.24 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 29,
+      "status": "ok",
+      "net": 29,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 3105,
+        "net": 29
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 3105,
+          "net": 29
+        }
+      ],
+      "net20": 29,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 29
+        }
+      ],
+      "triggered5": true,
+      "close": 3105,
+      "ma10": 3262,
+      "aboveMa10": false,
+      "ma10Pct": -4.8,
+      "ma20": 3376.75,
+      "aboveMa20": false,
+      "ma20Pct": -8,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "群聯 × 康和",
+      "stockCode": "8299",
+      "stockName": "群聯",
+      "broker": "康和",
+      "brokerCode": "8450",
+      "brokerHq": "8450",
+      "threshold": 17,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（有個股期貨）：大贏 3 次、累計 10.89 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -54,
+      "status": "ok",
+      "net": -54,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 1505,
+        "net": -54
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 1505,
+          "net": -54
+        }
+      ],
+      "net20": -54,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -54
+        }
+      ],
+      "triggered5": true,
+      "close": 1505,
+      "ma10": 1580,
+      "aboveMa10": false,
+      "ma10Pct": -4.7,
+      "ma20": 1623.5,
+      "aboveMa20": false,
+      "ma20Pct": -7.3,
+      "futures": {
+        "level": "",
+        "margin": "21.60%",
+        "small": true
+      }
+    },
+    {
+      "pageId": "",
+      "title": "麗臺 × 日進",
+      "stockCode": "2465",
+      "stockName": "麗臺",
+      "broker": "日進",
+      "brokerCode": "5660",
+      "brokerHq": "5660",
+      "threshold": 45,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 2 次、累計 0.82 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 686,
+      "status": "ok",
+      "net": 686,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 112.5,
+        "net": 686
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 112.5,
+          "net": 686
+        }
+      ],
+      "net20": 686,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 686
+        }
+      ],
+      "triggered5": true,
+      "close": 112.5,
+      "ma10": 103.59,
+      "aboveMa10": true,
+      "ma10Pct": 8.6,
+      "ma20": 112.07000000000001,
+      "aboveMa20": true,
+      "ma20Pct": 0.4,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "致茂 × 國泰證券",
+      "stockCode": "2360",
+      "stockName": "致茂",
+      "broker": "國泰證券",
+      "brokerCode": "8880",
+      "brokerHq": "8880",
+      "threshold": 17,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（有個股期貨）：大贏 3 次、累計 55.21 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -68,
+      "status": "ok",
+      "net": -68,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 987,
+        "net": -68
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 987,
+          "net": -68
+        }
+      ],
+      "net20": -68,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -68
+        }
+      ],
+      "triggered5": true,
+      "close": 987,
+      "ma10": 1042.9,
+      "aboveMa10": false,
+      "ma10Pct": -5.4,
+      "ma20": 1094.8,
+      "aboveMa20": false,
+      "ma20Pct": -9.8,
+      "futures": {
+        "level": "級距3",
+        "margin": "20.25%",
+        "small": true
+      }
+    },
+    {
+      "pageId": "",
+      "title": "京元電子 × 國票-敦北法人",
+      "stockCode": "2449",
+      "stockName": "京元電子",
+      "broker": "國票-敦北法人",
+      "brokerCode": "0037003700390063",
+      "brokerHq": "7790",
+      "threshold": 114,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "總部：新竹市；分點：台北市松山區（不同縣市）",
+      "note": "A 級贏家名單（有個股期貨）：大贏 2 次、累計 11.88 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -321,
+      "status": "ok",
+      "net": -321,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 171,
+        "net": -321
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 171,
+          "net": -321
+        }
+      ],
+      "net20": -321,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -321
+        }
+      ],
+      "triggered5": true,
+      "close": 171,
+      "ma10": 168.7,
+      "aboveMa10": true,
+      "ma10Pct": 1.4,
+      "ma20": 178.025,
+      "aboveMa20": false,
+      "ma20Pct": -3.9,
+      "futures": {
+        "level": "級距3",
+        "margin": "20.25%",
+        "small": true
+      }
+    },
+    {
+      "pageId": "",
+      "title": "台塑化 × 港商麥格理",
+      "stockCode": "6505",
+      "stockName": "台塑化",
+      "broker": "港商麥格理",
+      "brokerCode": "1360",
+      "brokerHq": "1360",
+      "threshold": 87,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（有個股期貨）：大贏 2 次、累計 0.57 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -654,
+      "status": "ok",
+      "net": -654,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 72.3,
+        "net": -654
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 72.3,
+          "net": -654
+        }
+      ],
+      "net20": -654,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -654
+        }
+      ],
+      "triggered5": true,
+      "close": 72.3,
+      "ma10": 77.36000000000001,
+      "aboveMa10": false,
+      "ma10Pct": -6.5,
+      "ma20": 81.51,
+      "aboveMa20": false,
+      "ma20Pct": -11.3,
+      "futures": {
+        "level": "級距2",
+        "margin": "16.20%"
+      }
+    },
+    {
+      "pageId": "",
+      "title": "英業達 × 港商麥格理",
+      "stockCode": "2356",
+      "stockName": "英業達",
+      "broker": "港商麥格理",
+      "brokerCode": "1360",
+      "brokerHq": "1360",
+      "threshold": 122,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（有個股期貨）：大贏 2 次、累計 2.57 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -1061,
+      "status": "ok",
+      "net": -1061,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 41.3,
+        "net": -1061
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 41.3,
+          "net": -1061
+        }
+      ],
+      "net20": -1061,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -1061
+        }
+      ],
+      "triggered5": true,
+      "close": 41.3,
+      "ma10": 40.165,
+      "aboveMa10": true,
+      "ma10Pct": 2.8,
+      "ma20": 40.855,
+      "aboveMa20": true,
+      "ma20Pct": 1.1,
+      "futures": {
+        "level": "級距2",
+        "margin": "16.20%"
+      }
+    },
+    {
+      "pageId": "",
+      "title": "技嘉 × 港商麥格理",
+      "stockCode": "2376",
+      "stockName": "技嘉",
+      "broker": "港商麥格理",
+      "brokerCode": "1360",
+      "brokerHq": "1360",
+      "threshold": 39,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（有個股期貨）：大贏 2 次、累計 0.64 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -174,
+      "status": "ok",
+      "net": -174,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 238,
+        "net": -174
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 238,
+          "net": -174
+        }
+      ],
+      "net20": -174,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -174
+        }
+      ],
+      "triggered5": true,
+      "close": 238,
+      "ma10": 230.7,
+      "aboveMa10": true,
+      "ma10Pct": 3.2,
+      "ma20": 249.05,
+      "aboveMa20": false,
+      "ma20Pct": -4.4,
+      "futures": {
+        "level": "級距3",
+        "margin": "20.25%",
+        "small": true
+      }
+    },
+    {
+      "pageId": "",
+      "title": "天二科技 × 元大-台北",
+      "stockCode": "6834",
+      "stockName": "天二科技",
+      "broker": "元大-台北",
+      "brokerCode": "0039003800300068",
+      "brokerHq": "9800",
+      "threshold": 51,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "總部：高雄市前鎮區；分點：台北市中正區（不同縣市）",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 2 次、累計 0.01 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -405,
+      "status": "ok",
+      "net": -405,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 99.4,
+        "net": -405
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 99.4,
+          "net": -405
+        }
+      ],
+      "net20": -405,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -405
+        }
+      ],
+      "triggered5": true,
+      "close": 99.4,
+      "ma10": 95.85,
+      "aboveMa10": true,
+      "ma10Pct": 3.7,
+      "ma20": 92.835,
+      "aboveMa20": true,
+      "ma20Pct": 7.1,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "飛捷 × 國票-北高雄",
+      "stockCode": "6206",
+      "stockName": "飛捷",
+      "broker": "國票-北高雄",
+      "brokerCode": "003700370039004a",
+      "brokerHq": "7790",
+      "threshold": 39,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "總部：台北市內湖區；分點：高雄市左營區（不同縣市）",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 3 次、累計 0.38 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -300,
+      "status": "ok",
+      "net": -300,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 129,
+        "net": -300
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 129,
+          "net": -300
+        }
+      ],
+      "net20": -300,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -300
+        }
+      ],
+      "triggered5": true,
+      "close": 129,
+      "ma10": 110.8,
+      "aboveMa10": true,
+      "ma10Pct": 16.4,
+      "ma20": 110.95,
+      "aboveMa20": true,
+      "ma20Pct": 16.3,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "台化 × 港商麥格理",
+      "stockCode": "1326",
+      "stockName": "台化",
+      "broker": "港商麥格理",
+      "brokerCode": "1360",
+      "brokerHq": "1360",
+      "threshold": 87,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（有個股期貨）：大贏 2 次、累計 0.56 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 667,
+      "status": "ok",
+      "net": 667,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 57.7,
+        "net": 667
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 57.7,
+          "net": 667
+        }
+      ],
+      "net20": 667,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 667
+        }
+      ],
+      "triggered5": true,
+      "close": 57.7,
+      "ma10": 58.8,
+      "aboveMa10": false,
+      "ma10Pct": -1.9,
+      "ma20": 61.11999999999999,
+      "aboveMa20": false,
+      "ma20Pct": -5.6,
+      "futures": {
+        "level": "級距3",
+        "margin": "20.25%"
+      }
+    },
+    {
+      "pageId": "",
+      "title": "昇達科 × 兆豐證券",
+      "stockCode": "3491",
+      "stockName": "昇達科",
+      "broker": "兆豐證券",
+      "brokerCode": "7000",
+      "brokerHq": "7000",
+      "threshold": 11,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 2 次、累計 0.23 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 21,
+      "status": "ok",
+      "net": 21,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 1640,
+        "net": 21
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 1640,
+          "net": 21
+        }
+      ],
+      "net20": 21,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 21
+        }
+      ],
+      "triggered5": true,
+      "close": 1640,
+      "ma10": 1507.5,
+      "aboveMa10": true,
+      "ma10Pct": 8.8,
+      "ma20": 1511.5,
+      "aboveMa20": true,
+      "ma20Pct": 8.5,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "富邦金 × 第一金",
+      "stockCode": "2881",
+      "stockName": "富邦金",
+      "broker": "第一金",
+      "brokerCode": "5380",
+      "brokerHq": "5380",
+      "threshold": 107,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（有個股期貨）：大贏 2 次、累計 2.91 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -250,
+      "status": "ok",
+      "net": -250,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 128.5,
+        "net": -250
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 128.5,
+          "net": -250
+        }
+      ],
+      "net20": -250,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -250
+        }
+      ],
+      "triggered5": true,
+      "close": 128.5,
+      "ma10": 123.5,
+      "aboveMa10": true,
+      "ma10Pct": 4,
+      "ma20": 130.3,
+      "aboveMa20": false,
+      "ma20Pct": -1.4,
+      "futures": {
+        "level": "級距1",
+        "margin": "13.50%"
+      }
+    },
+    {
+      "pageId": "",
+      "title": "創見 × 國泰證券",
+      "stockCode": "2451",
+      "stockName": "創見",
+      "broker": "國泰證券",
+      "brokerCode": "8880",
+      "brokerHq": "8880",
+      "threshold": 20,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 2 次、累計 3.09 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 103,
+      "status": "ok",
+      "net": 103,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 260.5,
+        "net": 103
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 260.5,
+          "net": 103
+        }
+      ],
+      "net20": 103,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 103
+        }
+      ],
+      "triggered5": true,
+      "close": 260.5,
+      "ma10": 232.75,
+      "aboveMa10": true,
+      "ma10Pct": 11.9,
+      "ma20": 237.125,
+      "aboveMa20": true,
+      "ma20Pct": 9.9,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "精測 × 港商麥格理",
+      "stockCode": "6510",
+      "stockName": "精測",
+      "broker": "港商麥格理",
+      "brokerCode": "1360",
+      "brokerHq": "1360",
+      "threshold": 10,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（有個股期貨）：大贏 2 次、累計 2.46 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -11,
+      "status": "ok",
+      "net": -11,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 2015,
+        "net": -11
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 2015,
+          "net": -11
+        }
+      ],
+      "net20": -11,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -11
+        }
+      ],
+      "triggered5": true,
+      "close": 2015,
+      "ma10": 2193,
+      "aboveMa10": false,
+      "ma10Pct": -8.1,
+      "ma20": 2366.75,
+      "aboveMa20": false,
+      "ma20Pct": -14.9,
+      "futures": {
+        "level": "級距3",
+        "margin": "20.25%",
+        "small": true
+      }
+    },
+    {
+      "pageId": "",
+      "title": "健鼎 × 港商麥格理",
+      "stockCode": "3044",
+      "stockName": "健鼎",
+      "broker": "港商麥格理",
+      "brokerCode": "1360",
+      "brokerHq": "1360",
+      "threshold": 20,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（有個股期貨）：大贏 3 次、累計 4.34 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -32,
+      "status": "ok",
+      "net": -32,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 524,
+        "net": -32
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 524,
+          "net": -32
+        }
+      ],
+      "net20": -32,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -32
+        }
+      ],
+      "triggered5": true,
+      "close": 524,
+      "ma10": 500.95,
+      "aboveMa10": true,
+      "ma10Pct": 4.6,
+      "ma20": 499,
+      "aboveMa20": true,
+      "ma20Pct": 5,
+      "futures": {
+        "level": "級距2",
+        "margin": "16.20%"
+      }
+    },
+    {
+      "pageId": "",
+      "title": "聯友金屬-創 × 元大-台北",
+      "stockCode": "7610",
+      "stockName": "聯友金屬-創",
+      "broker": "元大-台北",
+      "brokerCode": "0039003800300068",
+      "brokerHq": "9800",
+      "threshold": 10,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "總部：屏東縣枋寮鄉；分點：台北市中正區（不同縣市）",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 2 次、累計 0.16 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -18,
+      "status": "ok",
+      "net": -18,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 760,
+        "net": -18
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 760,
+          "net": -18
+        }
+      ],
+      "net20": -18,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -18
+        }
+      ],
+      "triggered5": true,
+      "close": 760,
+      "ma10": 734.3,
+      "aboveMa10": true,
+      "ma10Pct": 3.5,
+      "ma20": 787.75,
+      "aboveMa20": false,
+      "ma20Pct": -3.5,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "中再保 × 港商野村",
+      "stockCode": "2851",
+      "stockName": "中再保",
+      "broker": "港商野村",
+      "brokerCode": "1560",
+      "brokerHq": "1560",
+      "threshold": 119,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 2 次、累計 0.08 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 324,
+      "status": "ok",
+      "net": 324,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 42.15,
+        "net": 324
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 42.15,
+          "net": 324
+        }
+      ],
+      "net20": 324,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 324
+        }
+      ],
+      "triggered5": true,
+      "close": 42.15,
+      "ma10": 42.964999999999996,
+      "aboveMa10": false,
+      "ma10Pct": -1.9,
+      "ma20": 42.235,
+      "aboveMa20": false,
+      "ma20Pct": -0.2,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "統一證 × 統一",
+      "stockCode": "2855",
+      "stockName": "統一證",
+      "broker": "統一",
+      "brokerCode": "5850",
+      "brokerHq": "5850",
+      "threshold": 104,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 2 次、累計 0.41 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 275,
+      "status": "ok",
+      "net": 275,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 48.35,
+        "net": 275
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 48.35,
+          "net": 275
+        }
+      ],
+      "net20": 275,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 275
+        }
+      ],
+      "triggered5": true,
+      "close": 48.35,
+      "ma10": 47.83,
+      "aboveMa10": true,
+      "ma10Pct": 1.1,
+      "ma20": 47.237500000000004,
+      "aboveMa20": true,
+      "ma20Pct": 2.4,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "德宏 × 凱基-中港",
+      "stockCode": "5475",
+      "stockName": "德宏",
+      "broker": "凱基-中港",
+      "brokerCode": "9202",
+      "brokerHq": "9200",
+      "threshold": 33,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "總部：桃園市楊梅區；分點：台中市（不同縣市）",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 2 次、累計 0.05 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 70,
+      "status": "ok",
+      "net": 70,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 152.5,
+        "net": 70
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 152.5,
+          "net": 70
+        }
+      ],
+      "net20": 70,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 70
+        }
+      ],
+      "triggered5": true,
+      "close": 152.5,
+      "ma10": 153.6,
+      "aboveMa10": false,
+      "ma10Pct": -0.7,
+      "ma20": 155.75,
+      "aboveMa20": false,
+      "ma20Pct": -2.1,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "華固 × 國票證券",
+      "stockCode": "2548",
+      "stockName": "華固",
+      "broker": "國票證券",
+      "brokerCode": "7790",
+      "brokerHq": "7790",
+      "threshold": 47,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（有個股期貨）：大贏 2 次、累計 0.20 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 100,
+      "status": "ok",
+      "net": 100,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 106.5,
+        "net": 100
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 106.5,
+          "net": 100
+        }
+      ],
+      "net20": 100,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 100
+        }
+      ],
+      "triggered5": true,
+      "close": 106.5,
+      "ma10": 100.25000000000001,
+      "aboveMa10": true,
+      "ma10Pct": 6.2,
+      "ma20": 96.945,
+      "aboveMa20": true,
+      "ma20Pct": 9.9,
+      "futures": {
+        "level": "級距1",
+        "margin": "13.50%"
+      }
+    },
+    {
+      "pageId": "",
+      "title": "京鼎 × 凱基-站前",
+      "stockCode": "3413",
+      "stockName": "京鼎",
+      "broker": "凱基-站前",
+      "brokerCode": "0039003200300046",
+      "brokerHq": "9200",
+      "threshold": 21,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "總部：苗栗縣竹南鎮；分點：台北市中正區（不同縣市）",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 2 次、累計 0.10 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 44,
+      "status": "ok",
+      "net": 44,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 240.5,
+        "net": 44
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 240.5,
+          "net": 44
+        }
+      ],
+      "net20": 44,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 44
+        }
+      ],
+      "triggered5": true,
+      "close": 240.5,
+      "ma10": 234.1,
+      "aboveMa10": true,
+      "ma10Pct": 2.7,
+      "ma20": 234.475,
+      "aboveMa20": true,
+      "ma20Pct": 2.6,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "上銀 × 臺銀",
+      "stockCode": "2049",
+      "stockName": "上銀",
+      "broker": "臺銀",
+      "brokerCode": "1040",
+      "brokerHq": "1040",
+      "threshold": 27,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（有個股期貨）：大贏 2 次、累計 1.08 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 29,
+      "status": "ok",
+      "net": 29,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 348,
+        "net": 29
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 348,
+          "net": 29
+        }
+      ],
+      "net20": 29,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 29
+        }
+      ],
+      "triggered5": true,
+      "close": 348,
+      "ma10": 304.6,
+      "aboveMa10": true,
+      "ma10Pct": 14.2,
+      "ma20": 295.825,
+      "aboveMa20": true,
+      "ma20Pct": 17.6,
+      "futures": {
+        "level": "級距3",
+        "margin": "20.25%",
+        "small": true
+      }
+    },
+    {
+      "pageId": "",
+      "title": "來億-KY × 港商麥格理",
+      "stockCode": "6890",
+      "stockName": "來億-KY",
+      "broker": "港商麥格理",
+      "brokerCode": "1360",
+      "brokerHq": "1360",
+      "threshold": 43,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 4 次、累計 0.66 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 86,
+      "status": "ok",
+      "net": 86,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 116.5,
+        "net": 86
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 116.5,
+          "net": 86
+        }
+      ],
+      "net20": 86,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 86
+        }
+      ],
+      "triggered5": true,
+      "close": 116.5,
+      "ma10": 124.35,
+      "aboveMa10": false,
+      "ma10Pct": -6.3,
+      "ma20": 132.4,
+      "aboveMa20": false,
+      "ma20Pct": -12,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "廣積 × 群益金鼎-瑞豐",
+      "stockCode": "8050",
+      "stockName": "廣積",
+      "broker": "群益金鼎-瑞豐",
+      "brokerCode": "0039003100380075",
+      "brokerHq": "9100",
+      "threshold": 78,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "總部：台北市南港區；分點：高雄市苓雅區（不同縣市）",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 2 次、累計 0.01 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -114,
+      "status": "ok",
+      "net": -114,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 64.9,
+        "net": -114
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 64.9,
+          "net": -114
+        }
+      ],
+      "net20": -114,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -114
+        }
+      ],
+      "triggered5": true,
+      "close": 64.9,
+      "ma10": 55.839999999999996,
+      "aboveMa10": true,
+      "ma10Pct": 16.2,
+      "ma20": 52.9525,
+      "aboveMa20": true,
+      "ma20Pct": 22.6,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "創見 × 富邦-花蓮",
+      "stockCode": "2451",
+      "stockName": "創見",
+      "broker": "富邦-花蓮",
+      "brokerCode": "9621",
+      "brokerHq": "9600",
+      "threshold": 20,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "總部：台北市內湖區；分點：花蓮縣花蓮市（不同縣市）",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 2 次、累計 0.08 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -27,
+      "status": "ok",
+      "net": -27,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 260.5,
+        "net": -27
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 260.5,
+          "net": -27
+        }
+      ],
+      "net20": -27,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -27
+        }
+      ],
+      "triggered5": true,
+      "close": 260.5,
+      "ma10": 232.75,
+      "aboveMa10": true,
+      "ma10Pct": 11.9,
+      "ma20": 237.125,
+      "aboveMa20": true,
+      "ma20Pct": 9.9,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "材料*-KY × 港商麥格理",
+      "stockCode": "4763",
+      "stockName": "材料*-KY",
+      "broker": "港商麥格理",
+      "brokerCode": "1360",
+      "brokerHq": "1360",
+      "threshold": 162,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 2 次、累計 0.54 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 227,
+      "status": "ok",
+      "net": 227,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 30.95,
+        "net": 227
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 30.95,
+          "net": 227
+        }
+      ],
+      "net20": 227,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 227
+        }
+      ],
+      "triggered5": true,
+      "close": 30.95,
+      "ma10": 31.53,
+      "aboveMa10": false,
+      "ma10Pct": -1.8,
+      "ma20": 32.945,
+      "aboveMa20": false,
+      "ma20Pct": -6.1,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "安碁資訊 × 富邦-中壢",
+      "stockCode": "6690",
+      "stockName": "安碁資訊",
+      "broker": "富邦-中壢",
+      "brokerCode": "9636",
+      "brokerHq": "9600",
+      "threshold": 16,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "總部：台北市南港區；分點：桃園市中壢區（不同縣市）；工廠清冊未匹配",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 2 次、累計 0.02 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 19,
+      "status": "ok",
+      "net": 19,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 333,
+        "net": 19
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 333,
+          "net": 19
+        }
+      ],
+      "net20": 19,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 19
+        }
+      ],
+      "triggered5": true,
+      "close": 333,
+      "ma10": 320.05,
+      "aboveMa10": true,
+      "ma10Pct": 4,
+      "ma20": 268.575,
+      "aboveMa20": true,
+      "ma20Pct": 24,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "威強電 × 凱基-永華",
+      "stockCode": "3022",
+      "stockName": "威強電",
+      "broker": "凱基-永華",
+      "brokerCode": "9235",
+      "brokerHq": "9200",
+      "threshold": 54,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "總部：新北市汐止區；分點：台南市中西區（不同縣市）",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 2 次、累計 0.07 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": -60,
+      "status": "ok",
+      "net": -60,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 92.6,
+        "net": -60
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 92.6,
+          "net": -60
+        }
+      ],
+      "net20": -60,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": -60
+        }
+      ],
+      "triggered5": true,
+      "close": 92.6,
+      "ma10": 80.41999999999999,
+      "aboveMa10": true,
+      "ma10Pct": 15.1,
+      "ma20": 74.84499999999998,
+      "aboveMa20": true,
+      "ma20Pct": 23.7,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "長榮鋼 × 花旗環球",
+      "stockCode": "2211",
+      "stockName": "長榮鋼",
+      "broker": "花旗環球",
+      "brokerCode": "1590",
+      "brokerHq": "1590",
+      "threshold": 67,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "券商總公司／外資，不算地緣",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 2 次、累計 0.02 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 69,
+      "status": "ok",
+      "net": 69,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 75.2,
+        "net": 69
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 75.2,
+          "net": 69
+        }
+      ],
+      "net20": 69,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 69
+        }
+      ],
+      "triggered5": true,
+      "close": 75.2,
+      "ma10": 73.28999999999999,
+      "aboveMa10": true,
+      "ma10Pct": 2.6,
+      "ma20": 75.495,
+      "aboveMa20": false,
+      "ma20Pct": -0.4,
+      "futures": null
+    },
+    {
+      "pageId": "",
+      "title": "天二科技 × 統一-敦南",
+      "stockCode": "6834",
+      "stockName": "天二科技",
+      "broker": "統一-敦南",
+      "brokerCode": "5852",
+      "brokerHq": "5850",
+      "threshold": 51,
+      "direction": "雙向",
+      "grade": "A 級名單",
+      "geo": "否",
+      "geoReason": "總部：高雄市前鎮區；分點：台北市大安區（不同縣市）",
+      "note": "A 級贏家名單（沒有個股期貨）：大贏 3 次、累計 0.73 億",
+      "lastTriggerDate": "2026-12-18",
+      "lastTriggerNet": 52,
+      "status": "ok",
+      "net": 52,
+      "triggered": true,
+      "lastTrigger": {
+        "date": "2026-12-18",
+        "close": 99.4,
+        "net": 52
+      },
+      "recent": [
+        {
+          "date": "2026-12-18",
+          "close": 99.4,
+          "net": 52
+        }
+      ],
+      "net20": 52,
+      "net20Days": 1,
+      "net20Partial": true,
+      "recent5": [
+        {
+          "date": "2026-12-14",
+          "net": 0
+        },
+        {
+          "date": "2026-12-15",
+          "net": 0
+        },
+        {
+          "date": "2026-12-16",
+          "net": 0
+        },
+        {
+          "date": "2026-12-17",
+          "net": 0
+        },
+        {
+          "date": "2026-12-18",
+          "net": 52
+        }
+      ],
+      "triggered5": true,
+      "close": 99.4,
+      "ma10": 95.85,
+      "aboveMa10": true,
+      "ma10Pct": 3.7,
+      "ma20": 92.835,
+      "aboveMa20": true,
+      "ma20Pct": 7.1,
       "futures": null
     }
   ]
