@@ -784,7 +784,7 @@ if stage_enabled research; then
   claude -p --model "$INTL_MODEL" \
     --output-format json \
     --allowedTools 'Bash(*)' 'Read(*)' 'Write(*)' 'Edit(*)' 'WebSearch(*)' 'WebFetch(*)' \
-    < "$INTL_PROMPT" > "$INTL_OUT_FILE" 2>>"$LOG_FILE" &
+    < <(node "$PROJECT_DIR/scripts/lib/short-decimals.mjs" "$INTL_PROMPT" || cat "$INTL_PROMPT") > "$INTL_OUT_FILE" 2>>"$LOG_FILE" &
   INTL_PID="$!"
 
   log "進度 3/5：開始做各分類/族群的個別研究報告"

@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { calculateForeignSpotSignal as replay, compareResearch, parseForeignSpot, parseIndexMonth, type SpotDay } from "../scripts/fetch-foreign-spot-signal";
+
+/** 這份行情檔不進版控，只有跑過回測的機器才有；沒有就略過，不算失敗。 */
+const localOnly = existsSync(new URL("../data/backtest/foreign-spot-shock/daily.json", import.meta.url)) ? false : "缺本機行情檔";
 
 function days(n: number): SpotDay[] {
   return Array.from({ length: n }, (_, i) => ({ date: new Date(Date.UTC(2020, 0, i + 1)).toISOString().slice(0, 10), close: 100, spot: i % 2 ? -100 : 100 }));
@@ -79,7 +82,7 @@ test("live classification is based on entry date including 2026-11-10", () => {
   assert.equal(r.trades[0].mode, "live"); assert.equal(r.summary.live.n, 1); assert.equal(r.summary.backtest.n, 0);
 });
 
-test("original 2018–2026-11-05 no-stop reference: all 13 dates and rounded returns", () => {
+test("original 2018–2026-11-05 no-stop reference: all 13 dates and rounded returns", { skip: localOnly }, () => {
   const d = JSON.parse(readFileSync(new URL("../data/backtest/foreign-spot-shock/daily.json", import.meta.url), "utf8"));
   assert.deepEqual(compareResearch(d), { matched: true, n: 13, mismatches: [] });
   const trades = replay(d, { stopLoss: null }).trades;
