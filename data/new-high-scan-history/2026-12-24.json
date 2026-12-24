@@ -1,0 +1,43 @@
+{
+ "tradingDate": "2026-12-24",
+ "universe": {
+  "candidates": 81,
+  "priced": 79
+ },
+ "signals": [
+  {
+   "code": "6199",
+   "name": "天品",
+   "market": "tpex",
+   "close": 190,
+   "chg": 1.33,
+   "prevHigh": 188.5,
+   "prevHighDate": "2026-12-21",
+   "gap": 3,
+   "stop": 187.81,
+   "risk": 1.15,
+   "ma20": 181,
+   "money20": 1576,
+   "limitUp": false,
+   "dup": true
+  }
+ ],
+ "others": [
+  {
+   "code": "6922",
+   "name": "宸曜",
+   "market": "tpex",
+   "close": 266,
+   "chg": 9.92,
+   "prevHigh": 260,
+   "prevHighDate": "2026-12-21",
+   "gap": 3,
+   "stop": 256.24,
+   "risk": 3.67,
+   "ma20": 218,
+   "money20": 112,
+   "limitUp": true,
+   "dup": false
+  }
+ ]
+}

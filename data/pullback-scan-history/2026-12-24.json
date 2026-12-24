@@ -1,0 +1,36 @@
+{
+ "tradingDate": "2026-12-24",
+ "regime": {
+  "close": 38040.01953125,
+  "ema50": 40819.06,
+  "ok": false
+ },
+ "universe": {
+  "listed": 249,
+  "liquid": 199,
+  "minFutVolume": 50,
+  "priced": 198
+ },
+ "signals": [],
+ "watch": [
+  {
+   "code": "3105",
+   "name": "穩懋",
+   "market": "tpex",
+   "close": 537,
+   "futVol": 15449,
+   "margin": "21.60%",
+   "small": true,
+   "adr": 9.2,
+   "mom": 33,
+   "pullback": 8.4,
+   "near": [
+    {
+     "name": "EMA21",
+     "price": 536.12,
+     "dist": 0.2
+    }
+   ]
+  }
+ ]
+}
