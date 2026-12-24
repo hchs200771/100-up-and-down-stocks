@@ -5,6 +5,7 @@ Node/TypeScript automation flow for Taiwan stock-market reports.
 ## Commands
 
 - Type check: `npm run lint`
+- Type check + tests (run before every code commit): `npm run check`
 - Daily report: `npm run report`
 
 ## Daily report
@@ -56,4 +57,5 @@ Node/TypeScript automation flow for Taiwan stock-market reports.
 
 - Run the narrowest relevant check first.
 - TypeScript: `npm run lint`.
+- Stock-pick weights or thresholds (`scripts/lib/stock-pick-score.ts`): update the rule table in `tests/stock-pick-score.test.ts`, regenerate the golden file with `UPDATE_GOLDEN=1` only for an intended rule change, and list the changed picks in the PR.
 - Daily workflow changes: `npm run report`.

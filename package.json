@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "lint": "tsc --noEmit",
+    "check": "npm run lint && npm test",
     "audio:status": "node --import tsx scripts/audio-status.ts",
     "test": "node --import tsx --test tests/*.test.ts",
     "factors:audit": "node --import tsx scripts/audit-factor-evidence.ts",

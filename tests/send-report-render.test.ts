@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { existsSync } from "node:fs";
+
+/** 這份行情檔不進版控，只有跑過回測的機器才有；沒有就略過，不算失敗。 */
+const localOnly = existsSync(new URL("../data/backtest/foreign-spot-shock/daily.json", import.meta.url)) ? false : "缺本機行情檔";
 
 // We import the pure render functions by re-exporting them from a thin wrapper.
 // Since send-report.ts is a script with side-effect imports (dotenv, etc.) we
@@ -385,16 +389,16 @@ test("actual renderHome: signal renders even without intl", async () => {
   assert.ok(html.includes("黃燈"));
 });
 
-test("actual renderHome: audio status distinguishes running, failed and not started", async () => {
+test("actual renderHome: audio status shows running only for today, otherwise no audio", async () => {
   const { JSDOM } = await import("jsdom");
   const renderHome = await actualHomeRenderer();
   const date = "2026-11-03";
   const message = '<img src=x onerror="alert(1)">';
   for (const [status, expected] of [
     [{ date, state: "running" }, "⏳ 語音版製作中"],
-    [{ date, state: "failed", message }, "⚠️ 語音版失敗：" + message],
-    [{ date: "2026-11-02", state: "running" }, "語音版尚未啟動"],
-    [null, "語音版尚未啟動"],
+    [{ date, state: "failed", message }, "今天沒有語音版"],
+    [{ date: "2026-11-02", state: "running" }, "今天沒有語音版"],
+    [null, "今天沒有語音版"],
   ] as const) {
     const dom = new JSDOM(renderHome({ a: { date, summary: "摘要" }, tabs: [] }), {
       url: "https://example.org/", runScripts: "outside-only",
@@ -422,7 +426,7 @@ test("actual renderHome: audio status distinguishes running, failed and not star
   }
 });
 
-test("foreign spot production card: fresh snapshot, states, recent trades and stale suppression", async () => {
+test("foreign spot production card: fresh snapshot, states, recent trades and stale suppression", { skip: localOnly }, async () => {
   const { renderForeignSpotSignal } = await import("../scripts/lib/foreign-spot-card");
   const { calculateForeignSpotSignal, RULE } = await import("../scripts/fetch-foreign-spot-signal");
   const { readFileSync } = await import("node:fs");

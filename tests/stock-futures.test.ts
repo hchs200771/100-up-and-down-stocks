@@ -43,7 +43,7 @@ test("贏家分點頁標籤與篩選帶小型", async () => {
   assert.match(html, /只看有小型期貨/);
   assert.match(html, /顯示全部分點/);
   assert.match(html, /data-ma="0"/); // 無 MA20 資料時預設不顯示，勾顯示全部才看
-  assert.match(html, /20日線資料不足/);
+  assert.match(html, /20日線 資料不足/);
   // 抓不到期貨清單時不中斷、不標籤
   const fallback = await withFutures(report, async () => { throw new Error("down"); });
   assert.equal(fallback.items[0].futures, undefined);
