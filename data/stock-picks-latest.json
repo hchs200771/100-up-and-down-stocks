@@ -1,16 +1,17 @@
 {
-  "generatedAt": "2026-12-19T22:32:14+08:00",
-  "date": "2026-12-18",
+  "generatedAt": "2026-12-24T01:19:03+08:00",
+  "date": "2026-12-23",
   "basis": {
-    "market": "2026-12-18",
-    "analysis": "2026-12-18",
+    "market": "2026-12-23",
+    "analysis": "2026-12-23",
     "tdccWeek": "2026-W51",
-    "cbWeek": "2026-W51",
-    "cbAsOf": "115/12/18",
+    "cbWeek": "2026-W52",
+    "cbAsOf": "115/12/23",
     "revenueMonth": "2026-11",
-    "themeRadarAsOf": "2026-12-18",
-    "rrgAsOf": "2026-12-18",
-    "priceHistoryDays": 535,
+    "revenueCarried": 0,
+    "themeRadarAsOf": "2026-12-23",
+    "rrgAsOf": "2026-12-21",
+    "priceHistoryDays": 80,
     "institutionalStrength": {
       "normalization": "daily-market-net-zscore",
       "minUniverse": 20,
@@ -20,165 +21,132 @@
       "totalMinRatio": 0.2
     }
   },
+  "blocked": null,
   "regimeNotes": [
     "中期強短線弱：多數領先族群的短線動能同步轉弱 —— 這是大盤全面回檔的特徵，而非個別族群見頂，此時「改善／弱化」象限的參考價值下降"
   ],
   "themeRadar": {
-    "signals": [
-      {
-        "id": "HBM",
-        "name": "HBM",
-        "tickers": [
-          "2330"
-        ],
-        "recentShare": 0.010330578512396695,
-        "baselineShare": 0.001059322033898305,
-        "ratio": 4,
-        "z": 0,
-        "recentMentions": 5,
-        "priorWeekly": 0.5,
-        "status": "升溫",
-        "sampleArticles": [
-          {
-            "id": "cc5b22c47320292f93d085df32f11b493a9ebf5751dfae3cdba54eaa1449cf03",
-            "source": "Tom's Hardware",
-            "publishedAt": "2026-12-18T13:20:37.000Z",
-            "title": "China's Huawei asks customers to bring their own HBM memory as Nvidia pauses shipments",
-            "body": "The Chinese tech giant is asking some of its customers to bring their own HBM chips for the Huawei AI chips they're buying, but domestic supply remains constrained.",
-            "url": "https://www.tomshardware.com/tech-industry/semiconductors/chinas-huawei-asks-customers-to-bring-their-own-hbm-memory-as-nvidia-pauses-shipments-targets-2-million-ai-chip-deliveries-but-chinas-homegrown-hbm3e-production-only-enough-for-800-000"
-          },
-          {
-            "id": "36a8b508bb443e33c1d91bd756aa6bd5d40ee8d93beb445020c935715fa3fbf2",
-            "source": "Tom's Hardware",
-            "publishedAt": "2026-12-17T20:00:00.000Z",
-            "title": "Micron announces $25 billion HBM packaging facility in New York state",
-            "body": "This site is located less than 50 miles from the $100 billion 'megafab' Micron is building in Clay, New York.",
-            "url": "https://www.tomshardware.com/tech-industry/semiconductors/micron-announces-usd25-billion-hbm-packaging-facility-in-new-york-state-site-expected-to-begin-production-in-2031-create-18-000-jobs"
-          }
-        ],
-        "accelerating": true
-      },
-      {
-        "id": "美國設廠",
-        "name": "美國設廠",
-        "tickers": [
-          "2330"
-        ],
-        "recentShare": 0.012396694214876033,
-        "baselineShare": 0.0026483050847457626,
-        "ratio": 3.111111111111111,
-        "z": 0,
-        "recentMentions": 6,
-        "priorWeekly": 1.25,
-        "status": "升溫",
-        "sampleArticles": [
-          {
-            "id": "722e9c0cb4e8c1dfe14edd218014eb5c11d6a116fa1619fcfd99f6c4d6c63cf4",
-            "source": "Tom's Hardware",
-            "publishedAt": "2026-12-17T13:05:00.000Z",
-            "title": "Samsung expands Taylor, Texas site to five fabs in up to $133 billion plan",
-            "body": "Samsung plans three more fabs in Taylor, Texas, raising its investment in the state to as much as $133 billion.",
-            "url": "https://www.tomshardware.com/tech-industry/semiconductors/samsung-expands-taylor-texas-site-to-five-fabs-in-up-to-usd133-billion-plan-adds-2nm-and-below-logic-hbm-base-dies-and-packaging-support"
-          },
-          {
-            "id": "c7bc2c65dfe0e495d00348428b5ff97f5042c96eba7e371b6eb135a865277aa0",
-            "source": "Tom's Hardware",
-            "publishedAt": "2026-12-17T11:25:00.000Z",
-            "title": "TSMC announces a $22.6 billion 2nm-capable fab in Texas",
-            "body": "TSMC announces plans to build a $22.6-billion 2nm-capable fab in Brazos County, Texas.",
-            "url": "https://www.tomshardware.com/tech-industry/semiconductors/tsmc-announces-a-usd22-6-billion-2nm-capable-fab-in-texas-third-tsmc-us-facility-is-around-30-miles-from-elon-musks-terafab"
-          }
-        ],
-        "accelerating": true
-      },
-      {
-        "id": "先進製程",
-        "name": "先進製程",
-        "tickers": [
-          "2330"
-        ],
-        "recentShare": 0.01652892561983471,
-        "baselineShare": 0.00423728813559322,
-        "ratio": 3,
-        "z": 0,
-        "recentMentions": 8,
-        "priorWeekly": 2,
-        "status": "升溫",
-        "sampleArticles": [
-          {
-            "id": "c7bc2c65dfe0e495d00348428b5ff97f5042c96eba7e371b6eb135a865277aa0",
-            "source": "Tom's Hardware",
-            "publishedAt": "2026-12-17T11:25:00.000Z",
-            "title": "TSMC announces a $22.6 billion 2nm-capable fab in Texas",
-            "body": "TSMC announces plans to build a $22.6-billion 2nm-capable fab in Brazos County, Texas.",
-            "url": "https://www.tomshardware.com/tech-industry/semiconductors/tsmc-announces-a-usd22-6-billion-2nm-capable-fab-in-texas-third-tsmc-us-facility-is-around-30-miles-from-elon-musks-terafab"
-          },
-          {
-            "id": "981797395630bf2b5f432779b537848745e2c7ff53b60785f91ee90a8da838ae",
-            "source": "TechNews",
-            "publishedAt": "2026-12-17T07:09:31.000Z",
-            "title": "台積電為何選德州，而非亞利桑那？ASU 這樣看布局：兩州非競爭關係",
-            "body": "台積電今（17 日）宣布在美國德州布拉索斯郡（Brazos County）興建一座 2 奈米晶圓廠，由於台積電 [&#8230;]",
-            "url": "https://technews.tw/2026/12/17/arizona-state-university-taiwan-visit/"
-          }
-        ],
-        "accelerating": true
-      },
-      {
-        "id": "綠電",
-        "name": "綠電",
-        "tickers": [
-          "1907"
-        ],
-        "recentShare": 0.006198347107438017,
-        "baselineShare": 0.0005296610169491525,
-        "ratio": 3.2,
-        "z": 0,
-        "recentMentions": 3,
-        "priorWeekly": 0.25,
-        "status": "升溫",
-        "sampleArticles": [
-          {
-            "id": "76e2018beeb424378212969bdc36e878a856bbd29a9b7d8db442a20dc28e4422",
-            "source": "TechNews",
-            "publishedAt": "2026-12-17T08:17:13.000Z",
-            "title": "廚餘禁養豬轉型在即！永豐餘沼氣廠日吞 60 噸廢料換 3,500 戶年用電",
-            "body": "隨著 2027 年廚餘養豬政策即將轉變，地方廚餘去化成為急迫課題。永豐餘今日攜手旗下三越企業與中華紙漿台東廠， [&#8230;]",
-            "url": "https://finance.technews.tw/2026/12/17/biogas-plant/"
-          },
-          {
-            "id": "01f40c17a0d52bc0e4f14cdd2ced0d4bda7739e6c0e4a194fc6eedb9afec50ff",
-            "source": "TechNews",
-            "publishedAt": "2026-12-16T07:42:47.000Z",
-            "title": "台灣地熱如何走向規模化？業者點出四大瓶頸",
-            "body": "地熱發電具備全天候穩定供電的優勢，近年受到國內外科技大廠關注。不過，業者指出，台灣地熱開發除了面臨前期探勘風險 [&#8230;]",
-            "url": "https://technews.tw/2026/12/16/taiwan-geothermal-development-bottlenecks-regulations/"
-          }
-        ],
-        "accelerating": true
-      }
-    ],
+    "signals": [],
     "warnings": [
-      "題材標註第 4 批失敗，留待下次重試：Error: 題材結果缺少 structured_output.articles",
-      "題材標註第 5 批失敗，留待下次重試：Error: 題材結果缺少 structured_output.articles",
-      "題材標註第 6 批失敗，留待下次重試：Error: 題材結果缺少 structured_output.articles"
+      "Tom's Hardware: TimeoutError: The operation was aborted due to timeout",
+      "題材標註第 1 批失敗，留待下次重試：Error: spawn claude ENOENT",
+      "題材標註第 2 批失敗，留待下次重試：Error: spawn claude ENOENT"
     ]
   },
   "long": [
     {
       "rank": 1,
+      "code": "3693",
+      "name": "營邦",
+      "close": 446.5,
+      "score": 61,
+      "type": "營運先行·等待確認",
+      "sector": "AI伺服器/系統組裝",
+      "futures": null,
+      "reason": "800張大戶週增 +1.9%（z=3.2），價格還沒反映；2026-11 YoY 433%、連8月YoY成長、MoM連6月正成長、5年新高、比前三月加速 252pp；TTM營收 +67.8%、毛利率季變動 2.0pp；族群「AI伺服器/系統組裝」在改善象限；外資連 3 日買超",
+      "signals": [
+        {
+          "label": "集保背離觀察",
+          "detail": "800張大戶週增 +1.9%（z=3.2），價格還沒反映",
+          "tone": "pos"
+        },
+        {
+          "label": "營運核心·動能",
+          "detail": "2026-11 YoY 433%、連8月YoY成長、MoM連6月正成長、5年新高、比前三月加速 252pp；TTM營收 +67.8%、毛利率季變動 2.0pp",
+          "tone": "pos"
+        },
+        {
+          "label": "產業趨勢確認",
+          "detail": "族群「AI伺服器/系統組裝」在改善象限",
+          "tone": "pos"
+        },
+        {
+          "label": "外資連買",
+          "detail": "外資連 3 日買超",
+          "tone": "pos"
+        }
+      ],
+      "themeRadar": [],
+      "plan": {
+        "entry": "分批布局：MA20（476.3）附近先建 1/3，站穩 20 日高 541 且營運趨勢未轉弱再加碼",
+        "stop": "技術風控：跌破 MA60（583）且兩日無法站回先減碼；建倉均價 -12% 仍須退出重評",
+        "exit": "基本面論點失效才清倉：TTM營收轉負、毛利率連兩季惡化、產業需求或競爭假設被證偽；單週籌碼與單月門檻只作預警"
+      },
+      "metrics": {
+        "r10": "-6.6%",
+        "r20": "+3.0%",
+        "ma10": "454.8",
+        "ma20": "476.3",
+        "ma60": "583",
+        "high20": "541",
+        "dayTrade": "—",
+        "instNet": "+5 張（外資 +19／投信 0）",
+        "quadrant": "AI伺服器/系統組裝（改善）",
+        "tdcc": "背離 800張 週增 +1.9% z=3.2",
+        "cb": "—",
+        "revenue": "2026-11 核心·動能：YoY 433%、連8月YoY成長、MoM連6月正成長、5年新高、比前三月加速 252pp；TTM +67.8%；毛利率季變動 2.0pp"
+      }
+    },
+    {
+      "rank": 2,
+      "code": "2605",
+      "name": "新興",
+      "close": 31.95,
+      "score": 59,
+      "type": "營運成長·趨勢確認",
+      "sector": "散裝航運",
+      "futures": {
+        "level": "級距2",
+        "margin": "16.20%"
+      },
+      "reason": "2026-11 YoY 78%、連7月YoY成長、MoM連4月正成長、5年新高、比前三月加速 8pp；TTM營收 +46.0%、毛利率季變動 12.6pp；族群「散裝航運」在領先象限",
+      "signals": [
+        {
+          "label": "營運核心·動能",
+          "detail": "2026-11 YoY 78%、連7月YoY成長、MoM連4月正成長、5年新高、比前三月加速 8pp；TTM營收 +46.0%、毛利率季變動 12.6pp",
+          "tone": "pos"
+        },
+        {
+          "label": "產業趨勢確認",
+          "detail": "族群「散裝航運」在領先象限",
+          "tone": "pos"
+        }
+      ],
+      "themeRadar": [],
+      "plan": {
+        "entry": "分批布局：MA20（30.98）附近先建 1/3，站穩 20 日高 32.40 且營運趨勢未轉弱再加碼",
+        "stop": "技術風控：跌破 MA60（33.08）且兩日無法站回先減碼；建倉均價 -12% 仍須退出重評",
+        "exit": "基本面論點失效才清倉：TTM營收轉負、毛利率連兩季惡化、產業需求或競爭假設被證偽；單週籌碼與單月門檻只作預警"
+      },
+      "metrics": {
+        "r10": "+3.1%",
+        "r20": "+5.4%",
+        "ma10": "30.81",
+        "ma20": "30.98",
+        "ma60": "33.08",
+        "high20": "32.40",
+        "dayTrade": "29%",
+        "instNet": "-248 張（外資 -236／投信 0）",
+        "quadrant": "散裝航運（領先）",
+        "tdcc": "—",
+        "cb": "—",
+        "revenue": "2026-11 核心·動能：YoY 78%、連7月YoY成長、MoM連4月正成長、5年新高、比前三月加速 8pp；TTM +46.0%；毛利率季變動 12.6pp"
+      }
+    },
+    {
+      "rank": 3,
       "code": "2379",
       "name": "瑞昱",
-      "close": 703,
-      "score": 59,
-      "type": "營運先行·等待確認",
+      "close": 856,
+      "score": 57,
+      "type": "營運成長·趨勢確認",
       "sector": "IC設計/矽智財",
       "futures": {
         "level": "級距2",
         "margin": "16.20%",
         "small": true
       },
-      "reason": "2026-11 YoY 55%、連11月YoY成長、5年新高、比前三月加速 27pp；TTM營收 +18.5%、毛利率季變動 0.4pp；族群「IC設計/矽智財」在領先象限；外資連 5 日買超",
+      "reason": "2026-11 YoY 55%、連11月YoY成長、5年新高、比前三月加速 27pp；TTM營收 +18.5%、毛利率季變動 0.4pp；族群「IC設計/矽智財」在領先象限；外資連 3 日買超；法人合計買超 Z=2.08、佔股本 0.437%。注意：當沖偏高",
       "signals": [
         {
           "label": "營運核心",
@@ -192,25 +160,35 @@
         },
         {
           "label": "外資連買",
-          "detail": "外資連 5 日買超",
+          "detail": "外資連 3 日買超",
           "tone": "pos"
+        },
+        {
+          "label": "法人合計顯著買超",
+          "detail": "法人合計買超 Z=2.08、佔股本 0.437%",
+          "tone": "pos"
+        },
+        {
+          "label": "當沖偏高",
+          "detail": "當沖比 36%",
+          "tone": "neg"
         }
       ],
       "themeRadar": [],
       "plan": {
-        "entry": "分批布局：MA20（697）附近先建 1/3，站穩 20 日高 755 且營運趨勢未轉弱再加碼",
-        "stop": "技術風控：跌破 MA60（736）且兩日無法站回先減碼；建倉均價 -12% 仍須退出重評",
+        "entry": "分批布局：MA20（718）附近先建 1/3，站穩 20 日高 856 且營運趨勢未轉弱再加碼",
+        "stop": "技術風控：跌破 MA60（739）且兩日無法站回先減碼；建倉均價 -12% 仍須退出重評",
         "exit": "基本面論點失效才清倉：TTM營收轉負、毛利率連兩季惡化、產業需求或競爭假設被證偽；單週籌碼與單月門檻只作預警"
       },
       "metrics": {
-        "r10": "+1.0%",
-        "r20": "+5.2%",
-        "ma10": "680",
-        "ma20": "697",
-        "ma60": "736",
-        "high20": "755",
-        "dayTrade": "27%",
-        "instNet": "+771 張（外資 +4003／投信 -3455）",
+        "r10": "+20.4%",
+        "r20": "+22.5%",
+        "ma10": "715",
+        "ma20": "718",
+        "ma60": "739",
+        "high20": "856",
+        "dayTrade": "36%",
+        "instNet": "+2254 張（外資 +3090／投信 -810）",
         "quadrant": "IC設計/矽智財（領先）",
         "tdcc": "—",
         "cb": "—",
@@ -218,295 +196,10 @@
       }
     },
     {
-      "rank": 2,
-      "code": "6182",
-      "name": "合晶",
-      "close": 60.4,
-      "score": 57,
-      "type": "營運先行·等待確認",
-      "sector": "矽晶圓/半導體基板",
-      "futures": {
-        "level": "級距3",
-        "margin": "20.25%"
-      },
-      "reason": "2026-11 YoY 29%、連12月YoY成長、MoM連7月正成長、同期歷史新高、比前三月加速 11pp；TTM營收 +14.8%、毛利率季變動 0.2pp（價格尚未確認）；族群「矽晶圓/半導體基板」在改善象限；外資連 5 日買超",
-      "signals": [
-        {
-          "label": "營運核心·動能",
-          "detail": "2026-11 YoY 29%、連12月YoY成長、MoM連7月正成長、同期歷史新高、比前三月加速 11pp；TTM營收 +14.8%、毛利率季變動 0.2pp（價格尚未確認）",
-          "tone": "pos"
-        },
-        {
-          "label": "產業趨勢確認",
-          "detail": "族群「矽晶圓/半導體基板」在改善象限",
-          "tone": "pos"
-        },
-        {
-          "label": "外資連買",
-          "detail": "外資連 5 日買超",
-          "tone": "pos"
-        }
-      ],
-      "themeRadar": [],
-      "plan": {
-        "entry": "分批布局：MA20（63.4）附近先建 1/3，站穩 20 日高 74.1 且營運趨勢未轉弱再加碼",
-        "stop": "技術風控：跌破 MA60（89.0）且兩日無法站回先減碼；建倉均價 -12% 仍須退出重評",
-        "exit": "基本面論點失效才清倉：TTM營收轉負、毛利率連兩季惡化、產業需求或競爭假設被證偽；單週籌碼與單月門檻只作預警"
-      },
-      "metrics": {
-        "r10": "-13.5%",
-        "r20": "+6.3%",
-        "ma10": "60.2",
-        "ma20": "63.4",
-        "ma60": "89.0",
-        "high20": "74.1",
-        "dayTrade": "—",
-        "instNet": "+928 張（外資 +771／投信 0）",
-        "quadrant": "矽晶圓/半導體基板（改善）",
-        "tdcc": "—",
-        "cb": "事件觀察 0 分（設質 1%，不列正向因子）",
-        "revenue": "2026-11 核心·動能：YoY 29%、連12月YoY成長、MoM連7月正成長、同期歷史新高、比前三月加速 11pp；TTM +14.8%；毛利率季變動 0.2pp"
-      }
-    },
-    {
-      "rank": 3,
-      "code": "2352",
-      "name": "佳世達",
-      "close": 27.2,
-      "score": 57,
-      "type": "營運成長·趨勢確認",
-      "sector": null,
-      "futures": {
-        "level": "級距1",
-        "margin": "13.50%"
-      },
-      "reason": "2026-11 YoY 21%、連5月YoY成長、同期歷史新高、比前三月加速 10pp；TTM營收 +5.4%、毛利率季變動 0.0pp；外資連 4 日買超；法人合計買超 Z=2.84、佔股本 0.374%",
-      "signals": [
-        {
-          "label": "營運核心",
-          "detail": "2026-11 YoY 21%、連5月YoY成長、同期歷史新高、比前三月加速 10pp；TTM營收 +5.4%、毛利率季變動 0.0pp",
-          "tone": "pos"
-        },
-        {
-          "label": "外資連買",
-          "detail": "外資連 4 日買超",
-          "tone": "pos"
-        },
-        {
-          "label": "法人合計顯著買超",
-          "detail": "法人合計買超 Z=2.84、佔股本 0.374%",
-          "tone": "pos"
-        }
-      ],
-      "themeRadar": [],
-      "plan": {
-        "entry": "分批布局：MA20（25.41）附近先建 1/3，站穩 20 日高 27.20 且營運趨勢未轉弱再加碼",
-        "stop": "技術風控：跌破 MA60（27.71）且兩日無法站回先減碼；建倉均價 -12% 仍須退出重評",
-        "exit": "基本面論點失效才清倉：TTM營收轉負、毛利率連兩季惡化、產業需求或競爭假設被證偽；單週籌碼與單月門檻只作預警"
-      },
-      "metrics": {
-        "r10": "+3.0%",
-        "r20": "+15.3%",
-        "ma10": "25.63",
-        "ma20": "25.41",
-        "ma60": "27.71",
-        "high20": "27.20",
-        "dayTrade": "25%",
-        "instNet": "+5918 張（外資 +5661／投信 -22）",
-        "quadrant": "—",
-        "tdcc": "—",
-        "cb": "—",
-        "revenue": "2026-11 核心：YoY 21%、連5月YoY成長、同期歷史新高、比前三月加速 10pp；TTM +5.4%；毛利率季變動 0.0pp"
-      }
-    },
-    {
       "rank": 4,
-      "code": "3693",
-      "name": "營邦",
-      "close": 459,
-      "score": 56,
-      "type": "營運先行·等待確認",
-      "sector": "AI伺服器/系統組裝",
-      "futures": null,
-      "reason": "800張大戶週增 +1.9%（z=3.2），價格還沒反映；2026-11 YoY 433%、連8月YoY成長、MoM連6月正成長、5年新高、比前三月加速 252pp；TTM營收 +67.8%、毛利率季變動 2.0pp（價格尚未確認）；族群「AI伺服器/系統組裝」在改善象限",
-      "signals": [
-        {
-          "label": "集保背離觀察",
-          "detail": "800張大戶週增 +1.9%（z=3.2），價格還沒反映",
-          "tone": "pos"
-        },
-        {
-          "label": "營運核心·動能",
-          "detail": "2026-11 YoY 433%、連8月YoY成長、MoM連6月正成長、5年新高、比前三月加速 252pp；TTM營收 +67.8%、毛利率季變動 2.0pp（價格尚未確認）",
-          "tone": "pos"
-        },
-        {
-          "label": "產業趨勢確認",
-          "detail": "族群「AI伺服器/系統組裝」在改善象限",
-          "tone": "pos"
-        }
-      ],
-      "themeRadar": [],
-      "plan": {
-        "entry": "分批布局：MA20（473.1）附近先建 1/3，站穩 20 日高 541 且營運趨勢未轉弱再加碼",
-        "stop": "技術風控：跌破 MA60（595）且兩日無法站回先減碼；建倉均價 -12% 仍須退出重評",
-        "exit": "基本面論點失效才清倉：TTM營收轉負、毛利率連兩季惡化、產業需求或競爭假設被證偽；單週籌碼與單月門檻只作預警"
-      },
-      "metrics": {
-        "r10": "-10.0%",
-        "r20": "+5.6%",
-        "ma10": "457.9",
-        "ma20": "473.1",
-        "ma60": "595",
-        "high20": "541",
-        "dayTrade": "—",
-        "instNet": "+203 張（外資 +207／投信 0）",
-        "quadrant": "AI伺服器/系統組裝（改善）",
-        "tdcc": "背離 800張 週增 +1.9% z=3.2",
-        "cb": "—",
-        "revenue": "2026-11 核心·動能：YoY 433%、連8月YoY成長、MoM連6月正成長、5年新高、比前三月加速 252pp；TTM +67.8%；毛利率季變動 2.0pp"
-      }
-    },
-    {
-      "rank": 5,
-      "code": "2006",
-      "name": "東和鋼鐵",
-      "close": 87.1,
-      "score": 56,
-      "type": "營運成長·趨勢確認",
-      "sector": "鋼鐵/金屬加工",
-      "futures": {
-        "level": "級距1",
-        "margin": "13.50%"
-      },
-      "reason": "2026-11 YoY 34%、連7月YoY成長、MoM連4月正成長、同期歷史新高、比前三月加速 18pp；TTM營收 +5.9%、毛利率季變動 0.2pp；族群「鋼鐵/金屬加工」在領先象限",
-      "signals": [
-        {
-          "label": "營運核心·動能",
-          "detail": "2026-11 YoY 34%、連7月YoY成長、MoM連4月正成長、同期歷史新高、比前三月加速 18pp；TTM營收 +5.9%、毛利率季變動 0.2pp",
-          "tone": "pos"
-        },
-        {
-          "label": "產業趨勢確認",
-          "detail": "族群「鋼鐵/金屬加工」在領先象限",
-          "tone": "pos"
-        }
-      ],
-      "themeRadar": [],
-      "plan": {
-        "entry": "分批布局：MA20（84.6）附近先建 1/3，站穩 20 日高 90.1 且營運趨勢未轉弱再加碼",
-        "stop": "技術風控：跌破 MA60（86.4）且兩日無法站回先減碼；建倉均價 -12% 仍須退出重評",
-        "exit": "基本面論點失效才清倉：TTM營收轉負、毛利率連兩季惡化、產業需求或競爭假設被證偽；單週籌碼與單月門檻只作預警"
-      },
-      "metrics": {
-        "r10": "+3.4%",
-        "r20": "+11.7%",
-        "ma10": "86.5",
-        "ma20": "84.6",
-        "ma60": "86.4",
-        "high20": "90.1",
-        "dayTrade": "30%",
-        "instNet": "+553 張（外資 +97／投信 +313）",
-        "quadrant": "鋼鐵/金屬加工（領先）",
-        "tdcc": "—",
-        "cb": "—",
-        "revenue": "2026-11 核心·動能：YoY 34%、連7月YoY成長、MoM連4月正成長、同期歷史新高、比前三月加速 18pp；TTM +5.9%；毛利率季變動 0.2pp"
-      }
-    },
-    {
-      "rank": 6,
-      "code": "2605",
-      "name": "新興",
-      "close": 29.8,
-      "score": 55,
-      "type": "營運先行·等待確認",
-      "sector": "散裝航運",
-      "futures": {
-        "level": "級距2",
-        "margin": "16.20%"
-      },
-      "reason": "2026-11 YoY 78%、連7月YoY成長、MoM連4月正成長、5年新高、比前三月加速 8pp；TTM營收 +46.0%、毛利率季變動 12.6pp（價格尚未確認）；族群「散裝航運」在領先象限",
-      "signals": [
-        {
-          "label": "營運核心·動能",
-          "detail": "2026-11 YoY 78%、連7月YoY成長、MoM連4月正成長、5年新高、比前三月加速 8pp；TTM營收 +46.0%、毛利率季變動 12.6pp（價格尚未確認）",
-          "tone": "pos"
-        },
-        {
-          "label": "產業趨勢確認",
-          "detail": "族群「散裝航運」在領先象限",
-          "tone": "pos"
-        }
-      ],
-      "themeRadar": [],
-      "plan": {
-        "entry": "分批布局：MA20（30.70）附近先建 1/3，站穩 20 日高 31.75 且營運趨勢未轉弱再加碼",
-        "stop": "技術風控：跌破 MA60（33.32）且兩日無法站回先減碼；建倉均價 -12% 仍須退出重評",
-        "exit": "基本面論點失效才清倉：TTM營收轉負、毛利率連兩季惡化、產業需求或競爭假設被證偽；單週籌碼與單月門檻只作預警"
-      },
-      "metrics": {
-        "r10": "-5.5%",
-        "r20": "+3.8%",
-        "ma10": "30.36",
-        "ma20": "30.70",
-        "ma60": "33.32",
-        "high20": "31.75",
-        "dayTrade": "18%",
-        "instNet": "-1044 張（外資 -1673／投信 0）",
-        "quadrant": "散裝航運（領先）",
-        "tdcc": "—",
-        "cb": "—",
-        "revenue": "2026-11 核心·動能：YoY 78%、連7月YoY成長、MoM連4月正成長、5年新高、比前三月加速 8pp；TTM +46.0%；毛利率季變動 12.6pp"
-      }
-    },
-    {
-      "rank": 7,
-      "code": "3413",
-      "name": "京鼎",
-      "close": 240.5,
-      "score": 55,
-      "type": "營運成長·趨勢確認",
-      "sector": "半導體設備/測試介面",
-      "futures": null,
-      "reason": "2026-11 YoY 45%、連12月YoY成長、5年新高、比前三月加速 24pp；TTM營收 +20.5%、毛利率季變動 2.0pp；外資連 5 日買超",
-      "signals": [
-        {
-          "label": "營運核心",
-          "detail": "2026-11 YoY 45%、連12月YoY成長、5年新高、比前三月加速 24pp；TTM營收 +20.5%、毛利率季變動 2.0pp",
-          "tone": "pos"
-        },
-        {
-          "label": "外資連買",
-          "detail": "外資連 5 日買超",
-          "tone": "pos"
-        }
-      ],
-      "themeRadar": [],
-      "plan": {
-        "entry": "分批布局：MA20（234.5）附近先建 1/3，站穩 20 日高 245.0 且營運趨勢未轉弱再加碼",
-        "stop": "技術風控：跌破 MA60（258.3）且兩日無法站回先減碼；建倉均價 -12% 仍須退出重評",
-        "exit": "基本面論點失效才清倉：TTM營收轉負、毛利率連兩季惡化、產業需求或競爭假設被證偽；單週籌碼與單月門檻只作預警"
-      },
-      "metrics": {
-        "r10": "+0.8%",
-        "r20": "+14.0%",
-        "ma10": "234.1",
-        "ma20": "234.5",
-        "ma60": "258.3",
-        "high20": "245.0",
-        "dayTrade": "33%",
-        "instNet": "+97 張（外資 +97／投信 0）",
-        "quadrant": "半導體設備/測試介面（落後）",
-        "tdcc": "—",
-        "cb": "—",
-        "revenue": "2026-11 核心：YoY 45%、連12月YoY成長、5年新高、比前三月加速 24pp；TTM +20.5%；毛利率季變動 2.0pp"
-      }
-    },
-    {
-      "rank": 8,
       "code": "4961",
       "name": "天鈺",
-      "close": 182,
+      "close": 189,
       "score": 54,
       "type": "營運成長·趨勢確認",
       "sector": null,
@@ -531,19 +224,19 @@
       ],
       "themeRadar": [],
       "plan": {
-        "entry": "分批布局：MA20（176.0）附近先建 1/3，站穩 20 日高 183.5 且營運趨勢未轉弱再加碼",
-        "stop": "技術風控：跌破 MA60（179.0）且兩日無法站回先減碼；建倉均價 -12% 仍須退出重評",
+        "entry": "分批布局：MA20（180.1）附近先建 1/3，站穩 20 日高 198.0 且營運趨勢未轉弱再加碼",
+        "stop": "技術風控：跌破 MA60（179.8）且兩日無法站回先減碼；建倉均價 -12% 仍須退出重評",
         "exit": "基本面論點失效才清倉：TTM營收轉負、毛利率連兩季惡化、產業需求或競爭假設被證偽；單週籌碼與單月門檻只作預警"
       },
       "metrics": {
-        "r10": "+2.8%",
-        "r20": "+11.7%",
-        "ma10": "179.3",
-        "ma20": "176.0",
-        "ma60": "179.0",
-        "high20": "183.5",
-        "dayTrade": "17%",
-        "instNet": "+470 張（外資 +498／投信 -40）",
+        "r10": "+5.6%",
+        "r20": "+16.0%",
+        "ma10": "183.9",
+        "ma20": "180.1",
+        "ma60": "179.8",
+        "high20": "198.0",
+        "dayTrade": "25%",
+        "instNet": "+252 張（外資 +318／投信 -50）",
         "quadrant": "—",
         "tdcc": "背離 1000張 週增 +1.6% z=0.9",
         "cb": "—",
@@ -551,112 +244,318 @@
       }
     },
     {
-      "rank": 9,
-      "code": "3234",
-      "name": "光環",
-      "close": 125,
-      "score": 53,
+      "rank": 5,
+      "code": "3264",
+      "name": "欣銓",
+      "close": 140,
+      "score": 54,
       "type": "營運先行·等待確認",
-      "sector": "光通訊/CPO矽光子",
-      "futures": null,
-      "reason": "200張大戶週增 +1.3%（z=0.9），價格還沒反映；2026-11 YoY 146%、連8月YoY成長、MoM連6月正成長、5年新高、比前三月加速 15pp；TTM營收 +54.4%、毛利率季變動 10.0pp；族群「光通訊/CPO矽光子」在改善象限",
+      "sector": "半導體封測",
+      "futures": {
+        "level": "級距3",
+        "margin": "20.25%"
+      },
+      "reason": "2026-11 YoY 56%、連12月YoY成長、5年新高、比前三月加速 9pp；TTM營收 +37.5%、毛利率季變動 5.3pp（價格尚未確認）；族群「半導體封測」在改善象限；外資連 3 日買超",
       "signals": [
         {
-          "label": "集保背離觀察",
-          "detail": "200張大戶週增 +1.3%（z=0.9），價格還沒反映",
-          "tone": "pos"
-        },
-        {
-          "label": "營運核心·動能",
-          "detail": "2026-11 YoY 146%、連8月YoY成長、MoM連6月正成長、5年新高、比前三月加速 15pp；TTM營收 +54.4%、毛利率季變動 10.0pp",
+          "label": "營運核心",
+          "detail": "2026-11 YoY 56%、連12月YoY成長、5年新高、比前三月加速 9pp；TTM營收 +37.5%、毛利率季變動 5.3pp（價格尚未確認）",
           "tone": "pos"
         },
         {
           "label": "產業趨勢確認",
-          "detail": "族群「光通訊/CPO矽光子」在改善象限",
-          "tone": "pos"
-        }
-      ],
-      "themeRadar": [],
-      "plan": {
-        "entry": "分批布局：MA20（118.0）附近先建 1/3，站穩 20 日高 135.5 且營運趨勢未轉弱再加碼",
-        "stop": "技術風控：跌破 MA60（144.9）且兩日無法站回先減碼；建倉均價 -12% 仍須退出重評",
-        "exit": "基本面論點失效才清倉：TTM營收轉負、毛利率連兩季惡化、產業需求或競爭假設被證偽；單週籌碼與單月門檻只作預警"
-      },
-      "metrics": {
-        "r10": "-7.7%",
-        "r20": "+25.6%",
-        "ma10": "122.1",
-        "ma20": "118.0",
-        "ma60": "144.9",
-        "high20": "135.5",
-        "dayTrade": "—",
-        "instNet": "-21 張（外資 -21／投信 0）",
-        "quadrant": "光通訊/CPO矽光子（改善）",
-        "tdcc": "背離 200張 週增 +1.3% z=0.9",
-        "cb": "—",
-        "revenue": "2026-11 核心·動能：YoY 146%、連8月YoY成長、MoM連6月正成長、5年新高、比前三月加速 15pp；TTM +54.4%；毛利率季變動 10.0pp"
-      }
-    },
-    {
-      "rank": 10,
-      "code": "4749",
-      "name": "新應材",
-      "close": 596,
-      "score": 51,
-      "type": "營運先行·等待確認",
-      "sector": null,
-      "futures": null,
-      "reason": "2026-11 YoY 48%、連7月YoY成長、5年新高、比前三月加速 22pp；TTM營收 +22.0%、毛利率季變動 3.0pp（價格尚未確認）；外資連 5 日買超",
-      "signals": [
-        {
-          "label": "營運核心",
-          "detail": "2026-11 YoY 48%、連7月YoY成長、5年新高、比前三月加速 22pp；TTM營收 +22.0%、毛利率季變動 3.0pp（價格尚未確認）",
+          "detail": "族群「半導體封測」在改善象限",
           "tone": "pos"
         },
         {
           "label": "外資連買",
-          "detail": "外資連 5 日買超",
+          "detail": "外資連 3 日買超",
           "tone": "pos"
         }
       ],
       "themeRadar": [],
       "plan": {
-        "entry": "分批布局：MA20（617）附近先建 1/3，站穩 20 日高 709 且營運趨勢未轉弱再加碼",
-        "stop": "技術風控：跌破 MA60（679）且兩日無法站回先減碼；建倉均價 -12% 仍須退出重評",
+        "entry": "分批布局：MA20（156.7）附近先建 1/3，站穩 20 日高 183.0 且營運趨勢未轉弱再加碼",
+        "stop": "技術風控：跌破 MA60（196.5）且兩日無法站回先減碼；建倉均價 -12% 仍須退出重評",
+        "exit": "基本面論點失效才清倉：TTM營收轉負、毛利率連兩季惡化、產業需求或競爭假設被證偽；單週籌碼與單月門檻只作預警"
+      },
+      "metrics": {
+        "r10": "-8.5%",
+        "r20": "-3.8%",
+        "ma10": "148.6",
+        "ma20": "156.7",
+        "ma60": "196.5",
+        "high20": "183.0",
+        "dayTrade": "—",
+        "instNet": "-119 張（外資 +43／投信 -30）",
+        "quadrant": "半導體封測（改善）",
+        "tdcc": "—",
+        "cb": "—",
+        "revenue": "2026-11 核心：YoY 56%、連12月YoY成長、5年新高、比前三月加速 9pp；TTM +37.5%；毛利率季變動 5.3pp"
+      }
+    },
+    {
+      "rank": 6,
+      "code": "6548",
+      "name": "長科*",
+      "close": 54,
+      "score": 53,
+      "type": "營運先行·等待確認",
+      "sector": "半導體封測",
+      "futures": null,
+      "reason": "2026-11 YoY 49%、連12月YoY成長、MoM連9月正成長、5年新高、比前三月加速 3pp；TTM營收 +32.1%、毛利率季變動 2.0pp（價格尚未確認）；族群「半導體封測」在改善象限",
+      "signals": [
+        {
+          "label": "營運核心·動能",
+          "detail": "2026-11 YoY 49%、連12月YoY成長、MoM連9月正成長、5年新高、比前三月加速 3pp；TTM營收 +32.1%、毛利率季變動 2.0pp（價格尚未確認）",
+          "tone": "pos"
+        },
+        {
+          "label": "產業趨勢確認",
+          "detail": "族群「半導體封測」在改善象限",
+          "tone": "pos"
+        }
+      ],
+      "themeRadar": [],
+      "plan": {
+        "entry": "分批布局：MA20（59.6）附近先建 1/3，站穩 20 日高 65.1 且營運趨勢未轉弱再加碼",
+        "stop": "技術風控：跌破 MA60（66.7）且兩日無法站回先減碼；建倉均價 -12% 仍須退出重評",
         "exit": "基本面論點失效才清倉：TTM營收轉負、毛利率連兩季惡化、產業需求或競爭假設被證偽；單週籌碼與單月門檻只作預警"
       },
       "metrics": {
         "r10": "-12.1%",
-        "r20": "+1.0%",
-        "ma10": "599",
-        "ma20": "617",
-        "ma60": "679",
-        "high20": "709",
+        "r20": "-3.9%",
+        "ma10": "57.5",
+        "ma20": "59.6",
+        "ma60": "66.7",
+        "high20": "65.1",
         "dayTrade": "—",
-        "instNet": "+15 張（外資 +19／投信 0）",
+        "instNet": "-438 張（外資 -56／投信 -150）",
+        "quadrant": "半導體封測（改善）",
+        "tdcc": "—",
+        "cb": "—",
+        "revenue": "2026-11 核心·動能：YoY 49%、連12月YoY成長、MoM連9月正成長、5年新高、比前三月加速 3pp；TTM +32.1%；毛利率季變動 2.0pp"
+      }
+    },
+    {
+      "rank": 7,
+      "code": "3413",
+      "name": "京鼎",
+      "close": 242,
+      "score": 52,
+      "type": "營運成長·趨勢確認",
+      "sector": "半導體設備/測試介面",
+      "futures": null,
+      "reason": "2026-11 YoY 45%、連12月YoY成長、5年新高、比前三月加速 24pp；TTM營收 +20.5%、毛利率季變動 2.0pp；外資連 3 日買超",
+      "signals": [
+        {
+          "label": "營運核心",
+          "detail": "2026-11 YoY 45%、連12月YoY成長、5年新高、比前三月加速 24pp；TTM營收 +20.5%、毛利率季變動 2.0pp",
+          "tone": "pos"
+        },
+        {
+          "label": "外資連買",
+          "detail": "外資連 3 日買超",
+          "tone": "pos"
+        }
+      ],
+      "themeRadar": [],
+      "plan": {
+        "entry": "分批布局：MA20（236.6）附近先建 1/3，站穩 20 日高 246.0 且營運趨勢未轉弱再加碼",
+        "stop": "技術風控：跌破 MA60（256.3）且兩日無法站回先減碼；建倉均價 -12% 仍須退出重評",
+        "exit": "基本面論點失效才清倉：TTM營收轉負、毛利率連兩季惡化、產業需求或競爭假設被證偽；單週籌碼與單月門檻只作預警"
+      },
+      "metrics": {
+        "r10": "+1.0%",
+        "r20": "+8.8%",
+        "ma10": "235.8",
+        "ma20": "236.6",
+        "ma60": "256.3",
+        "high20": "246.0",
+        "dayTrade": "28%",
+        "instNet": "+158 張（外資 +164／投信 0）",
+        "quadrant": "半導體設備/測試介面（落後）",
+        "tdcc": "—",
+        "cb": "—",
+        "revenue": "2026-11 核心：YoY 45%、連12月YoY成長、5年新高、比前三月加速 24pp；TTM +20.5%；毛利率季變動 2.0pp"
+      }
+    },
+    {
+      "rank": 8,
+      "code": "3711",
+      "name": "日月光投控",
+      "close": 496.5,
+      "score": 51,
+      "type": "營運先行·等待確認",
+      "sector": "半導體封測",
+      "futures": {
+        "level": "級距3",
+        "margin": "20.25%",
+        "small": true
+      },
+      "reason": "2026-11 YoY 62%、連12月YoY成長、MoM連9月正成長、5年新高、比前三月加速 15pp；TTM營收 +33.1%、毛利率季變動 1.1pp；族群「半導體封測」在改善象限；外資連 3 日買超。注意：當沖偏高",
+      "signals": [
+        {
+          "label": "營運核心·動能",
+          "detail": "2026-11 YoY 62%、連12月YoY成長、MoM連9月正成長、5年新高、比前三月加速 15pp；TTM營收 +33.1%、毛利率季變動 1.1pp",
+          "tone": "pos"
+        },
+        {
+          "label": "產業趨勢確認",
+          "detail": "族群「半導體封測」在改善象限",
+          "tone": "pos"
+        },
+        {
+          "label": "外資連買",
+          "detail": "外資連 3 日買超",
+          "tone": "pos"
+        },
+        {
+          "label": "當沖偏高",
+          "detail": "當沖比 41%",
+          "tone": "neg"
+        }
+      ],
+      "themeRadar": [],
+      "plan": {
+        "entry": "分批布局：MA20（532）附近先建 1/3，站穩 20 日高 588 且營運趨勢未轉弱再加碼",
+        "stop": "技術風控：跌破 MA60（602）且兩日無法站回先減碼；建倉均價 -12% 仍須退出重評",
+        "exit": "基本面論點失效才清倉：TTM營收轉負、毛利率連兩季惡化、產業需求或競爭假設被證偽；單週籌碼與單月門檻只作預警"
+      },
+      "metrics": {
+        "r10": "-5.8%",
+        "r20": "+1.7%",
+        "ma10": "514",
+        "ma20": "532",
+        "ma60": "602",
+        "high20": "588",
+        "dayTrade": "41%",
+        "instNet": "-2845 張（外資 +358／投信 -3148）",
+        "quadrant": "半導體封測（改善）",
+        "tdcc": "—",
+        "cb": "—",
+        "revenue": "2026-11 核心·動能：YoY 62%、連12月YoY成長、MoM連9月正成長、5年新高、比前三月加速 15pp；TTM +33.1%；毛利率季變動 1.1pp"
+      }
+    },
+    {
+      "rank": 9,
+      "code": "2617",
+      "name": "台航",
+      "close": 29.05,
+      "score": 50,
+      "type": "營運成長·趨勢確認",
+      "sector": "散裝航運",
+      "futures": null,
+      "reason": "2026-11 YoY 32%、連12月YoY成長、5年新高、比前三月加速 10pp；TTM營收 +19.8%、毛利率季變動 1.4pp；族群「散裝航運」在領先象限；外資連 3 日買超。注意：流動性低",
+      "signals": [
+        {
+          "label": "營運核心",
+          "detail": "2026-11 YoY 32%、連12月YoY成長、5年新高、比前三月加速 10pp；TTM營收 +19.8%、毛利率季變動 1.4pp",
+          "tone": "pos"
+        },
+        {
+          "label": "產業趨勢確認",
+          "detail": "族群「散裝航運」在領先象限",
+          "tone": "pos"
+        },
+        {
+          "label": "外資連買",
+          "detail": "外資連 3 日買超",
+          "tone": "pos"
+        },
+        {
+          "label": "流動性低",
+          "detail": "日成交金額偏低，進出滑價大",
+          "tone": "neg"
+        }
+      ],
+      "themeRadar": [],
+      "plan": {
+        "entry": "分批布局：MA20（27.61）附近先建 1/3，站穩 20 日高 29.20 且營運趨勢未轉弱再加碼",
+        "stop": "技術風控：跌破 MA60（29.62）且兩日無法站回先減碼；建倉均價 -12% 仍須退出重評",
+        "exit": "基本面論點失效才清倉：TTM營收轉負、毛利率連兩季惡化、產業需求或競爭假設被證偽；單週籌碼與單月門檻只作預警"
+      },
+      "metrics": {
+        "r10": "+6.4%",
+        "r20": "+7.6%",
+        "ma10": "27.57",
+        "ma20": "27.61",
+        "ma60": "29.62",
+        "high20": "29.20",
+        "dayTrade": "28%",
+        "instNet": "+117 張（外資 +116／投信 +1）",
+        "quadrant": "散裝航運（領先）",
+        "tdcc": "—",
+        "cb": "—",
+        "revenue": "2026-11 核心：YoY 32%、連12月YoY成長、5年新高、比前三月加速 10pp；TTM +19.8%；毛利率季變動 1.4pp"
+      }
+    },
+    {
+      "rank": 10,
+      "code": "2352",
+      "name": "佳世達",
+      "close": 27.65,
+      "score": 49,
+      "type": "營運成長·趨勢確認",
+      "sector": null,
+      "futures": {
+        "level": "級距1",
+        "margin": "13.50%"
+      },
+      "reason": "2026-11 YoY 21%、連5月YoY成長、同期歷史新高、比前三月加速 10pp；TTM營收 +5.4%、毛利率季變動 0.0pp；外資連 3 日買超",
+      "signals": [
+        {
+          "label": "營運核心",
+          "detail": "2026-11 YoY 21%、連5月YoY成長、同期歷史新高、比前三月加速 10pp；TTM營收 +5.4%、毛利率季變動 0.0pp",
+          "tone": "pos"
+        },
+        {
+          "label": "外資連買",
+          "detail": "外資連 3 日買超",
+          "tone": "pos"
+        }
+      ],
+      "themeRadar": [],
+      "plan": {
+        "entry": "分批布局：MA20（25.93）附近先建 1/3，站穩 20 日高 28.35 且營運趨勢未轉弱再加碼",
+        "stop": "技術風控：跌破 MA60（27.65）且兩日無法站回先減碼；建倉均價 -12% 仍須退出重評",
+        "exit": "基本面論點失效才清倉：TTM營收轉負、毛利率連兩季惡化、產業需求或競爭假設被證偽；單週籌碼與單月門檻只作預警"
+      },
+      "metrics": {
+        "r10": "+8.0%",
+        "r20": "+14.3%",
+        "ma10": "26.41",
+        "ma20": "25.93",
+        "ma60": "27.65",
+        "high20": "28.35",
+        "dayTrade": "32%",
+        "instNet": "+1052 張（外資 +1157／投信 -24）",
         "quadrant": "—",
         "tdcc": "—",
-        "cb": "事件觀察 46 分（設質 0%，不列正向因子）",
-        "revenue": "2026-11 核心：YoY 48%、連7月YoY成長、5年新高、比前三月加速 22pp；TTM +22.0%；毛利率季變動 3.0pp"
+        "cb": "—",
+        "revenue": "2026-11 核心：YoY 21%、連5月YoY成長、同期歷史新高、比前三月加速 10pp；TTM +5.4%；毛利率季變動 0.0pp"
       }
     }
   ],
   "short": [
     {
       "rank": 1,
-      "code": "6166",
-      "name": "凌華",
-      "close": 127,
-      "score": 69,
+      "code": "2379",
+      "name": "瑞昱",
+      "close": 856,
+      "score": 64,
       "type": "動能順勢",
-      "sector": "工業電腦/嵌入式系統",
-      "futures": null,
-      "reason": "兩週 +29.3%、一月 +73.5%（相對強度前 3%）；外資連 3 日買超；族群「工業電腦/嵌入式系統」領先象限；800張大戶週增 +0.6%，僅作佐證；2026-11 YoY 51%、連11月YoY成長、5年新高。注意：今日漲停",
+      "sector": "IC設計/矽智財",
+      "futures": {
+        "level": "級距2",
+        "margin": "16.20%",
+        "small": true
+      },
+      "reason": "兩週 +20.4%、一月 +22.5%（相對強度前 10%）；外資連 3 日買超；法人合計買超 Z=2.08、佔股本 0.437%；族群「IC設計/矽智財」領先象限；2026-11 YoY 55%、連11月YoY成長、5年新高、比前三月加速 27pp。注意：當沖偏高",
       "signals": [
         {
           "label": "動能強",
-          "detail": "兩週 +29.3%、一月 +73.5%（相對強度前 3%）",
+          "detail": "兩週 +20.4%、一月 +22.5%（相對強度前 10%）",
           "tone": "pos"
         },
         {
@@ -665,325 +564,183 @@
           "tone": "pos"
         },
         {
-          "label": "族群趨勢",
-          "detail": "族群「工業電腦/嵌入式系統」領先象限",
+          "label": "法人合計顯著買超",
+          "detail": "法人合計買超 Z=2.08、佔股本 0.437%",
           "tone": "pos"
         },
         {
-          "label": "集保觀察",
-          "detail": "800張大戶週增 +0.6%，僅作佐證",
+          "label": "族群趨勢",
+          "detail": "族群「IC設計/矽智財」領先象限",
           "tone": "pos"
         },
         {
           "label": "營收核心",
-          "detail": "2026-11 YoY 51%、連11月YoY成長、5年新高",
+          "detail": "2026-11 YoY 55%、連11月YoY成長、5年新高、比前三月加速 27pp",
           "tone": "pos"
         },
         {
-          "label": "今日漲停",
-          "detail": "追高風險，等回測再說",
+          "label": "當沖偏高",
+          "detail": "當沖比 36%",
           "tone": "neg"
         }
       ],
       "themeRadar": [],
       "plan": {
-        "entry": "不追今日價：回測 MA10（104.2）不破，或整理 3-5 日後過 127.0 再進",
-        "stop": "收盤跌破 MA20（95.1）或進場價 -8%，先到先出",
+        "entry": "不追今日價：回測 MA10（715）不破，或整理 3-5 日後過 856 再進",
+        "stop": "收盤跌破 MA20（718）或進場價 -8%，先到先出",
         "exit": "MA10 移動停利；族群降級、法人連 3 日賣超，或預定催化未兌現即出"
       },
       "metrics": {
-        "r10": "+29.3%",
-        "r20": "+73.5%",
-        "ma10": "104.2",
-        "ma20": "95.1",
-        "ma60": "103.6",
-        "high20": "127.0",
-        "dayTrade": "29%",
-        "instNet": "+524 張（外資 +503／投信 0）",
-        "quadrant": "工業電腦/嵌入式系統（領先）",
-        "tdcc": "同向 800張 週增 +0.6% z=2.1",
+        "r10": "+20.4%",
+        "r20": "+22.5%",
+        "ma10": "715",
+        "ma20": "718",
+        "ma60": "739",
+        "high20": "856",
+        "dayTrade": "36%",
+        "instNet": "+2254 張（外資 +3090／投信 -810）",
+        "quadrant": "IC設計/矽智財（領先）",
+        "tdcc": "—",
         "cb": "—",
-        "revenue": "2026-11 核心：YoY 51%、連11月YoY成長、5年新高；TTM +37.1%；毛利率季變動 1.6pp"
+        "revenue": "2026-11 核心：YoY 55%、連11月YoY成長、5年新高、比前三月加速 27pp；TTM +18.5%；毛利率季變動 0.4pp"
       }
     },
     {
       "rank": 2,
-      "code": "5388",
-      "name": "中磊",
-      "close": 77.1,
+      "code": "3260",
+      "name": "威剛",
+      "close": 338,
       "score": 61,
       "type": "動能順勢",
-      "sector": "一般網通/交換器",
+      "sector": "DRAM/NAND記憶體",
       "futures": {
-        "level": "級距1",
-        "margin": "13.50%"
+        "level": "級距3",
+        "margin": "20.25%"
       },
-      "reason": "兩週 +11.9%、一月 +14.4%（相對強度前 13%）；外資連 3 日買超；法人合計買超 Z=2.10、佔股本 1.443%；族群「一般網通/交換器」領先象限",
+      "reason": "兩週 +25.7%、一月 +38.5%（相對強度前 7%）；法人合計買超 Z=2.33、佔股本 0.711%；族群「DRAM/NAND記憶體」改善象限；600張大戶週增 +2.2%，僅作佐證",
       "signals": [
         {
           "label": "動能強",
-          "detail": "兩週 +11.9%、一月 +14.4%（相對強度前 13%）",
-          "tone": "pos"
-        },
-        {
-          "label": "外資連買",
-          "detail": "外資連 3 日買超",
+          "detail": "兩週 +25.7%、一月 +38.5%（相對強度前 7%）",
           "tone": "pos"
         },
         {
           "label": "法人合計顯著買超",
-          "detail": "法人合計買超 Z=2.10、佔股本 1.443%",
+          "detail": "法人合計買超 Z=2.33、佔股本 0.711%",
           "tone": "pos"
         },
         {
           "label": "族群趨勢",
-          "detail": "族群「一般網通/交換器」領先象限",
+          "detail": "族群「DRAM/NAND記憶體」改善象限",
+          "tone": "pos"
+        },
+        {
+          "label": "集保觀察",
+          "detail": "600張大戶週增 +2.2%，僅作佐證",
           "tone": "pos"
         }
       ],
       "themeRadar": [],
       "plan": {
-        "entry": "不追今日價：回測 MA10（71.8）不破，或整理 3-5 日後過 77.1 再進",
-        "stop": "收盤跌破 MA20（70.3）或進場價 -8%，先到先出",
+        "entry": "不追今日價：回測 MA10（297.9）不破，或整理 3-5 日後過 342.0 再進",
+        "stop": "收盤跌破 MA20（286.4）或進場價 -8%，先到先出",
         "exit": "MA10 移動停利；族群降級、法人連 3 日賣超，或預定催化未兌現即出"
       },
       "metrics": {
-        "r10": "+11.9%",
-        "r20": "+14.4%",
-        "ma10": "71.8",
-        "ma20": "70.3",
-        "ma60": "71.2",
-        "high20": "77.1",
-        "dayTrade": "30%",
-        "instNet": "+4392 張（外資 +3514／投信 +211）",
-        "quadrant": "一般網通/交換器（領先）",
-        "tdcc": "—",
-        "cb": "事件觀察 0 分（設質 41%，不列正向因子）",
+        "r10": "+25.7%",
+        "r20": "+38.5%",
+        "ma10": "297.9",
+        "ma20": "286.4",
+        "ma60": "313.4",
+        "high20": "342.0",
+        "dayTrade": "—",
+        "instNet": "+2534 張（外資 -930／投信 +3560）",
+        "quadrant": "DRAM/NAND記憶體（改善）",
+        "tdcc": "同向 600張 週增 +2.2% z=4.3",
+        "cb": "事件觀察 70 分（設質 29%，不列正向因子）",
         "revenue": "—"
       }
     },
     {
       "rank": 3,
-      "code": "4541",
-      "name": "晟田",
-      "close": 53.9,
-      "score": 60,
+      "code": "2451",
+      "name": "創見",
+      "close": 291.5,
+      "score": 61,
       "type": "動能順勢",
-      "sector": null,
+      "sector": "DRAM/NAND記憶體",
       "futures": null,
-      "reason": "兩週 +23.3%、一月 +33.1%（相對強度前 5%）；外資連 3 日買超；2026-11 YoY 86%、連12月YoY成長、5年新高、比前三月加速 61pp",
+      "reason": "兩週 +31.3%、一月 +27.0%（相對強度前 6%）；法人合計買超 Z=4.85、佔股本 1.239%；族群「DRAM/NAND記憶體」改善象限；600張大戶週增 +1.9%，僅作佐證",
       "signals": [
         {
           "label": "動能強",
-          "detail": "兩週 +23.3%、一月 +33.1%（相對強度前 5%）",
-          "tone": "pos"
-        },
-        {
-          "label": "外資連買",
-          "detail": "外資連 3 日買超",
-          "tone": "pos"
-        },
-        {
-          "label": "營收核心",
-          "detail": "2026-11 YoY 86%、連12月YoY成長、5年新高、比前三月加速 61pp",
-          "tone": "pos"
-        }
-      ],
-      "themeRadar": [],
-      "plan": {
-        "entry": "不追今日價：回測 MA10（49.54）不破，或整理 3-5 日後過 53.9 再進",
-        "stop": "收盤跌破 MA20（46.24）或進場價 -8%，先到先出",
-        "exit": "MA10 移動停利；族群降級、法人連 3 日賣超，或預定催化未兌現即出"
-      },
-      "metrics": {
-        "r10": "+23.3%",
-        "r20": "+33.1%",
-        "ma10": "49.54",
-        "ma20": "46.24",
-        "ma60": "52.7",
-        "high20": "53.9",
-        "dayTrade": "—",
-        "instNet": "+221 張（外資 +204／投信 0）",
-        "quadrant": "—",
-        "tdcc": "—",
-        "cb": "事件觀察 59 分（設質 0%，不列正向因子）",
-        "revenue": "2026-11 核心：YoY 86%、連12月YoY成長、5年新高、比前三月加速 61pp；TTM +36.5%；毛利率季變動 -2.8pp"
-      }
-    },
-    {
-      "rank": 4,
-      "code": "2352",
-      "name": "佳世達",
-      "close": 27.2,
-      "score": 60,
-      "type": "動能順勢",
-      "sector": null,
-      "futures": {
-        "level": "級距1",
-        "margin": "13.50%"
-      },
-      "reason": "兩週 +3.0%、一月 +15.3%（相對強度前 29%）；外資連 4 日買超；法人合計買超 Z=2.84、佔股本 0.374%；2026-11 YoY 21%、連5月YoY成長、同期歷史新高、比前三月加速 10pp",
-      "signals": [
-        {
-          "label": "動能強",
-          "detail": "兩週 +3.0%、一月 +15.3%（相對強度前 29%）",
-          "tone": "pos"
-        },
-        {
-          "label": "外資連買",
-          "detail": "外資連 4 日買超",
+          "detail": "兩週 +31.3%、一月 +27.0%（相對強度前 6%）",
           "tone": "pos"
         },
         {
           "label": "法人合計顯著買超",
-          "detail": "法人合計買超 Z=2.84、佔股本 0.374%",
+          "detail": "法人合計買超 Z=4.85、佔股本 1.239%",
           "tone": "pos"
         },
         {
-          "label": "營收核心",
-          "detail": "2026-11 YoY 21%、連5月YoY成長、同期歷史新高、比前三月加速 10pp",
+          "label": "族群趨勢",
+          "detail": "族群「DRAM/NAND記憶體」改善象限",
+          "tone": "pos"
+        },
+        {
+          "label": "集保觀察",
+          "detail": "600張大戶週增 +1.9%，僅作佐證",
           "tone": "pos"
         }
       ],
       "themeRadar": [],
       "plan": {
-        "entry": "不追今日價：回測 MA10（25.63）不破，或整理 3-5 日後過 27.20 再進",
-        "stop": "收盤跌破 MA20（25.41）或進場價 -8%，先到先出",
+        "entry": "不追今日價：回測 MA10（251.3）不破，或整理 3-5 日後過 291.5 再進",
+        "stop": "收盤跌破 MA20（244.3）或進場價 -8%，先到先出",
         "exit": "MA10 移動停利；族群降級、法人連 3 日賣超，或預定催化未兌現即出"
       },
       "metrics": {
-        "r10": "+3.0%",
-        "r20": "+15.3%",
-        "ma10": "25.63",
-        "ma20": "25.41",
-        "ma60": "27.71",
-        "high20": "27.20",
-        "dayTrade": "25%",
-        "instNet": "+5918 張（外資 +5661／投信 -22）",
-        "quadrant": "—",
-        "tdcc": "—",
+        "r10": "+31.3%",
+        "r20": "+27.0%",
+        "ma10": "251.3",
+        "ma20": "244.3",
+        "ma60": "256.1",
+        "high20": "291.5",
+        "dayTrade": "34%",
+        "instNet": "+5345 張（外資 -1312／投信 +6605）",
+        "quadrant": "DRAM/NAND記憶體（改善）",
+        "tdcc": "同向 600張 週增 +1.9% z=3.4",
         "cb": "—",
-        "revenue": "2026-11 核心：YoY 21%、連5月YoY成長、同期歷史新高、比前三月加速 10pp；TTM +5.4%；毛利率季變動 0.0pp"
+        "revenue": "—"
       }
     },
     {
-      "rank": 5,
-      "code": "3689",
-      "name": "湧德",
-      "close": 96.6,
-      "score": 60,
-      "type": "動能順勢",
-      "sector": null,
-      "futures": null,
-      "reason": "兩週 +7.8%、一月 +21.4%（相對強度前 18%）；外資連 5 日買超；2026-11 YoY 72%、連12月YoY成長、5年新高、比前三月加速 9pp",
-      "signals": [
-        {
-          "label": "動能強",
-          "detail": "兩週 +7.8%、一月 +21.4%（相對強度前 18%）",
-          "tone": "pos"
-        },
-        {
-          "label": "外資連買",
-          "detail": "外資連 5 日買超",
-          "tone": "pos"
-        },
-        {
-          "label": "營收核心",
-          "detail": "2026-11 YoY 72%、連12月YoY成長、5年新高、比前三月加速 9pp",
-          "tone": "pos"
-        }
-      ],
-      "themeRadar": [],
-      "plan": {
-        "entry": "不追今日價：回測 MA10（92.6）不破，或整理 3-5 日後過 97.1 再進",
-        "stop": "收盤跌破 MA20（90.5）或進場價 -8%，先到先出",
-        "exit": "MA10 移動停利；族群降級、法人連 3 日賣超，或預定催化未兌現即出"
-      },
-      "metrics": {
-        "r10": "+7.8%",
-        "r20": "+21.4%",
-        "ma10": "92.6",
-        "ma20": "90.5",
-        "ma60": "101.6",
-        "high20": "97.1",
-        "dayTrade": "—",
-        "instNet": "+141 張（外資 +150／投信 0）",
-        "quadrant": "—",
-        "tdcc": "—",
-        "cb": "—",
-        "revenue": "2026-11 核心：YoY 72%、連12月YoY成長、5年新高、比前三月加速 9pp；TTM +49.7%；毛利率季變動 1.1pp"
-      }
-    },
-    {
-      "rank": 6,
-      "code": "5474",
-      "name": "聰泰",
-      "close": 146,
-      "score": 59,
-      "type": "動能順勢",
-      "sector": null,
-      "futures": null,
-      "reason": "兩週 +14.5%、一月 +40.4%（相對強度前 10%）；外資連 3 日買超；2026-11 YoY 115%、MoM連3月正成長、5年新高、比前三月加速 123pp",
-      "signals": [
-        {
-          "label": "動能強",
-          "detail": "兩週 +14.5%、一月 +40.4%（相對強度前 10%）",
-          "tone": "pos"
-        },
-        {
-          "label": "外資連買",
-          "detail": "外資連 3 日買超",
-          "tone": "pos"
-        },
-        {
-          "label": "營收動能",
-          "detail": "2026-11 YoY 115%、MoM連3月正成長、5年新高、比前三月加速 123pp",
-          "tone": "pos"
-        }
-      ],
-      "themeRadar": [],
-      "plan": {
-        "entry": "不追今日價：回測 MA10（130.4）不破，或整理 3-5 日後過 146.0 再進",
-        "stop": "收盤跌破 MA20（123.8）或進場價 -8%，先到先出",
-        "exit": "MA10 移動停利；族群降級、法人連 3 日賣超，或預定催化未兌現即出"
-      },
-      "metrics": {
-        "r10": "+14.5%",
-        "r20": "+40.4%",
-        "ma10": "130.4",
-        "ma20": "123.8",
-        "ma60": "137.0",
-        "high20": "146.0",
-        "dayTrade": "—",
-        "instNet": "+54 張（外資 +54／投信 0）",
-        "quadrant": "—",
-        "tdcc": "—",
-        "cb": "—",
-        "revenue": "2026-11 動能：YoY 115%、MoM連3月正成長、5年新高、比前三月加速 123pp；TTM +7.4%；毛利率季變動 1.2pp"
-      }
-    },
-    {
-      "rank": 7,
+      "rank": 4,
       "code": "3706",
       "name": "神達",
-      "close": 65.3,
-      "score": 59,
+      "close": 73,
+      "score": 60,
       "type": "動能順勢",
       "sector": "AI伺服器/系統組裝",
       "futures": {
         "level": "級距2",
         "margin": "16.20%"
       },
-      "reason": "兩週 +9.9%、一月 +23.2%（相對強度前 14%）；投信買超 Z=2.06、佔股本 1.062%；族群「AI伺服器/系統組裝」改善象限",
+      "reason": "兩週 +18.1%、一月 +25.9%（相對強度前 12%）；投信買超 Z=2.64、佔股本 0.980%；法人合計買超 Z=7.74、佔股本 0.588%；族群「AI伺服器/系統組裝」改善象限",
       "signals": [
         {
           "label": "動能強",
-          "detail": "兩週 +9.9%、一月 +23.2%（相對強度前 14%）",
+          "detail": "兩週 +18.1%、一月 +25.9%（相對強度前 12%）",
           "tone": "pos"
         },
         {
           "label": "投信顯著買超",
-          "detail": "投信買超 Z=2.06、佔股本 1.062%",
+          "detail": "投信買超 Z=2.64、佔股本 0.980%",
+          "tone": "pos"
+        },
+        {
+          "label": "法人合計顯著買超",
+          "detail": "法人合計買超 Z=7.74、佔股本 0.588%",
           "tone": "pos"
         },
         {
@@ -994,19 +751,19 @@
       ],
       "themeRadar": [],
       "plan": {
-        "entry": "不追今日價：回測 MA10（61.0）不破，或整理 3-5 日後過 65.3 再進",
-        "stop": "收盤跌破 MA20（59.9）或進場價 -8%，先到先出",
+        "entry": "不追今日價：回測 MA10（64.6）不破，或整理 3-5 日後過 73.0 再進",
+        "stop": "收盤跌破 MA20（62.2）或進場價 -8%，先到先出",
         "exit": "MA10 移動停利；族群降級、法人連 3 日賣超，或預定催化未兌現即出"
       },
       "metrics": {
-        "r10": "+9.9%",
-        "r20": "+23.2%",
-        "ma10": "61.0",
-        "ma20": "59.9",
-        "ma60": "70.2",
-        "high20": "65.3",
-        "dayTrade": "31%",
-        "instNet": "+2710 張（外資 -12386／投信 +15511）",
+        "r10": "+18.1%",
+        "r20": "+25.9%",
+        "ma10": "64.6",
+        "ma20": "62.2",
+        "ma60": "69.8",
+        "high20": "73.0",
+        "dayTrade": "28%",
+        "instNet": "+8580 張（外資 -4963／投信 +14310）",
         "quadrant": "AI伺服器/系統組裝（改善）",
         "tdcc": "—",
         "cb": "—",
@@ -1014,19 +771,212 @@
       }
     },
     {
-      "rank": 8,
-      "code": "3088",
-      "name": "艾訊",
-      "close": 117.5,
+      "rank": 5,
+      "code": "3036",
+      "name": "文曄",
+      "close": 198,
       "score": 58,
       "type": "動能順勢",
-      "sector": "工業電腦/嵌入式系統",
-      "futures": null,
-      "reason": "兩週 +8.8%、一月 +28.1%（相對強度前 15%）；外資連 3 日買超；族群「工業電腦/嵌入式系統」領先象限；600張大戶週增 +1.0%，僅作佐證",
+      "sector": null,
+      "futures": {
+        "level": "級距2",
+        "margin": "16.20%"
+      },
+      "reason": "兩週 +23.8%、一月 +24.5%（相對強度前 8%）；投信買超 Z=2.02、佔股本 0.807%；法人合計買超 Z=3.70、佔股本 0.301%",
       "signals": [
         {
           "label": "動能強",
-          "detail": "兩週 +8.8%、一月 +28.1%（相對強度前 15%）",
+          "detail": "兩週 +23.8%、一月 +24.5%（相對強度前 8%）",
+          "tone": "pos"
+        },
+        {
+          "label": "投信顯著買超",
+          "detail": "投信買超 Z=2.02、佔股本 0.807%",
+          "tone": "pos"
+        },
+        {
+          "label": "法人合計顯著買超",
+          "detail": "法人合計買超 Z=3.70、佔股本 0.301%",
+          "tone": "pos"
+        }
+      ],
+      "themeRadar": [],
+      "plan": {
+        "entry": "不追今日價：回測 MA10（179.5）不破，或整理 3-5 日後過 198.0 再進",
+        "stop": "收盤跌破 MA20（174.2）或進場價 -8%，先到先出",
+        "exit": "MA10 移動停利；族群降級、法人連 3 日賣超，或預定催化未兌現即出"
+      },
+      "metrics": {
+        "r10": "+23.8%",
+        "r20": "+24.5%",
+        "ma10": "179.5",
+        "ma20": "174.2",
+        "ma60": "190.5",
+        "high20": "198.0",
+        "dayTrade": "35%",
+        "instNet": "+4058 張（外資 -6382／投信 +10864）",
+        "quadrant": "—",
+        "tdcc": "—",
+        "cb": "—",
+        "revenue": "—"
+      }
+    },
+    {
+      "rank": 6,
+      "code": "7710",
+      "name": "東擎科技",
+      "close": 131,
+      "score": 57,
+      "type": "動能順勢",
+      "sector": null,
+      "futures": null,
+      "reason": "兩週 +21.9%、一月 +37.0%（相對強度前 10%）；「電腦週邊/伺服器主機板」啟動、標準持有",
+      "signals": [
+        {
+          "label": "動能強",
+          "detail": "兩週 +21.9%、一月 +37.0%（相對強度前 10%）",
+          "tone": "pos"
+        },
+        {
+          "label": "族群趨勢",
+          "detail": "「電腦週邊/伺服器主機板」啟動、標準持有",
+          "tone": "pos"
+        }
+      ],
+      "themeRadar": [],
+      "plan": {
+        "entry": "不追今日價：回測 MA10（118.3）不破，或整理 3-5 日後過 133.0 再進",
+        "stop": "收盤跌破 MA20（110.8）或進場價 -8%，先到先出",
+        "exit": "MA10 移動停利；族群降級、法人連 3 日賣超，或預定催化未兌現即出"
+      },
+      "metrics": {
+        "r10": "+21.9%",
+        "r20": "+37.0%",
+        "ma10": "118.3",
+        "ma20": "110.8",
+        "ma60": "—",
+        "high20": "133.0",
+        "dayTrade": "—",
+        "instNet": "+46 張（外資 +47／投信 0）",
+        "quadrant": "—",
+        "tdcc": "—",
+        "cb": "—",
+        "revenue": "—"
+      }
+    },
+    {
+      "rank": 7,
+      "code": "2207",
+      "name": "和泰車",
+      "close": 564,
+      "score": 55,
+      "type": "動能順勢",
+      "sector": "車用電子/汽車銷售",
+      "futures": null,
+      "reason": "兩週 +10.2%、一月 +8.5%（相對強度前 20%）；族群「車用電子/汽車銷售」領先象限；2026-11 YoY 37%、連9月YoY成長、5年新高、比前三月加速 23pp",
+      "signals": [
+        {
+          "label": "動能強",
+          "detail": "兩週 +10.2%、一月 +8.5%（相對強度前 20%）",
+          "tone": "pos"
+        },
+        {
+          "label": "族群趨勢",
+          "detail": "族群「車用電子/汽車銷售」領先象限",
+          "tone": "pos"
+        },
+        {
+          "label": "營收核心",
+          "detail": "2026-11 YoY 37%、連9月YoY成長、5年新高、比前三月加速 23pp",
+          "tone": "pos"
+        }
+      ],
+      "themeRadar": [],
+      "plan": {
+        "entry": "不追今日價：回測 MA10（549）不破，或整理 3-5 日後過 569 再進",
+        "stop": "收盤跌破 MA20（537）或進場價 -8%，先到先出",
+        "exit": "MA10 移動停利；族群降級、法人連 3 日賣超，或預定催化未兌現即出"
+      },
+      "metrics": {
+        "r10": "+10.2%",
+        "r20": "+8.5%",
+        "ma10": "549",
+        "ma20": "537",
+        "ma60": "531",
+        "high20": "569",
+        "dayTrade": "28%",
+        "instNet": "+49 張（外資 -24／投信 +76）",
+        "quadrant": "車用電子/汽車銷售（領先）",
+        "tdcc": "—",
+        "cb": "—",
+        "revenue": "2026-11 核心：YoY 37%、連9月YoY成長、5年新高、比前三月加速 23pp；TTM +15.1%；毛利率季變動 —"
+      }
+    },
+    {
+      "rank": 8,
+      "code": "2352",
+      "name": "佳世達",
+      "close": 27.65,
+      "score": 54,
+      "type": "動能順勢",
+      "sector": null,
+      "futures": {
+        "level": "級距1",
+        "margin": "13.50%"
+      },
+      "reason": "兩週 +8.0%、一月 +14.3%（相對強度前 25%）；外資連 3 日買超；2026-11 YoY 21%、連5月YoY成長、同期歷史新高、比前三月加速 10pp",
+      "signals": [
+        {
+          "label": "動能強",
+          "detail": "兩週 +8.0%、一月 +14.3%（相對強度前 25%）",
+          "tone": "pos"
+        },
+        {
+          "label": "外資連買",
+          "detail": "外資連 3 日買超",
+          "tone": "pos"
+        },
+        {
+          "label": "營收核心",
+          "detail": "2026-11 YoY 21%、連5月YoY成長、同期歷史新高、比前三月加速 10pp",
+          "tone": "pos"
+        }
+      ],
+      "themeRadar": [],
+      "plan": {
+        "entry": "不追今日價：回測 MA10（26.41）不破，或整理 3-5 日後過 28.35 再進",
+        "stop": "收盤跌破 MA20（25.93）或進場價 -8%，先到先出",
+        "exit": "MA10 移動停利；族群降級、法人連 3 日賣超，或預定催化未兌現即出"
+      },
+      "metrics": {
+        "r10": "+8.0%",
+        "r20": "+14.3%",
+        "ma10": "26.41",
+        "ma20": "25.93",
+        "ma60": "27.65",
+        "high20": "28.35",
+        "dayTrade": "32%",
+        "instNet": "+1052 張（外資 +1157／投信 -24）",
+        "quadrant": "—",
+        "tdcc": "—",
+        "cb": "—",
+        "revenue": "2026-11 核心：YoY 21%、連5月YoY成長、同期歷史新高、比前三月加速 10pp；TTM +5.4%；毛利率季變動 0.0pp"
+      }
+    },
+    {
+      "rank": 9,
+      "code": "8234",
+      "name": "新漢",
+      "close": 79.1,
+      "score": 53,
+      "type": "動能順勢",
+      "sector": "工業電腦/嵌入式系統",
+      "futures": null,
+      "reason": "兩週 +25.6%、一月 +81.8%（相對強度前 7%）；外資連 3 日買超；族群「工業電腦/嵌入式系統」領先象限；400張大戶週增 +1.7%，僅作佐證。注意：注意股",
+      "signals": [
+        {
+          "label": "動能強",
+          "detail": "兩週 +25.6%、一月 +81.8%（相對強度前 7%）",
           "tone": "pos"
         },
         {
@@ -1041,103 +991,50 @@
         },
         {
           "label": "集保觀察",
-          "detail": "600張大戶週增 +1.0%，僅作佐證",
-          "tone": "pos"
-        }
-      ],
-      "themeRadar": [],
-      "plan": {
-        "entry": "不追今日價：回測 MA10（104.8）不破，或整理 3-5 日後過 117.5 再進",
-        "stop": "收盤跌破 MA20（103.0）或進場價 -8%，先到先出",
-        "exit": "MA10 移動停利；族群降級、法人連 3 日賣超，或預定催化未兌現即出"
-      },
-      "metrics": {
-        "r10": "+8.8%",
-        "r20": "+28.1%",
-        "ma10": "104.8",
-        "ma20": "103.0",
-        "ma60": "113.3",
-        "high20": "117.5",
-        "dayTrade": "—",
-        "instNet": "+238 張（外資 +237／投信 0）",
-        "quadrant": "工業電腦/嵌入式系統（領先）",
-        "tdcc": "同向 600張 週增 +1.0% z=2.0",
-        "cb": "—",
-        "revenue": "—"
-      }
-    },
-    {
-      "rank": 9,
-      "code": "5490",
-      "name": "同亨",
-      "close": 50.5,
-      "score": 58,
-      "type": "動能順勢",
-      "sector": null,
-      "futures": null,
-      "reason": "兩週 +55.1%、一月 +114.9%（相對強度前 1%）；外資連 5 日買超；1000張大戶週增 +3.1%，僅作佐證；2026-11 YoY 57%、MoM連3月正成長、同期歷史新高、比前三月加速 64pp。注意：處置股",
-      "signals": [
-        {
-          "label": "動能強",
-          "detail": "兩週 +55.1%、一月 +114.9%（相對強度前 1%）",
+          "detail": "400張大戶週增 +1.7%，僅作佐證",
           "tone": "pos"
         },
         {
-          "label": "外資連買",
-          "detail": "外資連 5 日買超",
-          "tone": "pos"
-        },
-        {
-          "label": "集保觀察",
-          "detail": "1000張大戶週增 +3.1%，僅作佐證",
-          "tone": "pos"
-        },
-        {
-          "label": "營收動能",
-          "detail": "2026-11 YoY 57%、MoM連3月正成長、同期歷史新高、比前三月加速 64pp",
-          "tone": "pos"
-        },
-        {
-          "label": "處置股",
-          "detail": "交易受處置措施限制，不適合一般進場計畫",
+          "label": "注意股",
+          "detail": "交易異常達公告門檻，波動與籌碼風險較高",
           "tone": "neg"
         }
       ],
       "themeRadar": [],
       "plan": {
-        "entry": "不追今日價：回測 MA10（42.06）不破，或整理 3-5 日後過 50.5 再進",
-        "stop": "收盤跌破 MA20（34.59）或進場價 -8%，先到先出",
+        "entry": "不追今日價：回測 MA10（71.7）不破，或整理 3-5 日後過 82.8 再進",
+        "stop": "收盤跌破 MA20（62.5）或進場價 -8%，先到先出",
         "exit": "MA10 移動停利；族群降級、法人連 3 日賣超，或預定催化未兌現即出"
       },
       "metrics": {
-        "r10": "+55.1%",
-        "r20": "+114.9%",
-        "ma10": "42.06",
-        "ma20": "34.59",
-        "ma60": "28.45",
-        "high20": "50.5",
+        "r10": "+25.6%",
+        "r20": "+81.8%",
+        "ma10": "71.7",
+        "ma20": "62.5",
+        "ma60": "58.4",
+        "high20": "82.8",
         "dayTrade": "—",
-        "instNet": "+135 張（外資 +73／投信 0）",
-        "quadrant": "—",
-        "tdcc": "同向 1000張 週增 +3.1% z=4.1",
+        "instNet": "+587 張（外資 +630／投信 0）",
+        "quadrant": "工業電腦/嵌入式系統（領先）",
+        "tdcc": "同向 400張 週增 +1.7% z=2.7",
         "cb": "—",
-        "revenue": "2026-11 動能：YoY 57%、MoM連3月正成長、同期歷史新高、比前三月加速 64pp；TTM +16.6%；毛利率季變動 4.7pp"
+        "revenue": "—"
       }
     },
     {
       "rank": 10,
       "code": "8050",
       "name": "廣積",
-      "close": 64.9,
-      "score": 57,
+      "close": 71,
+      "score": 53,
       "type": "動能順勢",
       "sector": "工業電腦/嵌入式系統",
       "futures": null,
-      "reason": "兩週 +20.2%、一月 +40.6%（相對強度前 7%）；外資連 3 日買超；族群「工業電腦/嵌入式系統」領先象限；800張大戶週增 +1.0%，僅作佐證。注意：今日漲停",
+      "reason": "兩週 +28.6%、一月 +50.7%（相對強度前 6%）；外資連 3 日買超；族群「工業電腦/嵌入式系統」領先象限；800張大戶週增 +1.0%，僅作佐證。注意：注意股",
       "signals": [
         {
           "label": "動能強",
-          "detail": "兩週 +20.2%、一月 +40.6%（相對強度前 7%）",
+          "detail": "兩週 +28.6%、一月 +50.7%（相對強度前 6%）",
           "tone": "pos"
         },
         {
@@ -1156,29 +1053,29 @@
           "tone": "pos"
         },
         {
-          "label": "今日漲停",
-          "detail": "追高風險，等回測再說",
+          "label": "注意股",
+          "detail": "交易異常達公告門檻，波動與籌碼風險較高",
           "tone": "neg"
         }
       ],
       "themeRadar": [],
       "plan": {
-        "entry": "不追今日價：回測 MA10（55.8）不破，或整理 3-5 日後過 64.9 再進",
-        "stop": "收盤跌破 MA20（53.0）或進場價 -8%，先到先出",
+        "entry": "不追今日價：回測 MA10（60.8）不破，或整理 3-5 日後過 73.5 再進",
+        "stop": "收盤跌破 MA20（56.4）或進場價 -8%，先到先出",
         "exit": "MA10 移動停利；族群降級、法人連 3 日賣超，或預定催化未兌現即出"
       },
       "metrics": {
-        "r10": "+20.2%",
-        "r20": "+40.6%",
-        "ma10": "55.8",
-        "ma20": "53.0",
-        "ma60": "56.9",
-        "high20": "64.9",
+        "r10": "+28.6%",
+        "r20": "+50.7%",
+        "ma10": "60.8",
+        "ma20": "56.4",
+        "ma60": "57.5",
+        "high20": "73.5",
         "dayTrade": "—",
-        "instNet": "+3670 張（外資 +3605／投信 0）",
+        "instNet": "+788 張（外資 +792／投信 0）",
         "quadrant": "工業電腦/嵌入式系統（領先）",
         "tdcc": "同向 800張 週增 +1.0% z=2.2",
-        "cb": "事件觀察 55 分（設質 2%，不列正向因子）",
+        "cb": "事件觀察 41 分（設質 2%，不列正向因子）",
         "revenue": "—"
       }
     }

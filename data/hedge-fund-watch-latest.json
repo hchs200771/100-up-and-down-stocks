@@ -1,0 +1,4027 @@
+{
+  "generatedAt": "2026-12-23T16:11:42.892Z",
+  "asOf": "2026-12-19",
+  "level": "yellow",
+  "status": "警戒期",
+  "lit": [
+    "MTUM/SPY 警戒期至 2027-02-19（沿用舊資料）",
+    "標普 500 槓桿基金極端偏多",
+    "那斯達克 100 槓桿基金極端偏多"
+  ],
+  "incomplete": true,
+  "levelShares": {
+    "from": "2024-12-18",
+    "through": "2026-12-18",
+    "sessions": 502,
+    "pct": {
+      "red": 14.9402390438247,
+      "yellow": 77.68924302788845,
+      "green": 7.370517928286852
+    }
+  },
+  "momentum": {
+    "value": {
+      "date": "2026-12-18",
+      "returnPct": 2.0846071816548406,
+      "thresholdPct": -2.9390343628412374,
+      "percentile": 88.84462151394422,
+      "inZone": false,
+      "active": true,
+      "daysSince": 19,
+      "through": "2027-02-19",
+      "lastAlarm": "2026-11-20",
+      "alarms": [
+        "2026-11-20",
+        "2026-11-02",
+        "2026-10-08",
+        "2026-08-19",
+        "2026-07-28",
+        "2026-06-29",
+        "2026-06-10",
+        "2026-05-18",
+        "2026-03-30",
+        "2026-03-05",
+        "2026-02-04",
+        "2025-12-17",
+        "2025-06-10",
+        "2025-03-06",
+        "2025-02-24"
+      ],
+      "sessionHistory": [
+        {
+          "date": "2024-12-18",
+          "daysSince": 99
+        },
+        {
+          "date": "2024-12-19",
+          "daysSince": 100
+        },
+        {
+          "date": "2024-12-20",
+          "daysSince": 101
+        },
+        {
+          "date": "2024-12-23",
+          "daysSince": 102
+        },
+        {
+          "date": "2024-12-24",
+          "daysSince": 103
+        },
+        {
+          "date": "2024-12-26",
+          "daysSince": 104
+        },
+        {
+          "date": "2024-12-27",
+          "daysSince": 105
+        },
+        {
+          "date": "2024-12-30",
+          "daysSince": 106
+        },
+        {
+          "date": "2024-12-31",
+          "daysSince": 107
+        },
+        {
+          "date": "2025-01-02",
+          "daysSince": 108
+        },
+        {
+          "date": "2025-01-03",
+          "daysSince": 109
+        },
+        {
+          "date": "2025-01-06",
+          "daysSince": 110
+        },
+        {
+          "date": "2025-01-07",
+          "daysSince": 111
+        },
+        {
+          "date": "2025-01-08",
+          "daysSince": 112
+        },
+        {
+          "date": "2025-01-10",
+          "daysSince": 113
+        },
+        {
+          "date": "2025-01-13",
+          "daysSince": 114
+        },
+        {
+          "date": "2025-01-14",
+          "daysSince": 115
+        },
+        {
+          "date": "2025-01-15",
+          "daysSince": 116
+        },
+        {
+          "date": "2025-01-16",
+          "daysSince": 117
+        },
+        {
+          "date": "2025-01-17",
+          "daysSince": 118
+        },
+        {
+          "date": "2025-01-21",
+          "daysSince": 119
+        },
+        {
+          "date": "2025-01-22",
+          "daysSince": 120
+        },
+        {
+          "date": "2025-01-23",
+          "daysSince": 121
+        },
+        {
+          "date": "2025-01-24",
+          "daysSince": 122
+        },
+        {
+          "date": "2025-01-27",
+          "daysSince": 123
+        },
+        {
+          "date": "2025-01-28",
+          "daysSince": 124
+        },
+        {
+          "date": "2025-01-29",
+          "daysSince": 125
+        },
+        {
+          "date": "2025-01-30",
+          "daysSince": 126
+        },
+        {
+          "date": "2025-01-31",
+          "daysSince": 127
+        },
+        {
+          "date": "2025-02-03",
+          "daysSince": 128
+        },
+        {
+          "date": "2025-02-04",
+          "daysSince": 129
+        },
+        {
+          "date": "2025-02-05",
+          "daysSince": 130
+        },
+        {
+          "date": "2025-02-06",
+          "daysSince": 131
+        },
+        {
+          "date": "2025-02-07",
+          "daysSince": 132
+        },
+        {
+          "date": "2025-02-10",
+          "daysSince": 133
+        },
+        {
+          "date": "2025-02-11",
+          "daysSince": 134
+        },
+        {
+          "date": "2025-02-12",
+          "daysSince": 135
+        },
+        {
+          "date": "2025-02-13",
+          "daysSince": 136
+        },
+        {
+          "date": "2025-02-14",
+          "daysSince": 137
+        },
+        {
+          "date": "2025-02-18",
+          "daysSince": 138
+        },
+        {
+          "date": "2025-02-19",
+          "daysSince": 139
+        },
+        {
+          "date": "2025-02-20",
+          "daysSince": 140
+        },
+        {
+          "date": "2025-02-21",
+          "daysSince": 141
+        },
+        {
+          "date": "2025-02-24",
+          "daysSince": 0
+        },
+        {
+          "date": "2025-02-25",
+          "daysSince": 1
+        },
+        {
+          "date": "2025-02-26",
+          "daysSince": 2
+        },
+        {
+          "date": "2025-02-27",
+          "daysSince": 3
+        },
+        {
+          "date": "2025-02-28",
+          "daysSince": 4
+        },
+        {
+          "date": "2025-03-03",
+          "daysSince": 5
+        },
+        {
+          "date": "2025-03-04",
+          "daysSince": 6
+        },
+        {
+          "date": "2025-03-05",
+          "daysSince": 7
+        },
+        {
+          "date": "2025-03-06",
+          "daysSince": 0
+        },
+        {
+          "date": "2025-03-07",
+          "daysSince": 1
+        },
+        {
+          "date": "2025-03-10",
+          "daysSince": 2
+        },
+        {
+          "date": "2025-03-11",
+          "daysSince": 3
+        },
+        {
+          "date": "2025-03-12",
+          "daysSince": 4
+        },
+        {
+          "date": "2025-03-13",
+          "daysSince": 5
+        },
+        {
+          "date": "2025-03-14",
+          "daysSince": 6
+        },
+        {
+          "date": "2025-03-17",
+          "daysSince": 7
+        },
+        {
+          "date": "2025-03-18",
+          "daysSince": 8
+        },
+        {
+          "date": "2025-03-19",
+          "daysSince": 9
+        },
+        {
+          "date": "2025-03-20",
+          "daysSince": 10
+        },
+        {
+          "date": "2025-03-21",
+          "daysSince": 11
+        },
+        {
+          "date": "2025-03-24",
+          "daysSince": 12
+        },
+        {
+          "date": "2025-03-25",
+          "daysSince": 13
+        },
+        {
+          "date": "2025-03-26",
+          "daysSince": 14
+        },
+        {
+          "date": "2025-03-27",
+          "daysSince": 15
+        },
+        {
+          "date": "2025-03-28",
+          "daysSince": 16
+        },
+        {
+          "date": "2025-03-31",
+          "daysSince": 17
+        },
+        {
+          "date": "2025-04-01",
+          "daysSince": 18
+        },
+        {
+          "date": "2025-04-02",
+          "daysSince": 19
+        },
+        {
+          "date": "2025-04-03",
+          "daysSince": 20
+        },
+        {
+          "date": "2025-04-04",
+          "daysSince": 21
+        },
+        {
+          "date": "2025-04-07",
+          "daysSince": 22
+        },
+        {
+          "date": "2025-04-08",
+          "daysSince": 23
+        },
+        {
+          "date": "2025-04-09",
+          "daysSince": 24
+        },
+        {
+          "date": "2025-04-10",
+          "daysSince": 25
+        },
+        {
+          "date": "2025-04-11",
+          "daysSince": 26
+        },
+        {
+          "date": "2025-04-14",
+          "daysSince": 27
+        },
+        {
+          "date": "2025-04-15",
+          "daysSince": 28
+        },
+        {
+          "date": "2025-04-16",
+          "daysSince": 29
+        },
+        {
+          "date": "2025-04-17",
+          "daysSince": 30
+        },
+        {
+          "date": "2025-04-21",
+          "daysSince": 31
+        },
+        {
+          "date": "2025-04-22",
+          "daysSince": 32
+        },
+        {
+          "date": "2025-04-23",
+          "daysSince": 33
+        },
+        {
+          "date": "2025-04-24",
+          "daysSince": 34
+        },
+        {
+          "date": "2025-04-25",
+          "daysSince": 35
+        },
+        {
+          "date": "2025-04-28",
+          "daysSince": 36
+        },
+        {
+          "date": "2025-04-29",
+          "daysSince": 37
+        },
+        {
+          "date": "2025-04-30",
+          "daysSince": 38
+        },
+        {
+          "date": "2025-05-01",
+          "daysSince": 39
+        },
+        {
+          "date": "2025-05-02",
+          "daysSince": 40
+        },
+        {
+          "date": "2025-05-05",
+          "daysSince": 41
+        },
+        {
+          "date": "2025-05-06",
+          "daysSince": 42
+        },
+        {
+          "date": "2025-05-07",
+          "daysSince": 43
+        },
+        {
+          "date": "2025-05-08",
+          "daysSince": 44
+        },
+        {
+          "date": "2025-05-09",
+          "daysSince": 45
+        },
+        {
+          "date": "2025-05-12",
+          "daysSince": 46
+        },
+        {
+          "date": "2025-05-13",
+          "daysSince": 47
+        },
+        {
+          "date": "2025-05-14",
+          "daysSince": 48
+        },
+        {
+          "date": "2025-05-15",
+          "daysSince": 49
+        },
+        {
+          "date": "2025-05-16",
+          "daysSince": 50
+        },
+        {
+          "date": "2025-05-19",
+          "daysSince": 51
+        },
+        {
+          "date": "2025-05-20",
+          "daysSince": 52
+        },
+        {
+          "date": "2025-05-21",
+          "daysSince": 53
+        },
+        {
+          "date": "2025-05-22",
+          "daysSince": 54
+        },
+        {
+          "date": "2025-05-23",
+          "daysSince": 55
+        },
+        {
+          "date": "2025-05-27",
+          "daysSince": 56
+        },
+        {
+          "date": "2025-05-28",
+          "daysSince": 57
+        },
+        {
+          "date": "2025-05-29",
+          "daysSince": 58
+        },
+        {
+          "date": "2025-05-30",
+          "daysSince": 59
+        },
+        {
+          "date": "2025-06-02",
+          "daysSince": 60
+        },
+        {
+          "date": "2025-06-03",
+          "daysSince": 61
+        },
+        {
+          "date": "2025-06-04",
+          "daysSince": 62
+        },
+        {
+          "date": "2025-06-05",
+          "daysSince": 63
+        },
+        {
+          "date": "2025-06-06",
+          "daysSince": 64
+        },
+        {
+          "date": "2025-06-09",
+          "daysSince": 65
+        },
+        {
+          "date": "2025-06-10",
+          "daysSince": 0
+        },
+        {
+          "date": "2025-06-11",
+          "daysSince": 1
+        },
+        {
+          "date": "2025-06-12",
+          "daysSince": 2
+        },
+        {
+          "date": "2025-06-13",
+          "daysSince": 3
+        },
+        {
+          "date": "2025-06-16",
+          "daysSince": 4
+        },
+        {
+          "date": "2025-06-17",
+          "daysSince": 5
+        },
+        {
+          "date": "2025-06-18",
+          "daysSince": 6
+        },
+        {
+          "date": "2025-06-20",
+          "daysSince": 7
+        },
+        {
+          "date": "2025-06-23",
+          "daysSince": 8
+        },
+        {
+          "date": "2025-06-24",
+          "daysSince": 9
+        },
+        {
+          "date": "2025-06-25",
+          "daysSince": 10
+        },
+        {
+          "date": "2025-06-26",
+          "daysSince": 11
+        },
+        {
+          "date": "2025-06-27",
+          "daysSince": 12
+        },
+        {
+          "date": "2025-06-30",
+          "daysSince": 13
+        },
+        {
+          "date": "2025-07-01",
+          "daysSince": 14
+        },
+        {
+          "date": "2025-07-02",
+          "daysSince": 15
+        },
+        {
+          "date": "2025-07-03",
+          "daysSince": 16
+        },
+        {
+          "date": "2025-07-07",
+          "daysSince": 17
+        },
+        {
+          "date": "2025-07-08",
+          "daysSince": 18
+        },
+        {
+          "date": "2025-07-09",
+          "daysSince": 19
+        },
+        {
+          "date": "2025-07-10",
+          "daysSince": 20
+        },
+        {
+          "date": "2025-07-11",
+          "daysSince": 21
+        },
+        {
+          "date": "2025-07-14",
+          "daysSince": 22
+        },
+        {
+          "date": "2025-07-15",
+          "daysSince": 23
+        },
+        {
+          "date": "2025-07-16",
+          "daysSince": 24
+        },
+        {
+          "date": "2025-07-17",
+          "daysSince": 25
+        },
+        {
+          "date": "2025-07-18",
+          "daysSince": 26
+        },
+        {
+          "date": "2025-07-21",
+          "daysSince": 27
+        },
+        {
+          "date": "2025-07-22",
+          "daysSince": 28
+        },
+        {
+          "date": "2025-07-23",
+          "daysSince": 29
+        },
+        {
+          "date": "2025-07-24",
+          "daysSince": 30
+        },
+        {
+          "date": "2025-07-25",
+          "daysSince": 31
+        },
+        {
+          "date": "2025-07-28",
+          "daysSince": 32
+        },
+        {
+          "date": "2025-07-29",
+          "daysSince": 33
+        },
+        {
+          "date": "2025-07-30",
+          "daysSince": 34
+        },
+        {
+          "date": "2025-07-31",
+          "daysSince": 35
+        },
+        {
+          "date": "2025-08-01",
+          "daysSince": 36
+        },
+        {
+          "date": "2025-08-04",
+          "daysSince": 37
+        },
+        {
+          "date": "2025-08-05",
+          "daysSince": 38
+        },
+        {
+          "date": "2025-08-06",
+          "daysSince": 39
+        },
+        {
+          "date": "2025-08-07",
+          "daysSince": 40
+        },
+        {
+          "date": "2025-08-08",
+          "daysSince": 41
+        },
+        {
+          "date": "2025-08-11",
+          "daysSince": 42
+        },
+        {
+          "date": "2025-08-12",
+          "daysSince": 43
+        },
+        {
+          "date": "2025-08-13",
+          "daysSince": 44
+        },
+        {
+          "date": "2025-08-14",
+          "daysSince": 45
+        },
+        {
+          "date": "2025-08-15",
+          "daysSince": 46
+        },
+        {
+          "date": "2025-08-18",
+          "daysSince": 47
+        },
+        {
+          "date": "2025-08-19",
+          "daysSince": 48
+        },
+        {
+          "date": "2025-08-20",
+          "daysSince": 49
+        },
+        {
+          "date": "2025-08-21",
+          "daysSince": 50
+        },
+        {
+          "date": "2025-08-22",
+          "daysSince": 51
+        },
+        {
+          "date": "2025-08-25",
+          "daysSince": 52
+        },
+        {
+          "date": "2025-08-26",
+          "daysSince": 53
+        },
+        {
+          "date": "2025-08-27",
+          "daysSince": 54
+        },
+        {
+          "date": "2025-08-28",
+          "daysSince": 55
+        },
+        {
+          "date": "2025-08-29",
+          "daysSince": 56
+        },
+        {
+          "date": "2025-09-02",
+          "daysSince": 57
+        },
+        {
+          "date": "2025-09-03",
+          "daysSince": 58
+        },
+        {
+          "date": "2025-09-04",
+          "daysSince": 59
+        },
+        {
+          "date": "2025-09-05",
+          "daysSince": 60
+        },
+        {
+          "date": "2025-09-08",
+          "daysSince": 61
+        },
+        {
+          "date": "2025-09-09",
+          "daysSince": 62
+        },
+        {
+          "date": "2025-09-10",
+          "daysSince": 63
+        },
+        {
+          "date": "2025-09-11",
+          "daysSince": 64
+        },
+        {
+          "date": "2025-09-12",
+          "daysSince": 65
+        },
+        {
+          "date": "2025-09-15",
+          "daysSince": 66
+        },
+        {
+          "date": "2025-09-16",
+          "daysSince": 67
+        },
+        {
+          "date": "2025-09-17",
+          "daysSince": 68
+        },
+        {
+          "date": "2025-09-18",
+          "daysSince": 69
+        },
+        {
+          "date": "2025-09-19",
+          "daysSince": 70
+        },
+        {
+          "date": "2025-09-22",
+          "daysSince": 71
+        },
+        {
+          "date": "2025-09-23",
+          "daysSince": 72
+        },
+        {
+          "date": "2025-09-24",
+          "daysSince": 73
+        },
+        {
+          "date": "2025-09-25",
+          "daysSince": 74
+        },
+        {
+          "date": "2025-09-26",
+          "daysSince": 75
+        },
+        {
+          "date": "2025-09-29",
+          "daysSince": 76
+        },
+        {
+          "date": "2025-09-30",
+          "daysSince": 77
+        },
+        {
+          "date": "2025-10-01",
+          "daysSince": 78
+        },
+        {
+          "date": "2025-10-02",
+          "daysSince": 79
+        },
+        {
+          "date": "2025-10-03",
+          "daysSince": 80
+        },
+        {
+          "date": "2025-10-06",
+          "daysSince": 81
+        },
+        {
+          "date": "2025-10-07",
+          "daysSince": 82
+        },
+        {
+          "date": "2025-10-08",
+          "daysSince": 83
+        },
+        {
+          "date": "2025-10-09",
+          "daysSince": 84
+        },
+        {
+          "date": "2025-10-10",
+          "daysSince": 85
+        },
+        {
+          "date": "2025-10-13",
+          "daysSince": 86
+        },
+        {
+          "date": "2025-10-14",
+          "daysSince": 87
+        },
+        {
+          "date": "2025-10-15",
+          "daysSince": 88
+        },
+        {
+          "date": "2025-10-16",
+          "daysSince": 89
+        },
+        {
+          "date": "2025-10-17",
+          "daysSince": 90
+        },
+        {
+          "date": "2025-10-20",
+          "daysSince": 91
+        },
+        {
+          "date": "2025-10-21",
+          "daysSince": 92
+        },
+        {
+          "date": "2025-10-22",
+          "daysSince": 93
+        },
+        {
+          "date": "2025-10-23",
+          "daysSince": 94
+        },
+        {
+          "date": "2025-10-24",
+          "daysSince": 95
+        },
+        {
+          "date": "2025-10-27",
+          "daysSince": 96
+        },
+        {
+          "date": "2025-10-28",
+          "daysSince": 97
+        },
+        {
+          "date": "2025-10-29",
+          "daysSince": 98
+        },
+        {
+          "date": "2025-10-30",
+          "daysSince": 99
+        },
+        {
+          "date": "2025-10-31",
+          "daysSince": 100
+        },
+        {
+          "date": "2025-11-03",
+          "daysSince": 101
+        },
+        {
+          "date": "2025-11-04",
+          "daysSince": 102
+        },
+        {
+          "date": "2025-11-05",
+          "daysSince": 103
+        },
+        {
+          "date": "2025-11-06",
+          "daysSince": 104
+        },
+        {
+          "date": "2025-11-07",
+          "daysSince": 105
+        },
+        {
+          "date": "2025-11-10",
+          "daysSince": 106
+        },
+        {
+          "date": "2025-11-11",
+          "daysSince": 107
+        },
+        {
+          "date": "2025-11-12",
+          "daysSince": 108
+        },
+        {
+          "date": "2025-11-13",
+          "daysSince": 109
+        },
+        {
+          "date": "2025-11-14",
+          "daysSince": 110
+        },
+        {
+          "date": "2025-11-17",
+          "daysSince": 111
+        },
+        {
+          "date": "2025-11-18",
+          "daysSince": 112
+        },
+        {
+          "date": "2025-11-19",
+          "daysSince": 113
+        },
+        {
+          "date": "2025-11-20",
+          "daysSince": 114
+        },
+        {
+          "date": "2025-11-21",
+          "daysSince": 115
+        },
+        {
+          "date": "2025-11-24",
+          "daysSince": 116
+        },
+        {
+          "date": "2025-11-25",
+          "daysSince": 117
+        },
+        {
+          "date": "2025-11-26",
+          "daysSince": 118
+        },
+        {
+          "date": "2025-11-28",
+          "daysSince": 119
+        },
+        {
+          "date": "2025-12-01",
+          "daysSince": 120
+        },
+        {
+          "date": "2025-12-02",
+          "daysSince": 121
+        },
+        {
+          "date": "2025-12-03",
+          "daysSince": 122
+        },
+        {
+          "date": "2025-12-04",
+          "daysSince": 123
+        },
+        {
+          "date": "2025-12-05",
+          "daysSince": 124
+        },
+        {
+          "date": "2025-12-08",
+          "daysSince": 125
+        },
+        {
+          "date": "2025-12-09",
+          "daysSince": 126
+        },
+        {
+          "date": "2025-12-10",
+          "daysSince": 127
+        },
+        {
+          "date": "2025-12-11",
+          "daysSince": 128
+        },
+        {
+          "date": "2025-12-12",
+          "daysSince": 129
+        },
+        {
+          "date": "2025-12-15",
+          "daysSince": 130
+        },
+        {
+          "date": "2025-12-16",
+          "daysSince": 131
+        },
+        {
+          "date": "2025-12-17",
+          "daysSince": 0
+        },
+        {
+          "date": "2025-12-18",
+          "daysSince": 1
+        },
+        {
+          "date": "2025-12-19",
+          "daysSince": 2
+        },
+        {
+          "date": "2025-12-22",
+          "daysSince": 3
+        },
+        {
+          "date": "2025-12-23",
+          "daysSince": 4
+        },
+        {
+          "date": "2025-12-24",
+          "daysSince": 5
+        },
+        {
+          "date": "2025-12-26",
+          "daysSince": 6
+        },
+        {
+          "date": "2025-12-29",
+          "daysSince": 7
+        },
+        {
+          "date": "2025-12-30",
+          "daysSince": 8
+        },
+        {
+          "date": "2025-12-31",
+          "daysSince": 9
+        },
+        {
+          "date": "2026-01-02",
+          "daysSince": 10
+        },
+        {
+          "date": "2026-01-05",
+          "daysSince": 11
+        },
+        {
+          "date": "2026-01-06",
+          "daysSince": 12
+        },
+        {
+          "date": "2026-01-07",
+          "daysSince": 13
+        },
+        {
+          "date": "2026-01-08",
+          "daysSince": 14
+        },
+        {
+          "date": "2026-01-09",
+          "daysSince": 15
+        },
+        {
+          "date": "2026-01-12",
+          "daysSince": 16
+        },
+        {
+          "date": "2026-01-13",
+          "daysSince": 17
+        },
+        {
+          "date": "2026-01-14",
+          "daysSince": 18
+        },
+        {
+          "date": "2026-01-15",
+          "daysSince": 19
+        },
+        {
+          "date": "2026-01-16",
+          "daysSince": 20
+        },
+        {
+          "date": "2026-01-20",
+          "daysSince": 21
+        },
+        {
+          "date": "2026-01-21",
+          "daysSince": 22
+        },
+        {
+          "date": "2026-01-22",
+          "daysSince": 23
+        },
+        {
+          "date": "2026-01-23",
+          "daysSince": 24
+        },
+        {
+          "date": "2026-01-26",
+          "daysSince": 25
+        },
+        {
+          "date": "2026-01-27",
+          "daysSince": 26
+        },
+        {
+          "date": "2026-01-28",
+          "daysSince": 27
+        },
+        {
+          "date": "2026-01-29",
+          "daysSince": 28
+        },
+        {
+          "date": "2026-01-30",
+          "daysSince": 29
+        },
+        {
+          "date": "2026-02-02",
+          "daysSince": 30
+        },
+        {
+          "date": "2026-02-03",
+          "daysSince": 31
+        },
+        {
+          "date": "2026-02-04",
+          "daysSince": 0
+        },
+        {
+          "date": "2026-02-05",
+          "daysSince": 1
+        },
+        {
+          "date": "2026-02-06",
+          "daysSince": 2
+        },
+        {
+          "date": "2026-02-09",
+          "daysSince": 3
+        },
+        {
+          "date": "2026-02-10",
+          "daysSince": 4
+        },
+        {
+          "date": "2026-02-11",
+          "daysSince": 5
+        },
+        {
+          "date": "2026-02-12",
+          "daysSince": 6
+        },
+        {
+          "date": "2026-02-13",
+          "daysSince": 7
+        },
+        {
+          "date": "2026-02-17",
+          "daysSince": 8
+        },
+        {
+          "date": "2026-02-18",
+          "daysSince": 9
+        },
+        {
+          "date": "2026-02-19",
+          "daysSince": 10
+        },
+        {
+          "date": "2026-02-20",
+          "daysSince": 11
+        },
+        {
+          "date": "2026-02-23",
+          "daysSince": 12
+        },
+        {
+          "date": "2026-02-24",
+          "daysSince": 13
+        },
+        {
+          "date": "2026-02-25",
+          "daysSince": 14
+        },
+        {
+          "date": "2026-02-26",
+          "daysSince": 15
+        },
+        {
+          "date": "2026-02-27",
+          "daysSince": 16
+        },
+        {
+          "date": "2026-03-02",
+          "daysSince": 17
+        },
+        {
+          "date": "2026-03-03",
+          "daysSince": 18
+        },
+        {
+          "date": "2026-03-04",
+          "daysSince": 19
+        },
+        {
+          "date": "2026-03-05",
+          "daysSince": 0
+        },
+        {
+          "date": "2026-03-06",
+          "daysSince": 1
+        },
+        {
+          "date": "2026-03-09",
+          "daysSince": 2
+        },
+        {
+          "date": "2026-03-10",
+          "daysSince": 3
+        },
+        {
+          "date": "2026-03-11",
+          "daysSince": 4
+        },
+        {
+          "date": "2026-03-12",
+          "daysSince": 5
+        },
+        {
+          "date": "2026-03-13",
+          "daysSince": 6
+        },
+        {
+          "date": "2026-03-16",
+          "daysSince": 7
+        },
+        {
+          "date": "2026-03-17",
+          "daysSince": 8
+        },
+        {
+          "date": "2026-03-18",
+          "daysSince": 9
+        },
+        {
+          "date": "2026-03-19",
+          "daysSince": 10
+        },
+        {
+          "date": "2026-03-20",
+          "daysSince": 11
+        },
+        {
+          "date": "2026-03-23",
+          "daysSince": 12
+        },
+        {
+          "date": "2026-03-24",
+          "daysSince": 13
+        },
+        {
+          "date": "2026-03-25",
+          "daysSince": 14
+        },
+        {
+          "date": "2026-03-26",
+          "daysSince": 15
+        },
+        {
+          "date": "2026-03-27",
+          "daysSince": 16
+        },
+        {
+          "date": "2026-03-30",
+          "daysSince": 0
+        },
+        {
+          "date": "2026-03-31",
+          "daysSince": 1
+        },
+        {
+          "date": "2026-04-01",
+          "daysSince": 2
+        },
+        {
+          "date": "2026-04-02",
+          "daysSince": 3
+        },
+        {
+          "date": "2026-04-06",
+          "daysSince": 4
+        },
+        {
+          "date": "2026-04-07",
+          "daysSince": 5
+        },
+        {
+          "date": "2026-04-08",
+          "daysSince": 6
+        },
+        {
+          "date": "2026-04-09",
+          "daysSince": 7
+        },
+        {
+          "date": "2026-04-10",
+          "daysSince": 8
+        },
+        {
+          "date": "2026-04-13",
+          "daysSince": 9
+        },
+        {
+          "date": "2026-04-14",
+          "daysSince": 10
+        },
+        {
+          "date": "2026-04-15",
+          "daysSince": 11
+        },
+        {
+          "date": "2026-04-16",
+          "daysSince": 12
+        },
+        {
+          "date": "2026-04-17",
+          "daysSince": 13
+        },
+        {
+          "date": "2026-04-20",
+          "daysSince": 14
+        },
+        {
+          "date": "2026-04-21",
+          "daysSince": 15
+        },
+        {
+          "date": "2026-04-22",
+          "daysSince": 16
+        },
+        {
+          "date": "2026-04-23",
+          "daysSince": 17
+        },
+        {
+          "date": "2026-04-24",
+          "daysSince": 18
+        },
+        {
+          "date": "2026-04-27",
+          "daysSince": 19
+        },
+        {
+          "date": "2026-04-28",
+          "daysSince": 20
+        },
+        {
+          "date": "2026-04-29",
+          "daysSince": 21
+        },
+        {
+          "date": "2026-04-30",
+          "daysSince": 22
+        },
+        {
+          "date": "2026-05-01",
+          "daysSince": 23
+        },
+        {
+          "date": "2026-05-04",
+          "daysSince": 24
+        },
+        {
+          "date": "2026-05-05",
+          "daysSince": 25
+        },
+        {
+          "date": "2026-05-06",
+          "daysSince": 26
+        },
+        {
+          "date": "2026-05-07",
+          "daysSince": 27
+        },
+        {
+          "date": "2026-05-08",
+          "daysSince": 28
+        },
+        {
+          "date": "2026-05-11",
+          "daysSince": 29
+        },
+        {
+          "date": "2026-05-12",
+          "daysSince": 30
+        },
+        {
+          "date": "2026-05-13",
+          "daysSince": 31
+        },
+        {
+          "date": "2026-05-14",
+          "daysSince": 32
+        },
+        {
+          "date": "2026-05-15",
+          "daysSince": 33
+        },
+        {
+          "date": "2026-05-18",
+          "daysSince": 0
+        },
+        {
+          "date": "2026-05-19",
+          "daysSince": 1
+        },
+        {
+          "date": "2026-05-20",
+          "daysSince": 2
+        },
+        {
+          "date": "2026-05-21",
+          "daysSince": 3
+        },
+        {
+          "date": "2026-05-22",
+          "daysSince": 4
+        },
+        {
+          "date": "2026-05-26",
+          "daysSince": 5
+        },
+        {
+          "date": "2026-05-27",
+          "daysSince": 6
+        },
+        {
+          "date": "2026-05-28",
+          "daysSince": 7
+        },
+        {
+          "date": "2026-05-29",
+          "daysSince": 8
+        },
+        {
+          "date": "2026-06-01",
+          "daysSince": 9
+        },
+        {
+          "date": "2026-06-02",
+          "daysSince": 10
+        },
+        {
+          "date": "2026-06-03",
+          "daysSince": 11
+        },
+        {
+          "date": "2026-06-04",
+          "daysSince": 12
+        },
+        {
+          "date": "2026-06-05",
+          "daysSince": 13
+        },
+        {
+          "date": "2026-06-08",
+          "daysSince": 14
+        },
+        {
+          "date": "2026-06-09",
+          "daysSince": 15
+        },
+        {
+          "date": "2026-06-10",
+          "daysSince": 0
+        },
+        {
+          "date": "2026-06-11",
+          "daysSince": 1
+        },
+        {
+          "date": "2026-06-12",
+          "daysSince": 2
+        },
+        {
+          "date": "2026-06-15",
+          "daysSince": 3
+        },
+        {
+          "date": "2026-06-16",
+          "daysSince": 4
+        },
+        {
+          "date": "2026-06-17",
+          "daysSince": 5
+        },
+        {
+          "date": "2026-06-18",
+          "daysSince": 6
+        },
+        {
+          "date": "2026-06-22",
+          "daysSince": 7
+        },
+        {
+          "date": "2026-06-23",
+          "daysSince": 8
+        },
+        {
+          "date": "2026-06-24",
+          "daysSince": 9
+        },
+        {
+          "date": "2026-06-25",
+          "daysSince": 10
+        },
+        {
+          "date": "2026-06-26",
+          "daysSince": 11
+        },
+        {
+          "date": "2026-06-29",
+          "daysSince": 0
+        },
+        {
+          "date": "2026-06-30",
+          "daysSince": 1
+        },
+        {
+          "date": "2026-07-01",
+          "daysSince": 2
+        },
+        {
+          "date": "2026-07-02",
+          "daysSince": 3
+        },
+        {
+          "date": "2026-07-06",
+          "daysSince": 4
+        },
+        {
+          "date": "2026-07-07",
+          "daysSince": 5
+        },
+        {
+          "date": "2026-07-08",
+          "daysSince": 6
+        },
+        {
+          "date": "2026-07-09",
+          "daysSince": 7
+        },
+        {
+          "date": "2026-07-10",
+          "daysSince": 8
+        },
+        {
+          "date": "2026-07-13",
+          "daysSince": 9
+        },
+        {
+          "date": "2026-07-14",
+          "daysSince": 10
+        },
+        {
+          "date": "2026-07-15",
+          "daysSince": 11
+        },
+        {
+          "date": "2026-07-16",
+          "daysSince": 12
+        },
+        {
+          "date": "2026-07-17",
+          "daysSince": 13
+        },
+        {
+          "date": "2026-07-20",
+          "daysSince": 14
+        },
+        {
+          "date": "2026-07-21",
+          "daysSince": 15
+        },
+        {
+          "date": "2026-07-22",
+          "daysSince": 16
+        },
+        {
+          "date": "2026-07-23",
+          "daysSince": 17
+        },
+        {
+          "date": "2026-07-24",
+          "daysSince": 18
+        },
+        {
+          "date": "2026-07-27",
+          "daysSince": 19
+        },
+        {
+          "date": "2026-07-28",
+          "daysSince": 0
+        },
+        {
+          "date": "2026-07-29",
+          "daysSince": 1
+        },
+        {
+          "date": "2026-07-30",
+          "daysSince": 2
+        },
+        {
+          "date": "2026-07-31",
+          "daysSince": 3
+        },
+        {
+          "date": "2026-08-03",
+          "daysSince": 4
+        },
+        {
+          "date": "2026-08-04",
+          "daysSince": 5
+        },
+        {
+          "date": "2026-08-05",
+          "daysSince": 6
+        },
+        {
+          "date": "2026-08-06",
+          "daysSince": 7
+        },
+        {
+          "date": "2026-08-07",
+          "daysSince": 8
+        },
+        {
+          "date": "2026-08-10",
+          "daysSince": 9
+        },
+        {
+          "date": "2026-08-11",
+          "daysSince": 10
+        },
+        {
+          "date": "2026-08-12",
+          "daysSince": 11
+        },
+        {
+          "date": "2026-08-13",
+          "daysSince": 12
+        },
+        {
+          "date": "2026-08-14",
+          "daysSince": 13
+        },
+        {
+          "date": "2026-08-17",
+          "daysSince": 14
+        },
+        {
+          "date": "2026-08-18",
+          "daysSince": 15
+        },
+        {
+          "date": "2026-08-19",
+          "daysSince": 0
+        },
+        {
+          "date": "2026-08-20",
+          "daysSince": 1
+        },
+        {
+          "date": "2026-08-21",
+          "daysSince": 2
+        },
+        {
+          "date": "2026-08-24",
+          "daysSince": 3
+        },
+        {
+          "date": "2026-08-25",
+          "daysSince": 4
+        },
+        {
+          "date": "2026-08-26",
+          "daysSince": 5
+        },
+        {
+          "date": "2026-08-27",
+          "daysSince": 6
+        },
+        {
+          "date": "2026-08-28",
+          "daysSince": 7
+        },
+        {
+          "date": "2026-08-31",
+          "daysSince": 8
+        },
+        {
+          "date": "2026-09-01",
+          "daysSince": 9
+        },
+        {
+          "date": "2026-09-02",
+          "daysSince": 10
+        },
+        {
+          "date": "2026-09-03",
+          "daysSince": 11
+        },
+        {
+          "date": "2026-09-04",
+          "daysSince": 12
+        },
+        {
+          "date": "2026-09-08",
+          "daysSince": 13
+        },
+        {
+          "date": "2026-09-09",
+          "daysSince": 14
+        },
+        {
+          "date": "2026-09-10",
+          "daysSince": 15
+        },
+        {
+          "date": "2026-09-11",
+          "daysSince": 16
+        },
+        {
+          "date": "2026-09-14",
+          "daysSince": 17
+        },
+        {
+          "date": "2026-09-15",
+          "daysSince": 18
+        },
+        {
+          "date": "2026-09-16",
+          "daysSince": 19
+        },
+        {
+          "date": "2026-09-17",
+          "daysSince": 20
+        },
+        {
+          "date": "2026-09-18",
+          "daysSince": 21
+        },
+        {
+          "date": "2026-09-21",
+          "daysSince": 22
+        },
+        {
+          "date": "2026-09-22",
+          "daysSince": 23
+        },
+        {
+          "date": "2026-09-23",
+          "daysSince": 24
+        },
+        {
+          "date": "2026-09-24",
+          "daysSince": 25
+        },
+        {
+          "date": "2026-09-25",
+          "daysSince": 26
+        },
+        {
+          "date": "2026-09-28",
+          "daysSince": 27
+        },
+        {
+          "date": "2026-09-29",
+          "daysSince": 28
+        },
+        {
+          "date": "2026-09-30",
+          "daysSince": 29
+        },
+        {
+          "date": "2026-10-01",
+          "daysSince": 30
+        },
+        {
+          "date": "2026-10-02",
+          "daysSince": 31
+        },
+        {
+          "date": "2026-10-05",
+          "daysSince": 32
+        },
+        {
+          "date": "2026-10-06",
+          "daysSince": 33
+        },
+        {
+          "date": "2026-10-07",
+          "daysSince": 34
+        },
+        {
+          "date": "2026-10-08",
+          "daysSince": 0
+        },
+        {
+          "date": "2026-10-09",
+          "daysSince": 1
+        },
+        {
+          "date": "2026-10-12",
+          "daysSince": 2
+        },
+        {
+          "date": "2026-10-13",
+          "daysSince": 3
+        },
+        {
+          "date": "2026-10-14",
+          "daysSince": 4
+        },
+        {
+          "date": "2026-10-15",
+          "daysSince": 5
+        },
+        {
+          "date": "2026-10-16",
+          "daysSince": 6
+        },
+        {
+          "date": "2026-10-19",
+          "daysSince": 7
+        },
+        {
+          "date": "2026-10-20",
+          "daysSince": 8
+        },
+        {
+          "date": "2026-10-21",
+          "daysSince": 9
+        },
+        {
+          "date": "2026-10-22",
+          "daysSince": 10
+        },
+        {
+          "date": "2026-10-23",
+          "daysSince": 11
+        },
+        {
+          "date": "2026-10-26",
+          "daysSince": 12
+        },
+        {
+          "date": "2026-10-27",
+          "daysSince": 13
+        },
+        {
+          "date": "2026-10-28",
+          "daysSince": 14
+        },
+        {
+          "date": "2026-10-29",
+          "daysSince": 15
+        },
+        {
+          "date": "2026-10-30",
+          "daysSince": 16
+        },
+        {
+          "date": "2026-11-02",
+          "daysSince": 0
+        },
+        {
+          "date": "2026-11-03",
+          "daysSince": 1
+        },
+        {
+          "date": "2026-11-04",
+          "daysSince": 2
+        },
+        {
+          "date": "2026-11-05",
+          "daysSince": 3
+        },
+        {
+          "date": "2026-11-06",
+          "daysSince": 4
+        },
+        {
+          "date": "2026-11-09",
+          "daysSince": 5
+        },
+        {
+          "date": "2026-11-10",
+          "daysSince": 6
+        },
+        {
+          "date": "2026-11-11",
+          "daysSince": 7
+        },
+        {
+          "date": "2026-11-12",
+          "daysSince": 8
+        },
+        {
+          "date": "2026-11-13",
+          "daysSince": 9
+        },
+        {
+          "date": "2026-11-16",
+          "daysSince": 10
+        },
+        {
+          "date": "2026-11-17",
+          "daysSince": 11
+        },
+        {
+          "date": "2026-11-18",
+          "daysSince": 12
+        },
+        {
+          "date": "2026-11-19",
+          "daysSince": 13
+        },
+        {
+          "date": "2026-11-20",
+          "daysSince": 0
+        },
+        {
+          "date": "2026-11-23",
+          "daysSince": 1
+        },
+        {
+          "date": "2026-11-24",
+          "daysSince": 2
+        },
+        {
+          "date": "2026-11-25",
+          "daysSince": 3
+        },
+        {
+          "date": "2026-11-27",
+          "daysSince": 4
+        },
+        {
+          "date": "2026-11-30",
+          "daysSince": 5
+        },
+        {
+          "date": "2026-12-01",
+          "daysSince": 6
+        },
+        {
+          "date": "2026-12-02",
+          "daysSince": 7
+        },
+        {
+          "date": "2026-12-03",
+          "daysSince": 8
+        },
+        {
+          "date": "2026-12-04",
+          "daysSince": 9
+        },
+        {
+          "date": "2026-12-07",
+          "daysSince": 10
+        },
+        {
+          "date": "2026-12-08",
+          "daysSince": 11
+        },
+        {
+          "date": "2026-12-09",
+          "daysSince": 12
+        },
+        {
+          "date": "2026-12-10",
+          "daysSince": 13
+        },
+        {
+          "date": "2026-12-11",
+          "daysSince": 14
+        },
+        {
+          "date": "2026-12-14",
+          "daysSince": 15
+        },
+        {
+          "date": "2026-12-15",
+          "daysSince": 16
+        },
+        {
+          "date": "2026-12-16",
+          "daysSince": 17
+        },
+        {
+          "date": "2026-12-17",
+          "daysSince": 18
+        },
+        {
+          "date": "2026-12-18",
+          "daysSince": 19
+        }
+      ]
+    },
+    "stale": true
+  },
+  "cot": {
+    "ES": {
+      "value": {
+        "date": "2026-12-16",
+        "netPct": -6.65623271365218,
+        "percentile": 99.35483870967742,
+        "changePp": 4.549428057808193,
+        "changeZ": 1.1326033882209519,
+        "zones": [
+          "levelHigh"
+        ],
+        "events": [],
+        "releaseDate": "2026-12-19",
+        "effectiveDate": "2026-12-21",
+        "history": [
+          {
+            "date": "2023-12-19",
+            "percentile": 34.193548387096776
+          },
+          {
+            "date": "2023-12-26",
+            "percentile": 26.451612903225808
+          },
+          {
+            "date": "2024-01-02",
+            "percentile": 22.580645161290324
+          },
+          {
+            "date": "2024-01-09",
+            "percentile": 37.41935483870968
+          },
+          {
+            "date": "2024-01-16",
+            "percentile": 42.58064516129032
+          },
+          {
+            "date": "2024-01-23",
+            "percentile": 23.225806451612904
+          },
+          {
+            "date": "2024-01-30",
+            "percentile": 18.70967741935484
+          },
+          {
+            "date": "2024-02-06",
+            "percentile": 22.580645161290324
+          },
+          {
+            "date": "2024-02-13",
+            "percentile": 29.677419354838708
+          },
+          {
+            "date": "2024-02-20",
+            "percentile": 22.580645161290324
+          },
+          {
+            "date": "2024-02-27",
+            "percentile": 20.64516129032258
+          },
+          {
+            "date": "2024-03-05",
+            "percentile": 26.451612903225808
+          },
+          {
+            "date": "2024-03-12",
+            "percentile": 21.29032258064516
+          },
+          {
+            "date": "2024-03-19",
+            "percentile": 10.32258064516129
+          },
+          {
+            "date": "2024-03-26",
+            "percentile": 7.096774193548387
+          },
+          {
+            "date": "2024-04-02",
+            "percentile": 27.096774193548388
+          },
+          {
+            "date": "2024-04-09",
+            "percentile": 34.193548387096776
+          },
+          {
+            "date": "2024-04-16",
+            "percentile": 62.58064516129032
+          },
+          {
+            "date": "2024-04-23",
+            "percentile": 61.29032258064516
+          },
+          {
+            "date": "2024-04-30",
+            "percentile": 63.225806451612904
+          },
+          {
+            "date": "2024-05-07",
+            "percentile": 54.83870967741935
+          },
+          {
+            "date": "2024-05-14",
+            "percentile": 45.806451612903224
+          },
+          {
+            "date": "2024-05-21",
+            "percentile": 37.41935483870968
+          },
+          {
+            "date": "2024-05-28",
+            "percentile": 37.41935483870968
+          },
+          {
+            "date": "2024-06-04",
+            "percentile": 36.12903225806452
+          },
+          {
+            "date": "2024-06-11",
+            "percentile": 35.483870967741936
+          },
+          {
+            "date": "2024-06-18",
+            "percentile": 45.806451612903224
+          },
+          {
+            "date": "2024-06-25",
+            "percentile": 45.16129032258065
+          },
+          {
+            "date": "2024-07-02",
+            "percentile": 54.83870967741935
+          },
+          {
+            "date": "2024-07-09",
+            "percentile": 38.064516129032256
+          },
+          {
+            "date": "2024-07-16",
+            "percentile": 33.54838709677419
+          },
+          {
+            "date": "2024-07-23",
+            "percentile": 57.41935483870968
+          },
+          {
+            "date": "2024-07-30",
+            "percentile": 65.80645161290323
+          },
+          {
+            "date": "2024-08-06",
+            "percentile": 69.03225806451613
+          },
+          {
+            "date": "2024-08-13",
+            "percentile": 56.12903225806452
+          },
+          {
+            "date": "2024-08-20",
+            "percentile": 29.032258064516128
+          },
+          {
+            "date": "2024-08-27",
+            "percentile": 38.064516129032256
+          },
+          {
+            "date": "2024-09-03",
+            "percentile": 65.16129032258064
+          },
+          {
+            "date": "2024-09-10",
+            "percentile": 70.3225806451613
+          },
+          {
+            "date": "2024-09-17",
+            "percentile": 57.41935483870968
+          },
+          {
+            "date": "2024-09-24",
+            "percentile": 40.645161290322584
+          },
+          {
+            "date": "2024-10-01",
+            "percentile": 49.67741935483871
+          },
+          {
+            "date": "2024-10-08",
+            "percentile": 43.87096774193548
+          },
+          {
+            "date": "2024-10-15",
+            "percentile": 49.67741935483871
+          },
+          {
+            "date": "2024-10-22",
+            "percentile": 61.935483870967744
+          },
+          {
+            "date": "2024-10-29",
+            "percentile": 63.87096774193548
+          },
+          {
+            "date": "2024-11-05",
+            "percentile": 83.2258064516129
+          },
+          {
+            "date": "2024-11-12",
+            "percentile": 72.90322580645162
+          },
+          {
+            "date": "2024-11-19",
+            "percentile": 76.12903225806451
+          },
+          {
+            "date": "2024-11-26",
+            "percentile": 63.87096774193548
+          },
+          {
+            "date": "2024-12-03",
+            "percentile": 40.645161290322584
+          },
+          {
+            "date": "2024-12-10",
+            "percentile": 70.96774193548387
+          },
+          {
+            "date": "2024-12-17",
+            "percentile": 83.2258064516129
+          },
+          {
+            "date": "2024-12-24",
+            "percentile": 40
+          },
+          {
+            "date": "2024-12-31",
+            "percentile": 41.29032258064516
+          },
+          {
+            "date": "2025-01-07",
+            "percentile": 35.483870967741936
+          },
+          {
+            "date": "2025-01-14",
+            "percentile": 52.25806451612903
+          },
+          {
+            "date": "2025-01-21",
+            "percentile": 17.419354838709676
+          },
+          {
+            "date": "2025-01-28",
+            "percentile": 15.483870967741936
+          },
+          {
+            "date": "2025-02-04",
+            "percentile": 44.516129032258064
+          },
+          {
+            "date": "2025-02-11",
+            "percentile": 32.903225806451616
+          },
+          {
+            "date": "2025-02-18",
+            "percentile": 36.774193548387096
+          },
+          {
+            "date": "2025-02-25",
+            "percentile": 44.516129032258064
+          },
+          {
+            "date": "2025-03-04",
+            "percentile": 75.48387096774194
+          },
+          {
+            "date": "2025-03-11",
+            "percentile": 94.83870967741936
+          },
+          {
+            "date": "2025-03-18",
+            "percentile": 94.83870967741936
+          },
+          {
+            "date": "2025-03-25",
+            "percentile": 83.87096774193549
+          },
+          {
+            "date": "2025-04-01",
+            "percentile": 79.35483870967742
+          },
+          {
+            "date": "2025-04-08",
+            "percentile": 83.87096774193549
+          },
+          {
+            "date": "2025-04-15",
+            "percentile": 87.09677419354838
+          },
+          {
+            "date": "2025-04-22",
+            "percentile": 84.51612903225806
+          },
+          {
+            "date": "2025-04-29",
+            "percentile": 83.2258064516129
+          },
+          {
+            "date": "2025-05-06",
+            "percentile": 81.93548387096774
+          },
+          {
+            "date": "2025-05-13",
+            "percentile": 68.38709677419355
+          },
+          {
+            "date": "2025-05-20",
+            "percentile": 61.935483870967744
+          },
+          {
+            "date": "2025-05-27",
+            "percentile": 83.2258064516129
+          },
+          {
+            "date": "2025-06-03",
+            "percentile": 71.61290322580645
+          },
+          {
+            "date": "2025-06-10",
+            "percentile": 61.935483870967744
+          },
+          {
+            "date": "2025-06-17",
+            "percentile": 76.7741935483871
+          },
+          {
+            "date": "2025-06-24",
+            "percentile": 56.774193548387096
+          },
+          {
+            "date": "2025-07-01",
+            "percentile": 39.354838709677416
+          },
+          {
+            "date": "2025-07-08",
+            "percentile": 24.516129032258064
+          },
+          {
+            "date": "2025-07-15",
+            "percentile": 27.741935483870968
+          },
+          {
+            "date": "2025-07-22",
+            "percentile": 27.741935483870968
+          },
+          {
+            "date": "2025-07-29",
+            "percentile": 19.35483870967742
+          },
+          {
+            "date": "2025-08-05",
+            "percentile": 34.193548387096776
+          },
+          {
+            "date": "2025-08-12",
+            "percentile": 12.258064516129032
+          },
+          {
+            "date": "2025-08-19",
+            "percentile": 21.93548387096774
+          },
+          {
+            "date": "2025-08-26",
+            "percentile": 7.741935483870968
+          },
+          {
+            "date": "2025-09-02",
+            "percentile": 14.193548387096774
+          },
+          {
+            "date": "2025-09-09",
+            "percentile": 9.67741935483871
+          },
+          {
+            "date": "2025-09-16",
+            "percentile": 12.903225806451612
+          },
+          {
+            "date": "2025-09-23",
+            "percentile": 1.935483870967742
+          },
+          {
+            "date": "2025-09-30",
+            "percentile": 3.225806451612903
+          },
+          {
+            "date": "2025-10-07",
+            "percentile": 1.935483870967742
+          },
+          {
+            "date": "2025-10-14",
+            "percentile": 7.096774193548387
+          },
+          {
+            "date": "2025-10-21",
+            "percentile": 2.5806451612903225
+          },
+          {
+            "date": "2025-10-28",
+            "percentile": 3.225806451612903
+          },
+          {
+            "date": "2025-11-04",
+            "percentile": 12.258064516129032
+          },
+          {
+            "date": "2025-11-10",
+            "percentile": 9.67741935483871
+          },
+          {
+            "date": "2025-11-18",
+            "percentile": 32.25806451612903
+          },
+          {
+            "date": "2025-11-25",
+            "percentile": 26.451612903225808
+          },
+          {
+            "date": "2025-12-02",
+            "percentile": 9.67741935483871
+          },
+          {
+            "date": "2025-12-09",
+            "percentile": 12.258064516129032
+          },
+          {
+            "date": "2025-12-16",
+            "percentile": 47.74193548387097
+          },
+          {
+            "date": "2025-12-23",
+            "percentile": 19.35483870967742
+          },
+          {
+            "date": "2025-12-30",
+            "percentile": 22.580645161290324
+          },
+          {
+            "date": "2026-01-06",
+            "percentile": 9.67741935483871
+          },
+          {
+            "date": "2026-01-13",
+            "percentile": 3.225806451612903
+          },
+          {
+            "date": "2026-01-20",
+            "percentile": 9.67741935483871
+          },
+          {
+            "date": "2026-01-27",
+            "percentile": 5.806451612903226
+          },
+          {
+            "date": "2026-02-03",
+            "percentile": 4.516129032258065
+          },
+          {
+            "date": "2026-02-10",
+            "percentile": 8.387096774193548
+          },
+          {
+            "date": "2026-02-17",
+            "percentile": 1.2903225806451613
+          },
+          {
+            "date": "2026-02-24",
+            "percentile": 3.225806451612903
+          },
+          {
+            "date": "2026-03-03",
+            "percentile": 21.93548387096774
+          },
+          {
+            "date": "2026-03-10",
+            "percentile": 37.41935483870968
+          },
+          {
+            "date": "2026-03-17",
+            "percentile": 60.645161290322584
+          },
+          {
+            "date": "2026-03-24",
+            "percentile": 30.322580645161292
+          },
+          {
+            "date": "2026-03-31",
+            "percentile": 87.74193548387096
+          },
+          {
+            "date": "2026-04-07",
+            "percentile": 82.58064516129032
+          },
+          {
+            "date": "2026-04-14",
+            "percentile": 11.612903225806452
+          },
+          {
+            "date": "2026-04-21",
+            "percentile": 15.483870967741936
+          },
+          {
+            "date": "2026-04-28",
+            "percentile": 16.774193548387096
+          },
+          {
+            "date": "2026-05-05",
+            "percentile": 18.70967741935484
+          },
+          {
+            "date": "2026-05-12",
+            "percentile": 13.548387096774194
+          },
+          {
+            "date": "2026-05-19",
+            "percentile": 21.93548387096774
+          },
+          {
+            "date": "2026-05-26",
+            "percentile": 7.741935483870968
+          },
+          {
+            "date": "2026-06-02",
+            "percentile": 3.225806451612903
+          },
+          {
+            "date": "2026-06-09",
+            "percentile": 17.419354838709676
+          },
+          {
+            "date": "2026-06-16",
+            "percentile": 19.35483870967742
+          },
+          {
+            "date": "2026-06-23",
+            "percentile": 25.806451612903224
+          },
+          {
+            "date": "2026-06-30",
+            "percentile": 30.322580645161292
+          },
+          {
+            "date": "2026-07-07",
+            "percentile": 30.322580645161292
+          },
+          {
+            "date": "2026-07-14",
+            "percentile": 27.096774193548388
+          },
+          {
+            "date": "2026-07-21",
+            "percentile": 43.87096774193548
+          },
+          {
+            "date": "2026-07-28",
+            "percentile": 58.064516129032256
+          },
+          {
+            "date": "2026-08-04",
+            "percentile": 54.83870967741935
+          },
+          {
+            "date": "2026-08-11",
+            "percentile": 79.35483870967742
+          },
+          {
+            "date": "2026-08-18",
+            "percentile": 71.61290322580645
+          },
+          {
+            "date": "2026-08-25",
+            "percentile": 56.12903225806452
+          },
+          {
+            "date": "2026-09-01",
+            "percentile": 56.12903225806452
+          },
+          {
+            "date": "2026-09-08",
+            "percentile": 44.516129032258064
+          },
+          {
+            "date": "2026-09-15",
+            "percentile": 88.38709677419355
+          },
+          {
+            "date": "2026-09-22",
+            "percentile": 20
+          },
+          {
+            "date": "2026-09-29",
+            "percentile": 21.93548387096774
+          },
+          {
+            "date": "2026-10-06",
+            "percentile": 10.32258064516129
+          },
+          {
+            "date": "2026-10-13",
+            "percentile": 13.548387096774194
+          },
+          {
+            "date": "2026-10-20",
+            "percentile": 26.451612903225808
+          },
+          {
+            "date": "2026-10-27",
+            "percentile": 19.35483870967742
+          },
+          {
+            "date": "2026-11-03",
+            "percentile": 31.612903225806452
+          },
+          {
+            "date": "2026-11-10",
+            "percentile": 63.87096774193548
+          },
+          {
+            "date": "2026-11-17",
+            "percentile": 93.54838709677419
+          },
+          {
+            "date": "2026-11-24",
+            "percentile": 94.19354838709677
+          },
+          {
+            "date": "2026-12-01",
+            "percentile": 89.03225806451613
+          },
+          {
+            "date": "2026-12-08",
+            "percentile": 94.19354838709677
+          },
+          {
+            "date": "2026-12-14",
+            "percentile": 100
+          },
+          {
+            "date": "2026-12-16",
+            "percentile": 99.35483870967742
+          }
+        ]
+      },
+      "stale": false
+    },
+    "NQ": {
+      "value": {
+        "date": "2026-12-16",
+        "netPct": 2.004518256197338,
+        "percentile": 94.83870967741936,
+        "changePp": 5.691141763819891,
+        "changeZ": 0.7572483524422137,
+        "zones": [
+          "levelHigh"
+        ],
+        "events": [
+          "levelHigh"
+        ],
+        "releaseDate": "2026-12-19",
+        "effectiveDate": "2026-12-21",
+        "history": [
+          {
+            "date": "2023-12-19",
+            "percentile": 16.129032258064516
+          },
+          {
+            "date": "2023-12-26",
+            "percentile": 16.129032258064516
+          },
+          {
+            "date": "2024-01-02",
+            "percentile": 34.83870967741935
+          },
+          {
+            "date": "2024-01-09",
+            "percentile": 32.25806451612903
+          },
+          {
+            "date": "2024-01-16",
+            "percentile": 37.41935483870968
+          },
+          {
+            "date": "2024-01-23",
+            "percentile": 34.83870967741935
+          },
+          {
+            "date": "2024-01-30",
+            "percentile": 61.935483870967744
+          },
+          {
+            "date": "2024-02-06",
+            "percentile": 45.16129032258065
+          },
+          {
+            "date": "2024-02-13",
+            "percentile": 34.193548387096776
+          },
+          {
+            "date": "2024-02-20",
+            "percentile": 40.645161290322584
+          },
+          {
+            "date": "2024-02-27",
+            "percentile": 9.03225806451613
+          },
+          {
+            "date": "2024-03-05",
+            "percentile": 5.161290322580645
+          },
+          {
+            "date": "2024-03-12",
+            "percentile": 5.161290322580645
+          },
+          {
+            "date": "2024-03-19",
+            "percentile": 16.129032258064516
+          },
+          {
+            "date": "2024-03-26",
+            "percentile": 8.387096774193548
+          },
+          {
+            "date": "2024-04-02",
+            "percentile": 9.67741935483871
+          },
+          {
+            "date": "2024-04-09",
+            "percentile": 12.258064516129032
+          },
+          {
+            "date": "2024-04-16",
+            "percentile": 7.096774193548387
+          },
+          {
+            "date": "2024-04-23",
+            "percentile": 9.67741935483871
+          },
+          {
+            "date": "2024-04-30",
+            "percentile": 5.161290322580645
+          },
+          {
+            "date": "2024-05-07",
+            "percentile": 5.161290322580645
+          },
+          {
+            "date": "2024-05-14",
+            "percentile": 1.935483870967742
+          },
+          {
+            "date": "2024-05-21",
+            "percentile": 16.774193548387096
+          },
+          {
+            "date": "2024-05-28",
+            "percentile": 11.612903225806452
+          },
+          {
+            "date": "2024-06-04",
+            "percentile": 21.93548387096774
+          },
+          {
+            "date": "2024-06-11",
+            "percentile": 10.96774193548387
+          },
+          {
+            "date": "2024-06-18",
+            "percentile": 13.548387096774194
+          },
+          {
+            "date": "2024-06-25",
+            "percentile": 16.774193548387096
+          },
+          {
+            "date": "2024-07-02",
+            "percentile": 14.193548387096774
+          },
+          {
+            "date": "2024-07-09",
+            "percentile": 12.258064516129032
+          },
+          {
+            "date": "2024-07-16",
+            "percentile": 15.483870967741936
+          },
+          {
+            "date": "2024-07-23",
+            "percentile": 36.774193548387096
+          },
+          {
+            "date": "2024-07-30",
+            "percentile": 48.38709677419355
+          },
+          {
+            "date": "2024-08-06",
+            "percentile": 34.193548387096776
+          },
+          {
+            "date": "2024-08-13",
+            "percentile": 9.03225806451613
+          },
+          {
+            "date": "2024-08-20",
+            "percentile": 1.2903225806451613
+          },
+          {
+            "date": "2024-08-27",
+            "percentile": 7.096774193548387
+          },
+          {
+            "date": "2024-09-03",
+            "percentile": 9.67741935483871
+          },
+          {
+            "date": "2024-09-10",
+            "percentile": 34.193548387096776
+          },
+          {
+            "date": "2024-09-17",
+            "percentile": 5.806451612903226
+          },
+          {
+            "date": "2024-09-24",
+            "percentile": 6.451612903225806
+          },
+          {
+            "date": "2024-10-01",
+            "percentile": 3.225806451612903
+          },
+          {
+            "date": "2024-10-08",
+            "percentile": 3.870967741935484
+          },
+          {
+            "date": "2024-10-15",
+            "percentile": 1.935483870967742
+          },
+          {
+            "date": "2024-10-22",
+            "percentile": 11.612903225806452
+          },
+          {
+            "date": "2024-10-29",
+            "percentile": 23.225806451612904
+          },
+          {
+            "date": "2024-11-05",
+            "percentile": 28.387096774193548
+          },
+          {
+            "date": "2024-11-12",
+            "percentile": 18.70967741935484
+          },
+          {
+            "date": "2024-11-19",
+            "percentile": 34.83870967741935
+          },
+          {
+            "date": "2024-11-26",
+            "percentile": 25.161290322580644
+          },
+          {
+            "date": "2024-12-03",
+            "percentile": 20.64516129032258
+          },
+          {
+            "date": "2024-12-10",
+            "percentile": 26.451612903225808
+          },
+          {
+            "date": "2024-12-17",
+            "percentile": 21.93548387096774
+          },
+          {
+            "date": "2024-12-24",
+            "percentile": 18.06451612903226
+          },
+          {
+            "date": "2024-12-31",
+            "percentile": 52.25806451612903
+          },
+          {
+            "date": "2025-01-07",
+            "percentile": 27.741935483870968
+          },
+          {
+            "date": "2025-01-14",
+            "percentile": 36.774193548387096
+          },
+          {
+            "date": "2025-01-21",
+            "percentile": 31.612903225806452
+          },
+          {
+            "date": "2025-01-28",
+            "percentile": 14.193548387096774
+          },
+          {
+            "date": "2025-02-04",
+            "percentile": 14.193548387096774
+          },
+          {
+            "date": "2025-02-11",
+            "percentile": 9.67741935483871
+          },
+          {
+            "date": "2025-02-18",
+            "percentile": 1.2903225806451613
+          },
+          {
+            "date": "2025-02-25",
+            "percentile": 78.06451612903226
+          },
+          {
+            "date": "2025-03-04",
+            "percentile": 92.25806451612904
+          },
+          {
+            "date": "2025-03-11",
+            "percentile": 98.70967741935483
+          },
+          {
+            "date": "2025-03-18",
+            "percentile": 97.41935483870968
+          },
+          {
+            "date": "2025-03-25",
+            "percentile": 31.612903225806452
+          },
+          {
+            "date": "2025-04-01",
+            "percentile": 58.70967741935484
+          },
+          {
+            "date": "2025-04-08",
+            "percentile": 98.70967741935483
+          },
+          {
+            "date": "2025-04-15",
+            "percentile": 86.45161290322581
+          },
+          {
+            "date": "2025-04-22",
+            "percentile": 96.12903225806451
+          },
+          {
+            "date": "2025-04-29",
+            "percentile": 72.25806451612904
+          },
+          {
+            "date": "2025-05-06",
+            "percentile": 41.935483870967744
+          },
+          {
+            "date": "2025-05-13",
+            "percentile": 12.903225806451612
+          },
+          {
+            "date": "2025-05-20",
+            "percentile": 14.193548387096774
+          },
+          {
+            "date": "2025-05-27",
+            "percentile": 21.93548387096774
+          },
+          {
+            "date": "2025-06-03",
+            "percentile": 20
+          },
+          {
+            "date": "2025-06-10",
+            "percentile": 41.29032258064516
+          },
+          {
+            "date": "2025-06-17",
+            "percentile": 44.516129032258064
+          },
+          {
+            "date": "2025-06-24",
+            "percentile": 60
+          },
+          {
+            "date": "2025-07-01",
+            "percentile": 88.38709677419355
+          },
+          {
+            "date": "2025-07-08",
+            "percentile": 91.61290322580645
+          },
+          {
+            "date": "2025-07-15",
+            "percentile": 83.2258064516129
+          },
+          {
+            "date": "2025-07-22",
+            "percentile": 81.29032258064517
+          },
+          {
+            "date": "2025-07-29",
+            "percentile": 82.58064516129032
+          },
+          {
+            "date": "2025-08-05",
+            "percentile": 89.6774193548387
+          },
+          {
+            "date": "2025-08-12",
+            "percentile": 89.03225806451613
+          },
+          {
+            "date": "2025-08-19",
+            "percentile": 85.16129032258064
+          },
+          {
+            "date": "2025-08-26",
+            "percentile": 85.80645161290323
+          },
+          {
+            "date": "2025-09-02",
+            "percentile": 83.2258064516129
+          },
+          {
+            "date": "2025-09-09",
+            "percentile": 77.41935483870968
+          },
+          {
+            "date": "2025-09-16",
+            "percentile": 82.58064516129032
+          },
+          {
+            "date": "2025-09-23",
+            "percentile": 74.19354838709677
+          },
+          {
+            "date": "2025-09-30",
+            "percentile": 96.7741935483871
+          },
+          {
+            "date": "2025-10-07",
+            "percentile": 93.54838709677419
+          },
+          {
+            "date": "2025-10-14",
+            "percentile": 94.19354838709677
+          },
+          {
+            "date": "2025-10-21",
+            "percentile": 98.06451612903226
+          },
+          {
+            "date": "2025-10-28",
+            "percentile": 99.35483870967742
+          },
+          {
+            "date": "2025-11-04",
+            "percentile": 98.70967741935483
+          },
+          {
+            "date": "2025-11-10",
+            "percentile": 100
+          },
+          {
+            "date": "2025-11-18",
+            "percentile": 98.06451612903226
+          },
+          {
+            "date": "2025-11-25",
+            "percentile": 97.41935483870968
+          },
+          {
+            "date": "2025-12-02",
+            "percentile": 90.96774193548387
+          },
+          {
+            "date": "2025-12-09",
+            "percentile": 77.41935483870968
+          },
+          {
+            "date": "2025-12-16",
+            "percentile": 89.03225806451613
+          },
+          {
+            "date": "2025-12-23",
+            "percentile": 80.64516129032258
+          },
+          {
+            "date": "2025-12-30",
+            "percentile": 70.3225806451613
+          },
+          {
+            "date": "2026-01-06",
+            "percentile": 77.41935483870968
+          },
+          {
+            "date": "2026-01-13",
+            "percentile": 73.54838709677419
+          },
+          {
+            "date": "2026-01-20",
+            "percentile": 65.80645161290323
+          },
+          {
+            "date": "2026-01-27",
+            "percentile": 80
+          },
+          {
+            "date": "2026-02-03",
+            "percentile": 85.16129032258064
+          },
+          {
+            "date": "2026-02-10",
+            "percentile": 87.09677419354838
+          },
+          {
+            "date": "2026-02-17",
+            "percentile": 85.80645161290323
+          },
+          {
+            "date": "2026-02-24",
+            "percentile": 78.06451612903226
+          },
+          {
+            "date": "2026-03-03",
+            "percentile": 70.3225806451613
+          },
+          {
+            "date": "2026-03-10",
+            "percentile": 64.51612903225806
+          },
+          {
+            "date": "2026-03-17",
+            "percentile": 60.645161290322584
+          },
+          {
+            "date": "2026-03-24",
+            "percentile": 24.516129032258064
+          },
+          {
+            "date": "2026-03-31",
+            "percentile": 35.483870967741936
+          },
+          {
+            "date": "2026-04-07",
+            "percentile": 33.54838709677419
+          },
+          {
+            "date": "2026-04-14",
+            "percentile": 10.96774193548387
+          },
+          {
+            "date": "2026-04-21",
+            "percentile": 40
+          },
+          {
+            "date": "2026-04-28",
+            "percentile": 48.38709677419355
+          },
+          {
+            "date": "2026-05-05",
+            "percentile": 52.25806451612903
+          },
+          {
+            "date": "2026-05-12",
+            "percentile": 18.70967741935484
+          },
+          {
+            "date": "2026-05-19",
+            "percentile": 35.483870967741936
+          },
+          {
+            "date": "2026-05-26",
+            "percentile": 23.870967741935484
+          },
+          {
+            "date": "2026-06-02",
+            "percentile": 24.516129032258064
+          },
+          {
+            "date": "2026-06-09",
+            "percentile": 58.70967741935484
+          },
+          {
+            "date": "2026-06-16",
+            "percentile": 70.3225806451613
+          },
+          {
+            "date": "2026-06-23",
+            "percentile": 10.96774193548387
+          },
+          {
+            "date": "2026-06-30",
+            "percentile": 0
+          },
+          {
+            "date": "2026-07-07",
+            "percentile": 11.612903225806452
+          },
+          {
+            "date": "2026-07-14",
+            "percentile": 2.5806451612903225
+          },
+          {
+            "date": "2026-07-21",
+            "percentile": 0
+          },
+          {
+            "date": "2026-07-28",
+            "percentile": 9.67741935483871
+          },
+          {
+            "date": "2026-08-04",
+            "percentile": 0.6451612903225806
+          },
+          {
+            "date": "2026-08-11",
+            "percentile": 0
+          },
+          {
+            "date": "2026-08-18",
+            "percentile": 7.096774193548387
+          },
+          {
+            "date": "2026-08-25",
+            "percentile": 49.67741935483871
+          },
+          {
+            "date": "2026-09-01",
+            "percentile": 83.87096774193549
+          },
+          {
+            "date": "2026-09-08",
+            "percentile": 61.29032258064516
+          },
+          {
+            "date": "2026-09-15",
+            "percentile": 89.03225806451613
+          },
+          {
+            "date": "2026-09-22",
+            "percentile": 61.29032258064516
+          },
+          {
+            "date": "2026-09-29",
+            "percentile": 67.09677419354838
+          },
+          {
+            "date": "2026-10-06",
+            "percentile": 73.54838709677419
+          },
+          {
+            "date": "2026-10-13",
+            "percentile": 83.87096774193549
+          },
+          {
+            "date": "2026-10-20",
+            "percentile": 93.54838709677419
+          },
+          {
+            "date": "2026-10-27",
+            "percentile": 94.83870967741936
+          },
+          {
+            "date": "2026-11-03",
+            "percentile": 98.06451612903226
+          },
+          {
+            "date": "2026-11-10",
+            "percentile": 99.35483870967742
+          },
+          {
+            "date": "2026-11-17",
+            "percentile": 85.16129032258064
+          },
+          {
+            "date": "2026-11-24",
+            "percentile": 87.09677419354838
+          },
+          {
+            "date": "2026-12-01",
+            "percentile": 78.70967741935483
+          },
+          {
+            "date": "2026-12-08",
+            "percentile": 90.96774193548387
+          },
+          {
+            "date": "2026-12-14",
+            "percentile": 89.03225806451613
+          },
+          {
+            "date": "2026-12-16",
+            "percentile": 94.83870967741936
+          }
+        ]
+      },
+      "stale": false
+    },
+    "VIX": {
+      "value": {
+        "date": "2026-12-16",
+        "netPct": -5.558022061951052,
+        "percentile": 61.29032258064516,
+        "changePp": 12.784610547061783,
+        "changeZ": 2.2055474901446357,
+        "zones": [
+          "changeHigh"
+        ],
+        "events": [],
+        "releaseDate": "2026-12-19",
+        "effectiveDate": "2026-12-21",
+        "history": [
+          {
+            "date": "2023-12-19",
+            "percentile": 100
+          },
+          {
+            "date": "2023-12-26",
+            "percentile": 83.2258064516129
+          },
+          {
+            "date": "2024-01-02",
+            "percentile": 96.12903225806451
+          },
+          {
+            "date": "2024-01-09",
+            "percentile": 90.96774193548387
+          },
+          {
+            "date": "2024-01-16",
+            "percentile": 93.54838709677419
+          },
+          {
+            "date": "2024-01-23",
+            "percentile": 96.12903225806451
+          },
+          {
+            "date": "2024-01-30",
+            "percentile": 89.03225806451613
+          },
+          {
+            "date": "2024-02-06",
+            "percentile": 96.12903225806451
+          },
+          {
+            "date": "2024-02-13",
+            "percentile": 87.74193548387096
+          },
+          {
+            "date": "2024-02-20",
+            "percentile": 87.74193548387096
+          },
+          {
+            "date": "2024-02-27",
+            "percentile": 87.09677419354838
+          },
+          {
+            "date": "2024-03-05",
+            "percentile": 89.03225806451613
+          },
+          {
+            "date": "2024-03-12",
+            "percentile": 88.38709677419355
+          },
+          {
+            "date": "2024-03-19",
+            "percentile": 97.41935483870968
+          },
+          {
+            "date": "2024-03-26",
+            "percentile": 100
+          },
+          {
+            "date": "2024-04-02",
+            "percentile": 94.19354838709677
+          },
+          {
+            "date": "2024-04-09",
+            "percentile": 85.16129032258064
+          },
+          {
+            "date": "2024-04-16",
+            "percentile": 85.16129032258064
+          },
+          {
+            "date": "2024-04-23",
+            "percentile": 89.6774193548387
+          },
+          {
+            "date": "2024-04-30",
+            "percentile": 82.58064516129032
+          },
+          {
+            "date": "2024-05-07",
+            "percentile": 96.7741935483871
+          },
+          {
+            "date": "2024-05-14",
+            "percentile": 100
+          },
+          {
+            "date": "2024-05-21",
+            "percentile": 100
+          },
+          {
+            "date": "2024-05-28",
+            "percentile": 99.35483870967742
+          },
+          {
+            "date": "2024-06-04",
+            "percentile": 99.35483870967742
+          },
+          {
+            "date": "2024-06-11",
+            "percentile": 97.41935483870968
+          },
+          {
+            "date": "2024-06-18",
+            "percentile": 95.48387096774194
+          },
+          {
+            "date": "2024-06-25",
+            "percentile": 95.48387096774194
+          },
+          {
+            "date": "2024-07-02",
+            "percentile": 100
+          },
+          {
+            "date": "2024-07-09",
+            "percentile": 96.7741935483871
+          },
+          {
+            "date": "2024-07-16",
+            "percentile": 94.19354838709677
+          },
+          {
+            "date": "2024-07-23",
+            "percentile": 62.58064516129032
+          },
+          {
+            "date": "2024-07-30",
+            "percentile": 44.516129032258064
+          },
+          {
+            "date": "2024-08-06",
+            "percentile": 30.967741935483872
+          },
+          {
+            "date": "2024-08-13",
+            "percentile": 52.25806451612903
+          },
+          {
+            "date": "2024-08-20",
+            "percentile": 72.90322580645162
+          },
+          {
+            "date": "2024-08-27",
+            "percentile": 69.03225806451613
+          },
+          {
+            "date": "2024-09-03",
+            "percentile": 41.29032258064516
+          },
+          {
+            "date": "2024-09-10",
+            "percentile": 39.354838709677416
+          },
+          {
+            "date": "2024-09-17",
+            "percentile": 64.51612903225806
+          },
+          {
+            "date": "2024-09-24",
+            "percentile": 92.25806451612904
+          },
+          {
+            "date": "2024-10-01",
+            "percentile": 87.74193548387096
+          },
+          {
+            "date": "2024-10-08",
+            "percentile": 67.74193548387096
+          },
+          {
+            "date": "2024-10-15",
+            "percentile": 68.38709677419355
+          },
+          {
+            "date": "2024-10-22",
+            "percentile": 66.45161290322581
+          },
+          {
+            "date": "2024-10-29",
+            "percentile": 35.483870967741936
+          },
+          {
+            "date": "2024-11-05",
+            "percentile": 23.870967741935484
+          },
+          {
+            "date": "2024-11-12",
+            "percentile": 92.25806451612904
+          },
+          {
+            "date": "2024-11-19",
+            "percentile": 83.87096774193549
+          },
+          {
+            "date": "2024-11-26",
+            "percentile": 88.38709677419355
+          },
+          {
+            "date": "2024-12-03",
+            "percentile": 98.70967741935483
+          },
+          {
+            "date": "2024-12-10",
+            "percentile": 94.83870967741936
+          },
+          {
+            "date": "2024-12-17",
+            "percentile": 62.58064516129032
+          },
+          {
+            "date": "2024-12-24",
+            "percentile": 99.35483870967742
+          },
+          {
+            "date": "2024-12-31",
+            "percentile": 69.6774193548387
+          },
+          {
+            "date": "2025-01-07",
+            "percentile": 56.12903225806452
+          },
+          {
+            "date": "2025-01-14",
+            "percentile": 44.516129032258064
+          },
+          {
+            "date": "2025-01-21",
+            "percentile": 42.58064516129032
+          },
+          {
+            "date": "2025-01-28",
+            "percentile": 27.096774193548388
+          },
+          {
+            "date": "2025-02-04",
+            "percentile": 34.83870967741935
+          },
+          {
+            "date": "2025-02-11",
+            "percentile": 30.322580645161292
+          },
+          {
+            "date": "2025-02-18",
+            "percentile": 37.41935483870968
+          },
+          {
+            "date": "2025-02-25",
+            "percentile": 43.225806451612904
+          },
+          {
+            "date": "2025-03-04",
+            "percentile": 35.483870967741936
+          },
+          {
+            "date": "2025-03-11",
+            "percentile": 30.322580645161292
+          },
+          {
+            "date": "2025-03-18",
+            "percentile": 50.96774193548387
+          },
+          {
+            "date": "2025-03-25",
+            "percentile": 58.064516129032256
+          },
+          {
+            "date": "2025-04-01",
+            "percentile": 45.16129032258065
+          },
+          {
+            "date": "2025-04-08",
+            "percentile": 36.12903225806452
+          },
+          {
+            "date": "2025-04-15",
+            "percentile": 50.96774193548387
+          },
+          {
+            "date": "2025-04-22",
+            "percentile": 18.70967741935484
+          },
+          {
+            "date": "2025-04-29",
+            "percentile": 78.70967741935483
+          },
+          {
+            "date": "2025-05-06",
+            "percentile": 73.54838709677419
+          },
+          {
+            "date": "2025-05-13",
+            "percentile": 100
+          },
+          {
+            "date": "2025-05-20",
+            "percentile": 84.51612903225806
+          },
+          {
+            "date": "2025-05-27",
+            "percentile": 65.80645161290323
+          },
+          {
+            "date": "2025-06-03",
+            "percentile": 43.87096774193548
+          },
+          {
+            "date": "2025-06-10",
+            "percentile": 27.741935483870968
+          },
+          {
+            "date": "2025-06-17",
+            "percentile": 15.483870967741936
+          },
+          {
+            "date": "2025-06-24",
+            "percentile": 12.903225806451612
+          },
+          {
+            "date": "2025-07-01",
+            "percentile": 10.32258064516129
+          },
+          {
+            "date": "2025-07-08",
+            "percentile": 4.516129032258065
+          },
+          {
+            "date": "2025-07-15",
+            "percentile": 11.612903225806452
+          },
+          {
+            "date": "2025-07-22",
+            "percentile": 0.6451612903225806
+          },
+          {
+            "date": "2025-07-29",
+            "percentile": 7.741935483870968
+          },
+          {
+            "date": "2025-08-05",
+            "percentile": 5.806451612903226
+          },
+          {
+            "date": "2025-08-12",
+            "percentile": 9.03225806451613
+          },
+          {
+            "date": "2025-08-19",
+            "percentile": 5.806451612903226
+          },
+          {
+            "date": "2025-08-26",
+            "percentile": 0
+          },
+          {
+            "date": "2025-09-02",
+            "percentile": 0.6451612903225806
+          },
+          {
+            "date": "2025-09-09",
+            "percentile": 8.387096774193548
+          },
+          {
+            "date": "2025-09-16",
+            "percentile": 5.806451612903226
+          },
+          {
+            "date": "2025-09-23",
+            "percentile": 2.5806451612903225
+          },
+          {
+            "date": "2025-09-30",
+            "percentile": 7.096774193548387
+          },
+          {
+            "date": "2025-10-07",
+            "percentile": 3.225806451612903
+          },
+          {
+            "date": "2025-10-14",
+            "percentile": 10.96774193548387
+          },
+          {
+            "date": "2025-10-21",
+            "percentile": 12.258064516129032
+          },
+          {
+            "date": "2025-10-28",
+            "percentile": 10.32258064516129
+          },
+          {
+            "date": "2025-11-04",
+            "percentile": 5.806451612903226
+          },
+          {
+            "date": "2025-11-10",
+            "percentile": 10.32258064516129
+          },
+          {
+            "date": "2025-11-18",
+            "percentile": 3.870967741935484
+          },
+          {
+            "date": "2025-11-25",
+            "percentile": 14.838709677419354
+          },
+          {
+            "date": "2025-12-02",
+            "percentile": 27.741935483870968
+          },
+          {
+            "date": "2025-12-09",
+            "percentile": 28.387096774193548
+          },
+          {
+            "date": "2025-12-16",
+            "percentile": 61.935483870967744
+          },
+          {
+            "date": "2025-12-23",
+            "percentile": 60
+          },
+          {
+            "date": "2025-12-30",
+            "percentile": 60
+          },
+          {
+            "date": "2026-01-06",
+            "percentile": 65.80645161290323
+          },
+          {
+            "date": "2026-01-13",
+            "percentile": 65.80645161290323
+          },
+          {
+            "date": "2026-01-20",
+            "percentile": 38.064516129032256
+          },
+          {
+            "date": "2026-01-27",
+            "percentile": 70.3225806451613
+          },
+          {
+            "date": "2026-02-03",
+            "percentile": 68.38709677419355
+          },
+          {
+            "date": "2026-02-10",
+            "percentile": 61.935483870967744
+          },
+          {
+            "date": "2026-02-17",
+            "percentile": 52.25806451612903
+          },
+          {
+            "date": "2026-02-24",
+            "percentile": 45.16129032258065
+          },
+          {
+            "date": "2026-03-03",
+            "percentile": 47.74193548387097
+          },
+          {
+            "date": "2026-03-10",
+            "percentile": 9.67741935483871
+          },
+          {
+            "date": "2026-03-17",
+            "percentile": 10.32258064516129
+          },
+          {
+            "date": "2026-03-24",
+            "percentile": 21.93548387096774
+          },
+          {
+            "date": "2026-03-31",
+            "percentile": 21.29032258064516
+          },
+          {
+            "date": "2026-04-07",
+            "percentile": 18.06451612903226
+          },
+          {
+            "date": "2026-04-14",
+            "percentile": 47.74193548387097
+          },
+          {
+            "date": "2026-04-21",
+            "percentile": 21.29032258064516
+          },
+          {
+            "date": "2026-04-28",
+            "percentile": 28.387096774193548
+          },
+          {
+            "date": "2026-05-05",
+            "percentile": 34.193548387096776
+          },
+          {
+            "date": "2026-05-12",
+            "percentile": 23.870967741935484
+          },
+          {
+            "date": "2026-05-19",
+            "percentile": 25.161290322580644
+          },
+          {
+            "date": "2026-05-26",
+            "percentile": 18.70967741935484
+          },
+          {
+            "date": "2026-06-02",
+            "percentile": 50.32258064516129
+          },
+          {
+            "date": "2026-06-09",
+            "percentile": 43.87096774193548
+          },
+          {
+            "date": "2026-06-16",
+            "percentile": 80
+          },
+          {
+            "date": "2026-06-23",
+            "percentile": 70.3225806451613
+          },
+          {
+            "date": "2026-06-30",
+            "percentile": 92.25806451612904
+          },
+          {
+            "date": "2026-07-07",
+            "percentile": 96.12903225806451
+          },
+          {
+            "date": "2026-07-14",
+            "percentile": 99.35483870967742
+          },
+          {
+            "date": "2026-07-21",
+            "percentile": 94.19354838709677
+          },
+          {
+            "date": "2026-07-28",
+            "percentile": 76.12903225806451
+          },
+          {
+            "date": "2026-08-04",
+            "percentile": 94.19354838709677
+          },
+          {
+            "date": "2026-08-11",
+            "percentile": 76.7741935483871
+          },
+          {
+            "date": "2026-08-18",
+            "percentile": 71.61290322580645
+          },
+          {
+            "date": "2026-08-25",
+            "percentile": 45.806451612903224
+          },
+          {
+            "date": "2026-09-01",
+            "percentile": 56.774193548387096
+          },
+          {
+            "date": "2026-09-08",
+            "percentile": 64.51612903225806
+          },
+          {
+            "date": "2026-09-15",
+            "percentile": 74.19354838709677
+          },
+          {
+            "date": "2026-09-22",
+            "percentile": 74.19354838709677
+          },
+          {
+            "date": "2026-09-29",
+            "percentile": 84.51612903225806
+          },
+          {
+            "date": "2026-10-06",
+            "percentile": 94.83870967741936
+          },
+          {
+            "date": "2026-10-13",
+            "percentile": 90.96774193548387
+          },
+          {
+            "date": "2026-10-20",
+            "percentile": 68.38709677419355
+          },
+          {
+            "date": "2026-10-27",
+            "percentile": 48.38709677419355
+          },
+          {
+            "date": "2026-11-03",
+            "percentile": 38.70967741935484
+          },
+          {
+            "date": "2026-11-10",
+            "percentile": 34.193548387096776
+          },
+          {
+            "date": "2026-11-17",
+            "percentile": 3.870967741935484
+          },
+          {
+            "date": "2026-11-24",
+            "percentile": 15.483870967741936
+          },
+          {
+            "date": "2026-12-01",
+            "percentile": 29.032258064516128
+          },
+          {
+            "date": "2026-12-08",
+            "percentile": 49.03225806451613
+          },
+          {
+            "date": "2026-12-14",
+            "percentile": 62.58064516129032
+          },
+          {
+            "date": "2026-12-16",
+            "percentile": 61.29032258064516
+          }
+        ]
+      },
+      "stale": false
+    }
+  },
+  "finra": {
+    "value": {
+      "date": "2026-12-18",
+      "ratioPct": 49.18145939145119,
+      "avg20Pct": 48.62611254426811,
+      "days": 30,
+      "percentile": 68.96551724137932
+    },
+    "stale": true
+  }
+}

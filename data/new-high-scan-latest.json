@@ -1,0 +1,1006 @@
+{
+  "generatedAt": "2026-12-23T16:13:30.304Z",
+  "tradingDate": "2026-12-23",
+  "warnings": [
+    "本地收盤快取只有 22 個交易日（要 250），初篩可能漏掉",
+    "1 檔在 Yahoo 上的歷史不到 251 個交易日，不判斷：6907",
+    "404 檔的 Yahoo 日線沒有今天或收盤對不上，今天不判斷：1101、1102、1103、1210、1215、1216、1229、1232、1301、1312 等"
+  ],
+  "universe": {
+    "candidates": 405,
+    "priced": 0
+  },
+  "signals": [],
+  "others": [],
+  "positions": {
+    "open": [
+      {
+        "code": "6199",
+        "name": "天品",
+        "market": "tpex",
+        "date": "2026-10-28",
+        "entry": 156,
+        "stop": 154.35,
+        "risk": 1.06,
+        "gap": 9,
+        "ma20": {
+          "status": "open"
+        },
+        "d60": {
+          "status": "open"
+        },
+        "lastClose": 187,
+        "lastDate": "2026-12-22",
+        "ret": 19.27,
+        "held": 39
+      },
+      {
+        "code": "6782",
+        "name": "視陽",
+        "market": "twse",
+        "date": "2026-11-26",
+        "entry": 310.5,
+        "stop": 287.21,
+        "risk": 7.5,
+        "gap": 2,
+        "ma20": {
+          "status": "open"
+        },
+        "d60": {
+          "status": "open"
+        },
+        "lastClose": 345.5,
+        "lastDate": "2026-12-22",
+        "ret": 10.67,
+        "held": 18
+      },
+      {
+        "code": "6199",
+        "name": "天品",
+        "market": "tpex",
+        "date": "2026-12-01",
+        "entry": 174.5,
+        "stop": 173.83,
+        "risk": 0.38,
+        "gap": 5,
+        "ma20": {
+          "status": "open"
+        },
+        "d60": {
+          "status": "open"
+        },
+        "lastClose": 187,
+        "lastDate": "2026-12-22",
+        "ret": 6.56,
+        "held": 15
+      },
+      {
+        "code": "2254",
+        "name": "巨鎧精密-創",
+        "market": "twse",
+        "date": "2026-12-04",
+        "entry": 114,
+        "stop": 112.89,
+        "risk": 0.97,
+        "gap": 2,
+        "ma20": {
+          "status": "open"
+        },
+        "d60": {
+          "status": "open"
+        },
+        "lastClose": 136.5,
+        "lastDate": "2026-12-22",
+        "ret": 19.14,
+        "held": 12
+      },
+      {
+        "code": "4105",
+        "name": "東洋",
+        "market": "tpex",
+        "date": "2026-12-10",
+        "entry": 84.8,
+        "stop": 80.82,
+        "risk": 4.69,
+        "gap": 18,
+        "ma20": {
+          "status": "open"
+        },
+        "d60": {
+          "status": "open"
+        },
+        "lastClose": 90.1,
+        "lastDate": "2026-12-22",
+        "ret": 5.65,
+        "held": 8
+      },
+      {
+        "code": "8272",
+        "name": "全景軟體",
+        "market": "tpex",
+        "date": "2026-12-10",
+        "entry": 125,
+        "stop": 108.39,
+        "risk": 13.29,
+        "gap": 18,
+        "ma20": {
+          "status": "open"
+        },
+        "d60": {
+          "status": "open"
+        },
+        "lastClose": 200.5,
+        "lastDate": "2026-12-22",
+        "ret": 59.8,
+        "held": 8
+      },
+      {
+        "code": "2412",
+        "name": "中華電",
+        "market": "twse",
+        "date": "2026-12-15",
+        "entry": 172.5,
+        "stop": 168.83,
+        "risk": 2.13,
+        "gap": 18,
+        "ma20": {
+          "status": "open"
+        },
+        "d60": {
+          "status": "open"
+        },
+        "lastClose": 172.5,
+        "lastDate": "2026-12-22",
+        "ret": -0.6,
+        "held": 5
+      },
+      {
+        "code": "7765",
+        "name": "中華資安",
+        "market": "twse",
+        "date": "2026-12-15",
+        "entry": 464,
+        "stop": 443.56,
+        "risk": 4.41,
+        "gap": 2,
+        "ma20": {
+          "status": "open"
+        },
+        "d60": {
+          "status": "open"
+        },
+        "lastClose": 614,
+        "lastDate": "2026-12-22",
+        "ret": 31.73,
+        "held": 5
+      }
+    ],
+    "closed": [
+      {
+        "code": "6245",
+        "name": "立端",
+        "market": "tpex",
+        "date": "2026-12-15",
+        "entry": 124,
+        "stop": 117.88,
+        "risk": 4.94,
+        "gap": 4,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-12-16",
+          "exit": 117.88,
+          "reason": "stop",
+          "ret": -5.54,
+          "held": 1
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-12-16",
+          "exit": 117.88,
+          "reason": "stop",
+          "ret": -5.54,
+          "held": 1
+        },
+        "lastClose": 119,
+        "lastDate": "2026-12-16",
+        "ret": -4.63,
+        "held": 1
+      },
+      {
+        "code": "6690",
+        "name": "安碁資訊",
+        "market": "tpex",
+        "date": "2026-12-09",
+        "entry": 312,
+        "stop": 306.69,
+        "risk": 1.7,
+        "gap": 2,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-12-10",
+          "exit": 303.5,
+          "reason": "stop",
+          "ret": -3.32,
+          "held": 1
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-12-10",
+          "exit": 303.5,
+          "reason": "stop",
+          "ret": -3.32,
+          "held": 1
+        },
+        "lastClose": 325,
+        "lastDate": "2026-12-10",
+        "ret": 3.57,
+        "held": 1
+      },
+      {
+        "code": "2480",
+        "name": "敦陽科",
+        "market": "twse",
+        "date": "2026-12-04",
+        "entry": 207,
+        "stop": 193.31,
+        "risk": 6.61,
+        "gap": 15,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-12-07",
+          "exit": 193.31,
+          "reason": "stop",
+          "ret": -7.21,
+          "held": 1
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-12-07",
+          "exit": 193.31,
+          "reason": "stop",
+          "ret": -7.21,
+          "held": 1
+        },
+        "lastClose": 187.5,
+        "lastDate": "2026-12-07",
+        "ret": -10.02,
+        "held": 1
+      },
+      {
+        "code": "8415",
+        "name": "大國鋼",
+        "market": "tpex",
+        "date": "2026-12-04",
+        "entry": 50.3,
+        "stop": 47.75,
+        "risk": 5.07,
+        "gap": 2,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-12-08",
+          "exit": 47.75,
+          "reason": "stop",
+          "ret": -5.67,
+          "held": 2
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-12-08",
+          "exit": 47.75,
+          "reason": "stop",
+          "ret": -5.67,
+          "held": 2
+        },
+        "lastClose": 50.6,
+        "lastDate": "2026-12-08",
+        "ret": 0,
+        "held": 2
+      },
+      {
+        "code": "6150",
+        "name": "撼訊",
+        "market": "tpex",
+        "date": "2026-12-04",
+        "entry": 86.1,
+        "stop": 83.12,
+        "risk": 3.46,
+        "gap": 2,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-12-07",
+          "exit": 83.12,
+          "reason": "stop",
+          "ret": -4.06,
+          "held": 1
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-12-07",
+          "exit": 83.12,
+          "reason": "stop",
+          "ret": -4.06,
+          "held": 1
+        },
+        "lastClose": 77.6,
+        "lastDate": "2026-12-07",
+        "ret": -10.47,
+        "held": 1
+      },
+      {
+        "code": "7767",
+        "name": "仁大資訊",
+        "market": "tpex",
+        "date": "2026-12-02",
+        "entry": 66.2,
+        "stop": 64.04,
+        "risk": 3.26,
+        "gap": 12,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-12-08",
+          "exit": 64.04,
+          "reason": "stop",
+          "ret": -3.86,
+          "held": 4
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-12-08",
+          "exit": 64.04,
+          "reason": "stop",
+          "ret": -3.86,
+          "held": 4
+        },
+        "lastClose": 61,
+        "lastDate": "2026-12-08",
+        "ret": -8.45,
+        "held": 4
+      },
+      {
+        "code": "2453",
+        "name": "凌群",
+        "market": "twse",
+        "date": "2026-12-01",
+        "entry": 65,
+        "stop": 59.64,
+        "risk": 8.25,
+        "gap": 11,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-12-08",
+          "exit": 59.64,
+          "reason": "stop",
+          "ret": -8.85,
+          "held": 5
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-12-08",
+          "exit": 59.64,
+          "reason": "stop",
+          "ret": -8.85,
+          "held": 5
+        },
+        "lastClose": 62.2,
+        "lastDate": "2026-12-08",
+        "ret": -4.91,
+        "held": 5
+      },
+      {
+        "code": "6870",
+        "name": "騰雲",
+        "market": "tpex",
+        "date": "2026-12-01",
+        "entry": 551,
+        "stop": 511.49,
+        "risk": 7.17,
+        "gap": 13,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-12-02",
+          "exit": 144.5,
+          "reason": "stop",
+          "ret": 4.3,
+          "held": 1
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-12-02",
+          "exit": 144.5,
+          "reason": "stop",
+          "ret": 4.3,
+          "held": 1
+        },
+        "lastClose": 132.75,
+        "lastDate": "2026-12-16",
+        "ret": -4.23,
+        "held": 11
+      },
+      {
+        "code": "2597",
+        "name": "潤弘",
+        "market": "twse",
+        "date": "2026-12-01",
+        "entry": 200,
+        "stop": 188.81,
+        "risk": 5.59,
+        "gap": 3,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-12-14",
+          "exit": 188.81,
+          "reason": "stop",
+          "ret": -6.19,
+          "held": 9
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-12-14",
+          "exit": 188.81,
+          "reason": "stop",
+          "ret": -6.19,
+          "held": 9
+        },
+        "lastClose": 195,
+        "lastDate": "2026-12-14",
+        "ret": -3.1,
+        "held": 9
+      },
+      {
+        "code": "2618",
+        "name": "長榮航",
+        "market": "twse",
+        "date": "2026-11-13",
+        "entry": 47.75,
+        "stop": 45.3,
+        "risk": 5.13,
+        "gap": 2,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-11-20",
+          "exit": 45.3,
+          "reason": "stop",
+          "ret": -5.73,
+          "held": 5
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-11-20",
+          "exit": 45.3,
+          "reason": "stop",
+          "ret": -5.73,
+          "held": 5
+        },
+        "lastClose": 44.65,
+        "lastDate": "2026-11-20",
+        "ret": -7.09,
+        "held": 5
+      },
+      {
+        "code": "2891",
+        "name": "中信金",
+        "market": "twse",
+        "date": "2026-11-13",
+        "entry": 78.7,
+        "stop": 75.22,
+        "risk": 4.42,
+        "gap": 13,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-11-17",
+          "exit": 75.22,
+          "reason": "stop",
+          "ret": -5.02,
+          "held": 2
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-11-17",
+          "exit": 75.22,
+          "reason": "stop",
+          "ret": -5.02,
+          "held": 2
+        },
+        "lastClose": 77.5,
+        "lastDate": "2026-11-17",
+        "ret": -2.12,
+        "held": 2
+      },
+      {
+        "code": "2880",
+        "name": "華南金",
+        "market": "twse",
+        "date": "2026-11-13",
+        "entry": 51.9,
+        "stop": 49.75,
+        "risk": 4.14,
+        "gap": 13,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-11-17",
+          "exit": 49.75,
+          "reason": "stop",
+          "ret": -4.74,
+          "held": 2
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-11-17",
+          "exit": 49.75,
+          "reason": "stop",
+          "ret": -4.74,
+          "held": 2
+        },
+        "lastClose": 50.8,
+        "lastDate": "2026-11-17",
+        "ret": -2.72,
+        "held": 2
+      },
+      {
+        "code": "2465",
+        "name": "麗臺",
+        "market": "twse",
+        "date": "2026-11-03",
+        "entry": 114,
+        "stop": 105.89,
+        "risk": 7.11,
+        "gap": 3,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-11-19",
+          "exit": 122.5,
+          "reason": "ma20",
+          "ret": 6.86,
+          "held": 12
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-11-23",
+          "exit": 104.5,
+          "reason": "stop",
+          "ret": -8.93,
+          "held": 14
+        },
+        "lastClose": 113.5,
+        "lastDate": "2026-11-23",
+        "ret": -1.04,
+        "held": 14
+      },
+      {
+        "code": "2254",
+        "name": "巨鎧精密-創",
+        "market": "twse",
+        "date": "2026-11-02",
+        "entry": 106.5,
+        "stop": 103.4,
+        "risk": 2.91,
+        "gap": 16,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-11-03",
+          "exit": 103.4,
+          "reason": "stop",
+          "ret": -3.51,
+          "held": 1
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-11-03",
+          "exit": 103.4,
+          "reason": "stop",
+          "ret": -3.51,
+          "held": 1
+        },
+        "lastClose": 106.5,
+        "lastDate": "2026-11-03",
+        "ret": -0.6,
+        "held": 1
+      },
+      {
+        "code": "2603",
+        "name": "長榮",
+        "market": "twse",
+        "date": "2026-10-30",
+        "entry": 271.5,
+        "stop": 258.74,
+        "risk": 4.7,
+        "gap": 9,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-11-05",
+          "exit": 258.74,
+          "reason": "stop",
+          "ret": -5.3,
+          "held": 4
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-11-05",
+          "exit": 258.74,
+          "reason": "stop",
+          "ret": -5.3,
+          "held": 4
+        },
+        "lastClose": 259,
+        "lastDate": "2026-11-05",
+        "ret": -5.2,
+        "held": 4
+      },
+      {
+        "code": "2412",
+        "name": "中華電",
+        "market": "twse",
+        "date": "2026-10-30",
+        "entry": 160,
+        "stop": 157.84,
+        "risk": 1.35,
+        "gap": 3,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-11-02",
+          "exit": 157.84,
+          "reason": "stop",
+          "ret": -1.95,
+          "held": 1
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-11-02",
+          "exit": 157.84,
+          "reason": "stop",
+          "ret": -1.95,
+          "held": 1
+        },
+        "lastClose": 159.5,
+        "lastDate": "2026-11-02",
+        "ret": -0.91,
+        "held": 1
+      },
+      {
+        "code": "6925",
+        "name": "意藍",
+        "market": "tpex",
+        "date": "2026-10-29",
+        "entry": 127,
+        "stop": 118.88,
+        "risk": 6.39,
+        "gap": 4,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-10-30",
+          "exit": 118.88,
+          "reason": "stop",
+          "ret": -6.99,
+          "held": 1
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-10-30",
+          "exit": 118.88,
+          "reason": "stop",
+          "ret": -6.99,
+          "held": 1
+        },
+        "lastClose": 126,
+        "lastDate": "2026-10-30",
+        "ret": -1.39,
+        "held": 1
+      },
+      {
+        "code": "6245",
+        "name": "立端",
+        "market": "tpex",
+        "date": "2026-10-27",
+        "entry": 98.3,
+        "stop": 91.81,
+        "risk": 6.6,
+        "gap": 3,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-10-30",
+          "exit": 91.81,
+          "reason": "stop",
+          "ret": -7.2,
+          "held": 3
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-10-30",
+          "exit": 91.81,
+          "reason": "stop",
+          "ret": -7.2,
+          "held": 3
+        },
+        "lastClose": 92.5,
+        "lastDate": "2026-10-30",
+        "ret": -6.5,
+        "held": 3
+      },
+      {
+        "code": "3034",
+        "name": "聯詠",
+        "market": "twse",
+        "date": "2026-10-27",
+        "entry": 599,
+        "stop": 580.42,
+        "risk": 3.1,
+        "gap": 3,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-10-30",
+          "exit": 577,
+          "reason": "stop",
+          "ret": -4.27,
+          "held": 3
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-10-30",
+          "exit": 577,
+          "reason": "stop",
+          "ret": -4.27,
+          "held": 3
+        },
+        "lastClose": 575,
+        "lastDate": "2026-10-30",
+        "ret": -4.61,
+        "held": 3
+      },
+      {
+        "code": "2801",
+        "name": "彰銀",
+        "market": "twse",
+        "date": "2026-10-27",
+        "entry": 30.2,
+        "stop": 29.62,
+        "risk": 1.92,
+        "gap": 2,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-11-03",
+          "exit": 29.62,
+          "reason": "stop",
+          "ret": -2.52,
+          "held": 5
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-11-03",
+          "exit": 29.62,
+          "reason": "stop",
+          "ret": -2.52,
+          "held": 5
+        },
+        "lastClose": 29.7,
+        "lastDate": "2026-11-03",
+        "ret": -2.26,
+        "held": 5
+      },
+      {
+        "code": "2892",
+        "name": "第一金",
+        "market": "twse",
+        "date": "2026-10-27",
+        "entry": 43.15,
+        "stop": 42.41,
+        "risk": 1.71,
+        "gap": 2,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-11-04",
+          "exit": 42.41,
+          "reason": "stop",
+          "ret": -2.31,
+          "held": 6
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-11-04",
+          "exit": 42.41,
+          "reason": "stop",
+          "ret": -2.31,
+          "held": 6
+        },
+        "lastClose": 42.25,
+        "lastDate": "2026-11-05",
+        "ret": -2.69,
+        "held": 7
+      },
+      {
+        "code": "3045",
+        "name": "台灣大",
+        "market": "twse",
+        "date": "2026-10-27",
+        "entry": 134.5,
+        "stop": 132.37,
+        "risk": 1.58,
+        "gap": 2,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-10-28",
+          "exit": 132.37,
+          "reason": "stop",
+          "ret": -2.18,
+          "held": 1
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-10-28",
+          "exit": 132.37,
+          "reason": "stop",
+          "ret": -2.18,
+          "held": 1
+        },
+        "lastClose": 132.5,
+        "lastDate": "2026-10-28",
+        "ret": -2.09,
+        "held": 1
+      },
+      {
+        "code": "5876",
+        "name": "上海商銀",
+        "market": "twse",
+        "date": "2026-10-27",
+        "entry": 55.4,
+        "stop": 54.55,
+        "risk": 1.53,
+        "gap": 6,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-10-28",
+          "exit": 54.55,
+          "reason": "stop",
+          "ret": -2.13,
+          "held": 1
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-10-28",
+          "exit": 54.55,
+          "reason": "stop",
+          "ret": -2.13,
+          "held": 1
+        },
+        "lastClose": 53.8,
+        "lastDate": "2026-10-28",
+        "ret": -3.49,
+        "held": 1
+      },
+      {
+        "code": "6214",
+        "name": "精誠",
+        "market": "twse",
+        "date": "2026-10-27",
+        "entry": 203,
+        "stop": 200.3,
+        "risk": 1.33,
+        "gap": 6,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-10-28",
+          "exit": 200.3,
+          "reason": "stop",
+          "ret": -1.93,
+          "held": 1
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-10-28",
+          "exit": 200.3,
+          "reason": "stop",
+          "ret": -1.93,
+          "held": 1
+        },
+        "lastClose": 200.5,
+        "lastDate": "2026-10-28",
+        "ret": -1.83,
+        "held": 1
+      },
+      {
+        "code": "5880",
+        "name": "合庫金",
+        "market": "twse",
+        "date": "2026-10-27",
+        "entry": 28.8,
+        "stop": 28.42,
+        "risk": 1.32,
+        "gap": 6,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-10-29",
+          "exit": 28.25,
+          "reason": "stop",
+          "ret": -2.51,
+          "held": 2
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-10-29",
+          "exit": 28.25,
+          "reason": "stop",
+          "ret": -2.51,
+          "held": 2
+        },
+        "lastClose": 28.9,
+        "lastDate": "2026-10-29",
+        "ret": -0.25,
+        "held": 2
+      },
+      {
+        "code": "6491",
+        "name": "晶碩",
+        "market": "twse",
+        "date": "2026-10-21",
+        "entry": 431,
+        "stop": 413.09,
+        "risk": 4.16,
+        "gap": 12,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-11-03",
+          "exit": 413.09,
+          "reason": "stop",
+          "ret": -4.76,
+          "held": 8
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-11-03",
+          "exit": 413.09,
+          "reason": "stop",
+          "ret": -4.76,
+          "held": 8
+        },
+        "lastClose": 405,
+        "lastDate": "2026-11-03",
+        "ret": -6.63,
+        "held": 8
+      },
+      {
+        "code": "2006",
+        "name": "東和鋼鐵",
+        "market": "twse",
+        "date": "2026-10-21",
+        "entry": 93.3,
+        "stop": 90.01,
+        "risk": 3.53,
+        "gap": 2,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-10-30",
+          "exit": 90.01,
+          "reason": "stop",
+          "ret": -4.13,
+          "held": 6
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-10-30",
+          "exit": 90.01,
+          "reason": "stop",
+          "ret": -4.13,
+          "held": 6
+        },
+        "lastClose": 90,
+        "lastDate": "2026-10-30",
+        "ret": -4.14,
+        "held": 6
+      }
+    ],
+    "total": 35,
+    "stats": {
+      "ma20": {
+        "n": 27,
+        "win": 7.4,
+        "avg": -3.73,
+        "payoff": 1.25
+      },
+      "d60": {
+        "n": 27,
+        "win": 3.7,
+        "avg": -4.32,
+        "payoff": 0.93
+      }
+    }
+  }
+}

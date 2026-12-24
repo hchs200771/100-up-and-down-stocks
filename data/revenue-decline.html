@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>月營收衰退名單</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2288%22%3E%F0%9F%93%89%3C%2Ftext%3E%3C%2Fsvg%3E">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--fg:#1a202c;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;--up:#c2410c;--down:#15803d;--chip:#eef2f7}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#171e2e;--fg:#e5eaf3;--muted:#8b98ad;--line:#28334a;--accent:#7aa2ff;--up:#ff8a5c;--down:#4ade80;--chip:#222c42}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 -apple-system,"PingFang TC","Noto Sans TC",sans-serif;padding:16px}
+.wrap{max-width:1200px;margin:0 auto}
+h1{font-size:20px;margin:4px 0 2px}
+.sub,.note{color:var(--muted);font-size:13px;margin:2px 0}
+.note{color:var(--up)}
+.cards{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.card{flex:1 1 150px;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.card .cname{font-size:14px;font-weight:700}
+.card .cdesc{color:var(--muted);font-size:11.5px;line-height:1.5;margin-top:2px;flex:1}
+.card b{font-size:17px;line-height:1.2;margin-top:6px}
+.card.total{border-color:var(--accent)}.card.total .cname,.card.total b{color:var(--accent)}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:13px}
+.filters label{display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.filters .fl{font-weight:700;color:color-mix(in srgb,var(--accent) 78%,var(--muted))}
+.filters select{max-width:160px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:3px 6px;font:inherit;font-size:13px}
+.months button{font:inherit;font-size:13px;padding:4px 12px;margin-right:6px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);cursor:pointer}
+.months button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tablebox{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:960px;font-size:13px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:nth-child(-n+4),td:nth-child(-n+4){text-align:left}
+th{position:sticky;top:0;background:var(--card);cursor:pointer;user-select:none;color:var(--muted);font-weight:600}
+tr:hover td{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+a{color:var(--accent);text-decoration:none}
+td a:hover{text-decoration:underline}
+.chip{display:inline-block;background:var(--chip);border-radius:99px;padding:0 8px;font-size:11px;color:var(--muted)}
+.chip.fut{color:#4338ca;background:#e0e7ff;white-space:nowrap}
+.new{display:inline-block;background:var(--down);color:#fff;border-radius:99px;padding:0 6px;font-size:10px;margin-left:4px}
+.pos{color:var(--up)}.neg{color:var(--down)}.none{color:var(--muted)}
+.count{margin:8px 2px;color:var(--muted);font-size:13px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.nav a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;background:var(--card);color:var(--fg)}
+.nav a:hover{border-color:var(--accent);color:var(--accent)}
+.nav a.here{background:var(--accent);border-color:var(--accent);color:#fff}
+details.howto{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:12px 0;font-size:13px;color:var(--muted)}
+details.howto summary{cursor:pointer;padding:10px 16px;font-size:14px;font-weight:600;color:var(--fg)}
+details.howto .body{padding:0 16px 12px;border-top:1px solid var(--line)}
+details.howto p{margin:6px 0}
+details.howto b{color:var(--fg)}
+</style>
+</head>
+<body><div class="wrap">
+<nav class="nav gnav"><style>
+nav.gnav{display:block;position:sticky;top:0;z-index:40;margin:0 0 14px;padding:8px 0 6px;background:var(--bg,#fff);border-bottom:1px solid var(--line,#e5e7eb);font-family:inherit}
+.gnav .gnav-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gnav .gnav-g{position:relative}
+.gnav .gnav-btn{display:inline-block;border:1px solid var(--line,#e5e7eb);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;line-height:1.3;background:var(--card,#fff);color:var(--fg,#374151);text-decoration:none;cursor:pointer;white-space:nowrap}
+.gnav .gnav-btn:hover{border-color:var(--accent,#6366f1);color:var(--accent,#4338ca)}
+.gnav .gnav-btn.on{background:var(--accent,#4f46e5);border-color:var(--accent,#4f46e5);color:#fff}
+.gnav .gnav-caret{font-size:10px;margin-left:4px;opacity:.7}
+.gnav .gnav-menu{display:none;position:absolute;left:0;top:100%;padding-top:6px;z-index:41;min-width:168px}
+.gnav .gnav-g:nth-last-child(-n+2) .gnav-menu{left:auto;right:0}
+.gnav .gnav-menu-in{background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);border-radius:10px;box-shadow:0 8px 24px rgba(15,23,42,.14);padding:6px}
+.gnav .gnav-item{display:block;border:0;border-radius:6px;padding:8px 12px;font-size:14px;font-weight:600;line-height:1.3;background:transparent;color:var(--fg,#374151);text-decoration:none;white-space:nowrap}
+.gnav .gnav-item:hover{background:var(--chip,#f1f5f9);color:var(--accent,#4338ca)}
+.gnav .gnav-item.on{color:var(--accent,#4338ca);background:var(--chip,#eef2ff)}
+.gnav .gnav-g.open .gnav-menu{display:block}
+@media (any-hover:hover){.gnav .gnav-g:hover .gnav-menu{display:block}}
+.gnav .gnav-sub{display:none;gap:4px;margin-top:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gnav .gnav-sub::-webkit-scrollbar{display:none}
+.gnav .gnav-sub.on{display:flex}
+.gnav .gnav-subitem{flex:none;display:inline-block;border:0;border-radius:6px;padding:4px 10px;font-size:13px;font-weight:600;line-height:1.4;background:transparent;color:var(--muted,#6b7280);text-decoration:none;white-space:nowrap}
+.gnav .gnav-subitem:hover{color:var(--accent,#4338ca)}
+.gnav .gnav-subitem.on{background:var(--chip,#eef2ff);color:var(--accent,#4338ca)}
+@media (max-width:640px){.gnav .gnav-btn{padding:6px 11px;font-size:13px}}
+</style><style>@media (prefers-color-scheme:dark){:root{--bg:#1b2232;--card:#242d40;--line:#36425b;--chip:#2e3a52}}</style><div class="gnav-top"><a class="gnav-btn gnav-home" href="index.html" data-tab="🏠 總覽" data-g="-1">今日</a><div class="gnav-g" data-g="0"><a class="gnav-btn" href="index.html#tab=%F0%9F%93%8A%20%E5%B8%82%E5%A0%B4%E7%B8%BD%E8%A6%BD" aria-haspopup="true">大盤<span class="gnav-caret">▾</span></a><div class="gnav-menu"><div class="gnav-menu-in"><a class="gnav-item" href="index.html#tab=%F0%9F%93%8A%20%E5%B8%82%E5%A0%B4%E7%B8%BD%E8%A6%BD" data-tab="📊 市場總覽" data-g="0">📊 市場總覽</a><a class="gnav-item" href="index.html#tab=%E2%9A%96%EF%B8%8F%20%E6%8C%87%E6%95%B8%E8%B2%A2%E7%8D%BB" data-tab="⚖️ 指數貢獻" data-g="0">⚖️ 指數貢獻</a><a class="gnav-item" href="index.html#tab=%F0%9F%8E%99%EF%B8%8F%20KOL%20%E8%A7%80%E9%BB%9E" data-tab="🎙️ KOL 觀點" data-g="0">🎙️ KOL 觀點</a><a class="gnav-item" href="hedge-fund-watch.html">🚨 避險基金警示</a></div></div></div><div class="gnav-g" data-g="1"><a class="gnav-btn" href="index.html#tab=%F0%9F%94%A5%20%E4%B8%8A%E6%BC%B2%E6%97%8F%E7%BE%A4" aria-haspopup="true">族群<span class="gnav-caret">▾</span></a><div class="gnav-menu"><div class="gnav-menu-in"><a class="gnav-item" href="index.html#tab=%F0%9F%94%A5%20%E4%B8%8A%E6%BC%B2%E6%97%8F%E7%BE%A4" data-tab="🔥 上漲族群" data-g="1">🔥 上漲族群</a><a class="gnav-item" href="index.html#tab=%F0%9F%A7%8A%20%E4%B8%8B%E8%B7%8C%E6%97%8F%E7%BE%A4" data-tab="🧊 下跌族群" data-g="1">🧊 下跌族群</a><a class="gnav-item" href="index.html#tab=%F0%9F%94%84%20%E6%97%8F%E7%BE%A4%E8%BC%AA%E5%8B%95" data-tab="🔄 族群輪動" data-g="1">🔄 族群輪動</a><a class="gnav-item" href="themes.html">📡 題材雷達</a></div></div></div><div class="gnav-g" data-g="2"><a class="gnav-btn on" href="index.html#tab=%F0%9F%91%80%20%E8%A7%80%E5%AF%9F%E5%90%8D%E5%96%AE" aria-haspopup="true">個股<span class="gnav-caret">▾</span></a><div class="gnav-menu"><div class="gnav-menu-in"><a class="gnav-item" href="index.html#tab=%F0%9F%91%80%20%E8%A7%80%E5%AF%9F%E5%90%8D%E5%96%AE" data-tab="👀 觀察名單" data-g="2">👀 觀察名單</a><a class="gnav-item" href="pick-deepdive.html">🔬 選股深挖</a><a class="gnav-item" href="index.html#tab=%F0%9F%8F%A6%20%E5%A4%A7%E6%88%B6%E7%B1%8C%E7%A2%BC" data-tab="🏦 大戶籌碼" data-g="2">🏦 大戶籌碼</a><a class="gnav-item" href="broker-watch.html">🕵️ 贏家分點</a><a class="gnav-item" href="target-price.html">🎯 目標價</a><a class="gnav-item" href="investor-conf.html">🎤 法說會</a><a class="gnav-item" href="earnings-scan.html">🧾 財報選股</a><a class="gnav-item" href="revenue.html">📈 月營收</a><a class="gnav-item on" href="revenue-decline.html">📉 營收衰退</a><a class="gnav-item" href="cb-pledge.html">🔐 設質+CB</a></div></div></div><div class="gnav-g" data-g="3"><a class="gnav-btn" href="index.html#tab=%F0%9F%8E%AF%20%E6%93%8D%E4%BD%9C%E5%BB%BA%E8%AD%B0" aria-haspopup="true">策略<span class="gnav-caret">▾</span></a><div class="gnav-menu"><div class="gnav-menu-in"><a class="gnav-item" href="index.html#tab=%F0%9F%8E%AF%20%E6%93%8D%E4%BD%9C%E5%BB%BA%E8%AD%B0" data-tab="🎯 操作建議" data-g="3">🎯 操作建議</a><a class="gnav-item" href="strong-tracking.html">💪 強勢追蹤</a><a class="gnav-item" href="review.html">🔒 交易檢討</a><a class="gnav-item" href="factor-lab.html">🧪 因子驗證</a></div></div></div></div><div class="gnav-sub" data-g="0"><a class="gnav-subitem" href="index.html#tab=%F0%9F%93%8A%20%E5%B8%82%E5%A0%B4%E7%B8%BD%E8%A6%BD" data-tab="📊 市場總覽" data-g="0">市場總覽</a><a class="gnav-subitem" href="index.html#tab=%E2%9A%96%EF%B8%8F%20%E6%8C%87%E6%95%B8%E8%B2%A2%E7%8D%BB" data-tab="⚖️ 指數貢獻" data-g="0">指數貢獻</a><a class="gnav-subitem" href="index.html#tab=%F0%9F%8E%99%EF%B8%8F%20KOL%20%E8%A7%80%E9%BB%9E" data-tab="🎙️ KOL 觀點" data-g="0">KOL 觀點</a><a class="gnav-subitem" href="hedge-fund-watch.html">避險基金警示</a></div><div class="gnav-sub" data-g="1"><a class="gnav-subitem" href="index.html#tab=%F0%9F%94%A5%20%E4%B8%8A%E6%BC%B2%E6%97%8F%E7%BE%A4" data-tab="🔥 上漲族群" data-g="1">上漲族群</a><a class="gnav-subitem" href="index.html#tab=%F0%9F%A7%8A%20%E4%B8%8B%E8%B7%8C%E6%97%8F%E7%BE%A4" data-tab="🧊 下跌族群" data-g="1">下跌族群</a><a class="gnav-subitem" href="index.html#tab=%F0%9F%94%84%20%E6%97%8F%E7%BE%A4%E8%BC%AA%E5%8B%95" data-tab="🔄 族群輪動" data-g="1">族群輪動</a><a class="gnav-subitem" href="themes.html">題材雷達</a></div><div class="gnav-sub on" data-g="2"><a class="gnav-subitem" href="index.html#tab=%F0%9F%91%80%20%E8%A7%80%E5%AF%9F%E5%90%8D%E5%96%AE" data-tab="👀 觀察名單" data-g="2">觀察名單</a><a class="gnav-subitem" href="pick-deepdive.html">選股深挖</a><a class="gnav-subitem" href="index.html#tab=%F0%9F%8F%A6%20%E5%A4%A7%E6%88%B6%E7%B1%8C%E7%A2%BC" data-tab="🏦 大戶籌碼" data-g="2">大戶籌碼</a><a class="gnav-subitem" href="broker-watch.html">贏家分點</a><a class="gnav-subitem" href="target-price.html">目標價</a><a class="gnav-subitem" href="investor-conf.html">法說會</a><a class="gnav-subitem" href="earnings-scan.html">財報選股</a><a class="gnav-subitem" href="revenue.html">月營收</a><a class="gnav-subitem on" href="revenue-decline.html">營收衰退</a><a class="gnav-subitem" href="cb-pledge.html">設質CB</a></div><div class="gnav-sub" data-g="3"><a class="gnav-subitem" href="index.html#tab=%F0%9F%8E%AF%20%E6%93%8D%E4%BD%9C%E5%BB%BA%E8%AD%B0" data-tab="🎯 操作建議" data-g="3">操作建議</a><a class="gnav-subitem" href="strong-tracking.html">強勢追蹤</a><a class="gnav-subitem" href="review.html">交易檢討</a><a class="gnav-subitem" href="factor-lab.html">因子驗證</a></div><script>(function(){
+var nav=document.currentScript&&document.currentScript.parentNode;if(!nav)return;
+var groups=[].slice.call(nav.querySelectorAll('.gnav-g'));
+function closeAll(except){groups.forEach(function(g){if(g!==except)g.classList.remove('open');});}
+groups.forEach(function(g){var b=g.querySelector('.gnav-btn');if(!b)return;
+b.addEventListener('click',function(e){e.preventDefault();closeAll(g);g.classList.toggle('open');});});
+document.addEventListener('click',function(e){if(!nav.contains(e.target))closeAll();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
+nav.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.gnav-item,.gnav-subitem'))closeAll();});
+window.gnavMark=function(label){
+  var gi=-1;
+  [].slice.call(nav.querySelectorAll('[data-tab]')).forEach(function(a){var on=a.getAttribute('data-tab')===label;a.classList.toggle('on',on);if(on)gi=+a.getAttribute('data-g');});
+  groups.forEach(function(g){g.querySelector('.gnav-btn').classList.toggle('on',+g.getAttribute('data-g')===gi);});
+  [].slice.call(nav.querySelectorAll('.gnav-sub')).forEach(function(s){s.classList.toggle('on',+s.getAttribute('data-g')===gi);});
+  showCurrent();
+};
+// 手機上小分頁列是橫向捲動的：把目前這一項捲進畫面
+function showCurrent(){var on=nav.querySelector('.gnav-sub.on .gnav-subitem.on');if(!on)return;var row=on.parentNode;
+if(row.scrollWidth>row.clientWidth)row.scrollLeft=on.offsetLeft-row.offsetLeft-(row.clientWidth-on.offsetWidth)/2;}
+showCurrent();
+})();</script></nav>
+<h1>📉 月營收衰退名單</h1>
+<p class="sub">單月營收 YoY ≤ −20%，下個月傾向跑輸大盤。用途是<b>避開</b>或當<b>放空候選</b>，不是買進名單。更新：2026-12-24 00:12（期貨與成交額取自 2026-12-23）</p>
+
+<div class="months" id="months"></div>
+<p class="note" id="mnote"></p>
+<div class="cards" id="cards"></div>
+<details class="howto"><summary>怎麼用、回測結果與限制</summary><div class="body">
+<p><b>回測（2019-01～2026-07，91 個月）</b>：單月 YoY ≤ −20% 的股票，下個月平均跑輸同一流動性母體 <b>1.22%</b>（t −5.6），76% 的月份跑輸；2023 前後兩段幾乎一樣，持有 3 個月的超額擴大到約 −2.7%。流動性門檻提高到 5,000 萬也成立。</p>
+<p><b>放空的實際報酬會比回測少</b>：融券來回成本約 0.665%／月，扣完淨報酬約每月 0.5～0.8%。小型股可能沒券、遇到平盤以下限制或股東會強制回補。<b>有個股期貨</b>的標的可以直接用期貨放空，不受這些限制，所以排在最前面。</p>
+<p><b>MoM 連續衰退</b>：連 3 個月營收比上個月少的股票，回測每月跑輸 1.46%（t −5.6）；和 YoY 衰退同時成立時擴大到 1.9%，但每月只有十幾檔。</p>
+<p><b>股價是不是已經跌完了？</b>大致上沒有：在前 60 日跌最多的那 1/3 股票裡，營收衰退股仍比同組其他股票多跑輸約 1%。例外是 YoY 連 3 月以上 ≤ −20% 又已經跌深的，利空大多已反映。</p>
+<p><b>毛利率</b>：回測顯示毛利率年減單獨用幾乎沒有放空價值，跟營收條件合併也只多一點點，這裡只當附註。</p>
+<p><b>生效時間</b>：回測在營收月份的次月 11 日之後才進場、持有約一個月。每月 1~10 號，「生效中」是上一個已公布完的月份；「公布中」是正在陸續公布的新月份，名單還會長大。</p>
+<p>完整研究：<a href="https://github.com/hchs200771/100-up-and-down-stocks/blob/main/docs/revenue-short-backtest.md">revenue-short-backtest.md</a>。這不是投資建議。</p>
+</div></details>
+<div class="filters">
+<label><input type="checkbox" id="fFut"><span class="fl">只看有期貨</span></label>
+<label><input type="checkbox" id="fSt"><span class="fl">YoY 連 3 月以上</span></label>
+<label><input type="checkbox" id="fMs"><span class="fl">MoM 連 3 月衰退</span></label>
+<label><input type="checkbox" id="fGm"><span class="fl">毛利率年減</span></label>
+<label><span class="fl">產業</span><select id="fInd"><option value="">全部</option><option>光電業</option><option>半導體業</option><option>塑膠工業</option><option>生技醫療業</option><option>航運業</option><option>貿易百貨</option><option>資訊服務業</option><option>通信網路業</option><option>金融保險業</option><option>電子零組件業</option><option>電機機械</option><option>電腦及週邊設備業</option></select></label>
+</div>
+<div class="count" id="count"></div>
+<div class="tablebox"><table><thead><tr><th data-k="c" title="股票代號，點了開雅虎股市">代號</th><th data-k="n" title="公司名稱，點了開雅虎股市">名稱</th><th data-k="fu" title="有沒有個股期貨（標「小型」代表另有小型期貨 100 股），以及期交所公告的原始保證金比例（級距 1 = 13.5%、級距 2 = 16.2%、級距 3 = 20.25%）。跟漲跌 100 名單同一來源。有期貨就能直接用期貨放空或避險，不受融券張數、平盤以下與強制回補限制">期貨</th><th data-k="ind" title="公開資訊觀測站的產業分類">產業</th><th data-k="y" title="單月營收年增率。名單門檻是 ≤ −20%">YoY</th><th data-k="y3" title="近 3 個月營收合計，跟去年同期 3 個月合計比的年增率。比單月穩定，不受單月出貨時點影響">3月合計YoY</th><th data-k="st" title="連續幾個月單月 YoY ≤ −20%（含本月）。1＝本月才掉下來。回測：連 3 月以上、而且前 60 日已經跌最多的那批，利空大多已反映，額外跑輸不顯著">YoY連續月</th><th data-k="ms" title="連續幾個月營收比上個月少（MoM &lt; 0，含本月）。回測：再加上 MoM 連 3 月衰退，平均每月跑輸從 1.2% 擴大到約 1.8%，但檔數少很多。注意農曆年前後的季節性下滑">MoM連續月</th><th data-k="r60" title="前 60 個交易日的股價漲跌（未還原除權息）。回測：即使是前 60 日跌最多的那 1/3，營收衰退股仍比同組其他股票多跑輸約 1%，大致上沒有跌完">前60日</th><th data-k="gm" title="最新一季單季毛利率減去年同季（pp）。回測顯示毛利率下滑單獨用幾乎沒有放空價值，這欄只當附註">毛利率年增減</th><th data-k="r" title="當月營收，單位億元">營收(億)</th><th data-k="to" title="最近一個交易日的成交金額，單位億元">成交額(億)</th><th data-k="px" title="最近一個交易日的收盤價">收盤</th><th data-k="f" title="第一次進這個月名單的日期">首次進榜</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div>
+<script>
+const DATA=[{"month":"2026-11","partial":false,"coverage":1873,"universe":654,"counts":{"名單":38,"有期貨":15,"連3月":15,"MoM連3月":13,"毛利率年減":11,"今日新到":4},"rows":[{"c":"2883","n":"凱基金","sfx":".TW","ind":"金融保險業","y":-0.7536892489672202,"y3":-0.7140510969230477,"st":6,"ms":3,"r60":null,"gm":null,"gmq":"2026Q2","r":3284645,"to":849920536,"px":28.05,"f":"2026-12-15","nw":0,"fu":13.5,"fut":"級距1 13.50%"},{"c":"2882","n":"國泰金","sfx":".TW","ind":"金融保險業","y":-0.738516036628748,"y3":-0.6259415411127645,"st":6,"ms":1,"r60":null,"gm":null,"gmq":"2026Q2","r":15341745,"to":2206154764,"px":94.2,"f":"2026-12-14","nw":0,"fu":13.5,"fut":"級距1 13.50%"},{"c":"2881","n":"富邦金","sfx":".TW","ind":"金融保險業","y":-0.710552360726729,"y3":-0.7399441108256848,"st":6,"ms":0,"r60":null,"gm":null,"gmq":"2026Q2","r":14701265,"to":2420837333,"px":125.5,"f":"2026-12-15","nw":0,"fu":13.5,"fut":"級距1 13.50%"},{"c":"2887","n":"台新新光金","sfx":".TW","ind":"金融保險業","y":-0.5491036796690891,"y3":-0.4730975104629578,"st":2,"ms":1,"r60":null,"gm":null,"gmq":"2026Q2","r":10545367,"to":2047081051,"px":31.45,"f":"2026-12-14","nw":0,"fu":13.5,"fut":"級距1 13.50%"},{"c":"2458","n":"義隆","sfx":".TW","ind":"半導體業","y":-0.5465808447840592,"y3":-0.5149747114347348,"st":4,"ms":5,"r60":null,"gm":-0.02583889642535897,"gmq":"2026Q3","r":429071,"to":213682294,"px":107.5,"f":"2026-12-05","nw":0,"fu":13.5,"fut":"級距1 13.50%"},{"c":"1314","n":"中石化","sfx":".TW","ind":"塑膠工業","y":-0.46226259259864333,"y3":-0.41522468420423975,"st":7,"ms":4,"r60":null,"gm":-0.02809814801829333,"gmq":"2026Q3","r":592478,"to":37028226,"px":6.75,"f":"2026-12-10","nw":0,"fu":13.5,"fut":"級距1 13.50%"},{"c":"5269","n":"祥碩","sfx":".TW","ind":"半導體業","y":-0.44424862151332634,"y3":-0.41434683926972227,"st":6,"ms":0,"r60":null,"gm":0.004528971147311878,"gmq":"2026Q3","r":659369,"to":2212349375,"px":1370,"f":"2026-12-09","nw":0,"fu":20.25,"fut":"級距3 20.25% · 小型"},{"c":"2884","n":"玉山金","sfx":".TW","ind":"金融保險業","y":-0.394305316544337,"y3":-0.16166754543119177,"st":1,"ms":3,"r60":null,"gm":null,"gmq":"2026Q2","r":4902560,"to":1637644686,"px":37,"f":"2026-12-15","nw":0,"fu":13.5,"fut":"級距1 13.50%"},{"c":"2891","n":"中信金","sfx":".TW","ind":"金融保險業","y":-0.3785418442088382,"y3":-0.23731245676541968,"st":2,"ms":3,"r60":null,"gm":null,"gmq":"2026Q2","r":16380867,"to":11732780750,"px":55.2,"f":"2026-12-13","nw":0,"fu":13.5,"fut":"級距1 13.50%"},{"c":"2915","n":"潤泰全","sfx":".TW","ind":"貿易百貨","y":-0.3697180127069092,"y3":-0.5291013245628446,"st":3,"ms":0,"r60":null,"gm":-0.1695563631954083,"gmq":"2026Q3","r":104560,"to":57999425,"px":48.75,"f":"2026-12-10","nw":0,"fu":13.5,"fut":"級距1 13.50%"},{"c":"6116","n":"彩晶","sfx":".TW","ind":"光電業","y":-0.30092911727515315,"y3":-0.23476188575560175,"st":1,"ms":3,"r60":null,"gm":-0.1602631222963145,"gmq":"2026Q3","r":661212,"to":156180457,"px":10.8,"f":"2026-12-10","nw":0,"fu":20.25,"fut":"級距3 20.25%"},{"c":"2371","n":"大同","sfx":".TW","ind":"電機機械","y":-0.2567329004963922,"y3":-0.16472365675648948,"st":1,"ms":0,"r60":null,"gm":0.006294090754837611,"gmq":"2026Q3","r":3598104,"to":152467255,"px":25.25,"f":"2026-12-10","nw":0,"fu":13.5,"fut":"級距1 13.50%"},{"c":"2498","n":"宏達電","sfx":".TW","ind":"通信網路業","y":-0.23807368212804336,"y3":0.009184723131399064,"st":1,"ms":2,"r60":null,"gm":0.04851681538201935,"gmq":"2026Q3","r":227227,"to":73739298,"px":32.4,"f":"2026-12-08","nw":0,"fu":20.25,"fut":"級距3 20.25%"},{"c":"2485","n":"兆赫","sfx":".TW","ind":"通信網路業","y":-0.23478831125949295,"y3":-0.5349009094360286,"st":3,"ms":0,"r60":null,"gm":-0.07499448048108562,"gmq":"2026Q3","r":166859,"to":1666558713,"px":38,"f":"2026-12-09","nw":0,"fu":20.25,"fut":"級距3 20.25%"},{"c":"2385","n":"群光","sfx":".TW","ind":"電子零組件業","y":-0.21643867885802293,"y3":-0.23572389628208945,"st":4,"ms":0,"r60":null,"gm":-0.056445164002158016,"gmq":"2026Q3","r":6060495,"to":197604335,"px":95.9,"f":"2026-12-07","nw":0,"fu":13.5,"fut":"級距1 13.50%"},{"c":"6148","n":"驊宏資","sfx":".TWO","ind":"資訊服務業","y":-0.7106922007573941,"y3":-0.16143558502322963,"st":1,"ms":1,"r60":null,"gm":0.03216576139127608,"gmq":"2026Q3","r":48282,"to":872585884,"px":46.8,"f":"2026-12-09","nw":0,"fu":null,"fut":null},{"c":"3379","n":"彬台","sfx":".TWO","ind":"電機機械","y":-0.6979299899800987,"y3":-0.7158371040723982,"st":4,"ms":1,"r60":null,"gm":0.03912753405161162,"gmq":"2026Q3","r":65419,"to":20470517,"px":29.05,"f":"2026-12-10","nw":0,"fu":null,"fut":null},{"c":"8227","n":"巨有科技","sfx":".TWO","ind":"半導體業","y":-0.48599102269496275,"y3":-0.11345807345807346,"st":1,"ms":1,"r60":null,"gm":0.00040800532991369654,"gmq":"2026Q3","r":110276,"to":161326823,"px":162.5,"f":"2026-12-07","nw":0,"fu":null,"fut":null},{"c":"8054","n":"安國","sfx":".TWO","ind":"半導體業","y":-0.46319951649747493,"y3":-0.21339735041646846,"st":1,"ms":1,"r60":null,"gm":-0.025741973816747976,"gmq":"2026Q3","r":209612,"to":124536373,"px":59.8,"f":"2026-12-07","nw":0,"fu":null,"fut":null},{"c":"2889","n":"國票金","sfx":".TW","ind":"金融保險業","y":-0.4604175446358503,"y3":-0.08197018776879517,"st":1,"ms":3,"r60":null,"gm":null,"gmq":null,"r":436608,"to":41327643,"px":13.6,"f":"2026-12-09","nw":0,"fu":null,"fut":null},{"c":"6753","n":"龍德造船","sfx":".TW","ind":"航運業","y":-0.41572164489046537,"y3":-0.33838435092437946,"st":2,"ms":0,"r60":null,"gm":0.1303757768499865,"gmq":"2026Q3","r":327786,"to":241343688,"px":122,"f":"2026-12-10","nw":0,"fu":null,"fut":null},{"c":"5439","n":"高技","sfx":".TWO","ind":"電子零組件業","y":-0.4058296274335409,"y3":-0.2247174939666301,"st":2,"ms":3,"r60":null,"gm":0.0358552542916728,"gmq":"2026Q2","r":601241,"to":71083207,"px":98.7,"f":"2026-12-10","nw":0,"fu":null,"fut":null},{"c":"6841","n":"長佳智能","sfx":".TWO","ind":"生技醫療業","y":-0.40152572796170727,"y3":-0.0829897726227411,"st":1,"ms":3,"r60":null,"gm":0.10428495300625862,"gmq":"2026Q3","r":36009,"to":92688298,"px":53.4,"f":"2026-12-24","nw":1,"fu":null,"fut":null},{"c":"3362","n":"先進光","sfx":".TWO","ind":"光電業","y":-0.39416552789495574,"y3":-0.4198450647143903,"st":4,"ms":0,"r60":null,"gm":-0.12052998772841664,"gmq":"2026Q3","r":203936,"to":50289968,"px":85.4,"f":"2026-12-09","nw":0,"fu":null,"fut":null},{"c":"2630","n":"亞航","sfx":".TW","ind":"航運業","y":-0.38241997563849595,"y3":-0.37543306182945924,"st":8,"ms":0,"r60":null,"gm":-0.02128122601647109,"gmq":"2026Q3","r":310799,"to":67145734,"px":31,"f":"2026-12-15","nw":0,"fu":null,"fut":null},{"c":"2812","n":"台中銀","sfx":".TW","ind":"金融保險業","y":-0.346040549559294,"y3":-0.16725106122503297,"st":1,"ms":3,"r60":null,"gm":null,"gmq":null,"r":1193493,"to":52773780,"px":15,"f":"2026-12-10","nw":0,"fu":null,"fut":null},{"c":"7801","n":"華芸科技","sfx":".TWO","ind":"資訊服務業","y":-0.334482389465796,"y3":-0.3556049287973214,"st":3,"ms":0,"r60":null,"gm":null,"gmq":null,"r":31083,"to":70008624,"px":88.1,"f":"2026-12-19","nw":0,"fu":null,"fut":null},{"c":"3447","n":"展達","sfx":".TW","ind":"通信網路業","y":-0.3164497554107475,"y3":-0.32273354064874504,"st":5,"ms":2,"r60":null,"gm":0.013668385173236,"gmq":"2026Q3","r":227208,"to":26375950,"px":23.1,"f":"2026-12-24","nw":1,"fu":null,"fut":null},{"c":"6443","n":"元晶","sfx":".TW","ind":"光電業","y":-0.31505932583367346,"y3":-0.3669967404075176,"st":1,"ms":0,"r60":null,"gm":0.24990226126943382,"gmq":"2026Q3","r":102350,"to":102827184,"px":23.15,"f":"2026-12-05","nw":0,"fu":null,"fut":null},{"c":"6462","n":"神盾","sfx":".TWO","ind":"半導體業","y":-0.313469833021069,"y3":-0.01979873753409389,"st":1,"ms":4,"r60":null,"gm":0.08209270438660216,"gmq":"2026Q3","r":367525,"to":44305511,"px":75.6,"f":"2026-12-10","nw":0,"fu":null,"fut":null},{"c":"2851","n":"中再保","sfx":".TW","ind":"金融保險業","y":-0.28962292859711736,"y3":-0.32526612413608125,"st":2,"ms":3,"r60":null,"gm":null,"gmq":null,"r":1155510,"to":337107064,"px":44,"f":"2026-12-15","nw":0,"fu":null,"fut":null},{"c":"8076","n":"伍豐","sfx":".TWO","ind":"電腦及週邊設備業","y":-0.2885755873401581,"y3":-0.10351401257179671,"st":1,"ms":1,"r60":null,"gm":0.00199722406997882,"gmq":"2026Q3","r":118280,"to":44714313,"px":19.4,"f":"2026-12-19","nw":0,"fu":null,"fut":null},{"c":"3207","n":"耀勝","sfx":".TWO","ind":"電子零組件業","y":-0.2747933144840915,"y3":-0.2579703535714579,"st":4,"ms":0,"r60":null,"gm":0.028744608294472535,"gmq":"2026Q3","r":121578,"to":24903478,"px":35.9,"f":"2026-12-24","nw":1,"fu":null,"fut":null},{"c":"7819","n":"精誠金融","sfx":".TWO","ind":"資訊服務業","y":-0.2706476602151582,"y3":-0.1869492630056513,"st":1,"ms":1,"r60":null,"gm":-0.013534073457571072,"gmq":"2026Q3","r":30034,"to":53822871,"px":58.9,"f":"2026-12-21","nw":0,"fu":null,"fut":null},{"c":"2820","n":"華票","sfx":".TW","ind":"金融保險業","y":-0.24380947364064276,"y3":-0.07707852005693094,"st":1,"ms":1,"r60":null,"gm":null,"gmq":null,"r":200972,"to":20338506,"px":15.8,"f":"2026-12-24","nw":1,"fu":null,"fut":null},{"c":"8099","n":"大世科","sfx":".TWO","ind":"資訊服務業","y":-0.24244794212532994,"y3":0.4699491953341106,"st":1,"ms":3,"r60":null,"gm":-0.006579003518623477,"gmq":"2026Q3","r":395199,"to":436720887,"px":161.5,"f":"2026-12-09","nw":0,"fu":null,"fut":null},{"c":"3051","n":"力特","sfx":".TW","ind":"光電業","y":-0.23624819657865204,"y3":-0.11854384423831665,"st":1,"ms":1,"r60":null,"gm":0.10811195913357025,"gmq":"2026Q3","r":133403,"to":358808913,"px":28,"f":"2026-12-07","nw":0,"fu":null,"fut":null},{"c":"6163","n":"華電網","sfx":".TWO","ind":"資訊服務業","y":-0.21677521928459054,"y3":1.0118254469266552,"st":1,"ms":1,"r60":null,"gm":0.021270814339021893,"gmq":"2026Q2","r":377353,"to":400112515,"px":41.15,"f":"2026-12-10","nw":0,"fu":null,"fut":null}]}];
+const ACTIVE="2026-11";
+let cur=Math.max(0,DATA.findIndex(d=>d.month===ACTIVE)),sortK=null,sortD=1;
+const $=id=>document.getElementById(id);
+const pct=v=>v==null?'<span class="none">—</span>':'<span class="'+(v<0?'neg':'pos')+'">'+(v>0?'+':'')+(v*100).toFixed(1)+'%</span>';
+const pp=v=>v==null?'<span class="none">—</span>':'<span class="'+(v<0?'neg':'pos')+'">'+(v>0?'+':'')+(v*100).toFixed(1)+'pp</span>';
+const yi=(r,t)=>'<a href="https://tw.stock.yahoo.com/quote/'+r.c+r.sfx+'" target="_blank" rel="noopener">'+t+'</a>';
+function months(){$('months').innerHTML=DATA.map((d,i)=>'<button class="'+(i===cur?'on':'')+'" data-i="'+i+'">'+d.month+(d.month===ACTIVE?' 生效中':' 公布中')+'</button>').join('');}
+function render(){
+  const d=DATA[cur];months();
+  $('mnote').textContent=d.partial?('⚠️ '+d.month+' 還在公布中（已收 '+d.coverage+' 家，全市場約 1900 家），名單接下來幾天會繼續長大；依回測定義要到次月 11 日才生效。'):'';
+  const c=d.counts;
+  $('cards').innerHTML=[['total','名單',c['名單'],'母體 '+d.universe+' 檔中 YoY ≤ −20%'],['','有期貨',c['有期貨'],'可直接用個股期貨放空／避險'],['','YoY 連 3 月',c['連3月'],'連續 3 個月以上 YoY ≤ −20%'],['','MoM 連 3 月',c['MoM連3月'],'連 3 個月營收比上月少，回測更強'],['','毛利率年減',c['毛利率年減'],'附註用，回測單獨效果弱'],['','今日新到',c['今日新到'],'今天第一次進這個月名單']].map(([k,n,v,ds])=>'<div class="card '+k+'"><span class="cname">'+n+'</span><span class="cdesc">'+ds+'</span><b>'+v+'</b></div>').join('');
+  let rows=d.rows.filter(r=>(!$('fFut').checked||r.fu!=null)&&(!$('fSt').checked||r.st>=3)&&(!$('fMs').checked||r.ms>=3)&&(!$('fGm').checked||(r.gm!=null&&r.gm<0))&&(!$('fInd').value||r.ind===$('fInd').value));
+  if(sortK)rows=[...rows].sort((a,b)=>{const x=a[sortK],y=b[sortK];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*sortD;});
+  $('count').textContent='顯示 '+rows.length+' / '+d.rows.length+' 檔';
+  $('tb').innerHTML=rows.map(r=>'<tr><td>'+yi(r,r.c)+'</td><td>'+yi(r,r.n)+(r.nw?'<span class="new">新</span>':'')+'</td><td>'+(r.fut?'<span class="chip fut">'+r.fut+'</span>':'<span class="none">—</span>')+'</td><td>'+r.ind+'</td><td>'+pct(r.y)+'</td><td>'+pct(r.y3)+'</td><td>'+r.st+'</td><td>'+r.ms+'</td><td>'+pct(r.r60)+'</td><td'+(r.gmq?' title="'+r.gmq+'"':'')+'>'+pp(r.gm)+'</td><td>'+(r.r/1e5).toFixed(2)+'</td><td>'+(r.to==null?'<span class="none">—</span>':(r.to/1e8).toFixed(2))+'</td><td>'+(r.px==null?'<span class="none">—</span>':r.px)+'</td><td>'+r.f+'</td></tr>').join('');
+}
+$('months').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;render();}});
+['fFut','fSt','fMs','fGm','fInd'].forEach(id=>$(id).addEventListener('change',render));
+document.querySelectorAll('th').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=1;}render();}));
+render();
+</script>
+<!--p1-ui-v1-->
+<style>
+.p1-databar{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:6px 0 10px;padding:6px 12px;border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;border-radius:8px;font-size:13px;font-weight:600}
+@media(prefers-color-scheme:dark){.p1-databar{background:#1e2440;border-color:#39406b;color:#c7d2fe}}
+.p1-def{display:inline-block;margin-left:3px;width:15px;height:15px;line-height:15px;text-align:center;border-radius:50%;border:1px solid currentColor;font-size:10px;font-weight:700;cursor:pointer;opacity:.65;vertical-align:middle;background:none;color:inherit;padding:0}
+.p1-def:hover{opacity:1}
+.p1-tip{position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:560px;margin:0 auto;padding:10px 14px;background:#111827;color:#f9fafb;border-radius:10px;font-size:13px;line-height:1.6;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.p1-tip b{color:#fbbf24}
+.p1-sigbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.p1-sigbar .p1-siglabel{font-size:13px;font-weight:700;opacity:.75}
+.p1-sig{border:1px solid #c7d2fe;background:transparent;color:inherit;border-radius:999px;padding:3px 12px;font-size:13px;cursor:pointer}
+.p1-sig.on{background:#4338ca;border-color:#4338ca;color:#fff;font-weight:700}
+.p1-share{margin-left:auto;font-size:12px;font-weight:600}
+</style>
+<script>
+(function(){
+if(window.__p1Ui)return;window.__p1Ui=1;
+var DEFS={
+"20日線":"近 20 個交易日收盤平均（未還原，含當日）。乖離% = 收盤 ÷ 20日均 − 1；收盤高於為「上」、低於為「下」。",
+"10日線":"近 10 個交易日收盤平均（未還原）。乖離% = 收盤 ÷ 10日均 − 1。",
+"月線":"20 日均線（MA20）：近 20 個交易日收盤平均。收盤站上月線＝收盤 > MA20。",
+"偏離%":"乖離率 = 收盤 ÷ MA20 − 1。正值在月線之上，負值在月線之下。",
+"位置":"收盤相對 MA20 的位置（線上／線下）。",
+"門檻":"觸發門檻（張）：最近 5 個交易日任一天買超／賣超依方向達到此張數才算觸發；雙向採絕對值，未設門檻不觸發。",
+"最近觸發":"最近一次達到門檻的日期與當日淨買賣超（張，正為買超、負為賣超）。",
+"近20日":"該分點近 20 個交易日買賣超加總（張）。看累計態度：正值偏多仍在場、負值偏空已出貨。",
+"近 5 日":"最近 5 個交易日逐日淨買賣超（張，正為買超、負為賣超）。",
+"今日":"報告交易日當日該分點淨買賣超（張，正為買超、負為賣超）。",
+"等級":"贏家分點分級（名單維護於 Notion），依過去跟單勝率／績效分級。",
+"地緣":"分點與公司所在地關係：地緣＝同縣市／同生活圈，常見地緣主力進出。",
+"分點":"券商分點（總公司或營業據點）。分點不代表特定人，僅作籌碼參考。",
+"期貨":"期交所個股期貨：級距＝保證金級距，%＝原始保證金率（級距1=13.5%、2=16.2%、3=20.25%）。標「小型」代表另有小型合約（100 股，標準型 2,000 股）。",
+"YoY":"年增率 = 本月營收 ÷ 去年同月營收 − 1。",
+"3月合計YoY":"最近 3 個月營收合計 ÷ 去年同期 3 個月合計 − 1。",
+"YoY連續月":"連續幾個月 YoY 達名單條件（衰退名單：YoY ≤ −20%）。",
+"MoM連續月":"連續幾個月營收比上個月減少（衰退名單）／增加（動能名單看 MoM 連續增加）。",
+"前60日":"最近 60 個交易日股價報酬率，看利空是否已反映在股價。",
+"毛利率年增減":"最新一季單季毛利率與去年同季差，單位 pp（百分點）。單季毛利率=(單季營收−單季成本)÷單季營收。",
+"營收(億)":"當月營收，單位億元。",
+"成交額(億)":"最近交易日成交金額，單位億元；流動性門檻參考。",
+"收盤":"最近一個交易日收盤價（未還原）。",
+"首次進榜":"這檔第一次進本月名單的日期（公司陸續公布營收）。",
+"產業":"公開資訊觀測站產業分類。",
+"看法":"法說判讀結論：轉強／持平／轉弱，依公司展望與問答內容判讀。",
+"公司":"該產業本期法說公司清單（代號＋名稱）。",
+"產業觀察":"跨公司彙總的產業趨勢觀察。",
+"量比":"量比 = 當日成交量 ÷ 近 20 日平均成交量。>1 代表比平常熱絡。",
+"外資連買":"外資連續 ≥3 日淨買（含今日，今日非淨買不顯示），吸籌訊號。",
+"投信連買":"投信連續 ≥3 日淨買（含今日，今日非淨買不顯示），吸籌訊號。",
+"小型期貨":"小型個股期貨合約 100 股（標準型 2,000 股），期交所掛牌。",
+"核心":"營收核心標記：過 YoY 門檻＋連 3 月 YoY 為正＋單月營收創 24 個月新高。",
+"動能":"營收動能標記：過 YoY 門檻＋連 3 個月 MoM 都在增加。",
+"站上月線":"收盤 > MA20（近 20 日平均收盤）。",
+"停損":"停損價：創新高＝突破當天 K 棒低點；回檔買進＝觸發日低點下 0.5%。盤中跌破出場（跳空以開盤價）。",
+"停損距離":"(進場價 − 停損價) ÷ 進場價，距離越小風險越低。",
+"每口風險":"一口期貨（2,000 股）從進場到停損的金額風險 = (進場−停損) × 2,000。",
+"建議口數":"每筆最多虧帳戶 0.5%：口數 = 帳戶×0.5% ÷ 每口風險，單檔名目不超過帳戶 35%。",
+"ADR":"近 20 日平均振幅（Average Daily Range）：每日 (高−低)÷收盤 的平均，≥3% 才掃。",
+"期貨日均量":"近 20 日期貨平均成交量（口）。",
+"保證金":"期交所原始保證金率；標「小型」另有小型合約（100 股）。",
+"R":"報酬以風險為單位：R = 報酬 ÷ 初始風險（進場到停損距離）。+1R＝賺一個停損距離。",
+"目前R":"紙上部位目前浮動報酬 ÷ 初始風險。",
+"持有天數":"進場至今交易日數。",
+"回檔":"收盤距近 10 日最高收盤的跌幅。",
+"動能":"近 1／3／6 個月任一段漲幅（回檔掃描要求任一段 ≥30%）。",
+"觸及支撐":"今天盤中碰到的支撐：前一日 EMA9、EMA21 或半年低點起算 AVWAP（1% 內）並收在其上。",
+"進場價":"紙上部位進場收盤價。","出場價":"紙上部位出場價（停損／跌破均線／滿天數）。",
+"創新高":"收盤 > 前 250 個交易日最高價（還原權值），且前高在 2～20 個交易日前；20 日均成交值 ≥3000 萬、排除收漲停。"
+};
+function txt(el){return (el.textContent||"").replace(/\s+/g," ").trim();}
+var tip=null;
+function showTip(title,body){
+  if(!tip){tip=document.createElement("div");tip.className="p1-tip";tip.setAttribute("role","tooltip");document.body.appendChild(tip);
+    tip.addEventListener("click",function(){tip.hidden=true;});}
+  tip.innerHTML="<b></b>：<span></span>（點此關閉）";
+  tip.querySelector("b").textContent=title;tip.querySelector("span").textContent=body;tip.hidden=false;
+}
+/* 1) 表頭定義 ⓘ（已有 title 的表頭也補點按，手機可用） */
+document.querySelectorAll("th").forEach(function(th){
+  var label=txt(th).replace(/ⓘ/g,"").trim();
+  var def=DEFS[label]||th.getAttribute("title")||"";
+  if(!def||th.querySelector(".p1-def"))return;
+  if(!th.getAttribute("title"))th.setAttribute("title",def);
+  var b=document.createElement("button");b.type="button";b.className="p1-def";b.textContent="i";
+  b.setAttribute("aria-label",label+" 定義說明");
+  b.addEventListener("click",function(ev){ev.stopPropagation();ev.preventDefault();showTip(label,def);});
+  th.appendChild(b);
+});
+/* 2) 資料日／更新時間標示列（只看頁首區，避免抓到內文日期） */
+var h1=document.querySelector("h1");
+var headText=(document.title||"")+" "+(h1?txt(h1):"");
+if(h1){var sib=h1.nextElementSibling,n=0;while(sib&&n<3){headText+=" "+txt(sib).slice(0,300);sib=sib.nextElementSibling;n++;}}
+function grab(re){var m=headText.match(re);return m?m[0]:null;}
+var dateRe="20\\d\\d[-/]\\d{1,2}[-/]\\d{1,2}(?:\\s+\\d{1,2}:\\d{2})?";
+var dataDay=grab(new RegExp("資料日[:：]?\\s*"+dateRe))||grab(new RegExp("交易日\\s*"+dateRe))||grab(new RegExp("\\("+dateRe+"\\)"))||grab(new RegExp("·\\s*20\\d\\d-\\d{2}(?!-)"));
+var updated=grab(new RegExp("(?:更新|產生於)[:：]?\\s*"+dateRe));
+if(h1&&!document.querySelector(".p1-databar")){
+  var bar=document.createElement("div");bar.className="p1-databar";
+  var parts=[];
+  if(dataDay)parts.push("📅 "+dataDay.replace(/[()]/g,"").trim());
+  if(updated)parts.push("🕒 "+updated);
+  if(!parts.length)parts.push("📅 資料日見頁內標示");
+  bar.textContent=parts.join("　");
+  var share=document.createElement("a");share.className="p1-share";share.href="#";share.textContent="🔗 複製分享連結（含篩選）";
+  share.addEventListener("click",function(ev){ev.preventDefault();
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){share.textContent="✅ 已複製";setTimeout(function(){share.textContent="🔗 複製分享連結（含篩選）";},2000);});}
+    else{prompt("複製此連結",url);}});
+  bar.appendChild(share);
+  h1.insertAdjacentElement("afterend",bar);
+}
+/* 4) 篩選狀態 <-> URL（checkbox/select/search，含 data-k 群組） */
+var params=new URLSearchParams(location.search);
+function controls(){
+  var list=[];
+  document.querySelectorAll("input[type=checkbox][id],select[id],input[type=search][id]").forEach(function(el){list.push([el.id,el]);});
+  document.querySelectorAll("input[type=checkbox][data-k]").forEach(function(el){list.push(["k_"+el.dataset.k,el]);});
+  return list;
+}
+var restoring=false;
+function syncUrl(){
+  if(restoring)return;
+  var p=new URLSearchParams(location.search);
+  controls().forEach(function(pair){
+    var key=pair[0],el=pair[1];
+    if(el.type==="checkbox"){if(el.checked)p.set(key,"1");else p.delete(key);}
+    else if(el.value)p.set(key,el.value);else p.delete(key);
+  });
+  if(activeSig)p.set("sig",activeSig);else p.delete("sig");
+  var q=p.toString();
+  history.replaceState(null,"",location.pathname+(q?"?"+q:"")+location.hash);
+}
+/* 3) 訊號徽章篩選：只用頁面現有文字/屬性判定 */
+var SIGNALS=[
+ {id:"ma20up",label:"20日線上",test:function(t){return /20日線上|站上月線/.test(t);}},
+ {id:"small",label:"小型期貨",test:function(t,el){if(el.dataset.small!==undefined)return el.dataset.small==="1";return /小型/.test(t.replace(/沒有小型|無小型/g,""));}},
+ {id:"futures",label:"有個股期貨",test:function(t,el){if(el.dataset.fut!==undefined)return el.dataset.fut==="1";return /個股期貨|期貨\(/.test(t.replace(/沒有個股期貨|無個股期貨/g,""));}},
+ {id:"foreign",label:"外資連買",test:function(t){return /外資連買/.test(t);}},
+ {id:"trust",label:"投信連買",test:function(t){return /投信連買/.test(t);}},
+ {id:"geo",label:"地緣分點",test:function(t){return /地緣|同生活圈/.test(t);}},
+ {id:"core",label:"營收核心",test:function(t){return /核心/.test(t);}},
+ {id:"momentum",label:"營收動能",test:function(t){return /動能/.test(t);}},
+ {id:"newhigh",label:"創新高",test:function(t){return /創新高/.test(t);}}
+];
+function items(){
+  var groups=document.querySelectorAll(".stock-group");
+  if(groups.length)return Array.prototype.slice.call(groups);
+  return Array.prototype.slice.call(document.querySelectorAll("tbody tr")).filter(function(tr){return /\d{4}/.test(txt(tr));});
+}
+var activeSig=params.get("sig")||"";
+var sigItems=items();
+var page=(location.pathname.split("/").pop()||"index.html");
+var PAGE_SIG={"broker-watch.html":["ma20up","small","futures","geo"],"index.html":["foreign","trust","small"],"revenue.html":["core","momentum","small"],"revenue-decline.html":["small"],"strong-tracking.html":["newhigh","small"],"investor-conf.html":[]};
+var allowed=PAGE_SIG[page]||[];
+var avail=SIGNALS.filter(function(s){return allowed.indexOf(s.id)>=0;}).filter(function(s){
+  return sigItems.some(function(el){return s.test(txt(el),el);});
+});
+function applySig(){
+  sigItems.forEach(function(el){
+    if(!activeSig){el.style.display="";return;}
+    var s=SIGNALS.filter(function(x){return x.id===activeSig;})[0];
+    el.style.display=(s&&s.test(txt(el),el))?"":"none";
+  });
+  document.querySelectorAll(".p1-sig").forEach(function(b){b.classList.toggle("on",b.dataset.sig===activeSig);});
+}
+if(avail.length&&h1){
+  var sigbar=document.createElement("div");sigbar.className="p1-sigbar";
+  var lab=document.createElement("span");lab.className="p1-siglabel";lab.textContent="訊號篩選：";sigbar.appendChild(lab);
+  avail.forEach(function(s){
+    var n=sigItems.filter(function(el){return s.test(txt(el),el);}).length;
+    var b=document.createElement("button");b.type="button";b.className="p1-sig";b.dataset.sig=s.id;
+    b.textContent=s.label+"（"+n+"）";b.title=DEFS[s.label]||s.label;
+    b.addEventListener("click",function(){activeSig=(activeSig===s.id?"":s.id);applySig();syncUrl();});
+    sigbar.appendChild(b);
+  });
+  var anchor=document.querySelector(".p1-databar")||h1;
+  anchor.insertAdjacentElement("afterend",sigbar);
+}
+/* 還原 URL 篩選（在頁面自身 JS 跑完後） */
+restoring=true;
+controls().forEach(function(pair){
+  var key=pair[0],el=pair[1];
+  if(!params.has(key))return;
+  if(el.type==="checkbox")el.checked=params.get(key)==="1";
+  else el.value=params.get(key);
+  el.dispatchEvent(new Event("change",{bubbles:true}));
+  el.dispatchEvent(new Event("input",{bubbles:true}));
+});
+restoring=false;
+controls().forEach(function(pair){pair[1].addEventListener("change",syncUrl);pair[1].addEventListener("input",syncUrl);});
+applySig();
+/* 表格內容由頁面 JS 重繪時（營收頁篩選），重新套用訊號篩選 */
+var tb=document.querySelector("tbody");
+if(tb&&window.MutationObserver){
+  var mo=new MutationObserver(function(){sigItems=items();applySig();});
+  mo.observe(tb,{childList:true});
+}
+})();
+</script>
+</body>
+</html>
