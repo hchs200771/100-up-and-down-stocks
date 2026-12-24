@@ -98,6 +98,9 @@ TREND_PID=""
 WIDE_PID=""
 DRAFT_PID=""
 DRAFT_FILE=""
+INTL_DATA_PIDS=""
+INTL_PID=""
+KOL_PID=""
 
 
 kill_tree() {
@@ -105,6 +108,13 @@ kill_tree() {
   for _c in $(pgrep -P "$1" 2>/dev/null); do kill_tree "$_c"; done
   kill "$1" 2>/dev/null || true
 }
+
+# 國際與 KOL worker 提早在背景跑；主流程中途失敗時一併收掉，不留孤兒寫入下一次的暫存檔。
+stop_brief_workers() {
+  local _p
+  for _p in $INTL_PID $KOL_PID; do kill_tree "$_p"; done
+}
+trap stop_brief_workers EXIT
 
 timing_summary() {
   local total=$(( $(date +%s) - RUN_T0 ))
@@ -134,6 +144,38 @@ market_trading_date() {
 
 run_tsx() {
   node --import tsx "$@" >> "$LOG_FILE" 2>&1
+}
+
+# 國際情勢 worker：只讀國際數字與信用利差，不讀分類，所以與分類平行跑。
+# 等這兩份資料最多 120 秒（平常約 5 秒），資料源卡住也不拖住 worker。
+run_intl_brief() {
+  local waited=0 p prompt_file rc
+  for p in $INTL_DATA_PIDS; do
+    while kill -0 "$p" 2>/dev/null && [ "$waited" -lt 120 ]; do
+      sleep 1
+      waited=$((waited + 1))
+    done
+  done
+  prompt_file="$(mktemp "$TMP_DIR/codex-intl-prompt-XXXXXX")" || return 1
+  cp "$INTL_PROMPT" "$prompt_file" || return 1
+  timed intl-brief run_claude_prompt_with_timeout "$INTL_MODEL" "$prompt_file" "$INTL_TIMEOUT_SECONDS"
+  rc=$?
+  rm -f "$prompt_file"
+  return $rc
+}
+
+# KOL 摘要：只讀 KOL 快照、行情與歷史摘要，不讀定稿，所以與 finalizer 平行跑。
+run_kol_brief() {
+  local prompt_file
+  log "KOL：快照目前已完成項目；背景轉錄繼續"
+  rm -f "$TMP_DIR/kol-items.json" "$TMP_DIR/kol-brief.json"
+  run_tsx scripts/snapshot-kol.ts || log "[warn] KOL snapshot failed; using history"
+  [ -f "$TMP_DIR/kol-items.json" ] || return 0
+  prompt_file="$(mktemp "$TMP_DIR/codex-kol-prompt-XXXXXX")" || return 1
+  cp "$KOL_PROMPT" "$prompt_file" || return 1
+  timed kol-brief run_claude_prompt_with_timeout "$KOL_MODEL" "$prompt_file" 600 \
+    || { rm -f "$TMP_DIR/kol-brief.json"; log "[warn] KOL worker 失敗；沿用最近歷史摘要"; }
+  rm -f "$prompt_file"
 }
 
 fallback_controller_side() {
@@ -580,6 +622,7 @@ if stage_enabled fetch || ! aux_done_today; then
   timed intl-market run_tsx scripts/fetch-intl-market.ts \
     || log "[warn] fetch-intl-market.ts failed; 國際數字略過，不影響台股報告" &
   AUX_PIDS="$AUX_PIDS $!"
+  INTL_DATA_PIDS="$INTL_DATA_PIDS $!"
   timed world-markets run_tsx scripts/fetch-world-markets.ts \
     || log "[warn] fetch-world-markets.ts failed; 各國股市日線資料暫缺" &
   AUX_PIDS="$AUX_PIDS $!"
@@ -603,6 +646,7 @@ if stage_enabled fetch || ! aux_done_today; then
   timed credit-spreads run_tsx scripts/fetch-credit-spreads.ts \
     || log "[warn] fetch-credit-spreads.ts failed; 信用利差略過，不影響台股報告" &
   AUX_PIDS="$AUX_PIDS $!"
+  INTL_DATA_PIDS="$INTL_DATA_PIDS $!"
   timed hedge-fund-watch run_tsx scripts/fetch-hedge-fund-watch.ts \
     || log "[warn] fetch-hedge-fund-watch.ts failed; 避險基金警示沿用上次結果" &
   AUX_PIDS="$AUX_PIDS $!"
@@ -690,6 +734,14 @@ if stage_enabled fetch || ! aux_done_today; then
     || log "[warn] KOL fetch launcher failed; using cached progress"
 
 
+fi
+
+# 先刪舊檔：attach-intl 也會擋過期檔，但這裡刪掉才不會讓「worker 失敗」看起來像成功。
+if stage_enabled research; then
+  rm -f "$TMP_DIR/intl-brief.txt" "$TMP_DIR/intl-events.json"
+  log "進度 1.5/5：背景平行啟動國際情勢 worker (model=$INTL_MODEL)"
+  run_intl_brief &
+  INTL_PID="$!"
 fi
 
 if stage_enabled classify; then
@@ -809,16 +861,6 @@ if stage_enabled research; then
     fi
   fi
 
-  # 國際情勢 worker：與族群 research 平行跑（Claude runner 同樣做法）。prompt 共用
-  # intl-brief-worker.md，先刪舊檔：attach-intl 也會擋過期檔，
-  # 但這裡刪掉才不會讓「worker 失敗」看起來像成功。
-  rm -f "$TMP_DIR/intl-brief.txt" "$TMP_DIR/intl-events.json"
-  INTL_PROMPT_FILE="$(mktemp "$TMP_DIR/codex-intl-prompt-XXXXXX")"
-  cp "$INTL_PROMPT" "$INTL_PROMPT_FILE" || exit 1
-  log "進度 3/5：背景平行啟動國際情勢 worker (model=$INTL_MODEL)"
-  timed intl-brief run_claude_prompt_with_timeout "$INTL_MODEL" "$INTL_PROMPT_FILE" "$INTL_TIMEOUT_SECONDS" &
-  INTL_PID="$!"
-
   log "進度 3/5：開始做各分類/族群的個別研究報告"
   if ! timed research-workers env CODEX_GROUP_TASK_DIR="$TASK_SNAPSHOT_DIR" CODEX_GROUP_RESULT_DIR="$RESULT_DIR" bash "$WORKER_RUNNER" "$GROUP_CONCURRENCY" > >(tee -a "$LOG_FILE") 2>&1; then
     log "parallel workers exited non-zero; continuing with fallback stories where needed"
@@ -830,7 +872,7 @@ if stage_enabled research; then
   if ! wait "$INTL_PID"; then
     log "[warn] 國際情勢 worker 非零退出或逾時；attach-intl 會只放數字表"
   fi
-  rm -f "$INTL_PROMPT_FILE"
+  INTL_PID=""
   if [ -f "$TMP_DIR/intl-brief.txt" ]; then
     log "進度 3/5：國際情勢 worker 完成，已寫出 intl-brief.txt"
   else
@@ -886,6 +928,9 @@ if stage_enabled finalize; then
     FINALIZER_PROMPT="$combined"
     if [ -n "$DRAFT_FILE" ]; then rm -f "$DRAFT_FILE"; fi
   }
+
+  run_kol_brief &
+  KOL_PID="$!"
 
   log "進度 4/5：開始 finalizer 組裝盤後分析"
   FINALIZER_OK=1
@@ -950,15 +995,12 @@ if stage_enabled send; then
     log "進度 4.5/5：輔助資料全部結束"
     market_trading_date > "$AUX_DONE_FILE"
   fi
-  log "KOL：快照目前已完成項目；背景轉錄繼續"
-  rm -f "$TMP_DIR/kol-items.json" "$TMP_DIR/kol-brief.json"
-  run_tsx scripts/snapshot-kol.ts || log "[warn] KOL snapshot failed; using history"
-  if [ -f "$TMP_DIR/kol-items.json" ]; then
-    KOL_PROMPT_FILE="$(mktemp "$TMP_DIR/codex-kol-prompt-XXXXXX")"
-    cp "$KOL_PROMPT" "$KOL_PROMPT_FILE" || exit 1
-    timed kol-brief run_claude_prompt_with_timeout "$KOL_MODEL" "$KOL_PROMPT_FILE" 600 \
-      || { rm -f "$TMP_DIR/kol-brief.json"; log "[warn] KOL worker 失敗；沿用最近歷史摘要"; }
-    rm -f "$KOL_PROMPT_FILE"
+  # 從 send 續跑時沒有背景 worker，當場補跑。
+  if [ -n "$KOL_PID" ]; then
+    wait "$KOL_PID" || log "[warn] KOL 背景步驟非零結束；沿用最近歷史摘要"
+    KOL_PID=""
+  else
+    run_kol_brief || log "[warn] KOL 步驟失敗；沿用最近歷史摘要"
   fi
   run_tsx scripts/attach-kol.ts || log "[warn] attach-kol.ts failed"
 
