@@ -261,6 +261,8 @@ export type ReportItem = WatchItem & {
   lastTrigger?: DayNet | null;
   recent?: DayNet[];
   recent5?: { date: string; net: number }[];
+  /** 長條圖用的近 10 個交易日；觸發判斷仍只看 recent5。 */
+  recent10?: { date: string; net: number }[];
   triggered5?: boolean;
   net20?: number;
   net20Days?: number;
@@ -372,8 +374,9 @@ export function withRecent5(report: BrokerReport, historyDir = resolve(process.c
     const earliest = [...observations.keys()].sort()[0];
     const net20Days = earliest ? window20.filter((date) => date >= earliest).length : 0;
     const net20 = window20.reduce((sum, date) => sum + (observations.get(date) ?? 0), 0);
-    const recent5 = window.map((date) => ({ date, net: days.get(date) ?? 0 }));
-    return { ...item, net20, net20Days, net20Partial: net20Days < 20, ...(isHeadOfficeOrForeign(item.broker) ? { geo: "否" as Geo, geoReason: "券商總公司／外資，不算地緣" } : { geo: item.geo ?? "未知", geoReason: item.geoReason ?? "" }), recent5, triggered5: recent5.some((d) => isTriggered(d.net, item.threshold, item.direction)) };
+    const recent10 = window20.slice(-10).map((date) => ({ date, net: days.get(date) ?? 0 }));
+    const recent5 = recent10.slice(-window.length);
+    return { ...item, net20, net20Days, net20Partial: net20Days < 20, ...(isHeadOfficeOrForeign(item.broker) ? { geo: "否" as Geo, geoReason: "券商總公司／外資，不算地緣" } : { geo: item.geo ?? "未知", geoReason: item.geoReason ?? "" }), recent5, recent10, triggered5: recent5.some((d) => isTriggered(d.net, item.threshold, item.direction)) };
   }) };
 }
 
@@ -408,7 +411,7 @@ function detailUrl(i: Pick<ReportItem, "stockCode" | "brokerCode" | "brokerHq">)
 }
 
 function renderBars(i: ReportItem): string {
-  const days = i.recent5 ?? [];
+  const days = i.recent10 ?? i.recent5 ?? [];
   const thresholds = i.threshold > 0
     ? (i.direction === "買超" ? [i.threshold] : i.direction === "賣超" ? [-i.threshold] : [i.threshold, -i.threshold]) : [];
   const values = [0, ...days.map((d) => d.net), ...thresholds];
@@ -416,11 +419,11 @@ function renderBars(i: ReportItem): string {
   // Round to readable ticks; include threshold lines even when bars are much smaller.
   const magnitude = 10 ** Math.floor(Math.log10(extent));
   const limit = Math.ceil(extent / magnitude) * magnitude;
-  const left = 43, right = 207, top = 12, bottom = 82;
+  const left = 43, right = left + 33 * Math.max(5, days.length), top = 12, bottom = 82;
   const y = (net: number) => bottom - (net + limit) / (2 * limit) * (bottom - top);
   const step = (right - left) / Math.max(1, days.length);
   const ticks = [-limit, 0, limit];
-  return `<svg class="bars" viewBox="0 0 210 106" width="100%" role="img" aria-label="${esc(i.stockName)} ${esc(i.broker)} 近五日買賣超（張）">
+  return `<svg class="bars" viewBox="0 0 ${right + 2} 106" width="100%" role="img" aria-label="${esc(i.stockName)} ${esc(i.broker)} 近 ${days.length} 日買賣超（張）">
 <title>${esc(days.map((d) => `${d.date}：${signed(d.net)} 張`).join("；"))}</title>
 <text x="2" y="9" class="axis-label">張</text>
 ${ticks.map((n) => `<line x1="${left}" x2="${right}" y1="${y(n)}" y2="${y(n)}" class="${n === 0 ? "zero" : "grid"}"/><text x="${left - 4}" y="${y(n) + 3}" text-anchor="end" class="axis-label">${signed(n)}</text>`).join("")}
@@ -518,7 +521,7 @@ export function wireBrokerCode(display: string): string {
 }
 
 /**
- * A 級贏家名單當日達門檻者併入追蹤清單（與分點追蹤名單重複的組合不重複列）；日期不符就不動。
+ * A 級贏家名單近 5 日達門檻者併入追蹤清單（與分點追蹤名單重複的組合不重複列）；日期不符就不動。
  * 它們沿用同一套多方／空方分區、期貨標籤與 20 日線篩選，等級顯示「A 級名單」。
  */
 export function withWinnerActions(report: BrokerReport, winners: WinnerActionsReport | null = loadWinnerActions()): BrokerReport {
@@ -526,17 +529,21 @@ export function withWinnerActions(report: BrokerReport, winners: WinnerActionsRe
   const key = (stock: string, code: string) => `${stock}/${displayBrokerCode(code)}`;
   const seen = new Set(report.items.map((i) => key(i.stockCode, i.brokerCode)));
   const added: ReportItem[] = [];
-  for (const a of winners.actions) {
+  const recent = winners.recent ?? winners.actions.map((action) => ({
+    date: report.tradingDate, action, days: [{ date: report.tradingDate, close: action.close ?? 0, net: action.net }],
+  }));
+  for (const { date, action: a, days } of recent) {
     if (seen.has(key(a.stock, a.brokerCode))) continue;
     seen.add(key(a.stock, a.brokerCode));
-    const day: DayNet = { date: report.tradingDate, close: a.close ?? 0, net: a.net };
+    const today = days.find((d) => d.date === report.tradingDate);
     added.push({
       pageId: "", title: `${a.stockName} × ${a.broker}`, stockCode: a.stock, stockName: a.stockName,
       broker: a.broker, brokerCode: a.rawCode ?? wireBrokerCode(a.brokerCode), brokerHq: a.hq,
       threshold: a.threshold, direction: "雙向", grade: "A 級名單", geo: a.geo as Geo, geoReason: a.geoReason,
       note: `A 級贏家名單（${a.list === "futures" ? "有個股期貨" : "沒有個股期貨"}）：大贏 ${a.wins} 次、累計 ${a.pnl.toFixed(2)} 億`,
-      lastTriggerDate: report.tradingDate, lastTriggerNet: a.net,
-      status: "ok", net: a.net, triggered: true, lastTrigger: day, recent: [day],
+      lastTriggerDate: date, lastTriggerNet: a.net,
+      status: "ok", net: today?.net ?? 0, triggered: date === report.tradingDate,
+      lastTrigger: { date, close: a.close ?? 0, net: a.net }, recent: days,
     });
   }
   return { ...report, items: [...report.items, ...added] };
@@ -636,7 +643,7 @@ ${brokerRows}
 .stock-header h2{font-size:16px;margin:0;overflow-wrap:anywhere}
 .side-pos .stock-header h2 a{color:var(--up)}.side-neg .stock-header h2 a{color:var(--down)}
 .ext-link{color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 8px;font-size:11px;white-space:nowrap}.ext-link:hover{color:var(--fg)}
-.watch-row{display:grid;grid-template-columns:minmax(0,1fr) 210px;grid-template-rows:auto auto 1fr;gap:4px 16px;align-items:start;padding:5px 12px;border-top:1px solid var(--line);min-width:0}
+.watch-row{display:grid;grid-template-columns:minmax(0,1fr) 375px;grid-template-rows:auto auto 1fr;gap:4px 16px;align-items:start;padding:5px 12px;border-top:1px solid var(--line);min-width:0}
 .watch-row>.broker,.row-main,.row-note{grid-column:1}
 .row-main{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;min-width:0}
 .broker{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
@@ -644,7 +651,7 @@ ${brokerRows}
 .meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;font-size:12px;min-width:0}
 .latest-trigger{font-size:12px;white-space:nowrap}
 .row-note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap;color:var(--muted);font-size:12px;margin:0 0 3px}
-.bars{display:block;grid-column:2;grid-row:1 / -1;align-self:start;width:210px;max-width:100%;height:auto;font-family:inherit}
+.bars{display:block;grid-column:2;grid-row:1 / -1;align-self:start;width:375px;max-width:100%;height:auto;font-family:inherit}
 .axis-label{fill:var(--muted);font-size:8px}.grid{stroke:var(--line)}.zero{stroke:var(--muted)}
 .bar-tooltip{position:absolute;z-index:10;pointer-events:none;max-width:calc(100vw - 16px);padding:4px 8px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:5px;box-shadow:0 2px 8px #0002;font-size:12px}
 @media(max-width:640px){html body{padding:10px}.watch-row{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:5px}.row-main{gap:5px 10px}.meta{flex-basis:100%;overflow-wrap:anywhere}.latest-trigger{white-space:normal;min-width:0}.bars{grid-column:1;grid-row:auto}.stock-header{gap:2px 10px}}
@@ -685,7 +692,7 @@ details.howto li{margin:3px 0}
 <body><div class="wrap">
 ${renderSubpageNav("broker-watch.html")}
 <h1>🕵️ 贏家分點追蹤</h1>
-<p class="sub">交易日 ${report.tradingDate}｜追蹤 ${items.filter((i) => i.pageId).length} 組${items.some((i) => !i.pageId) ? `＋A 級名單今日達門檻 ${items.filter((i) => !i.pageId).length} 組` : ""}｜${hits ? `<b class="pos">近 5 日 ${hits} 組觸發</b>` : "近 5 日無觸發"}｜單位：張，正為買超、負為賣超${report.notion ? "" : "｜名單沿用本機快取"}</p>
+<p class="sub">交易日 ${report.tradingDate}｜追蹤 ${items.filter((i) => i.pageId).length} 組${items.some((i) => !i.pageId) ? `＋A 級名單近 5 日達門檻 ${items.filter((i) => !i.pageId).length} 組` : ""}｜${hits ? `<b class="pos">近 5 日 ${hits} 組觸發</b>` : "近 5 日無觸發"}｜單位：張，正為買超、負為賣超${report.notion ? "" : "｜名單沿用本機快取"}</p>
 <details class="howto">
 <summary>📖 本頁說明（點開）</summary>
 <div class="body"><ul>

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { renderHtml, withRecent5, withWinnerActions, type BrokerReport } from "../scripts/fetch-broker-watch.ts";
-import {
+import { buildRecent,
   buildWinnerActions, resolveMarket, sortWinnerActions, thresholdFor,
   type ListName, type ScanDeps, type WinnerAction, type WinnerActionsReport, type WinnerPair,
 } from "../scripts/scan-winner-actions.ts";
@@ -116,7 +116,7 @@ test("merge: A-list hits join the long/short watch lists with geo badge, A grade
   assert.match(html, /空方：最近觸發為賣超/);
   assert.match(html, /class="chip geo-badge geo-local" title="測試理由"/);
   assert.match(html, /等級：A 級名單/);
-  assert.match(html, /A 級名單今日達門檻 2 組/);
+  assert.match(html, /A 級名單近 5 日達門檻 2 組/);
 });
 
 test("merge: stale date or null winners leave the report untouched; watchlist duplicates are not added twice", () => {
@@ -149,4 +149,15 @@ test("detail: off-board pairs are checked only when the 15th rank exceeds the th
   assert.equal(report.actions.length, 1);
   assert.equal(report.actions[0].fromDetail, true);
   assert.equal(report.actions[0].net, 45);
+});
+
+test("recent: earlier-day hits stay with real daily nets; detail failure falls back to the archive", async () => {
+  const base = { list: "futures" as const, stock: "1319", stockName: "東陽", broker: "凱基", brokerCode: "9200", geo: "否", geoReason: "", wins: 2, pnl: 1, buy: 0, sell: 0, side: "買超" as const, threshold: 66, thresholdBasis: "formula" as const, close: 76, amount: 1 };
+  const day = (tradingDate: string, net: number) => ({ tradingDate, generatedAt: "", lists: {} as never, actions: [{ ...base, net }] });
+  const reports = [day("2026-12-23", 189), day("2026-12-21", 70)];
+  const [ok] = await buildRecent(reports, async () => [{ date: "2026-12-22", close: 77, net: -11 }, { date: "2026-12-23", close: 76, net: 1 }]);
+  assert.equal(ok.date, "2026-12-23");
+  assert.deepEqual(ok.days.map((d) => d.net), [70, -11, 189]);
+  const [bad] = await buildRecent(reports, async () => { throw new Error("x"); });
+  assert.deepEqual(bad.days.map((d) => d.net), [70, 189]);
 });

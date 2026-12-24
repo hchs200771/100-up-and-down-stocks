@@ -3,16 +3,19 @@
  * 抓當日富邦 e01 分點榜，買賣超達門檻者寫入 data/winner-actions-latest.json。
  *
  * 用法：node --import tsx scripts/scan-winner-actions.ts [--date YYYY-MM-DD]
- *   （預設為 data/market-latest.json 的交易日）
+ *   （預設為 data/market-latest.json 的交易日；補跑較舊日期時只寫逐日存檔，不覆蓋 latest）
+ *
+ * 每日另存 data/winner-actions-history/YYYY-MM-DD.json（隨網站推上 GitHub，換機器也接得上）。
+ * 近 5 個交易日達過門檻的組合會再抓個別分點明細，讓頁面顯示真實的逐日買賣超。
  *
  * 門檻＝ceil(max(10 張, 近 20 日均量 × 0.4%, 500 萬元 ÷（收盤價 × 1,000）))；收盤或均量缺就用 10 張（thresholdBasis: fallback）。
  * 每檔股票只抓一次當日分點榜（data/broker-scan/raw-daily/ 有快取就不重抓），單檔失敗只略過該檔。
  * 榜單只有買賣超前 15 名：若第 15 名已超過門檻，沒上榜的名單分點仍可能達門檻，這些分點改抓個別分點明細補查。
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { E01_HOSTS, displayBrokerCode, fetchE01, parseBcdData, tradingDate, wireBrokerCode } from "./fetch-broker-watch";
+import { E01_HOSTS, displayBrokerCode, fetchE01, mergeHistory, parseBcdData, tradingDate, wireBrokerCode, type DayNet } from "./fetch-broker-watch";
 import { fetchWeek, readWide, wideDates, type Week, type WideRow } from "./scan-winner-brokers";
 
 export type ListName = "futures" | "nofutures";
@@ -31,8 +34,11 @@ export type WinnerAction = {
   fromDetail?: boolean;
 };
 export type ListSummary = { pairs: number; stocks: number; fetched: number; cached: number; failed: string[] };
+/** 近 5 個交易日達過門檻的組合：action 為最近一次達門檻那天的紀錄，days 為逐日淨買賣超。 */
+export type RecentWinner = { date: string; action: WinnerAction; days: DayNet[] };
 export type WinnerActionsReport = {
   tradingDate: string; generatedAt: string; lists: Record<ListName, ListSummary>; actions: WinnerAction[];
+  recent?: RecentWinner[];
 };
 
 export type ScanDeps = {
@@ -262,6 +268,44 @@ function realReadCloses(date: string): Record<string, number> | undefined {
   return existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : undefined;
 }
 
+const RECENT_SESSIONS = 5;
+const HISTORY_DIR = resolve("data/winner-actions-history");
+
+/** 合併近 5 個交易日的存檔；明細抓不到時退回只有達門檻那幾天。 */
+export async function buildRecent(reports: WinnerActionsReport[], readDays: (action: WinnerAction, worker: number) => Promise<DayNet[]>, workers = E01_HOSTS.length): Promise<RecentWinner[]> {
+  const byPair = new Map<string, RecentWinner>();
+  for (const report of [...reports].sort((a, b) => a.tradingDate.localeCompare(b.tradingDate))) {
+    for (const action of report.actions) {
+      const key = `${action.stock}/${action.brokerCode}`;
+      const days = (byPair.get(key)?.days ?? []).filter((d) => d.date !== report.tradingDate);
+      byPair.set(key, { date: report.tradingDate, action, days: [...days, { date: report.tradingDate, close: action.close ?? 0, net: action.net }] });
+    }
+  }
+  const out = [...byPair.values()];
+  const queue = [...out];
+  let failed = 0;
+  await Promise.all(Array.from({ length: workers }, async (_, worker) => {
+    for (let item = queue.shift(); item !== undefined; item = queue.shift()) {
+      try {
+        // 分點榜比明細早更新，達門檻那幾天以榜上數字為準
+        item.days = mergeHistory(await readDays(item.action, worker), item.days).slice(-20);
+      } catch { failed++; }
+    }
+  }));
+  console.log(`[winner-actions] 近 ${RECENT_SESSIONS} 日達門檻 ${out.length} 組，逐日明細失敗 ${failed} 組`);
+  return out;
+}
+
+function readRecentReports(date: string): WinnerActionsReport[] {
+  const saved = readdirSync(HISTORY_DIR).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).map((f) => f.slice(0, 10));
+  const marketPath = resolve("data/market-history.json");
+  const market: string[] = existsSync(marketPath) ? JSON.parse(readFileSync(marketPath, "utf8")).map((d: { date: string }) => d.date) : [];
+  const window = [...new Set([...market, ...saved, date])].filter((d) => d <= date).sort().slice(-RECENT_SESSIONS);
+  const missing = window.filter((d) => !saved.includes(d));
+  if (missing.length) console.warn(`[winner-actions] [warn] 近 ${RECENT_SESSIONS} 日缺 ${missing.join("、")}，可用 --date 補跑`);
+  return window.filter((d) => saved.includes(d)).map((d) => JSON.parse(readFileSync(resolve(HISTORY_DIR, `${d}.json`), "utf8")));
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const at = args.indexOf("--date");
@@ -270,6 +314,12 @@ async function main() {
   const report = await buildWinnerActions(date, {
     readPairs: realReadPairs, readDay: realReadDay, wideDates, readWide, readCloses: realReadCloses, readDetail: realReadDetail,
   });
+  mkdirSync(HISTORY_DIR, { recursive: true });
+  writeFileSync(resolve(HISTORY_DIR, `${date}.json`), JSON.stringify(report));
+  console.log(`[winner-actions] 已寫入 data/winner-actions-history/${date}.json`);
+  if (date < tradingDate()) return; // 補跑舊日期不覆蓋當日結果
+  report.recent = await buildRecent(readRecentReports(date), async (a, worker) =>
+    parseBcdData(await fetchE01(`/z/zc/zco/zco0/zco0.djhtm?a=${a.stock}&BHID=${a.hq}&b=${a.rawCode ?? wireBrokerCode(a.brokerCode)}`, worker), date));
   writeFileSync(resolve("data/winner-actions-latest.json"), JSON.stringify(report, null, 2));
   console.log("[winner-actions] 已寫入 data/winner-actions-latest.json");
 }

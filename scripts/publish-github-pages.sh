@@ -141,6 +141,7 @@ HISTORY_PATHS=(
   data/tdcc-history
   data/cb-pledge-history
   data/broker-watch-history
+  data/winner-actions-history
   data/pullback-scan-history
   data/pullback-scan-positions.json
   data/new-high-scan-history
