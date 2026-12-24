@@ -26,7 +26,10 @@ import { resolve } from "node:path";
 import { significantInstitutionalBuys, STRENGTH_DEFAULTS } from "./institutional-strength.ts";
 
 import { twIso } from "./lib/time";
-import { computeStockPickRisk } from "./lib/stock-pick-risk";
+import {
+  fmtPct, priceFeatures, rankPicks,
+  type CbSig, type Feat, type GroupSig, type RevSig, type Scored, type Signal, type TdccSig,
+} from "./lib/stock-pick-score";
 import { themesByTicker, type ThemeSignal } from "./lib/theme-radar";
 import { carryRevenueEntries, monthsApart } from "./lib/revenue-carry";
 import { MIN_PRICE_DAYS } from "./lib/price-days";
@@ -87,7 +90,6 @@ const noteName = (code?: string, name?: string) => {
 };
 
 // 集保大戶：同一檔可能出現在多個門檻，取 z-score 最高的那筆
-type TdccSig = { view: "diverge" | "converge"; score: number; dCum: number; streak: number; cutoff: string; aboveMa20: boolean | null };
 const tdccMap = new Map<string, TdccSig>();
 for (const view of tdcc?.views ?? []) {
   for (const [cutKey, rows] of Object.entries<any>(view.byCutoff ?? {})) {
@@ -111,7 +113,6 @@ for (const view of tdcc?.views ?? []) {
 }
 
 // CB＋設質只作事件與風險註記；尚無足夠回測，不直接當長線正向來源。
-type CbSig = { score: number; flags: string[]; pledgeRatio: number; vsConversionPct: number | null };
 const cbMap = new Map<string, CbSig>();
 for (const c of cb?.candidates ?? []) {
   noteName(c.code, c.name);
@@ -137,23 +138,6 @@ for (const c of cb?.candidates ?? []) {
  * **陳舊保護**：月營收是月頻資料，離最近一次公布太久就不該再當「新訊號」用——
  * 超過 2 個月直接整份忽略，寧可少一軸也不要拿三個月前的營收替今天的價格背書。
  */
-type RevSig = {
-  core: boolean;
-  momentum: boolean;
-  label: string;
-  yoy: number;
-  ttmYoy: number | null;
-  streak: number;
-  flags: string[];
-  month: string;
-  marginQuarter: string | null;
-  margin: number | null;
-  marginQoq: number | null;
-  marginHigh4: boolean | null;
-  quiet: boolean;
-  /** 新月份還沒公布，沿用上個月的結果 */
-  carried: boolean;
-};
 const revMap = new Map<string, RevSig>();
 let carriedCount = 0;
 {
@@ -212,7 +196,6 @@ for (const [quad, sectors] of Object.entries<any>(rrgAlerts?.quadrants ?? {})) {
 const regimeNotes: string[] = (rrgAlerts?.regime ?? []).map((r: any) => `${r.kind}：${r.note}`);
 
 // 當日族群分類。新版 finalizer 輸出 entryAction；call 僅供舊快照相容。
-type GroupSig = { category: string; stage: string; action: string };
 const groupOf = new Map<string, GroupSig>();
 for (const g of analysis?.gainers ?? []) {
   for (const s of g.stocks ?? []) {
@@ -243,31 +226,6 @@ for (const e of [...(market.gainers ?? []), ...(market.losers ?? [])]) {
 
 // ---------- 每檔股票的原始特徵 ----------
 
-interface Feat {
-  code: string;
-  name: string;
-  close: number;
-  chips: any | null;
-  flags: { attention?: boolean; disposition?: boolean; lowLiquidity?: boolean };
-  dayTrade: number | null;
-  futures: StockFutures | null;
-  tdcc: TdccSig | null;
-  cb: CbSig | null;
-  rev: RevSig | null;
-  sector: string | null;
-  quadrant: string | null;
-  group: GroupSig | null;
-  r10: number | null; // 近 10 交易日報酬（約兩週）
-  r20: number | null; // 近 20 交易日（約一個月）
-  rAll: number | null; // 價史全長（目前約一個半月，之後會自然長到三個月）
-  ma10: number | null;
-  ma20: number | null;
-  ma60: number | null;
-  high20: number | null;
-  aboveMa20: boolean | null;
-  distHigh: number | null; // 收盤距 20 日高，負值 = 還在下面
-  pctToday: number;
-}
 
 // 候選宇宙：任一結構性訊號源出現過的股票 ＋ 當日強勢榜
 const universe = new Set<string>([...tdccMap.keys(), ...cbMap.keys(), ...groupOf.keys(), ...revMap.keys()]);
@@ -290,17 +248,10 @@ for (const code of universe) {
   if (!(close > 8)) continue; // 低價股跳過，跟 TDCC 篩選一致
   const meta = stockMap[code] ?? {};
   const arr = series.get(code) ?? [];
-  const last = arr.length ? arr[arr.length - 1] : close;
-  const ret = (k: number) => (arr.length > k ? last / arr[arr.length - 1 - k] - 1 : null);
-  const maN = (n: number) => (arr.length >= n ? arr.slice(-n).reduce((a, b) => a + b, 0) / n : null);
-  const win20 = arr.slice(-20);
-  const high20 = win20.length >= 10 ? Math.max(...win20) : null;
-  const ma20 = maN(20);
-  const r20 = ret(20);
-  const aboveMa20 = ma20 !== null ? close > ma20 : null;
+  const prices = priceFeatures(close, arr);
   // 沿用上個月的營收名單時，附註裡的價格位置也是上個月的，改用今天的價格重算
   const revSig = revMap.get(code) ?? null;
-  if (revSig?.carried) revSig.quiet = aboveMa20 === false || (r20 !== null && r20 < 0.05);
+  if (revSig?.carried) revSig.quiet = prices.aboveMa20 === false || (prices.r20 !== null && prices.r20 < 0.05);
   feats.push({
     code,
     name: names.get(code) ?? code,
@@ -315,207 +266,9 @@ for (const code of universe) {
     sector: sectorOf.get(code) ?? null,
     quadrant: sectorOf.get(code) ? quadrantOf.get(sectorOf.get(code)!) ?? null : null,
     group: groupOf.get(code) ?? null,
-    r10: ret(10),
-    r20,
-    rAll: arr.length >= 15 ? last / arr[0] - 1 : null,
-    ma10: maN(10),
-    ma20,
-    ma60: maN(60),
-    high20,
-    aboveMa20,
-    distHigh: high20 !== null ? close / high20 - 1 : null,
+    ...prices,
     pctToday: Number.parseFloat(meta.pct) || todayMove.get(code)?.pct || 0,
   });
-}
-
-// 相對強度用百分位而不是絕對報酬：大盤齊漲時 +10% 可能只是中位數
-const pctRank = (vals: (number | null)[], v: number | null): number | null => {
-  if (v === null) return null;
-  const xs = vals.filter((x): x is number => x !== null);
-  if (xs.length < 10) return null;
-  return xs.filter((x) => x <= v).length / xs.length;
-};
-const allR10 = feats.map((f) => f.r10);
-const allR20 = feats.map((f) => f.r20);
-
-// ---------- 評分 ----------
-
-interface Signal { label: string; detail: string; tone: "pos" | "neg" }
-interface Scored {
-  feat: Feat;
-  score: number;
-  signals: Signal[];
-  sources: number; // 幾個獨立資料源給了正訊號（共振門檻用）
-}
-
-const fmtPct = (v: number | null) => (v === null ? "—" : `${v > 0 ? "+" : ""}${(v * 100).toFixed(1)}%`);
-const px = (v: number | null) => (v === null ? "—" : v >= 500 ? v.toFixed(0) : v >= 50 ? v.toFixed(1) : v.toFixed(2));
-
-/** 兩張榜單共用的風險扣分：投機假象與流動性問題，長短線都致命 */
-function riskDeduct(f: Feat, sig: Signal[]): number {
-  const risk = computeStockPickRisk({
-    dayTrade: f.dayTrade,
-    pctToday: f.pctToday,
-    flags: f.flags,
-    pledgeRatio: f.cb?.pledgeRatio,
-  });
-  sig.push(...risk.signals);
-  return risk.deduction;
-}
-
-/** 長線（3 個月～1 年）：營運改善是門票，品質、產業與法人只負責確認。 */
-function scoreLong(f: Feat): Scored {
-  const sig: Signal[] = [];
-  let s = 0;
-  let src = 0;
-
-  if (f.tdcc) {
-    const t = f.tdcc;
-    // 現有 46 週回測找不到穩健預測力，因此只作小幅佐證，也不計入「獨立來源」門檻。
-    s += t.view === "diverge" ? Math.min(6, Math.max(2, t.score)) : 2;
-    sig.push({
-      label: t.view === "diverge" ? "集保背離觀察" : "集保同向觀察",
-      detail: `${t.cutoff}大戶週增 ${fmtPct(t.dCum / 100)}（z=${t.score.toFixed(1)}${t.streak >= 2 ? `、連${t.streak}週` : ""}）${t.view === "diverge" ? "，價格還沒反映" : ""}`,
-      tone: "pos",
-    });
-  }
-  if (f.rev) {
-    const r = f.rev;
-    s += r.core && r.momentum ? 26 : 22;
-    if (r.ttmYoy !== null) s += r.ttmYoy >= 0.1 ? 6 : r.ttmYoy > 0 ? 3 : -4;
-    if (r.marginQoq !== null) s += r.marginQoq >= 0 ? 5 : -6;
-    if (r.marginHigh4) s += 4;
-    src++;
-    const quality = [
-      r.ttmYoy === null ? null : `TTM營收 ${fmtPct(r.ttmYoy)}`,
-      r.marginQoq === null ? null : `毛利率季變動 ${(r.marginQoq * 100).toFixed(1)}pp`,
-    ].filter(Boolean).join("、");
-    sig.push({
-      label: `營運${r.label}`,
-      detail: `${r.month} ${r.flags.join("、")}${quality ? `；${quality}` : ""}${r.quiet ? "（價格尚未確認）" : ""}`,
-      tone: "pos",
-    });
-  }
-
-  let sectorPts = 0;
-  let sectorDetail = "";
-  if (f.quadrant === "領先" || f.quadrant === "改善") {
-    sectorPts = f.quadrant === "領先" ? 8 : 6;
-    sectorDetail = `族群「${f.sector}」在${f.quadrant}象限`;
-  } else if (f.quadrant === "弱化") {
-    s -= 5;
-    sig.push({ label: "RRG 弱化", detail: `族群「${f.sector}」中期相對動能轉弱`, tone: "neg" });
-  }
-  if (f.group?.action === "核心加碼" || f.group?.action === "標準持有") {
-    const pts = f.group.action === "核心加碼" ? 9 : 7;
-    if (pts > sectorPts) {
-      sectorPts = pts;
-      sectorDetail = `「${f.group.category}」${f.group.stage || "當日"}，報告判斷${f.group.action}`;
-    }
-  } else if (f.group?.action === "不碰減碼") {
-    s -= 10;
-    sig.push({ label: "族群降級", detail: `「${f.group.category}」判斷不碰減碼`, tone: "neg" });
-  }
-  if (sectorPts > 0) {
-    s += sectorPts;
-    src++;
-    sig.push({ label: "產業趨勢確認", detail: sectorDetail, tone: "pos" });
-  }
-  const c = f.chips;
-  if (c) {
-    const fStreak = c.foreignBuyStreak ?? 0;
-    const buys = significantInstitutionalBuys(c.strength);
-    if (fStreak >= 3) {
-      s += fStreak >= 5 ? 8 : 5;
-      sig.push({ label: "外資連買", detail: `外資連 ${fStreak} 日買超`, tone: "pos" });
-    }
-    if (buys.length) {
-      s += 8;
-      for (const buy of buys) sig.push({ ...buy, tone: "pos" });
-    }
-    // 連買與力度來自同一份法人資料，只計一個共振來源。
-    if (fStreak >= 3 || buys.length) src++;
-    if (c.strength?.foreign.significantBuy && c.strength?.trust.significantBuy) s += 4;
-  }
-  if (f.aboveMa20) s += 4;
-  if (f.r20 !== null && f.r20 > -0.05 && f.r20 < 0.25) s += 6; // 沒噴出，長線還有位置
-  if (f.r20 !== null && f.r20 > 0.4) {
-    s -= 8;
-    sig.push({ label: "漲幅已大", detail: `近一月已漲 ${fmtPct(f.r20)}，長線進場點不佳`, tone: "neg" });
-  }
-  s += riskDeduct(f, sig);
-  return { feat: f, score: s, signals: sig, sources: src };
-}
-
-/** 波段（2 週～3 個月）：價格確認、法人、產業與營運催化分軸評分。 */
-function scoreShort(f: Feat): Scored {
-  const sig: Signal[] = [];
-  let s = 0;
-  let src = 0;
-
-  const p10 = pctRank(allR10, f.r10);
-  const p20 = pctRank(allR20, f.r20);
-  if (p10 !== null) s += p10 * 22;
-  if (p20 !== null) s += p20 * 14;
-  if (p10 !== null && p10 >= 0.7) {
-    src++;
-    sig.push({ label: "動能強", detail: `兩週 ${fmtPct(f.r10)}、一月 ${fmtPct(f.r20)}（相對強度前 ${(100 - p10 * 100).toFixed(0)}%）`, tone: "pos" });
-  }
-  const c = f.chips;
-  if (c) {
-    const buys = significantInstitutionalBuys(c.strength);
-    let instPts = buys.length ? (c.strength.foreign.significantBuy || c.strength.trust.significantBuy ? 12 : 8) : 0;
-    if (c.strength?.foreign.significantBuy && c.strength?.trust.significantBuy) instPts += 4;
-    const fStreak = c.foreignBuyStreak ?? 0;
-    if (fStreak >= 3) {
-      instPts += fStreak >= 5 ? 10 : 6;
-      sig.push({ label: "外資連買", detail: `外資連 ${fStreak} 日買超`, tone: "pos" });
-    }
-    for (const buy of buys) sig.push({ ...buy, tone: "pos" });
-    if (buys.length || fStreak >= 3) src++;
-    s += instPts;
-  }
-  let sectorPts = 0;
-  let sectorDetail = "";
-  if (f.group?.action === "核心加碼" || f.group?.action === "標準持有") {
-    sectorPts = f.group.stage === "啟動" ? 14 : f.group.stage === "擴散" ? 10 : 7;
-    sectorDetail = `「${f.group.category}」${f.group.stage || "當日"}、${f.group.action}`;
-  } else if (f.group?.action === "觀察不追") {
-    sectorPts = 3;
-  } else if (f.group?.action === "不碰減碼") {
-    s -= 12;
-    sig.push({ label: "族群降級", detail: `「${f.group.category}」判斷不碰減碼`, tone: "neg" });
-  }
-  if (f.quadrant === "領先" || f.quadrant === "改善") {
-    const pts = f.quadrant === "領先" ? 8 : 6;
-    if (pts > sectorPts) {
-      sectorPts = pts;
-      sectorDetail = `族群「${f.sector}」${f.quadrant}象限`;
-    }
-  }
-  if (sectorPts >= 6) {
-    s += sectorPts;
-    src++;
-    sig.push({ label: "族群趨勢", detail: sectorDetail, tone: "pos" });
-  } else {
-    s += sectorPts;
-  }
-  if (f.tdcc) {
-    s += f.tdcc.view === "converge" ? 3 : 1;
-    sig.push({ label: "集保觀察", detail: `${f.tdcc.cutoff}大戶週增 ${fmtPct(f.tdcc.dCum / 100)}，僅作佐證`, tone: "pos" });
-  }
-  // 短線認核心或動能：月頻資料本來就不是短線訊號，有價值的是營收公布後的漂移
-  // （post-announcement drift），所以權重壓在長線的一半。
-  if (f.rev) {
-    s += 10;
-    src++;
-    sig.push({ label: `營收${f.rev.label}`, detail: `${f.rev.month} ${f.rev.flags.join("、")}`, tone: "pos" });
-  }
-  if (f.aboveMa20) s += 4;
-  if (f.ma10 !== null && f.ma20 !== null && f.ma10 > f.ma20) s += 3;
-  if (f.distHigh !== null && f.distHigh >= -0.03) s += 4; // 貼著 20 日高＝沒套牢賣壓
-  s += riskDeduct(f, sig);
-  return { feat: f, score: s, signals: sig, sources: src };
 }
 
 // ---------- 選股 ----------
@@ -527,13 +280,13 @@ const blocked = priceDays < MIN_PRICE_DAYS
   ? `價格歷史只有 ${priceDays} 個交易日，至少需要 ${MIN_PRICE_DAYS} 天才算得出停損價，今天不出榜` : null;
 if (blocked) console.warn(`[warn] ${blocked}；先跑 npx tsx scripts/backfill-price-history.ts --days 120`);
 const eligible = blocked ? [] : feats.filter((f) => !inLoserGroup.has(f.code));
-// 長線必須有基本面門票；集保與 CB 不計入兩個獨立確認來源。
-const longAll = eligible.map(scoreLong).filter((x) => x.feat.rev && x.feat.ma60 !== null && x.sources >= 2 && x.score > 0).sort((a, b) => b.score - a.score);
-const shortAll = eligible.map(scoreShort).filter((x) => x.feat.ma20 !== null && x.sources >= 2 && x.score > 0).sort((a, b) => b.score - a.score);
+const { long: longAll, short: shortAll } = rankPicks(eligible, feats);
 const longPicks = longAll.slice(0, 10);
 const shortPicks = shortAll.slice(0, 10);
 
 // ---------- 進出場建議 ----------
+
+const px = (v: number | null) => (v === null ? "—" : v >= 500 ? v.toFixed(0) : v >= 50 ? v.toFixed(1) : v.toFixed(2));
 
 interface PickOut {
   rank: number;
