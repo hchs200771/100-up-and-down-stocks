@@ -16,6 +16,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { E01_HOSTS, displayBrokerCode, fetchE01, mergeHistory, parseBcdData, tradingDate, wireBrokerCode, type DayNet } from "./fetch-broker-watch";
+import { mergeQuotes, quoteDates } from "./lib/daily-quotes";
 import { fetchWeek, readWide, wideDates, type Week, type WideRow } from "./scan-winner-brokers";
 
 export type ListName = "futures" | "nofutures";
@@ -312,7 +313,9 @@ async function main() {
   const date = at >= 0 ? args[at + 1] ?? "" : tradingDate();
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("--date 需為 YYYY-MM-DD");
   const report = await buildWinnerActions(date, {
-    readPairs: realReadPairs, readDay: realReadDay, wideDates, readWide, readCloses: realReadCloses, readDetail: realReadDetail,
+    readPairs: realReadPairs, readDay: realReadDay, readCloses: realReadCloses, readDetail: realReadDetail,
+    wideDates: () => [...new Set([...wideDates(), ...quoteDates()])].sort(),
+    readWide: (d) => mergeQuotes(readWide(d), d),
   });
   mkdirSync(HISTORY_DIR, { recursive: true });
   writeFileSync(resolve(HISTORY_DIR, `${date}.json`), JSON.stringify(report));

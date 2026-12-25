@@ -142,6 +142,7 @@ HISTORY_PATHS=(
   data/cb-pledge-history
   data/broker-watch-history
   data/winner-actions-history
+  data/daily-quotes
   data/pullback-scan-history
   data/pullback-scan-positions.json
   data/new-high-scan-history
