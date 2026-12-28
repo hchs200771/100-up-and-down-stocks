@@ -1,0 +1,215 @@
+{
+  "generatedAt": "2026-12-24T15:48:00.886Z",
+  "requestedTradingDate": "2026-12-24",
+  "stale": false,
+  "rule": {
+    "lookback": 40,
+    "threshold": 1.5,
+    "cooldown": 20,
+    "sellDays": 2,
+    "stopLoss": -0.03,
+    "maxHold": 40,
+    "liveFrom": "2026-11-10",
+    "flowDefinition": "上市外資及陸資（不含外資自營商），元",
+    "execution": "觸發後下一交易日收盤進場；連賣或停損後下一交易日收盤出場；進場後第40交易日收盤到期"
+  },
+  "tradingDate": "2026-12-24",
+  "today": {
+    "spot": 25299859370,
+    "spotYi": 252.9985937,
+    "buyRatio": 0.5004059891516679,
+    "sellRatio": 0,
+    "buyThresholdYi": 758.379993,
+    "sellThresholdYi": 2248.49751114,
+    "buyGapYi": 505.3813993,
+    "sellGapYi": 2501.49610484,
+    "buyCandidate": false,
+    "sellCandidate": false,
+    "buyTriggered": false,
+    "sellTriggered": false,
+    "buyCooldownRemaining": 0,
+    "sellCooldownRemaining": 0
+  },
+  "position": {
+    "status": "none"
+  },
+  "trades": [
+    {
+      "eventDate": "2019-06-19",
+      "entryDate": "2019-06-20",
+      "entryPrice": 10785.01,
+      "exitDate": "2019-06-27",
+      "exitPrice": 10773.9,
+      "reason": "外資連2日賣超",
+      "holdingDays": 5,
+      "returnPct": -0.10301334908359161,
+      "mode": "backtest"
+    },
+    {
+      "eventDate": "2019-08-30",
+      "entryDate": "2019-09-02",
+      "entryPrice": 10634.85,
+      "exitDate": "2019-09-27",
+      "exitPrice": 10829.68,
+      "reason": "外資連2日賣超",
+      "holdingDays": 18,
+      "returnPct": 1.8319957498225126,
+      "mode": "backtest"
+    },
+    {
+      "eventDate": "2020-04-14",
+      "entryDate": "2020-04-15",
+      "entryPrice": 10447.21,
+      "exitDate": "2020-04-17",
+      "exitPrice": 10597.04,
+      "reason": "外資連2日賣超",
+      "holdingDays": 2,
+      "returnPct": 1.4341628051891542,
+      "mode": "backtest"
+    },
+    {
+      "eventDate": "2020-09-16",
+      "entryDate": "2020-09-17",
+      "entryPrice": 12872.74,
+      "exitDate": "2020-09-21",
+      "exitPrice": 12795.12,
+      "reason": "外資連2日賣超",
+      "holdingDays": 2,
+      "returnPct": -0.6029796298223866,
+      "mode": "backtest"
+    },
+    {
+      "eventDate": "2021-07-22",
+      "entryDate": "2021-07-23",
+      "entryPrice": 17572.92,
+      "exitDate": "2021-07-28",
+      "exitPrice": 17135.22,
+      "reason": "外資連2日賣超",
+      "holdingDays": 3,
+      "returnPct": -2.490764198550932,
+      "mode": "backtest"
+    },
+    {
+      "eventDate": "2022-03-17",
+      "entryDate": "2022-03-18",
+      "entryPrice": 17456.52,
+      "exitDate": "2022-03-30",
+      "exitPrice": 17740.56,
+      "reason": "外資連2日賣超",
+      "holdingDays": 8,
+      "returnPct": 1.6271284310962475,
+      "mode": "backtest"
+    },
+    {
+      "eventDate": "2022-11-09",
+      "entryDate": "2022-11-10",
+      "entryPrice": 13503.76,
+      "exitDate": "2022-11-21",
+      "exitPrice": 14449.39,
+      "reason": "外資連2日賣超",
+      "holdingDays": 7,
+      "returnPct": 7.002716280502619,
+      "mode": "backtest"
+    },
+    {
+      "eventDate": "2023-01-30",
+      "entryDate": "2023-01-31",
+      "entryPrice": 15265.2,
+      "exitDate": "2023-02-08",
+      "exitPrice": 15618.17,
+      "reason": "外資連2日賣超",
+      "holdingDays": 6,
+      "returnPct": 2.312252705500084,
+      "mode": "backtest"
+    },
+    {
+      "eventDate": "2023-09-14",
+      "entryDate": "2023-09-15",
+      "entryPrice": 16920.92,
+      "exitDate": "2023-09-20",
+      "exitPrice": 16534.75,
+      "reason": "外資連2日賣超",
+      "holdingDays": 3,
+      "returnPct": -2.282204513702557,
+      "mode": "backtest"
+    },
+    {
+      "eventDate": "2023-11-15",
+      "entryDate": "2023-11-16",
+      "entryPrice": 17171.18,
+      "exitDate": "2023-12-06",
+      "exitPrice": 17360.72,
+      "reason": "外資連2日賣超",
+      "holdingDays": 14,
+      "returnPct": 1.1038262949896405,
+      "mode": "backtest"
+    },
+    {
+      "eventDate": "2024-01-19",
+      "entryDate": "2024-01-22",
+      "entryPrice": 17815.1,
+      "exitDate": "2024-03-19",
+      "exitPrice": 19857.2,
+      "reason": "外資連2日賣超",
+      "holdingDays": 33,
+      "returnPct": 11.46274789364079,
+      "mode": "backtest"
+    },
+    {
+      "eventDate": "2024-10-18",
+      "entryDate": "2024-10-21",
+      "entryPrice": 23542.53,
+      "exitDate": "2024-10-25",
+      "exitPrice": 23348.45,
+      "reason": "外資連2日賣超",
+      "holdingDays": 4,
+      "returnPct": -0.8243803873245525,
+      "mode": "backtest"
+    },
+    {
+      "eventDate": "2026-04-08",
+      "entryDate": "2026-04-09",
+      "entryPrice": 34861.16,
+      "exitDate": "2026-04-29",
+      "exitPrice": 39303.5,
+      "reason": "外資連2日賣超",
+      "holdingDays": 14,
+      "returnPct": 12.742949460086805,
+      "mode": "backtest"
+    }
+  ],
+  "events": [
+    {
+      "date": "2026-04-08",
+      "side": "buy",
+      "ratio": 1.8773464508725466,
+      "spot": 117772619736
+    },
+    {
+      "date": "2026-06-24",
+      "side": "sell",
+      "ratio": 1.8902534134470648,
+      "spot": -177403206868
+    },
+    {
+      "date": "2026-10-13",
+      "side": "sell",
+      "ratio": 1.8093300579703269,
+      "spot": -165290508085
+    }
+  ],
+  "summary": {
+    "backtest": {
+      "n": 13,
+      "winRate": 61.53846153846154,
+      "mean": 2.5549567340264483,
+      "median": 1.4341628051891542
+    },
+    "live": {
+      "n": 0,
+      "winRate": null,
+      "mean": null,
+      "median": null
+    }
+  }
+}

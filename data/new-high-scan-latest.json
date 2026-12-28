@@ -1,17 +1,49 @@
 {
-  "generatedAt": "2026-12-23T16:13:30.304Z",
-  "tradingDate": "2026-12-23",
+  "generatedAt": "2026-12-24T15:48:04.263Z",
+  "tradingDate": "2026-12-24",
   "warnings": [
-    "本地收盤快取只有 22 個交易日（要 250），初篩可能漏掉",
-    "1 檔在 Yahoo 上的歷史不到 251 個交易日，不判斷：6907",
-    "404 檔的 Yahoo 日線沒有今天或收盤對不上，今天不判斷：1101、1102、1103、1210、1215、1216、1229、1232、1301、1312 等"
+    "2 檔在 Yahoo 上的歷史不到 251 個交易日，不判斷：7710、7823"
   ],
   "universe": {
-    "candidates": 405,
-    "priced": 0
+    "candidates": 81,
+    "priced": 79
   },
-  "signals": [],
-  "others": [],
+  "signals": [
+    {
+      "code": "6199",
+      "name": "天品",
+      "market": "tpex",
+      "close": 190,
+      "chg": 1.33,
+      "prevHigh": 188.5,
+      "prevHighDate": "2026-12-21",
+      "gap": 3,
+      "stop": 187.81,
+      "risk": 1.15,
+      "ma20": 181,
+      "money20": 1576,
+      "limitUp": false,
+      "dup": true
+    }
+  ],
+  "others": [
+    {
+      "code": "6922",
+      "name": "宸曜",
+      "market": "tpex",
+      "close": 266,
+      "chg": 9.92,
+      "prevHigh": 260,
+      "prevHighDate": "2026-12-21",
+      "gap": 3,
+      "stop": 256.24,
+      "risk": 3.67,
+      "ma20": 218,
+      "money20": 112,
+      "limitUp": true,
+      "dup": false
+    }
+  ],
   "positions": {
     "open": [
       {
@@ -29,10 +61,10 @@
         "d60": {
           "status": "open"
         },
-        "lastClose": 187,
-        "lastDate": "2026-12-22",
-        "ret": 19.27,
-        "held": 39
+        "lastClose": 190,
+        "lastDate": "2026-12-24",
+        "ret": 21.19,
+        "held": 41
       },
       {
         "code": "6782",
@@ -49,10 +81,10 @@
         "d60": {
           "status": "open"
         },
-        "lastClose": 345.5,
-        "lastDate": "2026-12-22",
-        "ret": 10.67,
-        "held": 18
+        "lastClose": 361,
+        "lastDate": "2026-12-24",
+        "ret": 15.66,
+        "held": 20
       },
       {
         "code": "6199",
@@ -69,10 +101,10 @@
         "d60": {
           "status": "open"
         },
-        "lastClose": 187,
-        "lastDate": "2026-12-22",
-        "ret": 6.56,
-        "held": 15
+        "lastClose": 190,
+        "lastDate": "2026-12-24",
+        "ret": 8.28,
+        "held": 17
       },
       {
         "code": "2254",
@@ -89,10 +121,10 @@
         "d60": {
           "status": "open"
         },
-        "lastClose": 136.5,
-        "lastDate": "2026-12-22",
-        "ret": 19.14,
-        "held": 12
+        "lastClose": 141,
+        "lastDate": "2026-12-24",
+        "ret": 23.08,
+        "held": 14
       },
       {
         "code": "4105",
@@ -109,10 +141,10 @@
         "d60": {
           "status": "open"
         },
-        "lastClose": 90.1,
-        "lastDate": "2026-12-22",
-        "ret": 5.65,
-        "held": 8
+        "lastClose": 92,
+        "lastDate": "2026-12-24",
+        "ret": 7.89,
+        "held": 10
       },
       {
         "code": "8272",
@@ -129,10 +161,10 @@
         "d60": {
           "status": "open"
         },
-        "lastClose": 200.5,
-        "lastDate": "2026-12-22",
-        "ret": 59.8,
-        "held": 8
+        "lastClose": 221.5,
+        "lastDate": "2026-12-24",
+        "ret": 76.6,
+        "held": 10
       },
       {
         "code": "2412",
@@ -149,10 +181,10 @@
         "d60": {
           "status": "open"
         },
-        "lastClose": 172.5,
-        "lastDate": "2026-12-22",
-        "ret": -0.6,
-        "held": 5
+        "lastClose": 170,
+        "lastDate": "2026-12-24",
+        "ret": -2.05,
+        "held": 7
       },
       {
         "code": "7765",
@@ -169,10 +201,10 @@
         "d60": {
           "status": "open"
         },
-        "lastClose": 614,
-        "lastDate": "2026-12-22",
-        "ret": 31.73,
-        "held": 5
+        "lastClose": 688,
+        "lastDate": "2026-12-24",
+        "ret": 47.68,
+        "held": 7
       }
     ],
     "closed": [

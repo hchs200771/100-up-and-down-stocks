@@ -1,1240 +1,1747 @@
 {
-  "timestamp": "2026-12-19T22:20:42+08:00",
-  "tradingDate": "2026-12-18",
+  "timestamp": "2026-12-24T23:47:59+08:00",
+  "tradingDate": "2026-12-24",
   "index": {
-    "close": 38437.38,
-    "change": 170.15,
-    "prev": 38267.23
+    "close": 38040.02,
+    "change": 768.89,
+    "prev": 37271.13
   },
-  "calibration": 1.0289,
+  "calibration": 1.0037,
   "totals": {
-    "up": 499.57,
-    "down": -329.33,
-    "net": 170.15,
-    "abs": 828.9,
-    "offset": 658.75
+    "up": 818.64,
+    "down": -49.77,
+    "net": 768.89,
+    "abs": 868.41,
+    "offset": 99.52
   },
   "coverage": {
-    "priced": 1405,
-    "matched": 1099
+    "priced": 1406,
+    "matched": 1091
   },
   "sectors": [
     {
       "name": "半導體",
-      "points": 213.01,
-      "absPoints": 394.87,
-      "upPoints": 303.94,
-      "downPoints": 90.93,
+      "points": 455.67,
+      "absPoints": 499.17,
+      "upPoints": 477.42,
+      "downPoints": 21.75,
       "count": 97,
       "top": [
         {
           "code": "2330",
           "name": "台積電",
           "industry": "半導體",
-          "pct": 1.67,
-          "points": 284.44
-        },
-        {
-          "code": "2408",
-          "name": "南亞科",
-          "industry": "半導體",
-          "pct": -8.98,
-          "points": -30.82
-        },
-        {
-          "code": "2344",
-          "name": "華邦電",
-          "industry": "半導體",
-          "pct": -9.78,
-          "points": -16.27
-        },
-        {
-          "code": "3711",
-          "name": "日月光投控",
-          "industry": "半導體",
-          "pct": -1.5,
-          "points": -11.25
-        },
-        {
-          "code": "2454",
-          "name": "聯發科",
-          "industry": "半導體",
-          "pct": 0.55,
-          "points": 10.06
-        },
-        {
-          "code": "3189",
-          "name": "景碩",
-          "industry": "半導體",
-          "pct": -7.95,
-          "points": -5.86
+          "pct": 2.66,
+          "points": 436.03
         },
         {
           "code": "3443",
           "name": "創意",
           "industry": "半導體",
-          "pct": -1.96,
-          "points": -5.67
+          "pct": 6.88,
+          "points": 17
         },
         {
-          "code": "7769",
-          "name": "鴻勁",
+          "code": "3711",
+          "name": "日月光投控",
           "industry": "半導體",
-          "pct": -3.17,
-          "points": -5.07
+          "pct": 2.32,
+          "points": 15.78
+        },
+        {
+          "code": "2408",
+          "name": "南亞科",
+          "industry": "半導體",
+          "pct": -2.35,
+          "points": -6.86
+        },
+        {
+          "code": "2379",
+          "name": "瑞昱",
+          "industry": "半導體",
+          "pct": -3.04,
+          "points": -4.1
+        },
+        {
+          "code": "2344",
+          "name": "華邦電",
+          "industry": "半導體",
+          "pct": -1.9,
+          "points": -2.74
+        },
+        {
+          "code": "2454",
+          "name": "聯發科",
+          "industry": "半導體",
+          "pct": 0.14,
+          "points": 2.45
+        },
+        {
+          "code": "3661",
+          "name": "世芯-KY",
+          "industry": "半導體",
+          "pct": -1.79,
+          "points": -1.98
+        }
+      ]
+    },
+    {
+      "name": "電子零組件",
+      "points": 120.18,
+      "absPoints": 122.62,
+      "upPoints": 121.4,
+      "downPoints": 1.22,
+      "count": 105,
+      "top": [
+        {
+          "code": "2308",
+          "name": "台達電",
+          "industry": "電子零組件",
+          "pct": 4.55,
+          "points": 35.73
+        },
+        {
+          "code": "3653",
+          "name": "健策",
+          "industry": "電子零組件",
+          "pct": 9.93,
+          "points": 20.03
+        },
+        {
+          "code": "2383",
+          "name": "台光電",
+          "industry": "電子零組件",
+          "pct": 5.18,
+          "points": 17.53
+        },
+        {
+          "code": "3037",
+          "name": "欣興",
+          "industry": "電子零組件",
+          "pct": 5.45,
+          "points": 14.57
+        },
+        {
+          "code": "2059",
+          "name": "川湖",
+          "industry": "電子零組件",
+          "pct": 5.84,
+          "points": 8.89
+        },
+        {
+          "code": "2368",
+          "name": "金像電",
+          "industry": "電子零組件",
+          "pct": 4.26,
+          "points": 4.06
+        },
+        {
+          "code": "8046",
+          "name": "南電",
+          "industry": "電子零組件",
+          "pct": 3.26,
+          "points": 2.86
+        },
+        {
+          "code": "2313",
+          "name": "華通",
+          "industry": "電子零組件",
+          "pct": 4.39,
+          "points": 2.83
         }
       ]
     },
     {
       "name": "電腦及週邊",
-      "points": 44.06,
-      "absPoints": 68.02,
-      "upPoints": 56.04,
-      "downPoints": 11.98,
+      "points": 72.76,
+      "absPoints": 78.46,
+      "upPoints": 75.61,
+      "downPoints": 2.85,
       "count": 65,
       "top": [
-        {
-          "code": "2395",
-          "name": "研華",
-          "industry": "電腦及週邊",
-          "pct": 9.92,
-          "points": 19.13
-        },
-        {
-          "code": "2382",
-          "name": "廣達",
-          "industry": "電腦及週邊",
-          "pct": 3.88,
-          "points": 13.52
-        },
         {
           "code": "3017",
           "name": "奇鋐",
           "industry": "電腦及週邊",
-          "pct": -2.91,
-          "points": -9.27
+          "pct": 9.93,
+          "points": 25.33
         },
         {
           "code": "6669",
           "name": "緯穎",
           "industry": "電腦及週邊",
-          "pct": 2.24,
-          "points": 6.41
-        },
-        {
-          "code": "3231",
-          "name": "緯創",
-          "industry": "電腦及週邊",
-          "pct": 3.13,
-          "points": 4.84
-        },
-        {
-          "code": "2357",
-          "name": "華碩",
-          "industry": "電腦及週邊",
-          "pct": 1.19,
-          "points": 2.09
+          "pct": 8.41,
+          "points": 23.21
         },
         {
           "code": "2301",
           "name": "光寶科",
           "industry": "電腦及週邊",
-          "pct": -1.17,
-          "points": -1.78
+          "pct": 6.97,
+          "points": 9.74
         },
         {
-          "code": "6414",
-          "name": "樺漢",
+          "code": "2382",
+          "name": "廣達",
           "industry": "電腦及週邊",
-          "pct": 8.59,
-          "points": 1.33
+          "pct": 2.25,
+          "points": 8.16
+        },
+        {
+          "code": "3231",
+          "name": "緯創",
+          "industry": "電腦及週邊",
+          "pct": 2.44,
+          "points": 3.67
+        },
+        {
+          "code": "2395",
+          "name": "研華",
+          "industry": "電腦及週邊",
+          "pct": -0.74,
+          "points": -1.6
+        },
+        {
+          "code": "2376",
+          "name": "技嘉",
+          "industry": "電腦及週邊",
+          "pct": 1.9,
+          "points": 0.99
+        },
+        {
+          "code": "3706",
+          "name": "神達",
+          "industry": "電腦及週邊",
+          "pct": 2.88,
+          "points": 0.94
         }
       ]
     },
     {
       "name": "其他電子",
-      "points": 26.76,
-      "absPoints": 40.92,
-      "upPoints": 33.84,
-      "downPoints": 7.08,
+      "points": 32.98,
+      "absPoints": 35.26,
+      "upPoints": 34.12,
+      "downPoints": 1.14,
       "count": 47,
       "top": [
         {
           "code": "2317",
           "name": "鴻海",
           "industry": "其他電子",
-          "pct": 3.01,
-          "points": 28.67
+          "pct": 2.51,
+          "points": 23.67
         },
         {
           "code": "2360",
           "name": "致茂",
           "industry": "其他電子",
-          "pct": -3.24,
-          "points": -4.4
-        },
-        {
-          "code": "2464",
-          "name": "盟立",
-          "industry": "其他電子",
-          "pct": 9.97,
-          "points": 1.29
+          "pct": 2.76,
+          "points": 3.12
         },
         {
           "code": "2474",
           "name": "可成",
           "industry": "其他電子",
-          "pct": -4,
-          "points": -1.27
+          "pct": 5.53,
+          "points": 1.63
         },
         {
-          "code": "4585",
-          "name": "達明",
+          "code": "6139",
+          "name": "亞翔",
           "industry": "其他電子",
-          "pct": 9.87,
-          "points": 0.76
-        },
-        {
-          "code": "8021",
-          "name": "尖點",
-          "industry": "其他電子",
-          "pct": -5.84,
-          "points": -0.64
-        },
-        {
-          "code": "2359",
-          "name": "所羅門",
-          "industry": "其他電子",
-          "pct": 9.95,
-          "points": 0.56
+          "pct": 2.42,
+          "points": 1.01
         },
         {
           "code": "6409",
           "name": "旭隼",
           "industry": "其他電子",
-          "pct": 2.35,
-          "points": 0.47
-        }
-      ]
-    },
-    {
-      "name": "電機機械",
-      "points": 18.49,
-      "absPoints": 22.01,
-      "upPoints": 20.25,
-      "downPoints": 1.76,
-      "count": 48,
-      "top": [
-        {
-          "code": "1519",
-          "name": "華城",
-          "industry": "電機機械",
-          "pct": 5.65,
-          "points": 3.59
+          "pct": -4.33,
+          "points": -0.94
         },
         {
-          "code": "8996",
-          "name": "高力",
-          "industry": "電機機械",
-          "pct": 9.24,
-          "points": 3.37
+          "code": "2464",
+          "name": "盟立",
+          "industry": "其他電子",
+          "pct": 7.1,
+          "points": 0.88
         },
         {
-          "code": "2049",
-          "name": "上銀",
-          "industry": "電機機械",
-          "pct": 8.58,
-          "points": 3.05
-        },
-        {
-          "code": "1590",
-          "name": "亞德客-KY",
-          "industry": "電機機械",
-          "pct": 4.34,
-          "points": 2.63
-        },
-        {
-          "code": "7750",
-          "name": "新代",
-          "industry": "電機機械",
-          "pct": 7.59,
-          "points": 2.59
-        },
-        {
-          "code": "3167",
-          "name": "大量",
-          "industry": "電機機械",
-          "pct": -6.28,
-          "points": -1.01
-        },
-        {
-          "code": "4576",
-          "name": "大銀微系統",
-          "industry": "電機機械",
-          "pct": 9.92,
-          "points": 0.98
-        },
-        {
-          "code": "1560",
-          "name": "中砂",
-          "industry": "電機機械",
-          "pct": -2.21,
-          "points": -0.67
-        }
-      ]
-    },
-    {
-      "name": "建材營造",
-      "points": 6.1,
-      "absPoints": 7.1,
-      "upPoints": 6.6,
-      "downPoints": 0.5,
-      "count": 55,
-      "top": [
-        {
-          "code": "2923",
-          "name": "鼎固-KY",
-          "industry": "建材營造",
-          "pct": 6.82,
-          "points": 0.98
-        },
-        {
-          "code": "2539",
-          "name": "櫻花建",
-          "industry": "建材營造",
-          "pct": 5.87,
-          "points": 0.73
-        },
-        {
-          "code": "5522",
-          "name": "遠雄",
-          "industry": "建材營造",
-          "pct": 4.55,
+          "code": "3030",
+          "name": "德律",
+          "industry": "其他電子",
+          "pct": 4.65,
           "points": 0.69
         },
         {
-          "code": "2548",
-          "name": "華固",
-          "industry": "建材營造",
-          "pct": 5.45,
-          "points": 0.58
+          "code": "6196",
+          "name": "帆宣",
+          "industry": "其他電子",
+          "pct": 3.15,
+          "points": 0.61
+        }
+      ]
+    },
+    {
+      "name": "金融保險",
+      "points": 27.43,
+      "absPoints": 41.69,
+      "upPoints": 34.56,
+      "downPoints": 7.13,
+      "count": 31,
+      "top": [
+        {
+          "code": "2891",
+          "name": "中信金",
+          "industry": "金融保險",
+          "pct": 2.17,
+          "points": 7.22
         },
         {
-          "code": "1808",
-          "name": "潤隆",
-          "industry": "建材營造",
-          "pct": 6.85,
-          "points": 0.57
+          "code": "2882",
+          "name": "國泰金",
+          "industry": "金融保險",
+          "pct": 1.38,
+          "points": 5.83
         },
         {
-          "code": "2542",
-          "name": "興富發",
-          "industry": "建材營造",
-          "pct": 2.26,
-          "points": 0.57
+          "code": "2880",
+          "name": "華南金",
+          "industry": "金融保險",
+          "pct": 3.39,
+          "points": 5.16
         },
         {
-          "code": "2597",
-          "name": "潤弘",
-          "industry": "建材營造",
-          "pct": -1.82,
-          "points": -0.34
+          "code": "2887",
+          "name": "台新新光金",
+          "industry": "金融保險",
+          "pct": 2.07,
+          "points": 4.99
         },
         {
-          "code": "2524",
-          "name": "京城",
-          "industry": "建材營造",
-          "pct": 9.97,
-          "points": 0.33
+          "code": "2881",
+          "name": "富邦金",
+          "industry": "金融保險",
+          "pct": -0.8,
+          "points": -4.28
+        },
+        {
+          "code": "2890",
+          "name": "永豐金",
+          "industry": "金融保險",
+          "pct": 2.19,
+          "points": 3.3
+        },
+        {
+          "code": "2883",
+          "name": "凱基金",
+          "industry": "金融保險",
+          "pct": 2.14,
+          "points": 3.11
+        },
+        {
+          "code": "2885",
+          "name": "元大金",
+          "industry": "金融保險",
+          "pct": 0.87,
+          "points": 2.16
         }
       ]
     },
     {
       "name": "通信網路",
-      "points": 5.45,
-      "absPoints": 11.71,
-      "upPoints": 8.58,
-      "downPoints": 3.13,
-      "count": 48,
+      "points": 16.34,
+      "absPoints": 21.7,
+      "upPoints": 19.02,
+      "downPoints": 2.68,
+      "count": 46,
       "top": [
-        {
-          "code": "2412",
-          "name": "中華電",
-          "industry": "通信網路",
-          "pct": 0.88,
-          "points": 3.65
-        },
         {
           "code": "2345",
           "name": "智邦",
           "industry": "通信網路",
-          "pct": 0.55,
-          "points": 1.76
+          "pct": 6.35,
+          "points": 16.3
         },
         {
-          "code": "3045",
-          "name": "台灣大",
+          "code": "2412",
+          "name": "中華電",
           "industry": "通信網路",
-          "pct": 1.18,
-          "points": 1.75
-        },
-        {
-          "code": "2455",
-          "name": "全新",
-          "industry": "通信網路",
-          "pct": -7.23,
-          "points": -1.32
+          "pct": 0.29,
+          "points": 1.19
         },
         {
           "code": "4904",
           "name": "遠傳",
           "industry": "通信網路",
-          "pct": 0.49,
-          "points": 0.57
+          "pct": -0.98,
+          "points": -1.1
+        },
+        {
+          "code": "5388",
+          "name": "中磊",
+          "industry": "通信網路",
+          "pct": 7.35,
+          "points": 0.7
         },
         {
           "code": "6285",
           "name": "啟碁",
           "industry": "通信網路",
-          "pct": -1.37,
-          "points": -0.54
+          "pct": -1.24,
+          "points": -0.53
         },
         {
-          "code": "6442",
-          "name": "光聖",
+          "code": "2485",
+          "name": "兆赫",
           "industry": "通信網路",
-          "pct": -1.26,
-          "points": -0.31
+          "pct": -7.76,
+          "points": -0.29
         },
         {
-          "code": "3596",
-          "name": "智易",
+          "code": "6416",
+          "name": "瑞祺電通",
           "industry": "通信網路",
-          "pct": 2.61,
-          "points": 0.28
-        }
-      ]
-    },
-    {
-      "name": "運動休閒",
-      "points": 2.92,
-      "absPoints": 2.92,
-      "upPoints": 2.92,
-      "downPoints": 0,
-      "count": 18,
-      "top": [
-        {
-          "code": "9921",
-          "name": "巨大",
-          "industry": "運動休閒",
-          "pct": 9.89,
-          "points": 1.03
-        },
-        {
-          "code": "1736",
-          "name": "喬山",
-          "industry": "運動休閒",
-          "pct": 4.43,
-          "points": 0.43
-        },
-        {
-          "code": "9914",
-          "name": "美利達",
-          "industry": "運動休閒",
-          "pct": 6.04,
-          "points": 0.35
-        },
-        {
-          "code": "8478",
-          "name": "東哥遊艇",
-          "industry": "運動休閒",
-          "pct": 6.45,
-          "points": 0.21
-        },
-        {
-          "code": "9904",
-          "name": "寶成",
-          "industry": "運動休閒",
-          "pct": 0.84,
-          "points": 0.18
-        },
-        {
-          "code": "6670",
-          "name": "復盛應用",
-          "industry": "運動休閒",
-          "pct": 1.39,
+          "pct": 4.42,
           "points": 0.17
         },
         {
-          "code": "6768",
-          "name": "志強-KY",
-          "industry": "運動休閒",
-          "pct": 3.13,
-          "points": 0.11
-        },
-        {
-          "code": "9802",
-          "name": "鈺齊-KY",
-          "industry": "運動休閒",
-          "pct": 2.42,
-          "points": 0.09
+          "code": "3704",
+          "name": "合勤控",
+          "industry": "通信網路",
+          "pct": -2.15,
+          "points": -0.15
         }
       ]
     },
     {
       "name": "電子通路",
-      "points": 2.83,
-      "absPoints": 5.27,
-      "upPoints": 4.05,
-      "downPoints": 1.22,
+      "points": 11.73,
+      "absPoints": 11.95,
+      "upPoints": 11.84,
+      "downPoints": 0.11,
       "count": 22,
       "top": [
         {
           "code": "3036",
           "name": "文曄",
           "industry": "電子通路",
-          "pct": 4.3,
-          "points": 3.38
-        },
-        {
-          "code": "2347",
-          "name": "聯強",
-          "industry": "電子通路",
-          "pct": -1.34,
-          "points": -0.52
-        },
-        {
-          "code": "5434",
-          "name": "崇越",
-          "industry": "電子通路",
-          "pct": -1.79,
-          "points": -0.46
+          "pct": 8.33,
+          "points": 6.79
         },
         {
           "code": "3702",
           "name": "大聯大",
           "industry": "電子通路",
-          "pct": 0.59,
-          "points": 0.27
+          "pct": 8.23,
+          "points": 3.85
         },
         {
-          "code": "3055",
-          "name": "蔚華科",
+          "code": "2347",
+          "name": "聯強",
           "industry": "電子通路",
-          "pct": -4.53,
-          "points": -0.2
-        },
-        {
-          "code": "8112",
-          "name": "至上",
-          "industry": "電子通路",
-          "pct": 0.78,
-          "points": 0.11
-        },
-        {
-          "code": "8070",
-          "name": "長華*",
-          "industry": "電子通路",
-          "pct": 1.13,
-          "points": 0.1
+          "pct": 0.96,
+          "points": 0.36
         },
         {
           "code": "3010",
           "name": "華立",
           "industry": "電子通路",
-          "pct": 0.93,
-          "points": 0.08
-        }
-      ]
-    },
-    {
-      "name": "食品",
-      "points": 2.21,
-      "absPoints": 2.57,
-      "upPoints": 2.39,
-      "downPoints": 0.18,
-      "count": 24,
-      "top": [
-        {
-          "code": "1216",
-          "name": "統一",
-          "industry": "食品",
-          "pct": 1.05,
-          "points": 1.42
+          "pct": 3.2,
+          "points": 0.28
         },
         {
-          "code": "1227",
-          "name": "佳格",
-          "industry": "食品",
-          "pct": 4.42,
-          "points": 0.29
+          "code": "8112",
+          "name": "至上",
+          "industry": "電子通路",
+          "pct": 1.41,
+          "points": 0.19
         },
         {
-          "code": "1229",
-          "name": "聯華",
-          "industry": "食品",
-          "pct": 0.73,
-          "points": 0.17
+          "code": "3028",
+          "name": "增你強",
+          "industry": "電子通路",
+          "pct": 2.33,
+          "points": 0.1
         },
         {
-          "code": "1210",
-          "name": "大成",
-          "industry": "食品",
-          "pct": 0.96,
-          "points": 0.14
-        },
-        {
-          "code": "1232",
-          "name": "大統益",
-          "industry": "食品",
-          "pct": -1.12,
-          "points": -0.1
-        },
-        {
-          "code": "1215",
-          "name": "卜蜂",
-          "industry": "食品",
-          "pct": 0.96,
+          "code": "3033",
+          "name": "威健",
+          "industry": "電子通路",
+          "pct": 1.59,
           "points": 0.09
         },
         {
-          "code": "1231",
-          "name": "聯華食",
-          "industry": "食品",
-          "pct": 1.01,
-          "points": 0.07
-        },
-        {
-          "code": "1235",
-          "name": "興泰",
-          "industry": "食品",
-          "pct": 3.32,
-          "points": 0.06
+          "code": "3055",
+          "name": "蔚華科",
+          "industry": "電子通路",
+          "pct": -2.67,
+          "points": -0.09
         }
       ]
     },
     {
-      "name": "鋼鐵",
-      "points": 2.08,
-      "absPoints": 3.26,
-      "upPoints": 2.67,
-      "downPoints": 0.59,
-      "count": 31,
+      "name": "電機機械",
+      "points": 8.59,
+      "absPoints": 11.35,
+      "upPoints": 9.97,
+      "downPoints": 1.38,
+      "count": 48,
       "top": [
         {
-          "code": "2002",
-          "name": "中鋼",
-          "industry": "鋼鐵",
-          "pct": 2.34,
-          "points": 1.97
+          "code": "8996",
+          "name": "高力",
+          "industry": "電機機械",
+          "pct": 7.05,
+          "points": 2.29
         },
         {
-          "code": "2015",
-          "name": "豐興",
-          "industry": "鋼鐵",
-          "pct": 3.06,
+          "code": "1519",
+          "name": "華城",
+          "industry": "電機機械",
+          "pct": 3.56,
+          "points": 2.23
+        },
+        {
+          "code": "2049",
+          "name": "上銀",
+          "industry": "電機機械",
+          "pct": 4.09,
+          "points": 1.68
+        },
+        {
+          "code": "1590",
+          "name": "亞德客-KY",
+          "industry": "電機機械",
+          "pct": 2.49,
+          "points": 1.53
+        },
+        {
+          "code": "4583",
+          "name": "台灣精銳",
+          "industry": "電機機械",
+          "pct": -7.66,
+          "points": -0.74
+        },
+        {
+          "code": "1503",
+          "name": "士電",
+          "industry": "電機機械",
+          "pct": 2.38,
+          "points": 0.64
+        },
+        {
+          "code": "7750",
+          "name": "新代",
+          "industry": "電機機械",
+          "pct": -1.55,
+          "points": -0.55
+        },
+        {
+          "code": "1504",
+          "name": "東元",
+          "industry": "電機機械",
+          "pct": 0.84,
+          "points": 0.36
+        }
+      ]
+    },
+    {
+      "name": "油電燃氣",
+      "points": 4.94,
+      "absPoints": 5.04,
+      "upPoints": 4.99,
+      "downPoints": 0.05,
+      "count": 8,
+      "top": [
+        {
+          "code": "6505",
+          "name": "台塑化",
+          "industry": "油電燃氣",
+          "pct": 2.13,
+          "points": 4.66
+        },
+        {
+          "code": "8926",
+          "name": "台汽電",
+          "industry": "油電燃氣",
+          "pct": 2.31,
           "points": 0.33
         },
         {
-          "code": "2033",
-          "name": "佳大",
-          "industry": "鋼鐵",
-          "pct": -5.99,
-          "points": -0.17
+          "code": "8908",
+          "name": "欣雄",
+          "industry": "油電燃氣",
+          "pct": -0.9,
+          "points": -0.03
         },
         {
-          "code": "2027",
-          "name": "大成鋼",
-          "industry": "鋼鐵",
-          "pct": -0.32,
-          "points": -0.12
+          "code": "9908",
+          "name": "大台北",
+          "industry": "油電燃氣",
+          "pct": -0.18,
+          "points": -0.01
         },
         {
-          "code": "2014",
-          "name": "中鴻",
-          "industry": "鋼鐵",
-          "pct": 1.98,
-          "points": 0.11
+          "code": "9918",
+          "name": "欣天然",
+          "industry": "油電燃氣",
+          "pct": -0.24,
+          "points": -0.01
         },
         {
-          "code": "2211",
-          "name": "長榮鋼",
-          "industry": "鋼鐵",
-          "pct": -1.05,
-          "points": -0.1
+          "code": "2616",
+          "name": "山隆",
+          "industry": "油電燃氣",
+          "pct": -0.48,
+          "points": 0
         },
         {
-          "code": "2010",
-          "name": "春源",
-          "industry": "鋼鐵",
-          "pct": 1.64,
+          "code": "9931",
+          "name": "欣高",
+          "industry": "油電燃氣",
+          "pct": 0.29,
+          "points": 0
+        },
+        {
+          "code": "9937",
+          "name": "全國",
+          "industry": "油電燃氣",
+          "pct": 0,
+          "points": 0
+        }
+      ]
+    },
+    {
+      "name": "塑膠",
+      "points": 3.3,
+      "absPoints": 3.34,
+      "upPoints": 3.32,
+      "downPoints": 0.02,
+      "count": 21,
+      "top": [
+        {
+          "code": "1301",
+          "name": "台塑",
+          "industry": "塑膠",
+          "pct": 1.37,
+          "points": 1.56
+        },
+        {
+          "code": "1326",
+          "name": "台化",
+          "industry": "塑膠",
+          "pct": 1.18,
+          "points": 1.25
+        },
+        {
+          "code": "1314",
+          "name": "中石化",
+          "industry": "塑膠",
+          "pct": 2.67,
+          "points": 0.21
+        },
+        {
+          "code": "1312",
+          "name": "國喬",
+          "industry": "塑膠",
+          "pct": 2.46,
+          "points": 0.12
+        },
+        {
+          "code": "1325",
+          "name": "恆大",
+          "industry": "塑膠",
+          "pct": 9.96,
           "points": 0.07
         },
         {
-          "code": "2031",
-          "name": "新光鋼",
-          "industry": "鋼鐵",
-          "pct": -1.06,
-          "points": -0.05
+          "code": "1304",
+          "name": "台聚",
+          "industry": "塑膠",
+          "pct": -0.51,
+          "points": -0.02
+        },
+        {
+          "code": "1307",
+          "name": "三芳",
+          "industry": "塑膠",
+          "pct": 0.59,
+          "points": 0.02
+        },
+        {
+          "code": "1308",
+          "name": "亞聚",
+          "industry": "塑膠",
+          "pct": 0.94,
+          "points": 0.02
+        }
+      ]
+    },
+    {
+      "name": "橡膠",
+      "points": 2.62,
+      "absPoints": 2.64,
+      "upPoints": 2.63,
+      "downPoints": 0.01,
+      "count": 11,
+      "top": [
+        {
+          "code": "2105",
+          "name": "正新",
+          "industry": "橡膠",
+          "pct": 8.12,
+          "points": 2.23
+        },
+        {
+          "code": "2103",
+          "name": "台橡",
+          "industry": "橡膠",
+          "pct": 2,
+          "points": 0.1
+        },
+        {
+          "code": "2101",
+          "name": "南港",
+          "industry": "橡膠",
+          "pct": 1.2,
+          "points": 0.07
+        },
+        {
+          "code": "2102",
+          "name": "泰豐",
+          "industry": "橡膠",
+          "pct": 3.56,
+          "points": 0.07
+        },
+        {
+          "code": "2108",
+          "name": "南帝",
+          "industry": "橡膠",
+          "pct": 1.43,
+          "points": 0.05
+        },
+        {
+          "code": "2106",
+          "name": "建大",
+          "industry": "橡膠",
+          "pct": 1.13,
+          "points": 0.04
+        },
+        {
+          "code": "2104",
+          "name": "國際中橡",
+          "industry": "橡膠",
+          "pct": 1.14,
+          "points": 0.03
+        },
+        {
+          "code": "2107",
+          "name": "厚生",
+          "industry": "橡膠",
+          "pct": 0.73,
+          "points": 0.02
+        }
+      ]
+    },
+    {
+      "name": "建材營造",
+      "points": 2.27,
+      "absPoints": 3.31,
+      "upPoints": 2.79,
+      "downPoints": 0.52,
+      "count": 55,
+      "top": [
+        {
+          "code": "2597",
+          "name": "潤弘",
+          "industry": "建材營造",
+          "pct": 4.39,
+          "points": 0.81
+        },
+        {
+          "code": "2542",
+          "name": "興富發",
+          "industry": "建材營造",
+          "pct": 1.73,
+          "points": 0.43
+        },
+        {
+          "code": "2923",
+          "name": "鼎固-KY",
+          "industry": "建材營造",
+          "pct": -1.9,
+          "points": -0.29
+        },
+        {
+          "code": "2548",
+          "name": "華固",
+          "industry": "建材營造",
+          "pct": 2.17,
+          "points": 0.26
+        },
+        {
+          "code": "2539",
+          "name": "櫻花建",
+          "industry": "建材營造",
+          "pct": 1.79,
+          "points": 0.22
+        },
+        {
+          "code": "2504",
+          "name": "國產",
+          "industry": "建材營造",
+          "pct": 1.52,
+          "points": 0.18
+        },
+        {
+          "code": "1808",
+          "name": "潤隆",
+          "industry": "建材營造",
+          "pct": 1.86,
+          "points": 0.15
+        },
+        {
+          "code": "2520",
+          "name": "冠德",
+          "industry": "建材營造",
+          "pct": 2.16,
+          "points": 0.12
         }
       ]
     },
     {
       "name": "水泥",
-      "points": 1.82,
-      "absPoints": 1.86,
-      "upPoints": 1.84,
-      "downPoints": 0.02,
+      "points": 1.97,
+      "absPoints": 1.99,
+      "upPoints": 1.98,
+      "downPoints": 0.01,
       "count": 7,
       "top": [
         {
           "code": "1101",
           "name": "台泥",
           "industry": "水泥",
-          "pct": 1.94,
-          "points": 1.06
-        },
-        {
-          "code": "1102",
-          "name": "亞泥",
-          "industry": "水泥",
-          "pct": 1.73,
-          "points": 0.61
-        },
-        {
-          "code": "1103",
-          "name": "嘉泥",
-          "industry": "水泥",
-          "pct": 2.56,
-          "points": 0.08
+          "pct": 3.41,
+          "points": 1.84
         },
         {
           "code": "1110",
           "name": "東泥",
           "industry": "水泥",
-          "pct": 2.5,
-          "points": 0.06
+          "pct": 2.74,
+          "points": 0.07
+        },
+        {
+          "code": "1103",
+          "name": "嘉泥",
+          "industry": "水泥",
+          "pct": 0.82,
+          "points": 0.03
         },
         {
           "code": "1104",
           "name": "環泥",
           "industry": "水泥",
-          "pct": 0.59,
+          "pct": 0.6,
           "points": 0.03
         },
         {
           "code": "1108",
           "name": "幸福",
           "industry": "水泥",
-          "pct": -0.99,
+          "pct": -0.48,
           "points": -0.01
         },
         {
           "code": "1109",
           "name": "信大",
           "industry": "水泥",
-          "pct": -0.43,
-          "points": -0.01
-        }
-      ]
-    },
-    {
-      "name": "汽車",
-      "points": 1.72,
-      "absPoints": 2.2,
-      "upPoints": 1.96,
-      "downPoints": 0.24,
-      "count": 44,
-      "top": [
-        {
-          "code": "2258",
-          "name": "鴻華先進-創",
-          "industry": "汽車",
-          "pct": 3.29,
-          "points": 0.47
+          "pct": 0.44,
+          "points": 0.01
         },
         {
-          "code": "2207",
-          "name": "和泰車",
-          "industry": "汽車",
-          "pct": 0.36,
-          "points": 0.35
-        },
-        {
-          "code": "1319",
-          "name": "東陽",
-          "industry": "汽車",
-          "pct": 1.52,
-          "points": 0.2
-        },
-        {
-          "code": "2233",
-          "name": "宇隆",
-          "industry": "汽車",
-          "pct": 8.06,
-          "points": 0.16
-        },
-        {
-          "code": "1536",
-          "name": "和大",
-          "industry": "汽車",
-          "pct": 3.71,
-          "points": 0.12
-        },
-        {
-          "code": "1522",
-          "name": "堤維西",
-          "industry": "汽車",
-          "pct": 4.83,
-          "points": 0.1
-        },
-        {
-          "code": "2206",
-          "name": "三陽工業",
-          "industry": "汽車",
-          "pct": -0.66,
-          "points": -0.1
-        },
-        {
-          "code": "2201",
-          "name": "裕隆",
-          "industry": "汽車",
-          "pct": 0.88,
-          "points": 0.07
-        }
-      ]
-    },
-    {
-      "name": "紡織纖維",
-      "points": 1.28,
-      "absPoints": 2.72,
-      "upPoints": 2,
-      "downPoints": 0.72,
-      "count": 42,
-      "top": [
-        {
-          "code": "1402",
-          "name": "遠東新",
-          "industry": "紡織纖維",
-          "pct": 3.37,
-          "points": 1.43
-        },
-        {
-          "code": "1476",
-          "name": "儒鴻",
-          "industry": "紡織纖維",
-          "pct": -1.51,
-          "points": -0.52
-        },
-        {
-          "code": "1477",
-          "name": "聚陽",
-          "industry": "紡織纖維",
-          "pct": 0.84,
-          "points": 0.19
-        },
-        {
-          "code": "1440",
-          "name": "南紡",
-          "industry": "紡織纖維",
-          "pct": 3.33,
-          "points": 0.18
-        },
-        {
-          "code": "1434",
-          "name": "福懋",
-          "industry": "紡織纖維",
-          "pct": -0.66,
-          "points": -0.05
-        },
-        {
-          "code": "1444",
-          "name": "力麗",
-          "industry": "紡織纖維",
-          "pct": -2.13,
-          "points": -0.04
-        },
-        {
-          "code": "1459",
-          "name": "聯發",
-          "industry": "紡織纖維",
-          "pct": -3.3,
-          "points": -0.04
-        },
-        {
-          "code": "1409",
-          "name": "新纖",
-          "industry": "紡織纖維",
-          "pct": 0.23,
-          "points": 0.03
+          "code": "1102",
+          "name": "亞泥",
+          "industry": "水泥",
+          "pct": 0,
+          "points": 0
         }
       ]
     },
     {
       "name": "其他",
-      "points": 1.04,
-      "absPoints": 4.6,
-      "upPoints": 2.82,
-      "downPoints": 1.78,
-      "count": 62,
+      "points": 1.41,
+      "absPoints": 3.77,
+      "upPoints": 2.59,
+      "downPoints": 1.18,
+      "count": 60,
       "top": [
         {
           "code": "910322",
           "name": "康師傅-DR",
           "industry": "其他",
-          "pct": -2.5,
-          "points": -1.23
+          "pct": -1.06,
+          "points": -0.52
         },
         {
-          "code": "9939",
-          "name": "宏全",
+          "code": "9105",
+          "name": "泰金寶-DR",
           "industry": "其他",
-          "pct": 4.78,
-          "points": 0.56
-        },
-        {
-          "code": "9933",
-          "name": "中鼎",
-          "industry": "其他",
-          "pct": 2.71,
+          "pct": 2.37,
           "points": 0.45
-        },
-        {
-          "code": "8033",
-          "name": "雷虎",
-          "industry": "其他",
-          "pct": 5.76,
-          "points": 0.36
         },
         {
           "code": "9945",
           "name": "潤泰新",
           "industry": "其他",
-          "pct": 1.63,
+          "pct": 1.94,
+          "points": 0.43
+        },
+        {
+          "code": "5871",
+          "name": "中租-KY",
+          "industry": "其他",
+          "pct": 0.75,
+          "points": 0.37
+        },
+        {
+          "code": "6957",
+          "name": "裕慶-KY",
+          "industry": "其他",
+          "pct": 4.54,
           "points": 0.36
         },
         {
-          "code": "2348",
-          "name": "海悅",
+          "code": "6901",
+          "name": "鑽石投資",
           "industry": "其他",
-          "pct": 9.83,
-          "points": 0.26
+          "pct": -6.27,
+          "points": -0.23
         },
         {
-          "code": "9938",
-          "name": "百和",
+          "code": "9933",
+          "name": "中鼎",
           "industry": "其他",
-          "pct": 4.14,
-          "points": 0.12
+          "pct": -1.02,
+          "points": -0.18
         },
         {
-          "code": "9940",
-          "name": "信義",
+          "code": "9939",
+          "name": "宏全",
           "industry": "其他",
-          "pct": 2.98,
-          "points": 0.12
+          "pct": 1.1,
+          "points": 0.14
         }
       ]
     },
     {
-      "name": "數位雲端",
-      "points": 0.65,
-      "absPoints": 0.93,
-      "upPoints": 0.79,
-      "downPoints": 0.14,
-      "count": 13,
+      "name": "光電",
+      "points": 1.21,
+      "absPoints": 6.21,
+      "upPoints": 3.71,
+      "downPoints": 2.5,
+      "count": 68,
       "top": [
         {
-          "code": "8454",
-          "name": "富邦媒",
-          "industry": "數位雲端",
-          "pct": 2.97,
-          "points": 0.54
+          "code": "3008",
+          "name": "大立光",
+          "industry": "光電",
+          "pct": 0.65,
+          "points": 1
         },
         {
-          "code": "7765",
-          "name": "中華資安",
-          "industry": "數位雲端",
-          "pct": 1.78,
-          "points": 0.11
+          "code": "2466",
+          "name": "冠西電",
+          "industry": "光電",
+          "pct": 5.34,
+          "points": 0.98
         },
         {
-          "code": "6614",
-          "name": "資拓宏宇",
-          "industry": "數位雲端",
-          "pct": -4.29,
-          "points": -0.09
+          "code": "3481",
+          "name": "群創",
+          "industry": "光電",
+          "pct": -0.98,
+          "points": -0.74
         },
         {
-          "code": "7823",
-          "name": "奧義賽博-KY創",
-          "industry": "數位雲端",
-          "pct": 7.41,
-          "points": 0.07
+          "code": "2409",
+          "name": "友達",
+          "industry": "光電",
+          "pct": -1.4,
+          "points": -0.69
         },
         {
-          "code": "7722",
-          "name": "LINEPAY",
-          "industry": "數位雲端",
-          "pct": 1,
+          "code": "3563",
+          "name": "牧德",
+          "industry": "光電",
+          "pct": 1.8,
+          "points": 0.2
+        },
+        {
+          "code": "2486",
+          "name": "一詮",
+          "industry": "光電",
+          "pct": 2.17,
+          "points": 0.18
+        },
+        {
+          "code": "3406",
+          "name": "玉晶光",
+          "industry": "光電",
+          "pct": -0.76,
+          "points": -0.18
+        },
+        {
+          "code": "3714",
+          "name": "富采",
+          "industry": "光電",
+          "pct": -2.1,
+          "points": -0.18
+        }
+      ]
+    },
+    {
+      "name": "化學工業",
+      "points": 1.09,
+      "absPoints": 1.31,
+      "upPoints": 1.2,
+      "downPoints": 0.11,
+      "count": 28,
+      "top": [
+        {
+          "code": "4763",
+          "name": "材料*-KY",
+          "industry": "化學工業",
+          "pct": 4.63,
+          "points": 0.47
+        },
+        {
+          "code": "1717",
+          "name": "長興",
+          "industry": "化學工業",
+          "pct": 1.3,
+          "points": 0.22
+        },
+        {
+          "code": "4770",
+          "name": "上品",
+          "industry": "化學工業",
+          "pct": 1.67,
+          "points": 0.1
+        },
+        {
+          "code": "4766",
+          "name": "南寶",
+          "industry": "化學工業",
+          "pct": 0.87,
+          "points": 0.09
+        },
+        {
+          "code": "1714",
+          "name": "和桐",
+          "industry": "化學工業",
+          "pct": 1.26,
+          "points": 0.05
+        },
+        {
+          "code": "1709",
+          "name": "和益",
+          "industry": "化學工業",
+          "pct": 0.78,
           "points": 0.04
         },
         {
-          "code": "6906",
-          "name": "現觀科",
-          "industry": "數位雲端",
-          "pct": -3.83,
-          "points": -0.03
+          "code": "1722",
+          "name": "台肥",
+          "industry": "化學工業",
+          "pct": 0.42,
+          "points": 0.04
         },
         {
-          "code": "3130",
-          "name": "一零四",
-          "industry": "數位雲端",
-          "pct": 0.7,
-          "points": 0.02
-        },
-        {
-          "code": "6165",
-          "name": "浪凡",
-          "industry": "數位雲端",
-          "pct": 1.34,
-          "points": 0.01
+          "code": "1723",
+          "name": "中碳",
+          "industry": "化學工業",
+          "pct": 0.72,
+          "points": 0.04
         }
       ]
     },
     {
       "name": "居家生活",
-      "points": 0.63,
-      "absPoints": 0.65,
-      "upPoints": 0.64,
-      "downPoints": 0.01,
-      "count": 12,
+      "points": 0.84,
+      "absPoints": 0.84,
+      "upPoints": 0.84,
+      "downPoints": 0,
+      "count": 10,
       "top": [
         {
           "code": "8464",
           "name": "億豐",
           "industry": "居家生活",
-          "pct": 1.6,
-          "points": 0.51
-        },
-        {
-          "code": "8482",
-          "name": "商億-KY",
-          "industry": "居家生活",
-          "pct": 2.04,
-          "points": 0.03
-        },
-        {
-          "code": "9924",
-          "name": "福興",
-          "industry": "居家生活",
-          "pct": 1.76,
-          "points": 0.03
+          "pct": 2.45,
+          "points": 0.76
         },
         {
           "code": "7867",
           "name": "特力屋",
           "industry": "居家生活",
-          "pct": 1.55,
-          "points": 0.02
+          "pct": 1.94,
+          "points": 0.03
         },
         {
-          "code": "9934",
-          "name": "成霖",
+          "code": "6671",
+          "name": "三能-KY",
           "industry": "居家生活",
-          "pct": 1.59,
-          "points": 0.02
-        },
-        {
-          "code": "2062",
-          "name": "橋椿",
-          "industry": "居家生活",
-          "pct": 0.62,
-          "points": 0.01
-        },
-        {
-          "code": "3557",
-          "name": "嘉威",
-          "industry": "居家生活",
-          "pct": 2.31,
+          "pct": 1.77,
           "points": 0.01
         },
         {
           "code": "6807",
           "name": "峰源-KY",
           "industry": "居家生活",
-          "pct": -2.36,
-          "points": -0.01
+          "pct": 1.06,
+          "points": 0.01
+        },
+        {
+          "code": "9911",
+          "name": "櫻花",
+          "industry": "居家生活",
+          "pct": 0.25,
+          "points": 0.01
+        },
+        {
+          "code": "9934",
+          "name": "成霖",
+          "industry": "居家生活",
+          "pct": 0.96,
+          "points": 0.01
+        },
+        {
+          "code": "9935",
+          "name": "慶豐富",
+          "industry": "居家生活",
+          "pct": 1.25,
+          "points": 0.01
+        },
+        {
+          "code": "2062",
+          "name": "橋椿",
+          "industry": "居家生活",
+          "pct": -0.3,
+          "points": 0
+        }
+      ]
+    },
+    {
+      "name": "汽車",
+      "points": 0.79,
+      "absPoints": 1.39,
+      "upPoints": 1.09,
+      "downPoints": 0.3,
+      "count": 43,
+      "top": [
+        {
+          "code": "1536",
+          "name": "和大",
+          "industry": "汽車",
+          "pct": 9.91,
+          "points": 0.32
+        },
+        {
+          "code": "2207",
+          "name": "和泰車",
+          "industry": "汽車",
+          "pct": -0.18,
+          "points": -0.17
+        },
+        {
+          "code": "2227",
+          "name": "裕日車",
+          "industry": "汽車",
+          "pct": 3.53,
+          "points": 0.11
+        },
+        {
+          "code": "2254",
+          "name": "巨鎧精密-創",
+          "industry": "汽車",
+          "pct": 2.92,
+          "points": 0.08
+        },
+        {
+          "code": "1525",
+          "name": "江申",
+          "industry": "汽車",
+          "pct": 4.87,
+          "points": 0.07
+        },
+        {
+          "code": "2206",
+          "name": "三陽工業",
+          "industry": "汽車",
+          "pct": -0.5,
+          "points": -0.07
+        },
+        {
+          "code": "4569",
+          "name": "六方科-KY",
+          "industry": "汽車",
+          "pct": 5.69,
+          "points": 0.07
+        },
+        {
+          "code": "1563",
+          "name": "巧新",
+          "industry": "汽車",
+          "pct": 1.73,
+          "points": 0.05
         }
       ]
     },
     {
       "name": "貿易百貨",
-      "points": 0.5,
-      "absPoints": 0.56,
-      "upPoints": 0.53,
+      "points": 0.69,
+      "absPoints": 0.75,
+      "upPoints": 0.72,
       "downPoints": 0.03,
-      "count": 18,
+      "count": 17,
       "top": [
+        {
+          "code": "2912",
+          "name": "統一超",
+          "industry": "貿易百貨",
+          "pct": 0.75,
+          "points": 0.48
+        },
         {
           "code": "2915",
           "name": "潤泰全",
           "industry": "貿易百貨",
-          "pct": 1.26,
-          "points": 0.21
+          "pct": 0.72,
+          "points": 0.12
         },
         {
           "code": "2903",
           "name": "遠百",
           "industry": "貿易百貨",
-          "pct": 2.39,
-          "points": 0.2
+          "pct": 1.06,
+          "points": 0.09
         },
         {
-          "code": "2905",
-          "name": "三商",
+          "code": "2908",
+          "name": "特力",
           "industry": "貿易百貨",
-          "pct": 1.19,
-          "points": 0.05
-        },
-        {
-          "code": "2913",
-          "name": "農林",
-          "industry": "貿易百貨",
-          "pct": 1.6,
-          "points": 0.03
+          "pct": -0.46,
+          "points": -0.02
         },
         {
           "code": "2910",
           "name": "統領",
           "industry": "貿易百貨",
-          "pct": 1.36,
+          "pct": 1.79,
           "points": 0.02
         },
         {
-          "code": "5906",
-          "name": "台南-KY",
+          "code": "2901",
+          "name": "欣欣",
           "industry": "貿易百貨",
-          "pct": 3.86,
-          "points": 0.02
-        },
-        {
-          "code": "2945",
-          "name": "三商家購",
-          "industry": "貿易百貨",
-          "pct": -0.72,
+          "pct": -1.52,
           "points": -0.01
         },
         {
           "code": "4807",
           "name": "日成-KY",
           "industry": "貿易百貨",
-          "pct": -3.27,
-          "points": -0.01
+          "pct": 1.23,
+          "points": 0.01
+        },
+        {
+          "code": "2905",
+          "name": "三商",
+          "industry": "貿易百貨",
+          "pct": 0,
+          "points": 0
         }
       ]
     },
     {
       "name": "綠能環保",
-      "points": 0.26,
-      "absPoints": 1.66,
-      "upPoints": 0.96,
-      "downPoints": 0.7,
-      "count": 26,
+      "points": 0.63,
+      "absPoints": 1.47,
+      "upPoints": 1.05,
+      "downPoints": 0.42,
+      "count": 27,
       "top": [
         {
           "code": "6944",
           "name": "兆聯實業",
           "industry": "綠能環保",
-          "pct": 3.54,
-          "points": 0.62
-        },
-        {
-          "code": "7610",
-          "name": "聯友金屬-創",
-          "industry": "綠能環保",
-          "pct": -3.31,
-          "points": -0.48
-        },
-        {
-          "code": "2072",
-          "name": "世紀能源",
-          "industry": "綠能環保",
-          "pct": -1.75,
-          "points": -0.08
-        },
-        {
-          "code": "3708",
-          "name": "上緯投控",
-          "industry": "綠能環保",
-          "pct": 2.44,
-          "points": 0.06
+          "pct": 3.68,
+          "points": 0.64
         },
         {
           "code": "7786",
           "name": "東方風能",
           "industry": "綠能環保",
-          "pct": 1.03,
+          "pct": -4.59,
+          "points": -0.27
+        },
+        {
+          "code": "7610",
+          "name": "聯友金屬-創",
+          "industry": "綠能環保",
+          "pct": 1.04,
+          "points": 0.14
+        },
+        {
+          "code": "8422",
+          "name": "可寧衛*",
+          "industry": "綠能環保",
+          "pct": -0.88,
+          "points": -0.08
+        },
+        {
+          "code": "9930",
+          "name": "中聯資源",
+          "industry": "綠能環保",
+          "pct": 1.53,
+          "points": 0.07
+        },
+        {
+          "code": "3708",
+          "name": "上緯控股",
+          "industry": "綠能環保",
+          "pct": 1.73,
+          "points": 0.04
+        },
+        {
+          "code": "7818",
+          "name": "溢泰實業",
+          "industry": "綠能環保",
+          "pct": 1.33,
+          "points": 0.04
+        },
+        {
+          "code": "2072",
+          "name": "世紀能源",
+          "industry": "綠能環保",
+          "pct": -0.61,
+          "points": -0.03
+        }
+      ]
+    },
+    {
+      "name": "電器電纜",
+      "points": 0.57,
+      "absPoints": 0.63,
+      "upPoints": 0.6,
+      "downPoints": 0.03,
+      "count": 16,
+      "top": [
+        {
+          "code": "1605",
+          "name": "華新",
+          "industry": "電器電纜",
+          "pct": 0.69,
+          "points": 0.27
+        },
+        {
+          "code": "1604",
+          "name": "聲寶",
+          "industry": "電器電纜",
+          "pct": 9.79,
+          "points": 0.23
+        },
+        {
+          "code": "1608",
+          "name": "華榮",
+          "industry": "電器電纜",
+          "pct": 0.79,
+          "points": 0.04
+        },
+        {
+          "code": "1615",
+          "name": "大山",
+          "industry": "電器電纜",
+          "pct": 0.73,
+          "points": 0.02
+        },
+        {
+          "code": "1603",
+          "name": "華電",
+          "industry": "電器電纜",
+          "pct": -0.33,
+          "points": -0.01
+        },
+        {
+          "code": "1609",
+          "name": "大亞",
+          "industry": "電器電纜",
+          "pct": 0.18,
+          "points": 0.01
+        },
+        {
+          "code": "1614",
+          "name": "三洋電",
+          "industry": "電器電纜",
+          "pct": 0.5,
+          "points": 0.01
+        },
+        {
+          "code": "1616",
+          "name": "億泰",
+          "industry": "電器電纜",
+          "pct": -0.7,
+          "points": -0.01
+        }
+      ]
+    },
+    {
+      "name": "生技醫療",
+      "points": 0.44,
+      "absPoints": 3.68,
+      "upPoints": 2.06,
+      "downPoints": 1.62,
+      "count": 62,
+      "top": [
+        {
+          "code": "6446",
+          "name": "藥華藥",
+          "industry": "生技醫療",
+          "pct": -0.35,
+          "points": -0.65
+        },
+        {
+          "code": "7799",
+          "name": "禾榮科",
+          "industry": "生技醫療",
+          "pct": -1.87,
+          "points": -0.46
+        },
+        {
+          "code": "6472",
+          "name": "保瑞",
+          "industry": "生技醫療",
+          "pct": 2.28,
+          "points": 0.33
+        },
+        {
+          "code": "6550",
+          "name": "北極星藥業-KY",
+          "industry": "生技醫療",
+          "pct": -8.85,
+          "points": -0.26
+        },
+        {
+          "code": "6949",
+          "name": "沛爾*-創",
+          "industry": "生技醫療",
+          "pct": 1.78,
+          "points": 0.26
+        },
+        {
+          "code": "6541",
+          "name": "泰福-KY",
+          "industry": "生技醫療",
+          "pct": 9.96,
+          "points": 0.22
+        },
+        {
+          "code": "7827",
+          "name": "漢康-KY創",
+          "industry": "生技醫療",
+          "pct": 4.17,
+          "points": 0.15
+        },
+        {
+          "code": "1760",
+          "name": "寶齡富錦",
+          "industry": "生技醫療",
+          "pct": 8.81,
+          "points": 0.11
+        }
+      ]
+    },
+    {
+      "name": "紡織纖維",
+      "points": 0.42,
+      "absPoints": 0.56,
+      "upPoints": 0.49,
+      "downPoints": 0.07,
+      "count": 42,
+      "top": [
+        {
+          "code": "1402",
+          "name": "遠東新",
+          "industry": "紡織纖維",
+          "pct": 0.38,
+          "points": 0.16
+        },
+        {
+          "code": "1477",
+          "name": "聚陽",
+          "industry": "紡織纖維",
+          "pct": 0.52,
+          "points": 0.11
+        },
+        {
+          "code": "1423",
+          "name": "利華",
+          "industry": "紡織纖維",
+          "pct": 4.49,
+          "points": 0.04
+        },
+        {
+          "code": "4441",
+          "name": "振大環球",
+          "industry": "紡織纖維",
+          "pct": 1.1,
+          "points": 0.04
+        },
+        {
+          "code": "1419",
+          "name": "新紡",
+          "industry": "紡織纖維",
+          "pct": 0.55,
+          "points": 0.03
+        },
+        {
+          "code": "1440",
+          "name": "南紡",
+          "industry": "紡織纖維",
+          "pct": 0.47,
+          "points": 0.03
+        },
+        {
+          "code": "1413",
+          "name": "宏洲",
+          "industry": "紡織纖維",
+          "pct": 4.42,
+          "points": 0.02
+        },
+        {
+          "code": "1414",
+          "name": "東和",
+          "industry": "紡織纖維",
+          "pct": 1.36,
+          "points": 0.02
+        }
+      ]
+    },
+    {
+      "name": "鋼鐵",
+      "points": 0.33,
+      "absPoints": 0.81,
+      "upPoints": 0.57,
+      "downPoints": 0.24,
+      "count": 31,
+      "top": [
+        {
+          "code": "2006",
+          "name": "東和鋼鐵",
+          "industry": "鋼鐵",
+          "pct": -0.67,
+          "points": -0.13
+        },
+        {
+          "code": "2033",
+          "name": "佳大",
+          "industry": "鋼鐵",
+          "pct": 5.03,
+          "points": 0.12
+        },
+        {
+          "code": "2015",
+          "name": "豐興",
+          "industry": "鋼鐵",
+          "pct": 1.01,
+          "points": 0.11
+        },
+        {
+          "code": "2211",
+          "name": "長榮鋼",
+          "industry": "鋼鐵",
+          "pct": 0.64,
           "points": 0.06
         },
         {
-          "code": "6581",
-          "name": "鋼聯",
-          "industry": "綠能環保",
-          "pct": 1.39,
+          "code": "2023",
+          "name": "燁輝",
+          "industry": "鋼鐵",
+          "pct": 0.72,
           "points": 0.05
         },
         {
-          "code": "8341",
-          "name": "日友",
-          "industry": "綠能環保",
-          "pct": 1.71,
-          "points": 0.05
+          "code": "3004",
+          "name": "豐達科",
+          "industry": "鋼鐵",
+          "pct": -2.21,
+          "points": -0.05
         },
         {
-          "code": "6873",
-          "name": "泓德能源",
-          "industry": "綠能環保",
-          "pct": -2.63,
+          "code": "2010",
+          "name": "春源",
+          "industry": "鋼鐵",
+          "pct": 0.92,
+          "points": 0.04
+        },
+        {
+          "code": "2027",
+          "name": "大成鋼",
+          "industry": "鋼鐵",
+          "pct": -0.11,
           "points": -0.04
         }
       ]
     },
     {
-      "name": "觀光餐旅",
-      "points": 0.25,
-      "absPoints": 0.45,
-      "upPoints": 0.35,
-      "downPoints": 0.1,
-      "count": 19,
+      "name": "運動休閒",
+      "points": 0.19,
+      "absPoints": 2.39,
+      "upPoints": 1.29,
+      "downPoints": 1.1,
+      "count": 18,
       "top": [
         {
-          "code": "2731",
-          "name": "雄獅",
-          "industry": "觀光餐旅",
-          "pct": 3.92,
+          "code": "6890",
+          "name": "來億-KY",
+          "industry": "運動休閒",
+          "pct": 6.67,
+          "points": 0.57
+        },
+        {
+          "code": "1736",
+          "name": "喬山",
+          "industry": "運動休閒",
+          "pct": -3.48,
+          "points": -0.37
+        },
+        {
+          "code": "9802",
+          "name": "鈺齊-KY",
+          "industry": "運動休閒",
+          "pct": 6.48,
+          "points": 0.26
+        },
+        {
+          "code": "9921",
+          "name": "巨大",
+          "industry": "運動休閒",
+          "pct": -2.32,
+          "points": -0.26
+        },
+        {
+          "code": "6670",
+          "name": "復盛應用",
+          "industry": "運動休閒",
+          "pct": -1.53,
+          "points": -0.19
+        },
+        {
+          "code": "8478",
+          "name": "東哥遊艇",
+          "industry": "運動休閒",
+          "pct": -5.18,
+          "points": -0.19
+        },
+        {
+          "code": "6965",
+          "name": "中傑-KY",
+          "industry": "運動休閒",
+          "pct": 6.41,
+          "points": 0.17
+        },
+        {
+          "code": "9910",
+          "name": "豐泰",
+          "industry": "運動休閒",
+          "pct": 0.93,
           "points": 0.15
+        }
+      ]
+    },
+    {
+      "name": "造紙",
+      "points": 0.17,
+      "absPoints": 0.17,
+      "upPoints": 0.17,
+      "downPoints": 0,
+      "count": 7,
+      "top": [
+        {
+          "code": "1907",
+          "name": "永豐餘",
+          "industry": "造紙",
+          "pct": 0.83,
+          "points": 0.1
         },
         {
-          "code": "2727",
-          "name": "王品",
-          "industry": "觀光餐旅",
-          "pct": 1.58,
-          "points": 0.09
+          "code": "1904",
+          "name": "正隆",
+          "industry": "造紙",
+          "pct": 0.53,
+          "points": 0.03
         },
         {
-          "code": "2704",
-          "name": "國賓",
-          "industry": "觀光餐旅",
-          "pct": -1,
-          "points": -0.05
+          "code": "1909",
+          "name": "榮成",
+          "industry": "造紙",
+          "pct": 1,
+          "points": 0.03
         },
         {
-          "code": "2753",
-          "name": "八方雲集",
+          "code": "1905",
+          "name": "華紙",
+          "industry": "造紙",
+          "pct": 0.21,
+          "points": 0.01
+        },
+        {
+          "code": "1903",
+          "name": "士紙",
+          "industry": "造紙",
+          "pct": 0.12,
+          "points": 0
+        },
+        {
+          "code": "1906",
+          "name": "寶隆",
+          "industry": "造紙",
+          "pct": 0.44,
+          "points": 0
+        },
+        {
+          "code": "6790",
+          "name": "永豐實",
+          "industry": "造紙",
+          "pct": -0.14,
+          "points": 0
+        }
+      ]
+    },
+    {
+      "name": "觀光餐旅",
+      "points": 0.14,
+      "absPoints": 0.16,
+      "upPoints": 0.15,
+      "downPoints": 0.01,
+      "count": 18,
+      "top": [
+        {
+          "code": "2707",
+          "name": "晶華",
           "industry": "觀光餐旅",
-          "pct": 1.17,
+          "pct": 0.61,
           "points": 0.04
+        },
+        {
+          "code": "2723",
+          "name": "美食-KY",
+          "industry": "觀光餐旅",
+          "pct": 0.99,
+          "points": 0.03
         },
         {
           "code": "2706",
@@ -1244,855 +1751,348 @@
           "points": 0.02
         },
         {
-          "code": "2707",
-          "name": "晶華",
+          "code": "2701",
+          "name": "萬企",
           "industry": "觀光餐旅",
-          "pct": -0.31,
-          "points": -0.02
-        },
-        {
-          "code": "2723",
-          "name": "美食-KY",
-          "industry": "觀光餐旅",
-          "pct": -0.49,
-          "points": -0.02
-        },
-        {
-          "code": "5706",
-          "name": "鳳凰",
-          "industry": "觀光餐旅",
-          "pct": 1.67,
-          "points": 0.02
-        }
-      ]
-    },
-    {
-      "name": "造紙",
-      "points": 0.19,
-      "absPoints": 0.27,
-      "upPoints": 0.23,
-      "downPoints": 0.04,
-      "count": 7,
-      "top": [
-        {
-          "code": "1907",
-          "name": "永豐餘",
-          "industry": "造紙",
-          "pct": 1.05,
-          "points": 0.13
-        },
-        {
-          "code": "1905",
-          "name": "華紙",
-          "industry": "造紙",
-          "pct": 1.82,
-          "points": 0.06
-        },
-        {
-          "code": "1903",
-          "name": "士紙",
-          "industry": "造紙",
-          "pct": 1.13,
-          "points": 0.04
-        },
-        {
-          "code": "1904",
-          "name": "正隆",
-          "industry": "造紙",
-          "pct": -0.52,
-          "points": -0.03
-        },
-        {
-          "code": "6790",
-          "name": "永豐實",
-          "industry": "造紙",
-          "pct": -0.28,
-          "points": -0.01
-        },
-        {
-          "code": "1906",
-          "name": "寶隆",
-          "industry": "造紙",
-          "pct": 0.33,
-          "points": 0
-        },
-        {
-          "code": "1909",
-          "name": "榮成",
-          "industry": "造紙",
-          "pct": 0,
-          "points": 0
-        }
-      ]
-    },
-    {
-      "name": "化學工業",
-      "points": -0.05,
-      "absPoints": 1.31,
-      "upPoints": 0.63,
-      "downPoints": 0.68,
-      "count": 28,
-      "top": [
-        {
-          "code": "1717",
-          "name": "長興",
-          "industry": "化學工業",
-          "pct": -1.63,
-          "points": -0.3
-        },
-        {
-          "code": "1722",
-          "name": "台肥",
-          "industry": "化學工業",
-          "pct": 1.42,
-          "points": 0.15
-        },
-        {
-          "code": "1773",
-          "name": "勝一",
-          "industry": "化學工業",
-          "pct": 1.12,
-          "points": 0.14
-        },
-        {
-          "code": "4763",
-          "name": "材料*-KY",
-          "industry": "化學工業",
-          "pct": 1.14,
-          "points": 0.11
-        },
-        {
-          "code": "4764",
-          "name": "雙鍵",
-          "industry": "化學工業",
-          "pct": -3.38,
-          "points": -0.08
-        },
-        {
-          "code": "1709",
-          "name": "和益",
-          "industry": "化學工業",
-          "pct": -1.27,
-          "points": -0.07
-        },
-        {
-          "code": "1711",
-          "name": "永光",
-          "industry": "化學工業",
-          "pct": -1.24,
-          "points": -0.07
-        },
-        {
-          "code": "4766",
-          "name": "南寶",
-          "industry": "化學工業",
-          "pct": 0.52,
-          "points": 0.06
-        }
-      ]
-    },
-    {
-      "name": "電器電纜",
-      "points": -0.08,
-      "absPoints": 0.66,
-      "upPoints": 0.29,
-      "downPoints": 0.37,
-      "count": 16,
-      "top": [
-        {
-          "code": "1605",
-          "name": "華新",
-          "industry": "電器電纜",
-          "pct": -0.86,
-          "points": -0.35
-        },
-        {
-          "code": "1609",
-          "name": "大亞",
-          "industry": "電器電纜",
-          "pct": 1.12,
-          "points": 0.07
-        },
-        {
-          "code": "1623",
-          "name": "大東電",
-          "industry": "電器電纜",
-          "pct": 1.78,
-          "points": 0.06
-        },
-        {
-          "code": "1614",
-          "name": "三洋電",
-          "industry": "電器電纜",
-          "pct": 1.5,
-          "points": 0.04
-        },
-        {
-          "code": "1612",
-          "name": "宏泰",
-          "industry": "電器電纜",
-          "pct": 1.26,
-          "points": 0.03
-        },
-        {
-          "code": "1615",
-          "name": "大山",
-          "industry": "電器電纜",
-          "pct": 1.22,
-          "points": 0.03
-        },
-        {
-          "code": "1616",
-          "name": "億泰",
-          "industry": "電器電纜",
-          "pct": 2.53,
-          "points": 0.02
-        },
-        {
-          "code": "1618",
-          "name": "合機",
-          "industry": "電器電纜",
-          "pct": 1.02,
-          "points": 0.02
-        }
-      ]
-    },
-    {
-      "name": "橡膠",
-      "points": -0.14,
-      "absPoints": 0.42,
-      "upPoints": 0.14,
-      "downPoints": 0.28,
-      "count": 11,
-      "top": [
-        {
-          "code": "2105",
-          "name": "正新",
-          "industry": "橡膠",
-          "pct": -0.7,
-          "points": -0.2
-        },
-        {
-          "code": "2108",
-          "name": "南帝",
-          "industry": "橡膠",
-          "pct": 1.44,
-          "points": 0.05
-        },
-        {
-          "code": "2103",
-          "name": "台橡",
-          "industry": "橡膠",
-          "pct": -0.76,
-          "points": -0.04
-        },
-        {
-          "code": "2104",
-          "name": "國際中橡",
-          "industry": "橡膠",
-          "pct": -1.48,
-          "points": -0.04
-        },
-        {
-          "code": "2107",
-          "name": "厚生",
-          "industry": "橡膠",
-          "pct": 1.49,
-          "points": 0.04
-        },
-        {
-          "code": "2114",
-          "name": "鑫永銓",
-          "industry": "橡膠",
-          "pct": 0.93,
-          "points": 0.02
-        },
-        {
-          "code": "2101",
-          "name": "南港",
-          "industry": "橡膠",
-          "pct": 0.2,
+          "pct": 0.71,
           "points": 0.01
         },
         {
-          "code": "2102",
-          "name": "泰豐",
-          "industry": "橡膠",
-          "pct": 0.79,
+          "code": "2702",
+          "name": "華園",
+          "industry": "觀光餐旅",
+          "pct": 1.42,
+          "points": 0.01
+        },
+        {
+          "code": "2704",
+          "name": "國賓",
+          "industry": "觀光餐旅",
+          "pct": -0.12,
+          "points": -0.01
+        },
+        {
+          "code": "2727",
+          "name": "王品",
+          "industry": "觀光餐旅",
+          "pct": 0.23,
+          "points": 0.01
+        },
+        {
+          "code": "2739",
+          "name": "寒舍",
+          "industry": "觀光餐旅",
+          "pct": 0.97,
+          "points": 0.01
+        }
+      ]
+    },
+    {
+      "name": "食品",
+      "points": 0.07,
+      "absPoints": 0.31,
+      "upPoints": 0.19,
+      "downPoints": 0.12,
+      "count": 24,
+      "top": [
+        {
+          "code": "1215",
+          "name": "卜蜂",
+          "industry": "食品",
+          "pct": 0.47,
+          "points": 0.05
+        },
+        {
+          "code": "1235",
+          "name": "興泰",
+          "industry": "食品",
+          "pct": -2.65,
+          "points": -0.05
+        },
+        {
+          "code": "7780",
+          "name": "大研生醫*",
+          "industry": "食品",
+          "pct": 1.12,
+          "points": 0.04
+        },
+        {
+          "code": "1229",
+          "name": "聯華",
+          "industry": "食品",
+          "pct": -0.12,
+          "points": -0.03
+        },
+        {
+          "code": "1231",
+          "name": "聯華食",
+          "industry": "食品",
+          "pct": 0.28,
+          "points": 0.02
+        },
+        {
+          "code": "1232",
+          "name": "大統益",
+          "industry": "食品",
+          "pct": -0.29,
+          "points": -0.02
+        },
+        {
+          "code": "1236",
+          "name": "宏亞",
+          "industry": "食品",
+          "pct": 3.33,
+          "points": 0.02
+        },
+        {
+          "code": "1213",
+          "name": "大飲",
+          "industry": "食品",
+          "pct": -7.7,
+          "points": -0.01
+        }
+      ]
+    },
+    {
+      "name": "玻璃陶瓷",
+      "points": 0.02,
+      "absPoints": 0.02,
+      "upPoints": 0.02,
+      "downPoints": 0,
+      "count": 5,
+      "top": [
+        {
+          "code": "1809",
+          "name": "中釉",
+          "industry": "玻璃陶瓷",
+          "pct": 1.65,
+          "points": 0.02
+        },
+        {
+          "code": "1802",
+          "name": "台玻",
+          "industry": "玻璃陶瓷",
+          "pct": 0,
+          "points": 0
+        },
+        {
+          "code": "1806",
+          "name": "冠軍",
+          "industry": "玻璃陶瓷",
+          "pct": -0.33,
+          "points": 0
+        },
+        {
+          "code": "1810",
+          "name": "和成",
+          "industry": "玻璃陶瓷",
+          "pct": 0,
+          "points": 0
+        },
+        {
+          "code": "1817",
+          "name": "凱撒衛",
+          "industry": "玻璃陶瓷",
+          "pct": 0.38,
+          "points": 0
+        }
+      ]
+    },
+    {
+      "name": "航運",
+      "points": -0.02,
+      "absPoints": 3.38,
+      "upPoints": 1.68,
+      "downPoints": 1.7,
+      "count": 28,
+      "top": [
+        {
+          "code": "2645",
+          "name": "長榮航太",
+          "industry": "航運",
+          "pct": -2.81,
+          "points": -0.57
+        },
+        {
+          "code": "2615",
+          "name": "萬海",
+          "industry": "航運",
+          "pct": 0.49,
+          "points": 0.43
+        },
+        {
+          "code": "2603",
+          "name": "長榮",
+          "industry": "航運",
+          "pct": -0.19,
+          "points": -0.33
+        },
+        {
+          "code": "2606",
+          "name": "裕民",
+          "industry": "航運",
+          "pct": 1.8,
+          "points": 0.31
+        },
+        {
+          "code": "2634",
+          "name": "漢翔",
+          "industry": "航運",
+          "pct": -1.41,
+          "points": -0.23
+        },
+        {
+          "code": "2609",
+          "name": "陽明",
+          "industry": "航運",
+          "pct": 0.33,
+          "points": 0.21
+        },
+        {
+          "code": "2610",
+          "name": "華航",
+          "industry": "航運",
+          "pct": -0.48,
+          "points": -0.19
+        },
+        {
+          "code": "6753",
+          "name": "龍德造船",
+          "industry": "航運",
+          "pct": 4.1,
+          "points": 0.18
+        }
+      ]
+    },
+    {
+      "name": "數位雲端",
+      "points": -0.1,
+      "absPoints": 0.82,
+      "upPoints": 0.36,
+      "downPoints": 0.46,
+      "count": 13,
+      "top": [
+        {
+          "code": "8454",
+          "name": "富邦媒",
+          "industry": "數位雲端",
+          "pct": -1.8,
+          "points": -0.32
+        },
+        {
+          "code": "7765",
+          "name": "中華資安",
+          "industry": "數位雲端",
+          "pct": 1.93,
+          "points": 0.16
+        },
+        {
+          "code": "7823",
+          "name": "奧義賽博-KY創",
+          "industry": "數位雲端",
+          "pct": 9.77,
+          "points": 0.13
+        },
+        {
+          "code": "6614",
+          "name": "資拓宏宇",
+          "industry": "數位雲端",
+          "pct": -4.92,
+          "points": -0.1
+        },
+        {
+          "code": "7722",
+          "name": "LINEPAY",
+          "industry": "數位雲端",
+          "pct": 1,
+          "points": 0.04
+        },
+        {
+          "code": "6902",
+          "name": "GOGOLOOK",
+          "industry": "數位雲端",
+          "pct": -1.84,
+          "points": -0.03
+        },
+        {
+          "code": "3130",
+          "name": "一零四",
+          "industry": "數位雲端",
+          "pct": 0.46,
+          "points": 0.01
+        },
+        {
+          "code": "6165",
+          "name": "浪凡",
+          "industry": "數位雲端",
+          "pct": 1.45,
           "points": 0.01
         }
       ]
     },
     {
       "name": "資訊服務",
-      "points": -0.15,
-      "absPoints": 0.87,
-      "upPoints": 0.36,
-      "downPoints": 0.51,
+      "points": -0.8,
+      "absPoints": 1.22,
+      "upPoints": 0.21,
+      "downPoints": 1.01,
       "count": 11,
       "top": [
         {
           "code": "6183",
           "name": "關貿",
           "industry": "資訊服務",
-          "pct": -4.98,
-          "points": -0.26
+          "pct": -7.03,
+          "points": -0.41
         },
         {
-          "code": "2480",
-          "name": "敦陽科",
+          "code": "5203",
+          "name": "訊連",
           "industry": "資訊服務",
-          "pct": 2.62,
-          "points": 0.17
-        },
-        {
-          "code": "3029",
-          "name": "零壹",
-          "industry": "資訊服務",
-          "pct": 1.25,
-          "points": 0.1
-        },
-        {
-          "code": "6214",
-          "name": "精誠",
-          "industry": "資訊服務",
-          "pct": 0.52,
-          "points": 0.09
-        },
-        {
-          "code": "2468",
-          "name": "華經",
-          "industry": "資訊服務",
-          "pct": -4.31,
-          "points": -0.07
+          "pct": -9.87,
+          "points": -0.17
         },
         {
           "code": "2471",
           "name": "資通",
           "industry": "資訊服務",
-          "pct": -4.03,
-          "points": -0.06
-        },
-        {
-          "code": "2453",
-          "name": "凌群",
-          "industry": "資訊服務",
-          "pct": -2.45,
-          "points": -0.05
+          "pct": -7.55,
+          "points": -0.11
         },
         {
           "code": "6112",
           "name": "邁達特",
           "industry": "資訊服務",
-          "pct": -1.38,
-          "points": -0.04
-        }
-      ]
-    },
-    {
-      "name": "生技醫療",
-      "points": -0.31,
-      "absPoints": 10.33,
-      "upPoints": 5.01,
-      "downPoints": 5.32,
-      "count": 62,
-      "top": [
-        {
-          "code": "6446",
-          "name": "藥華藥",
-          "industry": "生技醫療",
-          "pct": -2.78,
-          "points": -4.63
+          "pct": -3.95,
+          "points": -0.11
         },
         {
-          "code": "6919",
-          "name": "康霈*",
-          "industry": "生技醫療",
-          "pct": 4.15,
-          "points": 1.66
+          "code": "2453",
+          "name": "凌群",
+          "industry": "資訊服務",
+          "pct": -4.32,
+          "points": -0.09
         },
         {
-          "code": "7799",
-          "name": "禾榮科",
-          "industry": "生技醫療",
-          "pct": 4.32,
-          "points": 1.03
+          "code": "2468",
+          "name": "華經",
+          "industry": "資訊服務",
+          "pct": -5.14,
+          "points": -0.08
         },
         {
-          "code": "1795",
-          "name": "美時",
-          "industry": "生技醫療",
-          "pct": 5.06,
-          "points": 0.72
+          "code": "2480",
+          "name": "敦陽科",
+          "industry": "資訊服務",
+          "pct": 1.25,
+          "points": 0.08
         },
         {
-          "code": "6949",
-          "name": "沛爾*-創",
-          "industry": "生技醫療",
-          "pct": 2.06,
-          "points": 0.39
-        },
-        {
-          "code": "6472",
-          "name": "保瑞",
-          "industry": "生技醫療",
-          "pct": -1.77,
-          "points": -0.24
-        },
-        {
-          "code": "4169",
-          "name": "泰宗",
-          "industry": "生技醫療",
-          "pct": 9.95,
-          "points": 0.22
-        },
-        {
-          "code": "6534",
-          "name": "正瀚-創",
-          "industry": "生技醫療",
-          "pct": -8.37,
-          "points": -0.21
-        }
-      ]
-    },
-    {
-      "name": "航運",
-      "points": -2.57,
-      "absPoints": 5.53,
-      "upPoints": 1.48,
-      "downPoints": 4.05,
-      "count": 28,
-      "top": [
-        {
-          "code": "2618",
-          "name": "長榮航",
-          "industry": "航運",
-          "pct": -1.21,
-          "points": -0.93
-        },
-        {
-          "code": "2615",
-          "name": "萬海",
-          "industry": "航運",
-          "pct": -0.91,
-          "points": -0.79
-        },
-        {
-          "code": "2610",
-          "name": "華航",
-          "industry": "航運",
-          "pct": -1.62,
-          "points": -0.67
-        },
-        {
-          "code": "2645",
-          "name": "長榮航太",
-          "industry": "航運",
-          "pct": 3.46,
-          "points": 0.65
-        },
-        {
-          "code": "2208",
-          "name": "台船",
-          "industry": "航運",
-          "pct": 6.01,
-          "points": 0.38
-        },
-        {
-          "code": "2633",
-          "name": "台灣高鐵",
-          "industry": "航運",
-          "pct": -0.79,
-          "points": -0.35
-        },
-        {
-          "code": "2603",
-          "name": "長榮",
-          "industry": "航運",
-          "pct": -0.2,
-          "points": -0.34
-        },
-        {
-          "code": "2646",
-          "name": "星宇航空",
-          "industry": "航運",
-          "pct": -1.69,
-          "points": -0.28
-        }
-      ]
-    },
-    {
-      "name": "玻璃陶瓷",
-      "points": -4.1,
-      "absPoints": 4.16,
-      "upPoints": 0.03,
-      "downPoints": 4.13,
-      "count": 5,
-      "top": [
-        {
-          "code": "1802",
-          "name": "台玻",
-          "industry": "玻璃陶瓷",
-          "pct": -7.68,
-          "points": -4.1
-        },
-        {
-          "code": "1809",
-          "name": "中釉",
-          "industry": "玻璃陶瓷",
-          "pct": -1.82,
-          "points": -0.03
-        },
-        {
-          "code": "1810",
-          "name": "和成",
-          "industry": "玻璃陶瓷",
-          "pct": 1.4,
-          "points": 0.02
-        },
-        {
-          "code": "1817",
-          "name": "凱撒衛",
-          "industry": "玻璃陶瓷",
-          "pct": 1.62,
-          "points": 0.01
-        },
-        {
-          "code": "1806",
-          "name": "冠軍",
-          "industry": "玻璃陶瓷",
-          "pct": 0.67,
-          "points": 0
-        }
-      ]
-    },
-    {
-      "name": "油電燃氣",
-      "points": -5.9,
-      "absPoints": 6.14,
-      "upPoints": 0.12,
-      "downPoints": 6.02,
-      "count": 9,
-      "top": [
-        {
-          "code": "6505",
-          "name": "台塑化",
-          "industry": "油電燃氣",
-          "pct": -2.69,
-          "points": -5.97
-        },
-        {
-          "code": "8926",
-          "name": "台汽電",
-          "industry": "油電燃氣",
-          "pct": -0.36,
-          "points": -0.05
-        },
-        {
-          "code": "9908",
-          "name": "大台北",
-          "industry": "油電燃氣",
-          "pct": 0.89,
-          "points": 0.04
-        },
-        {
-          "code": "9918",
-          "name": "欣天然",
-          "industry": "油電燃氣",
-          "pct": 1.61,
-          "points": 0.04
-        },
-        {
-          "code": "9926",
-          "name": "新海",
-          "industry": "油電燃氣",
-          "pct": 0.72,
-          "points": 0.02
-        },
-        {
-          "code": "8908",
-          "name": "欣雄",
-          "industry": "油電燃氣",
-          "pct": 0.26,
-          "points": 0.01
-        },
-        {
-          "code": "9937",
-          "name": "全國",
-          "industry": "油電燃氣",
-          "pct": 0.19,
-          "points": 0.01
-        },
-        {
-          "code": "2616",
-          "name": "山隆",
-          "industry": "油電燃氣",
-          "pct": -0.48,
-          "points": 0
-        }
-      ]
-    },
-    {
-      "name": "光電",
-      "points": -14.39,
-      "absPoints": 18.37,
-      "upPoints": 1.99,
-      "downPoints": 16.38,
-      "count": 68,
-      "top": [
-        {
-          "code": "3008",
-          "name": "大立光",
-          "industry": "光電",
-          "pct": -5.84,
-          "points": -10.25
-        },
-        {
-          "code": "3481",
-          "name": "群創",
-          "industry": "光電",
-          "pct": -2.81,
-          "points": -2.26
-        },
-        {
-          "code": "2409",
-          "name": "友達",
-          "industry": "光電",
-          "pct": -3.27,
-          "points": -1.77
-        },
-        {
-          "code": "2466",
-          "name": "冠西電",
-          "industry": "光電",
-          "pct": 3.71,
-          "points": 0.79
-        },
-        {
-          "code": "3406",
-          "name": "玉晶光",
-          "industry": "光電",
-          "pct": -1.46,
-          "points": -0.37
-        },
-        {
-          "code": "3563",
-          "name": "牧德",
-          "industry": "光電",
-          "pct": 2.6,
-          "points": 0.3
-        },
-        {
-          "code": "6278",
-          "name": "台表科",
-          "industry": "光電",
-          "pct": -1.43,
-          "points": -0.23
-        },
-        {
-          "code": "2426",
-          "name": "鼎元",
-          "industry": "光電",
-          "pct": -3.43,
-          "points": -0.2
-        }
-      ]
-    },
-    {
-      "name": "金融保險",
-      "points": -20.34,
-      "absPoints": 60.96,
-      "upPoints": 20.31,
-      "downPoints": 40.65,
-      "count": 31,
-      "top": [
-        {
-          "code": "2891",
-          "name": "中信金",
-          "industry": "金融保險",
-          "pct": -3.3,
-          "points": -11.1
-        },
-        {
-          "code": "2881",
-          "name": "富邦金",
-          "industry": "金融保險",
-          "pct": -1.53,
-          "points": -8.78
-        },
-        {
-          "code": "2886",
-          "name": "兆豐金",
-          "industry": "金融保險",
-          "pct": -3.14,
-          "points": -6.74
-        },
-        {
-          "code": "2890",
-          "name": "永豐金",
-          "industry": "金融保險",
-          "pct": -3.63,
-          "points": -6.28
-        },
-        {
-          "code": "2880",
-          "name": "華南金",
-          "industry": "金融保險",
-          "pct": -3.39,
-          "points": -5.73
-        },
-        {
-          "code": "2887",
-          "name": "台新新光金",
-          "industry": "金融保險",
-          "pct": 2.17,
-          "points": 5.12
-        },
-        {
-          "code": "2885",
-          "name": "元大金",
-          "industry": "金融保險",
-          "pct": 1.92,
-          "points": 4.78
-        },
-        {
-          "code": "2883",
-          "name": "凱基金",
-          "industry": "金融保險",
-          "pct": 2.94,
-          "points": 4.26
-        }
-      ]
-    },
-    {
-      "name": "塑膠",
-      "points": -45.5,
-      "absPoints": 46.92,
-      "upPoints": 0.71,
-      "downPoints": 46.21,
-      "count": 21,
-      "top": [
-        {
-          "code": "1303",
-          "name": "南亞",
-          "industry": "塑膠",
-          "pct": -8.58,
-          "points": -45.98
-        },
-        {
-          "code": "1301",
-          "name": "台塑",
-          "industry": "塑膠",
-          "pct": 0.17,
-          "points": 0.2
-        },
-        {
-          "code": "1326",
-          "name": "台化",
-          "industry": "塑膠",
-          "pct": -0.17,
-          "points": -0.18
-        },
-        {
-          "code": "1312",
-          "name": "國喬",
-          "industry": "塑膠",
-          "pct": 2.9,
-          "points": 0.14
-        },
-        {
-          "code": "1314",
-          "name": "中石化",
-          "industry": "塑膠",
-          "pct": 1.49,
-          "points": 0.12
-        },
-        {
-          "code": "1304",
-          "name": "台聚",
-          "industry": "塑膠",
-          "pct": 1.98,
-          "points": 0.07
-        },
-        {
-          "code": "1321",
-          "name": "大洋",
-          "industry": "塑膠",
-          "pct": 2.48,
-          "points": 0.06
-        },
-        {
-          "code": "1307",
-          "name": "三芳",
-          "industry": "塑膠",
-          "pct": 1.63,
+          "code": "3029",
+          "name": "零壹",
+          "industry": "資訊服務",
+          "pct": 0.61,
           "points": 0.05
-        }
-      ]
-    },
-    {
-      "name": "電子零組件",
-      "points": -68.48,
-      "absPoints": 98.68,
-      "upPoints": 15.1,
-      "downPoints": 83.58,
-      "count": 104,
-      "top": [
-        {
-          "code": "2383",
-          "name": "台光電",
-          "industry": "電子零組件",
-          "pct": -5.74,
-          "points": -25.83
-        },
-        {
-          "code": "2308",
-          "name": "台達電",
-          "industry": "電子零組件",
-          "pct": 1.45,
-          "points": 12.21
-        },
-        {
-          "code": "3037",
-          "name": "欣興",
-          "industry": "電子零組件",
-          "pct": -3.51,
-          "points": -11.85
-        },
-        {
-          "code": "8046",
-          "name": "南電",
-          "industry": "電子零組件",
-          "pct": -6.31,
-          "points": -6.88
-        },
-        {
-          "code": "2368",
-          "name": "金像電",
-          "industry": "電子零組件",
-          "pct": -5.29,
-          "points": -6.32
-        },
-        {
-          "code": "4958",
-          "name": "臻鼎-KY",
-          "industry": "電子零組件",
-          "pct": -4.85,
-          "points": -5.34
-        },
-        {
-          "code": "6213",
-          "name": "聯茂",
-          "industry": "電子零組件",
-          "pct": -8.9,
-          "points": -5.24
-        },
-        {
-          "code": "2059",
-          "name": "川湖",
-          "industry": "電子零組件",
-          "pct": -2.17,
-          "points": -3.88
         }
       ]
     }
@@ -2102,171 +2102,171 @@
       "code": "2330",
       "name": "台積電",
       "industry": "半導體",
-      "pct": 1.67,
-      "points": 284.44
-    },
-    {
-      "code": "2317",
-      "name": "鴻海",
-      "industry": "其他電子",
-      "pct": 3.01,
-      "points": 28.67
-    },
-    {
-      "code": "2395",
-      "name": "研華",
-      "industry": "電腦及週邊",
-      "pct": 9.92,
-      "points": 19.13
-    },
-    {
-      "code": "2382",
-      "name": "廣達",
-      "industry": "電腦及週邊",
-      "pct": 3.88,
-      "points": 13.52
+      "pct": 2.66,
+      "points": 436.03
     },
     {
       "code": "2308",
       "name": "台達電",
       "industry": "電子零組件",
-      "pct": 1.45,
-      "points": 12.21
-    },
-    {
-      "code": "2454",
-      "name": "聯發科",
-      "industry": "半導體",
-      "pct": 0.55,
-      "points": 10.06
-    },
-    {
-      "code": "6669",
-      "name": "緯穎",
-      "industry": "電腦及週邊",
-      "pct": 2.24,
-      "points": 6.41
-    },
-    {
-      "code": "2887",
-      "name": "台新新光金",
-      "industry": "金融保險",
-      "pct": 2.17,
-      "points": 5.12
-    },
-    {
-      "code": "3231",
-      "name": "緯創",
-      "industry": "電腦及週邊",
-      "pct": 3.13,
-      "points": 4.84
-    },
-    {
-      "code": "2885",
-      "name": "元大金",
-      "industry": "金融保險",
-      "pct": 1.92,
-      "points": 4.78
-    },
-    {
-      "code": "2883",
-      "name": "凱基金",
-      "industry": "金融保險",
-      "pct": 2.94,
-      "points": 4.26
-    },
-    {
-      "code": "2379",
-      "name": "瑞昱",
-      "industry": "半導體",
-      "pct": 3.38,
-      "points": 3.72
-    }
-  ],
-  "topLosers": [
-    {
-      "code": "1303",
-      "name": "南亞",
-      "industry": "塑膠",
-      "pct": -8.58,
-      "points": -45.98
-    },
-    {
-      "code": "2408",
-      "name": "南亞科",
-      "industry": "半導體",
-      "pct": -8.98,
-      "points": -30.82
-    },
-    {
-      "code": "2383",
-      "name": "台光電",
-      "industry": "電子零組件",
-      "pct": -5.74,
-      "points": -25.83
-    },
-    {
-      "code": "2344",
-      "name": "華邦電",
-      "industry": "半導體",
-      "pct": -9.78,
-      "points": -16.27
-    },
-    {
-      "code": "3037",
-      "name": "欣興",
-      "industry": "電子零組件",
-      "pct": -3.51,
-      "points": -11.85
-    },
-    {
-      "code": "3711",
-      "name": "日月光投控",
-      "industry": "半導體",
-      "pct": -1.5,
-      "points": -11.25
-    },
-    {
-      "code": "2891",
-      "name": "中信金",
-      "industry": "金融保險",
-      "pct": -3.3,
-      "points": -11.1
-    },
-    {
-      "code": "3008",
-      "name": "大立光",
-      "industry": "光電",
-      "pct": -5.84,
-      "points": -10.25
+      "pct": 4.55,
+      "points": 35.73
     },
     {
       "code": "3017",
       "name": "奇鋐",
       "industry": "電腦及週邊",
-      "pct": -2.91,
-      "points": -9.27
+      "pct": 9.93,
+      "points": 25.33
+    },
+    {
+      "code": "2317",
+      "name": "鴻海",
+      "industry": "其他電子",
+      "pct": 2.51,
+      "points": 23.67
+    },
+    {
+      "code": "6669",
+      "name": "緯穎",
+      "industry": "電腦及週邊",
+      "pct": 8.41,
+      "points": 23.21
+    },
+    {
+      "code": "3653",
+      "name": "健策",
+      "industry": "電子零組件",
+      "pct": 9.93,
+      "points": 20.03
+    },
+    {
+      "code": "2383",
+      "name": "台光電",
+      "industry": "電子零組件",
+      "pct": 5.18,
+      "points": 17.53
+    },
+    {
+      "code": "3443",
+      "name": "創意",
+      "industry": "半導體",
+      "pct": 6.88,
+      "points": 17
+    },
+    {
+      "code": "2345",
+      "name": "智邦",
+      "industry": "通信網路",
+      "pct": 6.35,
+      "points": 16.3
+    },
+    {
+      "code": "3711",
+      "name": "日月光投控",
+      "industry": "半導體",
+      "pct": 2.32,
+      "points": 15.78
+    },
+    {
+      "code": "3037",
+      "name": "欣興",
+      "industry": "電子零組件",
+      "pct": 5.45,
+      "points": 14.57
+    },
+    {
+      "code": "2301",
+      "name": "光寶科",
+      "industry": "電腦及週邊",
+      "pct": 6.97,
+      "points": 9.74
+    }
+  ],
+  "topLosers": [
+    {
+      "code": "2408",
+      "name": "南亞科",
+      "industry": "半導體",
+      "pct": -2.35,
+      "points": -6.86
     },
     {
       "code": "2881",
       "name": "富邦金",
       "industry": "金融保險",
-      "pct": -1.53,
-      "points": -8.78
+      "pct": -0.8,
+      "points": -4.28
     },
     {
-      "code": "8046",
-      "name": "南電",
-      "industry": "電子零組件",
-      "pct": -6.31,
-      "points": -6.88
+      "code": "2379",
+      "name": "瑞昱",
+      "industry": "半導體",
+      "pct": -3.04,
+      "points": -4.1
     },
     {
-      "code": "2886",
-      "name": "兆豐金",
+      "code": "2344",
+      "name": "華邦電",
+      "industry": "半導體",
+      "pct": -1.9,
+      "points": -2.74
+    },
+    {
+      "code": "3661",
+      "name": "世芯-KY",
+      "industry": "半導體",
+      "pct": -1.79,
+      "points": -1.98
+    },
+    {
+      "code": "6526",
+      "name": "達發",
+      "industry": "半導體",
+      "pct": -3.65,
+      "points": -1.69
+    },
+    {
+      "code": "2884",
+      "name": "玉山金",
       "industry": "金融保險",
-      "pct": -3.14,
-      "points": -6.74
+      "pct": -0.81,
+      "points": -1.63
+    },
+    {
+      "code": "2395",
+      "name": "研華",
+      "industry": "電腦及週邊",
+      "pct": -0.74,
+      "points": -1.6
+    },
+    {
+      "code": "4904",
+      "name": "遠傳",
+      "industry": "通信網路",
+      "pct": -0.98,
+      "points": -1.1
+    },
+    {
+      "code": "6409",
+      "name": "旭隼",
+      "industry": "其他電子",
+      "pct": -4.33,
+      "points": -0.94
+    },
+    {
+      "code": "6770",
+      "name": "力積電",
+      "industry": "半導體",
+      "pct": -1.27,
+      "points": -0.87
+    },
+    {
+      "code": "4583",
+      "name": "台灣精銳",
+      "industry": "電機機械",
+      "pct": -7.66,
+      "points": -0.74
     }
   ]
 }

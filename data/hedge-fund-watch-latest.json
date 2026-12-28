@@ -1,33 +1,33 @@
 {
-  "generatedAt": "2026-12-23T16:11:42.892Z",
-  "asOf": "2026-12-19",
+  "generatedAt": "2026-12-24T15:47:58.462Z",
+  "asOf": "2026-12-23",
   "level": "yellow",
   "status": "警戒期",
   "lit": [
-    "MTUM/SPY 警戒期至 2027-02-19（沿用舊資料）",
+    "MTUM/SPY 警戒期至 2027-02-19",
     "標普 500 槓桿基金極端偏多",
     "那斯達克 100 槓桿基金極端偏多"
   ],
-  "incomplete": true,
+  "incomplete": false,
   "levelShares": {
-    "from": "2024-12-18",
-    "through": "2026-12-18",
+    "from": "2024-12-23",
+    "through": "2026-12-23",
     "sessions": 502,
     "pct": {
       "red": 14.9402390438247,
-      "yellow": 77.68924302788845,
-      "green": 7.370517928286852
+      "yellow": 77.88844621513944,
+      "green": 7.171314741035856
     }
   },
   "momentum": {
     "value": {
-      "date": "2026-12-18",
-      "returnPct": 2.0846071816548406,
-      "thresholdPct": -2.9390343628412374,
-      "percentile": 88.84462151394422,
+      "date": "2026-12-23",
+      "returnPct": -1.2082580302300805,
+      "thresholdPct": -2.939836025205822,
+      "percentile": 20.10652463382157,
       "inZone": false,
       "active": true,
-      "daysSince": 19,
+      "daysSince": 22,
       "through": "2027-02-19",
       "lastAlarm": "2026-11-20",
       "alarms": [
@@ -48,18 +48,6 @@
         "2025-02-24"
       ],
       "sessionHistory": [
-        {
-          "date": "2024-12-18",
-          "daysSince": 99
-        },
-        {
-          "date": "2024-12-19",
-          "daysSince": 100
-        },
-        {
-          "date": "2024-12-20",
-          "daysSince": 101
-        },
         {
           "date": "2024-12-23",
           "daysSince": 102
@@ -2055,10 +2043,22 @@
         {
           "date": "2026-12-18",
           "daysSince": 19
+        },
+        {
+          "date": "2026-12-21",
+          "daysSince": 20
+        },
+        {
+          "date": "2026-12-22",
+          "daysSince": 21
+        },
+        {
+          "date": "2026-12-23",
+          "daysSince": 22
         }
       ]
     },
-    "stale": true
+    "stale": false
   },
   "cot": {
     "ES": {
@@ -4015,13 +4015,13 @@
     }
   },
   "finra": {
+    "stale": false,
     "value": {
-      "date": "2026-12-18",
-      "ratioPct": 49.18145939145119,
-      "avg20Pct": 48.62611254426811,
+      "date": "2026-12-23",
+      "ratioPct": 49.22273757461177,
+      "avg20Pct": 49.01647453181988,
       "days": 30,
       "percentile": 68.96551724137932
-    },
-    "stale": true
+    }
   }
 }

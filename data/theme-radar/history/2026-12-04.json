@@ -1,0 +1,1577 @@
+{
+  "date": "2026-12-04",
+  "generatedAt": "2026-12-05T09:52:15+08:00",
+  "articles": 4079,
+  "warnings": [
+    "題材標註第 3 批失敗，留待下次重試：Error: 題材結果缺少 structured_output.articles",
+    "題材標註第 2 批失敗，留待下次重試：Error: 題材結果缺少 structured_output.articles",
+    "題材標註第 5 批失敗，留待下次重試：Error: 題材結果缺少 structured_output.articles"
+  ],
+  "signals": [
+    {
+      "id": "晶圓代工",
+      "name": "晶圓代工",
+      "tickers": [
+        "2330",
+        "2303"
+      ],
+      "recentShare": 0.006787330316742082,
+      "baselineShare": 0.0060207991242474,
+      "ratio": 1.0666666666666667,
+      "z": 0,
+      "recentMentions": 3,
+      "priorWeekly": 2.75,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "6e1b17a4a50ce82b300d9d7872cdf6559b2600335787ac5b3626dd4fde0a143f",
+          "source": "Tom's Hardware",
+          "publishedAt": "2026-12-04T15:30:00.000Z",
+          "title": "Intel Foundry customers mulling equity investments, CFO reveals",
+          "body": "",
+          "url": "https://www.tomshardware.com/tech-industry/semiconductors/intel-foundry-customers-mulling-equity-investments-cfo-reveals-we-do-not-need-to-raise-money-company-says-prepayments-also-being-considered"
+        },
+        {
+          "id": "bd044284bdbc0b01ee2668c7542f5fd33b2e1a41f41e8084d5da85e4d87ad5ff",
+          "source": "TechNews",
+          "publishedAt": "2026-12-04T09:40:48.000Z",
+          "title": "台積電獲准赴日投資 18.8 億美元，與 Sony 合攻影像感測器",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/12/04/tsmc-approved-japan-investment-sony-image-sensors/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "出口管制",
+      "name": "出口管制",
+      "tickers": [
+        "2330",
+        "2382",
+        "3231"
+      ],
+      "recentShare": 0.01809954751131222,
+      "baselineShare": 0.027914614121510674,
+      "ratio": 0.6545454545454545,
+      "z": 0,
+      "recentMentions": 8,
+      "priorWeekly": 12.75,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "3b5fd5f489a05a6904ce921f9e46d3d5ea1281d96424d6705c687eaa4bc49130",
+          "source": "Tom's Hardware",
+          "publishedAt": "2026-12-04T14:16:19.000Z",
+          "title": "US senators grill Jensen Huang on chip smuggling during brutal hearing",
+          "body": "",
+          "url": "https://www.tomshardware.com/tech-industry/big-tech/us-senators-grill-jensen-huang-on-chip-smuggling-during-brutal-hearing-your-only-priority-is-nvidias-profits-and-u-s-national-security-be-damned"
+        },
+        {
+          "id": "39079b4a56538d80871be03f076334e49096ed6128eedfb1f4590db0d61101fe",
+          "source": "Tom's Hardware",
+          "publishedAt": "2026-12-03T21:00:00.000Z",
+          "title": "Congressman accuses Nvidia, Trump of violating constitutional restrictions on GPU export fees to China — ‘They were trying to do something illegal,’ says Gregory Meeks",
+          "body": "",
+          "url": "https://www.tomshardware.com/pc-components/gpus/congressman-accuses-nvidia-trump-of-violating-constitutional-restrictions-on-gpu-export-fees-to-china-they-were-trying-to-do-something-illegal-says-gregory-meeks"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "記憶體",
+      "name": "記憶體",
+      "tickers": [
+        "2344",
+        "2408",
+        "8299",
+        "2330",
+        "3006",
+        "8271"
+      ],
+      "recentShare": 0.024886877828054297,
+      "baselineShare": 0.034482758620689655,
+      "ratio": 0.7164179104477612,
+      "z": 0,
+      "recentMentions": 11,
+      "priorWeekly": 15.75,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "b242e8009fa266ccd8dec0b2c85e57523dba0d09512fc444d300e70857ca8b07",
+          "source": "TechNews",
+          "publishedAt": "2026-12-04T13:40:29.000Z",
+          "title": "華邦電 11 月營收突破 300 億元大關創新高，前 11 個月年增超過 200%",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/12/04/winbonds-november-revenue-surpasses-nt30-billion-mark-hitting-a-new-high/"
+        },
+        {
+          "id": "76f6dce9d72d93ae603a6bb423d6754076d1039ec721264a95358b2a1eba4b92",
+          "source": "TechNews",
+          "publishedAt": "2026-12-04T13:20:20.000Z",
+          "title": "神盾以換股加現金收購創星電路設計 95% 股權，搶攻 AI 與智慧記憶體版圖",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/12/04/egis-acquires-95-stake-in-chuangxing-circuit-design-via-stock-and-cash-deal/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "AI晶片",
+      "name": "AI晶片",
+      "tickers": [
+        "2330",
+        "2454",
+        "3324",
+        "3443",
+        "5351",
+        "6462"
+      ],
+      "recentShare": 0.01583710407239819,
+      "baselineShare": 0.0180623973727422,
+      "ratio": 0.8648648648648649,
+      "z": 0,
+      "recentMentions": 7,
+      "priorWeekly": 8.25,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "76f6dce9d72d93ae603a6bb423d6754076d1039ec721264a95358b2a1eba4b92",
+          "source": "TechNews",
+          "publishedAt": "2026-12-04T13:20:20.000Z",
+          "title": "神盾以換股加現金收購創星電路設計 95% 股權，搶攻 AI 與智慧記憶體版圖",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/12/04/egis-acquires-95-stake-in-chuangxing-circuit-design-via-stock-and-cash-deal/"
+        },
+        {
+          "id": "b6b88ee5947ba3b05329289e139c9ea3de9572d37a12f28106930080fafb75f4",
+          "source": "ServeTheHome",
+          "publishedAt": "2026-12-01T10:15:05.000Z",
+          "title": "Cerebras and NVIDIA Collaborate on Disaggregated Inference Systems for Low-Latency AI",
+          "body": "",
+          "url": "https://www.servethehome.com/cerebras-and-nvidia-collaborate-on-disaggregated-inference-systems-for-low-latency-ai/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "AI網路",
+      "name": "AI網路",
+      "tickers": [
+        "2345"
+      ],
+      "recentShare": 0.0022624434389140274,
+      "baselineShare": 0.0016420361247947454,
+      "ratio": 1.1428571428571428,
+      "z": 0,
+      "recentMentions": 1,
+      "priorWeekly": 0.75,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "a721f4bbb9cbef9ae89eaa49dbbaff6a91643d0b83dd5356e8bc7206e9a268d6",
+          "source": "Tom's Hardware",
+          "publishedAt": "2026-12-04T12:00:00.000Z",
+          "title": "UALink adopters drop the technology as Marvell cancels native UALink switches — ‘as they say in the networking business, Ethernet always wins’ says CEO during earnings call",
+          "body": "",
+          "url": "https://www.tomshardware.com/networking/ualink-adopters-drop-the-technology-as-marvell-cancels-native-ualink-switches-as-they-say-in-the-networking-business-ethernet-always-wins-says-ceo-during-earnings-call"
+        },
+        {
+          "id": "1a3530dce9c4efd436d552239ab4107fabbc8d207b79e930434691864be84421",
+          "source": "TechNews",
+          "publishedAt": "2026-11-19T09:08:52.000Z",
+          "title": "智邦擬辦現金增資 1 億元，以償還銀行借款、充實營運",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/11/19/accton-stock/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "AI電源",
+      "name": "AI電源",
+      "tickers": [
+        "2308",
+        "2301",
+        "2481",
+        "3090",
+        "3231",
+        "6121"
+      ],
+      "recentShare": 0.011312217194570135,
+      "baselineShare": 0.015873015873015872,
+      "ratio": 0.7272727272727273,
+      "z": 0,
+      "recentMentions": 5,
+      "priorWeekly": 7.25,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "539fc1d68d0e334627478ca5eced154b7d60ebd199363e46b6342ce599926267",
+          "source": "TechNews",
+          "publishedAt": "2026-12-04T10:30:06.000Z",
+          "title": "日電貿11月營收25.22 億元",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/12/04/ndb-3090-202611-financial-report/"
+        },
+        {
+          "id": "b4ec3849c5fa622ff6f91d1466977a5661e88809daf95bd2eeb2ba9511c38388",
+          "source": "TechNews",
+          "publishedAt": "2026-12-04T08:30:06.000Z",
+          "title": "新普11月營收月增1.3%",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/12/04/smp-6121-202611-financial-report/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "散熱",
+      "name": "散熱",
+      "tickers": [
+        "3324",
+        "3017",
+        "3515"
+      ],
+      "recentShare": 0.0022624434389140274,
+      "baselineShare": 0.0038314176245210726,
+      "ratio": 0.7272727272727273,
+      "z": 0,
+      "recentMentions": 1,
+      "priorWeekly": 1.75,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "1fb192dc644daacbe87f4d7ff33d1213f694b5680ef109f87402ad5d43ebeabc",
+          "source": "TechNews",
+          "publishedAt": "2026-12-04T10:20:05.000Z",
+          "title": "雙鴻11月營收41.86 億元",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/12/04/auras-3324-202611-financial-report/"
+        },
+        {
+          "id": "58f90de7a1db047f569fe0c22d5cefdc11b578ba355263b94dad76790ab1a26f",
+          "source": "TechNews",
+          "publishedAt": "2026-11-23T06:45:10.000Z",
+          "title": "突破 AI 散熱瓶頸，12 吋碳化矽跨足先進封裝生態系",
+          "body": "",
+          "url": "https://technews.tw/2026/11/23/12-inch-silicon-carbide-enters-the-advanced-packaging-ecosystem/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "IC載板",
+      "name": "IC載板",
+      "tickers": [
+        "3189"
+      ],
+      "recentShare": 0.004524886877828055,
+      "baselineShare": 0,
+      "ratio": 3,
+      "z": 0,
+      "recentMentions": 2,
+      "priorWeekly": 0,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "51988f576c175993043885da0f52bca3cf17a4252ec51ade40d1a40a1f6d7ff1",
+          "source": "TechNews",
+          "publishedAt": "2026-12-04T10:10:08.000Z",
+          "title": "景碩11月營收月增2.0%",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/12/04/kinsus-3189-202611-financial-report/"
+        },
+        {
+          "id": "fdf86581b5678a71d5a6dff76695d97d804cf8e18ce47ea3763b478959b12845",
+          "source": "TechNews",
+          "publishedAt": "2026-11-30T09:34:04.000Z",
+          "title": "高階載板需求夯！揖斐電豪砸 2 兆日圓擴產，2030 年啟用四座新廠",
+          "body": "",
+          "url": "https://technews.tw/2026/11/30/ibiden-ai-chip-substrate-capacity/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "半導體測試",
+      "name": "半導體測試",
+      "tickers": [
+        "6515",
+        "6683",
+        "2049",
+        "3563",
+        "3711",
+        "6223"
+      ],
+      "recentShare": 0.011312217194570135,
+      "baselineShare": 0.004378762999452655,
+      "ratio": 2,
+      "z": 0,
+      "recentMentions": 5,
+      "priorWeekly": 2,
+      "status": "升溫",
+      "sampleArticles": [
+        {
+          "id": "ed0b0fb37c0af4431d1a45e502dac58a582c937dadfc9a00ab96be5da9d4ee96",
+          "source": "TechNews",
+          "publishedAt": "2026-12-04T08:50:04.000Z",
+          "title": "雍智科技11月營收2.73 億元",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/12/04/ksmt-6683-202611-financial-report/"
+        },
+        {
+          "id": "203805d1130ed7b0bbc799a86a6b5ede5122d1d9cf5a9aa7d4a308e345044707",
+          "source": "TechNews",
+          "publishedAt": "2026-12-01T08:50:35.000Z",
+          "title": "AI 先進封裝引爆測試商機，探針卡三雄業績創高、擴產衝刺",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/12/01/top-three-probe-card-makers-hit-record-highs-aggressively-expand-production/"
+        }
+      ],
+      "accelerating": true
+    },
+    {
+      "id": "CCL",
+      "name": "CCL",
+      "tickers": [
+        "6274",
+        "6213",
+        "8358"
+      ],
+      "recentShare": 0.0022624434389140274,
+      "baselineShare": 0.0016420361247947454,
+      "ratio": 1.1428571428571428,
+      "z": 0,
+      "recentMentions": 1,
+      "priorWeekly": 0.75,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "76e1bacc708ea6996968cc317f07927f390e2b536bb613c411d7a12ff078e5d7",
+          "source": "TechNews",
+          "publishedAt": "2026-12-04T08:40:04.000Z",
+          "title": "台燿11月營收月減1.0%",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/12/04/tuc-6274-202611-financial-report/"
+        },
+        {
+          "id": "a031ab3abdab332fc74ec5c21d2876c2966f70d0d9acad91485112e042bdb605",
+          "source": "TechNews",
+          "publishedAt": "2026-11-09T08:30:03.000Z",
+          "title": "金居10月營收月增0.4%",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/11/09/co-tech-8358-202610-financial-report/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "機器人",
+      "name": "機器人",
+      "tickers": [
+        "2317",
+        "6227"
+      ],
+      "recentShare": 0.013574660633484163,
+      "baselineShare": 0.0071154898741105635,
+      "ratio": 1.6470588235294117,
+      "z": 0,
+      "recentMentions": 6,
+      "priorWeekly": 3.25,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "b0cfc5a0b489c00cd78fa772d207e1be4c48551d3ffe9f9f6121b64c4c1afa84",
+          "source": "TechNews",
+          "publishedAt": "2026-12-04T08:30:46.000Z",
+          "title": "馬斯克鬆口 Optimus 最快 2027 年見，挪出 Model S / X 產能拚年產百萬台",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/12/04/tesla-optimus-mass-production-2027/"
+        },
+        {
+          "id": "5d8149318c5b213f8ba24dc4bd22dc1d3eeac2e33d7365c47e64f44f81d1f5fe",
+          "source": "TechNews",
+          "publishedAt": "2026-12-01T07:20:44.000Z",
+          "title": "輝達：推理模型加速自駕與機器人演進，工廠將見大量人型機器人",
+          "body": "",
+          "url": "https://technews.tw/2026/12/01/nvidia-inference-models-accelerate-autonomous-driving-robot-evolution-factories-will-see-mass-humanoid-robots/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "連接器",
+      "name": "連接器",
+      "tickers": [
+        "2354"
+      ],
+      "recentShare": 0.004524886877828055,
+      "baselineShare": 0.0005473453749315818,
+      "ratio": 2.4,
+      "z": 0,
+      "recentMentions": 2,
+      "priorWeekly": 0.25,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "298e3973aee01ca4495dad5749ef9c0962e0f2608964e4b55ac5bfe15c1191f9",
+          "source": "TechNews",
+          "publishedAt": "2026-12-04T08:20:04.000Z",
+          "title": "貿聯-KY11月營收110.43 億元",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/12/04/bhi-bizlink-3665-202611-financial-report/"
+        },
+        {
+          "id": "8aaf01ddfb6c9c6a0935038a975d79465482915645ae4eb7992952ece083c00a",
+          "source": "TechNews",
+          "publishedAt": "2026-12-01T08:02:44.000Z",
+          "title": "AI 電力引爆大電流連接器剛需！貝爾威勒 12/3 以底價 409.23 元啟動競拍",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/12/01/high-current-connectors/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "PCB",
+      "name": "PCB",
+      "tickers": [
+        "2313"
+      ],
+      "recentShare": 0.0022624434389140274,
+      "baselineShare": 0.0038314176245210726,
+      "ratio": 0.7272727272727273,
+      "z": 0,
+      "recentMentions": 1,
+      "priorWeekly": 1.75,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "aac5b24d01c857ea9221b2aa6b36b4903cd587f479d069a73b5425d9ff5bed5b",
+          "source": "TechNews",
+          "publishedAt": "2026-12-04T08:20:03.000Z",
+          "title": "華通11月營收82.79 億元",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/12/04/compeq-mfg-2313-202611-financial-report/"
+        },
+        {
+          "id": "64cca3c5bef9a00d0d02c7167086e3852a0e984ce5f4b0390872d23417219435",
+          "source": "TechNews",
+          "publishedAt": "2026-11-24T07:40:37.000Z",
+          "title": "AI 搶占玻纖布產能墊高 PCB 價格，4Q26 COB/SMD LED 顯示器成本季增 2%",
+          "body": "",
+          "url": "https://technews.tw/2026/11/24/ai-competition-fiberglass-fabric-capacity-pushes-up-pcb-prices-cob-smd-led-display-costs-rise-2-qoq-4q26/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "先進封裝",
+      "name": "先進封裝",
+      "tickers": [
+        "3711",
+        "2330",
+        "3131",
+        "6223",
+        "6271",
+        "6515"
+      ],
+      "recentShare": 0.013574660633484163,
+      "baselineShare": 0.0071154898741105635,
+      "ratio": 1.6470588235294117,
+      "z": 0,
+      "recentMentions": 6,
+      "priorWeekly": 3.25,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "a002b1117009dc9212d8be14630dcc5f0e4d30e8add7b9200e581bca4b370710",
+          "source": "TechNews",
+          "publishedAt": "2026-12-04T08:15:58.000Z",
+          "title": "英特爾先進封裝 EMIB、Foveros 與玻璃載板並進，CPO 規劃三代技術藍圖",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/12/04/intel-advances-emib-foveros-and-glass-substrates-in-parallel/"
+        },
+        {
+          "id": "a191737569ff50c5459897f5cc36913eb98f776970021cd5f86085ce53eb7d26",
+          "source": "iThome",
+          "publishedAt": "2026-12-03T22:12:06.000Z",
+          "title": "英特爾：AI加速器走向封裝級運算系統，未來將朝40倍以上光罩尺寸封裝技術發展",
+          "body": "",
+          "url": "https://www.ithome.com.tw/news/181044"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "CPO",
+      "name": "CPO",
+      "tickers": [
+        "3081",
+        "3105"
+      ],
+      "recentShare": 0.0022624434389140274,
+      "baselineShare": 0.0038314176245210726,
+      "ratio": 0.7272727272727273,
+      "z": 0,
+      "recentMentions": 1,
+      "priorWeekly": 1.75,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "a002b1117009dc9212d8be14630dcc5f0e4d30e8add7b9200e581bca4b370710",
+          "source": "TechNews",
+          "publishedAt": "2026-12-04T08:15:58.000Z",
+          "title": "英特爾先進封裝 EMIB、Foveros 與玻璃載板並進，CPO 規劃三代技術藍圖",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/12/04/intel-advances-emib-foveros-and-glass-substrates-in-parallel/"
+        },
+        {
+          "id": "119ba5ae62154fd595c3ed40668e0a91a202d3a0ca7a7067a3488858b723cce3",
+          "source": "TechNews",
+          "publishedAt": "2026-11-27T09:43:53.000Z",
+          "title": "矽光子、CPO 聚焦量產落地！台灣首屆矽光子應用展明年四月登場",
+          "body": "",
+          "url": "https://technews.tw/2026/11/27/teeia-2027-cpo/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "AI資料中心",
+      "name": "AI資料中心",
+      "tickers": [
+        "1504",
+        "1503",
+        "2317",
+        "5536",
+        "6869"
+      ],
+      "recentShare": 0.01809954751131222,
+      "baselineShare": 0.02681992337164751,
+      "ratio": 0.6792452830188679,
+      "z": 0,
+      "recentMentions": 8,
+      "priorWeekly": 12.25,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "728f6cd2b2604befc97660ee0a74a71cb79e6840e0a95a77bfcbf88cf4d3afc7",
+          "source": "iThome",
+          "publishedAt": "2026-12-03T21:12:28.000Z",
+          "title": "歐洲資料中心調查：AI資料中心搶電，接入歐洲電網平均要等6.1年",
+          "body": "",
+          "url": "https://www.ithome.com.tw/news/181033"
+        },
+        {
+          "id": "2c08338cfc2fa8ecf1c63db3f6fae4cd81874abbbf2c78c4dbc05219fa1bd49e",
+          "source": "TechNews",
+          "publishedAt": "2026-12-01T10:47:57.000Z",
+          "title": "Nvidia AI 工廠邁入模組化時代，鴻海將率先於美國投產 DSX POD",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/12/01/nvidia-ai-factory-foxconn-dsx-pod/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "AI伺服器",
+      "name": "AI伺服器",
+      "tickers": [
+        "2344",
+        "2408",
+        "2317",
+        "2327",
+        "2357",
+        "2382"
+      ],
+      "recentShare": 0.004524886877828055,
+      "baselineShare": 0.01532567049808429,
+      "ratio": 0.375,
+      "z": 0,
+      "recentMentions": 2,
+      "priorWeekly": 7,
+      "status": "降溫",
+      "sampleArticles": [
+        {
+          "id": "2c08338cfc2fa8ecf1c63db3f6fae4cd81874abbbf2c78c4dbc05219fa1bd49e",
+          "source": "TechNews",
+          "publishedAt": "2026-12-01T10:47:57.000Z",
+          "title": "Nvidia AI 工廠邁入模組化時代，鴻海將率先於美國投產 DSX POD",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/12/01/nvidia-ai-factory-foxconn-dsx-pod/"
+        },
+        {
+          "id": "b6077d83c8df5496951a369e54e92c9f27fbd18dc64a942fc3f3b93635d6a122",
+          "source": "TechNews",
+          "publishedAt": "2026-11-30T05:32:24.000Z",
+          "title": "搶進 AI 高速訂單直達明年第二季！智賦科技預計 12/1 正式登錄興櫃",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/11/30/pcie-gen6/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "AI眼鏡",
+      "name": "AI眼鏡",
+      "tickers": [
+        "2498"
+      ],
+      "recentShare": 0.0022624434389140274,
+      "baselineShare": 0.0010946907498631637,
+      "ratio": 1.3333333333333333,
+      "z": 0,
+      "recentMentions": 1,
+      "priorWeekly": 0.5,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "589e0582d055e1429c2840ef7120d1eaeaa7152ffe2379174e68f2606d41cc10",
+          "source": "TechNews",
+          "publishedAt": "2026-12-01T10:36:25.000Z",
+          "title": "HTC 再推實體 AI 產品，VIVEE 將於 12/3 在台開賣",
+          "body": "",
+          "url": "https://ccc.technews.tw/2026/12/01/htc-vivee-2/"
+        },
+        {
+          "id": "bcd0bf7f483bd5b5a668d50f7aefa46384d1ad801b86b7ca0ae6bf033c4adad3",
+          "source": "TechNews",
+          "publishedAt": "2026-11-25T07:00:36.000Z",
+          "title": "紫光雙折射率達石英 120 倍，韓國團隊以 CuAlO₂ 推進光學元件微型化",
+          "body": "",
+          "url": "https://technews.tw/2026/11/25/south-korea-new-materials-ar-glasses-thinner/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "SMR核能",
+      "name": "SMR核能",
+      "tickers": [
+        "8996"
+      ],
+      "recentShare": 0.0022624434389140274,
+      "baselineShare": 0.0016420361247947454,
+      "ratio": 1.1428571428571428,
+      "z": 0,
+      "recentMentions": 1,
+      "priorWeekly": 0.75,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "f18b42176edfd61b2015b1d34250f7f3fc1f1efff75ef542d8c17814466e74ba",
+          "source": "TechNews",
+          "publishedAt": "2026-12-01T09:13:50.000Z",
+          "title": "微型核反應爐加速落地，NANO Nuclear 目標 2027 年下半年動工",
+          "body": "",
+          "url": "https://technews.tw/2026/12/01/micro-nuclear-reactors-accelerating-deployment-nano-nuclear-targets-2027-h2-groundbreaking/"
+        },
+        {
+          "id": "b446eb34ee456bdafa067ff8be867c8bd44b162408f147e450693072d29b6bd9",
+          "source": "TechNews",
+          "publishedAt": "2026-11-27T08:00:05.000Z",
+          "title": "專訪》第四代核能來敲門，X-energy 眼中台灣的新機會",
+          "body": "",
+          "url": "https://technews.tw/2026/11/27/exclusive-interview-fourth-generation-nuclear-energy-x-energy-taiwan-new-opportunities/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "太陽能",
+      "name": "太陽能",
+      "tickers": [
+        "3691",
+        "6538",
+        "6869",
+        "8087"
+      ],
+      "recentShare": 0.004524886877828055,
+      "baselineShare": 0.0016420361247947454,
+      "ratio": 1.7142857142857142,
+      "z": 0,
+      "recentMentions": 2,
+      "priorWeekly": 0.75,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "e749d1aa954850707b7eced3dbda138e5b7eab3c4016203e4a87733373bdd95a",
+          "source": "TechNews",
+          "publishedAt": "2026-12-01T08:34:11.000Z",
+          "title": "麗升併日商 Restar 維特克 8 成股權！進補 50.3MW 拚 2027 年全台前十大",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/12/01/restar/"
+        },
+        {
+          "id": "1be12535b1fccf990dd8f84568a851638276e582300a5c3e01a7ec25a711b6ae",
+          "source": "TechNews",
+          "publishedAt": "2026-11-30T07:12:18.000Z",
+          "title": "雲豹能源攜手道達爾能源，印尼 3.77 MW 太陽光電案場啟用",
+          "body": "",
+          "url": "https://technews.tw/2026/11/30/clouded-leopard-energy-partners-totalenergies-3-77-mw-solar-project-commissioned-indonesia/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "美國設廠",
+      "name": "美國設廠",
+      "tickers": [
+        "2330"
+      ],
+      "recentShare": 0.0022624434389140274,
+      "baselineShare": 0.0016420361247947454,
+      "ratio": 1.1428571428571428,
+      "z": 0,
+      "recentMentions": 1,
+      "priorWeekly": 0.75,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "e8787653e1fa0fd64fe1756245d2754f2c2fc1e5a2bc2d9a654863509e1c1db2",
+          "source": "TechNews",
+          "publishedAt": "2026-12-01T08:15:30.000Z",
+          "title": "川普 4 日將赴亞利桑那州出席台積電新廠動土典禮，傳黃仁勳與馬斯克將再度同台",
+          "body": "",
+          "url": "https://technews.tw/2026/12/01/trump-to-attend-tsmc-new-plant-groundbreaking-ceremony-in-arizona-on-the-4th/"
+        },
+        {
+          "id": "794e3a55607f394dad2b679d37ffdebb51bcb86aa22c6e26919168ff4860a589",
+          "source": "Tom's Hardware",
+          "publishedAt": "2026-11-26T10:30:00.000Z",
+          "title": "TSMC’s $22.6 billion Texas plan wouldn’t make 2nm-or-better chips until 2031",
+          "body": "",
+          "url": "https://www.tomshardware.com/tech-industry/semiconductors/tsmc-files-for-usd22-6-billion-texas-fab-campus-with-local-tax-breaks-just-one-county-over-from-musks-terafab-proposed-brazos-county-plant-wont-make-2nm-class-chips-until-2031"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "離岸風電",
+      "name": "離岸風電",
+      "tickers": [
+        "1504",
+        "7786"
+      ],
+      "recentShare": 0.0022624434389140274,
+      "baselineShare": 0.0021893814997263274,
+      "ratio": 1,
+      "z": 0,
+      "recentMentions": 1,
+      "priorWeekly": 1,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "388936949be6dea8d0eeb3dcaf3ecb0e449daca95f915a458a1b4f44dbcc3f06",
+          "source": "TechNews",
+          "publishedAt": "2026-12-01T07:54:38.000Z",
+          "title": "2027 年躉購費率搶先看：浮動式離岸風電入列，哪些海域有機會？",
+          "body": "",
+          "url": "https://technews.tw/2026/12/01/2027-fit-rates-floating-offshore-wind-sea-areas-potential/"
+        },
+        {
+          "id": "09c06e437c5d18744492d8db34e45642d1132b73b6923231cd38d287048c24a0",
+          "source": "TechNews",
+          "publishedAt": "2026-11-26T07:26:43.000Z",
+          "title": "東元拿下渢妙二期變電站合約，離岸風電承攬實績突破 3 GW",
+          "body": "",
+          "url": "https://technews.tw/2026/11/26/teco-secures-fengmiao-phase-2-substation-offshore-wind-3gw-track-record/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "半導體材料",
+      "name": "半導體材料",
+      "tickers": [
+        "2338"
+      ],
+      "recentShare": 0.006787330316742082,
+      "baselineShare": 0.0010946907498631637,
+      "ratio": 2.6666666666666665,
+      "z": 0,
+      "recentMentions": 3,
+      "priorWeekly": 0.5,
+      "status": "升溫",
+      "sampleArticles": [
+        {
+          "id": "f7c62f6c8412ea8bea89fa2781df60c7055059f5c3b157d5eb9aeabdb28413fd",
+          "source": "TechNews",
+          "publishedAt": "2026-12-01T07:50:23.000Z",
+          "title": "台積電副總經理章勳明：富士電子材料新竹新廠縮短與台積電構想到實現距離",
+          "body": "",
+          "url": "https://technews.tw/2026/12/01/fuji-electronic-materials-new-hsinchu-plant-bridges-the-gap-between-concept-and-realization-for-tsmc/"
+        },
+        {
+          "id": "eaeda6305b15870ecec993616fae34bece3791f09538e6aba555b24a0cd59d0f",
+          "source": "TechNews",
+          "publishedAt": "2026-12-01T06:15:36.000Z",
+          "title": "台灣富士電子材料累計在台投資 50 億元，搶攻 AI 先進製程商機",
+          "body": "",
+          "url": "https://technews.tw/2026/12/01/taiwan-fuji-electronic-materials-cumulative-investment-in-taiwan-has-reached-nt5-billion/"
+        }
+      ],
+      "accelerating": true
+    },
+    {
+      "id": "先進製程",
+      "name": "先進製程",
+      "tickers": [
+        "2330"
+      ],
+      "recentShare": 0.0022624434389140274,
+      "baselineShare": 0.0038314176245210726,
+      "ratio": 0.7272727272727273,
+      "z": 0,
+      "recentMentions": 1,
+      "priorWeekly": 1.75,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "eaeda6305b15870ecec993616fae34bece3791f09538e6aba555b24a0cd59d0f",
+          "source": "TechNews",
+          "publishedAt": "2026-12-01T06:15:36.000Z",
+          "title": "台灣富士電子材料累計在台投資 50 億元，搶攻 AI 先進製程商機",
+          "body": "",
+          "url": "https://technews.tw/2026/12/01/taiwan-fuji-electronic-materials-cumulative-investment-in-taiwan-has-reached-nt5-billion/"
+        },
+        {
+          "id": "d0903c8b6734e0c0955e7c19e50220dc5e6ce61669d5a6654f2bdb19e17d6def",
+          "source": "Tom's Hardware",
+          "publishedAt": "2026-11-26T13:00:00.000Z",
+          "title": "TSMC's A14 1.4nm-class node is ready for chip design",
+          "body": "",
+          "url": "https://www.tomshardware.com/tech-industry/semiconductors/tsmcs-a14-1-4nm-class-node-is-ready-for-chip-design-boost-cells-promise-14-percent-performance-uplift-or-23-percent-power-cut-over-n2p"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "矽光子",
+      "name": "矽光子",
+      "tickers": [
+        "6830",
+        "7728",
+        "7856"
+      ],
+      "recentShare": 0.0022624434389140274,
+      "baselineShare": 0.0038314176245210726,
+      "ratio": 0.7272727272727273,
+      "z": 0,
+      "recentMentions": 1,
+      "priorWeekly": 1.75,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "a8df030ee8f29efd2dead1d927c6d4e871eaa89801bfd9bff250361a69ecc3c7",
+          "source": "TechNews",
+          "publishedAt": "2026-12-01T06:00:51.000Z",
+          "title": "驊陞科技與光為科技簽訂成立電磁仿真聯合實驗室共建合作協定",
+          "body": "",
+          "url": "https://technews.tw/2026/12/01/hwa-hsan-technology-lightwave-technology-signed-collaborative-agreement-joint-electromagnetic-simulation-lab/"
+        },
+        {
+          "id": "119ba5ae62154fd595c3ed40668e0a91a202d3a0ca7a7067a3488858b723cce3",
+          "source": "TechNews",
+          "publishedAt": "2026-11-27T09:43:53.000Z",
+          "title": "矽光子、CPO 聚焦量產落地！台灣首屆矽光子應用展明年四月登場",
+          "body": "",
+          "url": "https://technews.tw/2026/11/27/teeia-2027-cpo/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "光通訊",
+      "name": "光通訊",
+      "tickers": [
+        "3081",
+        "3105"
+      ],
+      "recentShare": 0.0022624434389140274,
+      "baselineShare": 0.0060207991242474,
+      "ratio": 0.5333333333333333,
+      "z": 0,
+      "recentMentions": 1,
+      "priorWeekly": 2.75,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "a8df030ee8f29efd2dead1d927c6d4e871eaa89801bfd9bff250361a69ecc3c7",
+          "source": "TechNews",
+          "publishedAt": "2026-12-01T06:00:51.000Z",
+          "title": "驊陞科技與光為科技簽訂成立電磁仿真聯合實驗室共建合作協定",
+          "body": "",
+          "url": "https://technews.tw/2026/12/01/hwa-hsan-technology-lightwave-technology-signed-collaborative-agreement-joint-electromagnetic-simulation-lab/"
+        },
+        {
+          "id": "2092fa0475ca1d71f51f2c134e92d9233310238db0b1ab5f33d98ec066538c50",
+          "source": "Tom's Hardware",
+          "publishedAt": "2026-11-26T16:00:00.000Z",
+          "title": "Exploring the Indium phosphide supply chain — the material constraint tightening the optical interconnect bottleneck",
+          "body": "",
+          "url": "https://www.tomshardware.com/tech-industry/photonics/inside-the-indium-phosphide-squeeze-and-the-optical-boom-inp-remains-tightly-constrained-as-the-demand-from-ai-puts-the-entire-supply-chain-under-pressure"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "ABF載板",
+      "name": "ABF載板",
+      "tickers": [
+        "8046"
+      ],
+      "recentShare": 0.0022624434389140274,
+      "baselineShare": 0.0010946907498631637,
+      "ratio": 1.3333333333333333,
+      "z": 0,
+      "recentMentions": 1,
+      "priorWeekly": 0.5,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "fdf86581b5678a71d5a6dff76695d97d804cf8e18ce47ea3763b478959b12845",
+          "source": "TechNews",
+          "publishedAt": "2026-11-30T09:34:04.000Z",
+          "title": "高階載板需求夯！揖斐電豪砸 2 兆日圓擴產，2030 年啟用四座新廠",
+          "body": "",
+          "url": "https://technews.tw/2026/11/30/ibiden-ai-chip-substrate-capacity/"
+        },
+        {
+          "id": "fae99c332571889d02a87dddfdf8154db5f64c9dbd5731f679c4ca90f102286f",
+          "source": "TechNews",
+          "publishedAt": "2026-11-23T05:24:48.000Z",
+          "title": "南電 10 月獲利年增 389%，大摩喊加碼、目標價上看 2,000 元",
+          "body": "",
+          "url": "https://technews.tw/2026/11/23/morgan-stanley-2026-nan-ya-pcb/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "半導體設備",
+      "name": "半導體設備",
+      "tickers": [
+        "3131",
+        "8028"
+      ],
+      "recentShare": 0.004524886877828055,
+      "baselineShare": 0.003284072249589491,
+      "ratio": 1.2,
+      "z": 0,
+      "recentMentions": 2,
+      "priorWeekly": 1.5,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "18489f58560d84b89ab390d9c7e4474b595ea972a7af633a33d1dc1544235246",
+          "source": "TechNews",
+          "publishedAt": "2026-11-30T08:31:14.000Z",
+          "title": "弘塑張鴻泰：AI 需求未見減緩，2027 年公司肯定兩位數成長",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/11/30/grand-process-technology-gptc-confident-of-double-digit-growth-by-2027/"
+        },
+        {
+          "id": "6fec5d1e6426ab8afa746b5cd373972191bd7d51e62e10bc863942c5c4e8fc25",
+          "source": "TechNews",
+          "publishedAt": "2026-11-30T08:30:06.000Z",
+          "title": "弘塑 2027 年營收看增逾五成，訂單能見度達 2028 年啟動海內外擴產",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/11/30/grand-process-technologys-revenue-projected-to-grow-over-50-by-2027/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "MLCC",
+      "name": "MLCC",
+      "tickers": [
+        "2492",
+        "2327",
+        "8163"
+      ],
+      "recentShare": 0.0022624434389140274,
+      "baselineShare": 0.0021893814997263274,
+      "ratio": 1,
+      "z": 0,
+      "recentMentions": 1,
+      "priorWeekly": 1,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "aec0957ce5dd428f8aa97a3ded57cff01798653c0240f95456c88d4e161b0f73",
+          "source": "TechNews",
+          "publishedAt": "2026-11-30T06:20:45.000Z",
+          "title": "消費訂單減、AI 缺口擴大，1Q27 MLCC 合約價漲勢延續",
+          "body": "",
+          "url": "https://technews.tw/2026/11/30/mlcc-contract-price-hikes-1q27-consumer-order-decline-ai-shortage/"
+        },
+        {
+          "id": "7d5ef3ce1c77fd458a1ef03744e60a2b572b3632cef7f0ddca556dcb84482e30",
+          "source": "TechNews",
+          "publishedAt": "2026-11-09T08:10:10.000Z",
+          "title": "華新科10月營收44.70 億元",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/11/09/wtc-2492-202610-financial-report/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "低軌衛星",
+      "name": "低軌衛星",
+      "tickers": [
+        "2412",
+        "4904",
+        "8299"
+      ],
+      "recentShare": 0.0022624434389140274,
+      "baselineShare": 0.007662835249042145,
+      "ratio": 0.4444444444444444,
+      "z": 0,
+      "recentMentions": 1,
+      "priorWeekly": 3.5,
+      "status": "降溫",
+      "sampleArticles": [
+        {
+          "id": "60cf7b74e4034deaf7e0b18dd5b75909df74b066d9394fb8a67e10818fc8edfa",
+          "source": "Tom's Hardware",
+          "publishedAt": "2026-11-29T13:40:00.000Z",
+          "title": "Iran reportedly used Starlink to attack U.S. forces with drones in the Middle East",
+          "body": "",
+          "url": "https://www.tomshardware.com/service-providers/network-providers/iran-reportedly-used-starlink-to-attack-u-s-forces-with-drones-in-the-middle-east-analysts-say-washington-hesitant-on-geo-blocking-country-due-to-dissident-use"
+        },
+        {
+          "id": "1addf43b4f7a7a7ab6f6454ee727742dc8068430ba725568b8aa96437d87c3ec",
+          "source": "iThome",
+          "publishedAt": "2026-11-26T01:11:07.000Z",
+          "title": "SpaceX取得100萬顆衛星部署許可，以打造太空資料中心",
+          "body": "",
+          "url": "https://www.ithome.com.tw/news/180802"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "伺服器CPU",
+      "name": "伺服器CPU",
+      "tickers": [
+        "2330"
+      ],
+      "recentShare": 0.0022624434389140274,
+      "baselineShare": 0.0071154898741105635,
+      "ratio": 0.47058823529411764,
+      "z": 0,
+      "recentMentions": 1,
+      "priorWeekly": 3.25,
+      "status": "降溫",
+      "sampleArticles": [
+        {
+          "id": "da2613e889f4e962043f5024838a6e31c426b7e0b9f540b80075b1d87970e7ba",
+          "source": "ServeTheHome",
+          "publishedAt": "2026-11-28T20:52:48.000Z",
+          "title": "NextSilicon Arbel RISC-V CPU Shown at SC26",
+          "body": "",
+          "url": "https://www.servethehome.com/nextsilicon-arbel-risc-v-cpu-shown-at-sc26/"
+        },
+        {
+          "id": "79e8363036dd9886383d16e88e42d901ea1e53ea351f50c96b677cb0eebcc066",
+          "source": "Tom's Hardware",
+          "publishedAt": "2026-11-19T11:30:00.000Z",
+          "title": "Intel Diamond Rapids shows signs of life in SC26 demo running live server",
+          "body": "",
+          "url": "https://www.tomshardware.com/pc-components/cpus/intel-diamond-rapids-shows-signs-of-life-in-sc26-demo-running-live-server-next-gen-xeon-7-cpu-breaks-cover-at-partner-booths-no-showcase-from-intel"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "AI供應鏈",
+      "name": "AI供應鏈",
+      "tickers": [],
+      "recentShare": 0,
+      "baselineShare": 0.0016420361247947454,
+      "ratio": 0.5714285714285714,
+      "z": 0,
+      "recentMentions": 0,
+      "priorWeekly": 0.75,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "7d8db03f93247faedbf0f8f100cb46e2e0e1458252aaa104b18730baf5eddd8c",
+          "source": "TechNews",
+          "publishedAt": "2026-11-27T10:10:06.000Z",
+          "title": "AI 仍供不應求，主計總處估明年出口破 1 兆美元創新高",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/11/27/ai-supply-shortage-dgbass-forecasts-next-year-exports-1-trillion-record-high/"
+        },
+        {
+          "id": "7a992a246b0ac375726b6e2459153c7565f85bffff3dc26f25a5b48ca1ae0dd6",
+          "source": "TechNews",
+          "publishedAt": "2026-11-24T08:30:38.000Z",
+          "title": "黃仁勳重掌輝達股市狂飆，台廠 AI 供應鏈影響一次看",
+          "body": "",
+          "url": "https://technews.tw/2026/11/24/jensen-return-and-its-impact-on-taiwan-ai-supply-chain/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "無人機",
+      "name": "無人機",
+      "tickers": [],
+      "recentShare": 0,
+      "baselineShare": 0.0049261083743842365,
+      "ratio": 0.3076923076923077,
+      "z": 0,
+      "recentMentions": 0,
+      "priorWeekly": 2.25,
+      "status": "降溫",
+      "sampleArticles": [
+        {
+          "id": "b70d686ce4b1a969ef6030e993a5a109cd2289dda9535ad0351bed5b5cf571db",
+          "source": "Tom's Hardware",
+          "publishedAt": "2026-11-27T10:00:00.000Z",
+          "title": "Ukrainian 11th-grader builds AI-powered, GPS-free drone autopilot to beat frontline jamming",
+          "body": "",
+          "url": "https://www.tomshardware.com/tech-industry/drones/ukrainian-11th-grader-builds-ai-powered-gps-free-drone-autopilot-to-beat-frontline-jamming-earns-the-future-of-ukraine-award-from-president-zelenskyy"
+        },
+        {
+          "id": "5fc111e1e95d20d65fad057b503c08aae444655664b4264c461810f94d86f93c",
+          "source": "TechNews",
+          "publishedAt": "2026-11-27T09:29:47.000Z",
+          "title": "整合感測通訊！愛立信推 ISAC 系統，將無人機偵測導入行動網路",
+          "body": "",
+          "url": "https://technews.tw/2026/11/27/ericsson-isac/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "面板",
+      "name": "面板",
+      "tickers": [
+        "8069",
+        "2409"
+      ],
+      "recentShare": 0,
+      "baselineShare": 0.0049261083743842365,
+      "ratio": 0.3076923076923077,
+      "z": 0,
+      "recentMentions": 0,
+      "priorWeekly": 2.25,
+      "status": "降溫",
+      "sampleArticles": [
+        {
+          "id": "d9af6a105bf60f43b88754fd3bb63356c8649fa95db78a4f65a2ed84ab6acdfd",
+          "source": "TechNews",
+          "publishedAt": "2026-11-27T09:49:18.000Z",
+          "title": "廣達退出、矽品接手，友達華亞廠 197 億元交易案再拍板",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/11/27/auo-spil/"
+        },
+        {
+          "id": "b77376a9bfcf3512626618a8a5fe5723cfcba0b44089076c97acd6f3e8f161a7",
+          "source": "Tom's Hardware",
+          "publishedAt": "2026-11-18T14:00:00.000Z",
+          "title": "Global OLED monitor shipments doubled year-over-year in Q3 2026",
+          "body": "",
+          "url": "https://www.tomshardware.com/monitors/gaming-monitors/global-oled-monitor-shipments-doubled-year-over-year-in-q3-2026-gamers-turn-to-display-upgrades-as-technology-gets-cheaper-and-ai-squeezes-components"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "6G",
+      "name": "6G",
+      "tickers": [
+        "2454",
+        "3380",
+        "4938",
+        "6285"
+      ],
+      "recentShare": 0,
+      "baselineShare": 0.0010946907498631637,
+      "ratio": 0.6666666666666666,
+      "z": 0,
+      "recentMentions": 0,
+      "priorWeekly": 0.5,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "5fc111e1e95d20d65fad057b503c08aae444655664b4264c461810f94d86f93c",
+          "source": "TechNews",
+          "publishedAt": "2026-11-27T09:29:47.000Z",
+          "title": "整合感測通訊！愛立信推 ISAC 系統，將無人機偵測導入行動網路",
+          "body": "",
+          "url": "https://technews.tw/2026/11/27/ericsson-isac/"
+        },
+        {
+          "id": "aba5679f4fc63d86a9566ea1c4c353cbb13c275daa5f6ddf807fbfccacec402f",
+          "source": "iThome",
+          "publishedAt": "2026-11-19T21:11:19.000Z",
+          "title": "國內首座6G實驗網正式啟用，串聯歐英與衛星業者打造國際驗測基地，搶攻2029年6G標準商機",
+          "body": "",
+          "url": "https://www.ithome.com.tw/news/180685"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "摺疊手機",
+      "name": "摺疊手機",
+      "tickers": [],
+      "recentShare": 0,
+      "baselineShare": 0.0010946907498631637,
+      "ratio": 0.6666666666666666,
+      "z": 0,
+      "recentMentions": 0,
+      "priorWeekly": 0.5,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "579b7dabb1cdfe33693c5347374b6a50b513d30ad1da779853b172d3270036b7",
+          "source": "TechNews",
+          "publishedAt": "2026-11-27T07:43:17.000Z",
+          "title": "帶近半公斤摺疊機去旅行，iPhone Duo、Galaxy Z Fold8 實拍心得",
+          "body": "",
+          "url": "https://technews.tw/2026/11/27/iphone-duo-galaxy-z-fold8/"
+        },
+        {
+          "id": "20dca05e048c6e142d7bc4700c9112e2ecfd4660fdfbcef7891463dd49465b9d",
+          "source": "TechNews",
+          "publishedAt": "2026-11-23T06:45:00.000Z",
+          "title": "三星機海戰術升級，2027 年一口氣推 5 摺疊機、1 卷軸手機",
+          "body": "",
+          "url": "https://technews.tw/2026/11/23/galaxy-foldable-phone-rollable-phone/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "太空資料中心",
+      "name": "太空資料中心",
+      "tickers": [
+        "8299"
+      ],
+      "recentShare": 0,
+      "baselineShare": 0.0021893814997263274,
+      "ratio": 0.5,
+      "z": 0,
+      "recentMentions": 0,
+      "priorWeekly": 1,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "1addf43b4f7a7a7ab6f6454ee727742dc8068430ba725568b8aa96437d87c3ec",
+          "source": "iThome",
+          "publishedAt": "2026-11-26T01:11:07.000Z",
+          "title": "SpaceX取得100萬顆衛星部署許可，以打造太空資料中心",
+          "body": "",
+          "url": "https://www.ithome.com.tw/news/180802"
+        },
+        {
+          "id": "23a7b596492da91c883572612fe700beb1aeebf370f5a1d95211c2121cbecafd",
+          "source": "TechNews",
+          "publishedAt": "2026-11-20T09:00:13.000Z",
+          "title": "攜手 Lonestar 推進低地球軌道資料中心建置，群聯推出太空專用 SSD 解決方案",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/11/20/phison-launches-ssd-solution-designed-for-space/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "HBM",
+      "name": "HBM",
+      "tickers": [],
+      "recentShare": 0,
+      "baselineShare": 0.002736726874657909,
+      "ratio": 0.4444444444444444,
+      "z": 0,
+      "recentMentions": 0,
+      "priorWeekly": 1.25,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "52c64b82eb5cb73116dcfce9631e73a3e33006499098e5572e04102930bb63f8",
+          "source": "Tom's Hardware",
+          "publishedAt": "2026-11-25T13:00:00.000Z",
+          "title": "China's memory giants have a record year as Huawei ships HBM without a named source",
+          "body": "",
+          "url": "https://www.tomshardware.com/tech-industry/semiconductors/the-state-of-chinas-memory-industry-in-2026-cxmt-and-ymtc-are-booming-but-hbm-remains-a-headache"
+        },
+        {
+          "id": "86a0ead42a7bb81b209269be06b7a1efaf0fe0e7b1f1d74bbae06411249d9e51",
+          "source": "TechNews",
+          "publishedAt": "2026-11-19T10:00:35.000Z",
+          "title": "美光新加坡 HBM 先進封裝廠首部機台進駐，預計 2027 年初進行產出",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/11/19/micron-singapore-hbm-advanced-packaging-plant-installs-first-machine/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "功率半導體",
+      "name": "功率半導體",
+      "tickers": [
+        "2481"
+      ],
+      "recentShare": 0,
+      "baselineShare": 0.0021893814997263274,
+      "ratio": 0.5,
+      "z": 0,
+      "recentMentions": 0,
+      "priorWeekly": 1,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "3681dead680195b9ba2607521f9a615e782a1f1362baf6a2058b33a0ee664202",
+          "source": "TechNews",
+          "publishedAt": "2026-11-25T08:54:06.000Z",
+          "title": "碳化矽真是多功能，核燃料也少不了它",
+          "body": "",
+          "url": "https://technews.tw/2026/11/25/silicon-carbide-versatile-essential-nuclear-fuel/"
+        },
+        {
+          "id": "58f90de7a1db047f569fe0c22d5cefdc11b578ba355263b94dad76790ab1a26f",
+          "source": "TechNews",
+          "publishedAt": "2026-11-23T06:45:10.000Z",
+          "title": "突破 AI 散熱瓶頸，12 吋碳化矽跨足先進封裝生態系",
+          "body": "",
+          "url": "https://technews.tw/2026/11/23/12-inch-silicon-carbide-enters-the-advanced-packaging-ecosystem/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "玻璃纖維",
+      "name": "玻璃纖維",
+      "tickers": [],
+      "recentShare": 0,
+      "baselineShare": 0.0010946907498631637,
+      "ratio": 0.6666666666666666,
+      "z": 0,
+      "recentMentions": 0,
+      "priorWeekly": 0.5,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "64cca3c5bef9a00d0d02c7167086e3852a0e984ce5f4b0390872d23417219435",
+          "source": "TechNews",
+          "publishedAt": "2026-11-24T07:40:37.000Z",
+          "title": "AI 搶占玻纖布產能墊高 PCB 價格，4Q26 COB/SMD LED 顯示器成本季增 2%",
+          "body": "",
+          "url": "https://technews.tw/2026/11/24/ai-competition-fiberglass-fabric-capacity-pushes-up-pcb-prices-cob-smd-led-display-costs-rise-2-qoq-4q26/"
+        },
+        {
+          "id": "69b14c281b4f4b4a7064777892106be3114884512ccd323a2f459165dc0fdba1",
+          "source": "TechNews",
+          "publishedAt": "2026-11-05T09:50:07.000Z",
+          "title": "經部：AI 需求帶旺玻璃纖維產業，今年產值可望創新高",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/11/05/moea-ai-demand-boosts-fiberglass-industry-output-record-high/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "800V直流",
+      "name": "800V直流",
+      "tickers": [
+        "2308"
+      ],
+      "recentShare": 0,
+      "baselineShare": 0.0021893814997263274,
+      "ratio": 0.5,
+      "z": 0,
+      "recentMentions": 0,
+      "priorWeekly": 1,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "eb861bd0b7aabeb6b79def74815e22396a0ef8fd8ed88be2b8307e17bc4debe2",
+          "source": "TechNews",
+          "publishedAt": "2026-11-24T06:59:56.000Z",
+          "title": "HVDC 放量仍有變數，台達電兩大成長動能受矚目",
+          "body": "",
+          "url": "https://technews.tw/2026/11/24/hvdc-volume-uncertainties-delta-electronics-two-growth-drivers-focus/"
+        },
+        {
+          "id": "768b97dc00a8da0519d15d31a547e560a83694d5ccd181de4b1a009f95a6003c",
+          "source": "TechNews",
+          "publishedAt": "2026-11-20T09:03:46.000Z",
+          "title": "英飛凌攜手麥格米特布局 800 VDC，SiC 元件導入 AI 三相電源系統",
+          "body": "",
+          "url": "https://technews.tw/2026/11/20/infineon-megmeet-800-vdc-deployment-sic-components-ai-three-phase-power-systems/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "儲能",
+      "name": "儲能",
+      "tickers": [
+        "7740"
+      ],
+      "recentShare": 0,
+      "baselineShare": 0.0021893814997263274,
+      "ratio": 0.5,
+      "z": 0,
+      "recentMentions": 0,
+      "priorWeekly": 1,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "cc23ccfe2f968cc38a7ebb6a6c54ae2832d24ddebe73552d0709c718caedb749",
+          "source": "TechNews",
+          "publishedAt": "2026-11-23T06:22:51.000Z",
+          "title": "三星 SDI 進攻 AI 資料中心，儲能、UPS、BBU 三路並進",
+          "body": "",
+          "url": "https://technews.tw/2026/11/23/samsung-sdi-targets-ai-data-centers-three-pronged-approach-energy-storage-ups-bbu/"
+        },
+        {
+          "id": "230e1a002be4b0ac07b9d399707da26aad2dcbb16c0fe86ad53da8eb4d9dd7fc",
+          "source": "TechNews",
+          "publishedAt": "2026-11-16T08:52:38.000Z",
+          "title": "挾 10 億訂單布局自主式微電網！凱智綠能預計 11/20 登錄興櫃",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/11/16/autonomous-microgrid/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "AI PC",
+      "name": "AI PC",
+      "tickers": [
+        "2377"
+      ],
+      "recentShare": 0,
+      "baselineShare": 0.0010946907498631637,
+      "ratio": 0.6666666666666666,
+      "z": 0,
+      "recentMentions": 0,
+      "priorWeekly": 0.5,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "db96f6e2f827777f6d225095737e9da43ef70974b51b2c71d2c408d13fb12c1c",
+          "source": "Tom's Hardware",
+          "publishedAt": "2026-11-20T12:00:00.000Z",
+          "title": "MSI EdgeMesa N AI+ review: RTX Spark power comes to Windows on Arm desktops, but there are trade-offs",
+          "body": "",
+          "url": "https://www.tomshardware.com/desktops/mini-pcs/msi-edgemesa-n-ai-plus-review"
+        },
+        {
+          "id": "700852bd3d7d5b2cec392f05dbdf7d238f4cf819a89af81a63f99b5077aab63a",
+          "source": "TechNews",
+          "publishedAt": "2026-11-05T09:42:58.000Z",
+          "title": "義隆電第三季每股賺 0.58 元衰退 8 成！明年押寶商用筆電、AI 拚翻身",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/11/05/surge-in-ai-related-volume/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "變壓器",
+      "name": "變壓器",
+      "tickers": [
+        "1503"
+      ],
+      "recentShare": 0,
+      "baselineShare": 0.0010946907498631637,
+      "ratio": 0.6666666666666666,
+      "z": 0,
+      "recentMentions": 0,
+      "priorWeekly": 0.5,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "1bebbe479af8cd8016694e3c47eb3fe632ea5190de1dd3285b43a4ea96db663b",
+          "source": "TechNews",
+          "publishedAt": "2026-11-19T04:30:46.000Z",
+          "title": "搶攻 AI 電力需求  日立能源泰國工廠增產變壓器",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/11/19/hitachi-energy-expands-transformer-production-at-thailand-plant/"
+        },
+        {
+          "id": "17c8d5ad9359426902c832b64c862e6f2310481d913960c6c4b93def17371940",
+          "source": "TechNews",
+          "publishedAt": "2026-11-02T09:21:57.000Z",
+          "title": "北美 AI 資料中心訂單增溫，士電 T4 新廠明年投產、變壓器產能增三成",
+          "body": "",
+          "url": "https://technews.tw/2026/11/02/north-america-ai-data-center-orders-up-shihlin-electric-t4-plant-next-year-transformer-capacity-30-increase/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "綠電",
+      "name": "綠電",
+      "tickers": [
+        "6869"
+      ],
+      "recentShare": 0,
+      "baselineShare": 0.0010946907498631637,
+      "ratio": 0.6666666666666666,
+      "z": 0,
+      "recentMentions": 0,
+      "priorWeekly": 0.5,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "8a3c200c2c09b9feb1bc715b7402ec2eb7bb49cbe9d37aecf00522dc1de639ed",
+          "source": "TechNews",
+          "publishedAt": "2026-11-18T09:23:50.000Z",
+          "title": "歐洲綠電面臨輸電瓶頸，歐盟推動電網審批改革",
+          "body": "",
+          "url": "https://technews.tw/2026/11/18/green-power-increases-grid-lags-eu-accelerates-wind-solar-storage-approvals/"
+        },
+        {
+          "id": "ed3250542a5165c56a67ef06dd3bf6172306db41904a8af22245b7ff28a5ba93",
+          "source": "TechNews",
+          "publishedAt": "2026-11-05T09:20:05.000Z",
+          "title": "綠電需求升溫，天能綠電第三季獲利年增 138%",
+          "body": "",
+          "url": "https://technews.tw/2026/11/05/green-power-demand-rises-tianneng-green-energy-q3-profit-jumps-138-yoy/"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "燃氣渦輪",
+      "name": "燃氣渦輪",
+      "tickers": [],
+      "recentShare": 0,
+      "baselineShare": 0.0016420361247947454,
+      "ratio": 0.5714285714285714,
+      "z": 0,
+      "recentMentions": 0,
+      "priorWeekly": 0.75,
+      "status": "持平",
+      "sampleArticles": [
+        {
+          "id": "416956430caf275715bf000a7a22ecd063d35de3284a3673fb6e623df0295b67",
+          "source": "Tom's Hardware",
+          "publishedAt": "2026-11-11T14:29:43.000Z",
+          "title": "Softbank loses $3.7 billion on canceled AI data center gas turbine orders days after denying Elon Musk’s claim it was defaulting",
+          "body": "",
+          "url": "https://www.tomshardware.com/tech-industry/data-centers/softbank-loses-usd3-7-billion-on-canceled-ai-data-center-gas-turbine-orders-days-after-denying-elon-musks-claim-it-was-defaulting-company-kills-reserved-13-gigawatts-of-power-more-than-six-hoover-dams-worth-of-capacity"
+        },
+        {
+          "id": "1c20ee3f26db0e3442d7eb34fb7c3f511ea7f6554f7cff508311e7648d28fdb7",
+          "source": "TechNews",
+          "publishedAt": "2026-11-11T07:30:46.000Z",
+          "title": "馬斯克爆軟銀違約說中一半？揭電力採購縮  GEV 挫",
+          "body": "",
+          "url": "https://finance.technews.tw/2026/11/11/elon-musk-softbank-default-half-true-electricity-procurement-cuts-gev-falters/"
+        }
+      ],
+      "accelerating": false
+    }
+  ]
+}

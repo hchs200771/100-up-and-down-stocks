@@ -1,0 +1,492 @@
+{
+  "timestamp": "2026-12-24T23:48:01+08:00",
+  "tradingDate": "2026-12-24",
+  "indices": [
+    {
+      "key": "taiex",
+      "name": "加權指數",
+      "region": "台股",
+      "close": 38040.02,
+      "change": 768.89,
+      "pct": 2.06,
+      "asOfEpoch": 1798090405,
+      "ma20": 38930.8904,
+      "aboveMa20": false,
+      "ma20GapPct": -2.29,
+      "ma20Slope": "up"
+    },
+    {
+      "key": "tpex",
+      "name": "櫃買指數",
+      "region": "台股",
+      "close": 290.22,
+      "change": 0.28,
+      "pct": 0.1,
+      "asOfEpoch": null,
+      "ma20": 300.955,
+      "aboveMa20": false,
+      "ma20GapPct": -3.57,
+      "ma20Slope": "up"
+    },
+    {
+      "key": "sp500",
+      "name": "標普500",
+      "region": "美股",
+      "close": 7378.44,
+      "change": 60.37,
+      "pct": 0.82,
+      "asOfEpoch": null,
+      "ma20": 7228.983,
+      "aboveMa20": true,
+      "ma20GapPct": 2.07,
+      "ma20Slope": "up"
+    },
+    {
+      "key": "dji",
+      "name": "道瓊工業",
+      "region": "美股",
+      "close": 50106.46,
+      "change": 325.23,
+      "pct": 0.65,
+      "asOfEpoch": null,
+      "ma20": 49914.7201,
+      "aboveMa20": true,
+      "ma20GapPct": 0.38,
+      "ma20Slope": "up"
+    },
+    {
+      "key": "nasdaq",
+      "name": "那斯達克",
+      "region": "美股",
+      "close": 25028.96,
+      "change": 282.98,
+      "pct": 1.14,
+      "asOfEpoch": null,
+      "ma20": 24172.273,
+      "aboveMa20": true,
+      "ma20GapPct": 3.54,
+      "ma20Slope": "up"
+    },
+    {
+      "key": "sox",
+      "name": "費城半導體",
+      "region": "美股",
+      "close": 9831.27,
+      "change": 168.63,
+      "pct": 1.75,
+      "asOfEpoch": null,
+      "ma20": 9424.0905,
+      "aboveMa20": true,
+      "ma20GapPct": 4.32,
+      "ma20Slope": "up"
+    },
+    {
+      "key": "sse",
+      "name": "上證指數",
+      "region": "中國",
+      "close": 3583.72,
+      "change": 5.1,
+      "pct": 0.14,
+      "asOfEpoch": 1798095629,
+      "ma20": 3627.4749,
+      "aboveMa20": false,
+      "ma20GapPct": -1.21,
+      "ma20Slope": "up"
+    },
+    {
+      "key": "csi300",
+      "name": "滬深300",
+      "region": "中國",
+      "close": 3929.5,
+      "change": 0.05,
+      "pct": 0,
+      "asOfEpoch": 1798095629
+    },
+    {
+      "key": "china_adr",
+      "name": "中概股(金龍PGJ)",
+      "region": "中國",
+      "close": 21.09,
+      "change": -0.01,
+      "pct": -0.05,
+      "asOfEpoch": null,
+      "ma20": 20.753,
+      "aboveMa20": true,
+      "ma20GapPct": 1.62,
+      "ma20Slope": "up"
+    },
+    {
+      "key": "hsi",
+      "name": "恒生指數",
+      "region": "中國",
+      "close": 22697.41,
+      "change": 103.92,
+      "pct": 0.46,
+      "asOfEpoch": 1798085354,
+      "ma20": 22395.0788,
+      "aboveMa20": true,
+      "ma20GapPct": 1.35,
+      "ma20Slope": "up"
+    },
+    {
+      "key": "nikkei",
+      "name": "日經225",
+      "region": "日韓",
+      "close": 60615.39,
+      "change": 418.76,
+      "pct": 0.7,
+      "asOfEpoch": 1798094703,
+      "ma20": 59806.0984,
+      "aboveMa20": true,
+      "ma20GapPct": 1.35,
+      "ma20Slope": "up"
+    },
+    {
+      "key": "kospi",
+      "name": "韓國KOSPI",
+      "region": "日韓",
+      "close": 5246.43,
+      "change": 22.99,
+      "pct": 0.44,
+      "asOfEpoch": 1798110340,
+      "ma20": 5208.874,
+      "aboveMa20": true,
+      "ma20GapPct": 0.72,
+      "ma20Slope": "up"
+    },
+    {
+      "key": "wti",
+      "name": "西德州原油",
+      "region": "原物料/利率",
+      "close": 81.29,
+      "change": -3.05,
+      "pct": -3.62,
+      "asOfEpoch": null,
+      "ma20": 81.867,
+      "aboveMa20": false,
+      "ma20GapPct": -0.7,
+      "ma20Slope": "down"
+    },
+    {
+      "key": "gold",
+      "name": "黃金",
+      "region": "原物料/利率",
+      "close": 3618.6,
+      "change": 11.3,
+      "pct": 0.31,
+      "asOfEpoch": null,
+      "ma20": 3695.83,
+      "aboveMa20": false,
+      "ma20GapPct": -2.09,
+      "ma20Slope": "up"
+    },
+    {
+      "key": "btc",
+      "name": "比特幣",
+      "region": "原物料/利率",
+      "close": 46999,
+      "change": -985,
+      "pct": -2.05,
+      "asOfEpoch": null,
+      "ma20": 46335.8148,
+      "aboveMa20": true,
+      "ma20GapPct": 1.43,
+      "ma20Slope": "down"
+    },
+    {
+      "key": "dxy",
+      "name": "美元指數",
+      "region": "原物料/利率",
+      "close": 106.37,
+      "change": 0.26,
+      "pct": 0.25,
+      "asOfEpoch": null,
+      "ma20": 105.301,
+      "aboveMa20": true,
+      "ma20GapPct": 1.02,
+      "ma20Slope": "up"
+    },
+    {
+      "key": "us10y",
+      "name": "美10年期殖利率",
+      "region": "原物料/利率",
+      "close": 5.03,
+      "change": 0.02,
+      "pct": 0.34,
+      "asOfEpoch": null,
+      "ma20": 4.9642,
+      "aboveMa20": true,
+      "ma20GapPct": 1.29,
+      "ma20Slope": "up"
+    },
+    {
+      "key": "scfi",
+      "name": "SCFI運價(週)",
+      "region": "原物料/利率",
+      "close": 3812.91,
+      "change": 97.28,
+      "pct": 2.62,
+      "asOfEpoch": 1797577200
+    },
+    {
+      "key": "usdtwd",
+      "name": "美元/台幣",
+      "region": "匯率",
+      "close": 33.043,
+      "change": -0.053,
+      "pct": -0.16,
+      "asOfEpoch": null
+    }
+  ],
+  "regime": {
+    "score": 54.21,
+    "signal": "yellow",
+    "conclusion": "黃燈，市場環境轉弱；",
+    "reasons": [
+      "加權指數在月線下，偏離 -2.29%，月線上彎",
+      "櫃買指數在月線下，偏離 -3.57%，月線上彎",
+      "標普500在月線上，偏離 2.07%，月線上彎",
+      "那斯達克在月線上，偏離 3.54%，月線上彎",
+      "道瓊工業在月線上，偏離 0.38%，月線上彎",
+      "費城半導體在月線上，偏離 4.32%，月線上彎",
+      "美10年期殖利率在月線上，偏離 1.29%，月線上彎",
+      "西德州原油在月線下，偏離 -0.70%，月線下彎",
+      "美元指數在月線上，偏離 1.02%，月線上彎",
+      "日經225在月線上，偏離 1.35%，月線上彎",
+      "韓國KOSPI在月線上，偏離 0.72%，月線上彎",
+      "恒生指數在月線上，偏離 1.35%，月線上彎",
+      "中概股(金龍PGJ)在月線上，偏離 1.62%，月線上彎"
+    ],
+    "missing": [],
+    "breakdown": [
+      {
+        "key": "taiex",
+        "weightPct": 22.2,
+        "direction": -1,
+        "points": -11.11
+      },
+      {
+        "key": "tpex",
+        "weightPct": 22.2,
+        "direction": -1,
+        "points": -11.11
+      },
+      {
+        "key": "sp500",
+        "weightPct": 9.5,
+        "direction": 1,
+        "points": 4.76
+      },
+      {
+        "key": "nasdaq",
+        "weightPct": 9.5,
+        "direction": 1,
+        "points": 4.76
+      },
+      {
+        "key": "dji",
+        "weightPct": 9.5,
+        "direction": 1,
+        "points": 4.76
+      },
+      {
+        "key": "sox",
+        "weightPct": 9.5,
+        "direction": 1,
+        "points": 4.76
+      },
+      {
+        "key": "us10y",
+        "weightPct": 4.8,
+        "direction": -1,
+        "points": -2.38
+      },
+      {
+        "key": "wti",
+        "weightPct": 4.8,
+        "direction": 1,
+        "points": 2.38
+      },
+      {
+        "key": "dxy",
+        "weightPct": 1.6,
+        "direction": -1,
+        "points": -0.79
+      },
+      {
+        "key": "nikkei",
+        "weightPct": 1.6,
+        "direction": 1,
+        "points": 0.79
+      },
+      {
+        "key": "kospi",
+        "weightPct": 1.6,
+        "direction": 1,
+        "points": 0.79
+      },
+      {
+        "key": "hsi",
+        "weightPct": 1.6,
+        "direction": 1,
+        "points": 0.79
+      },
+      {
+        "key": "china_adr",
+        "weightPct": 1.6,
+        "direction": 1,
+        "points": 0.79
+      }
+    ],
+    "base": 50,
+    "itemTotal": -0.79,
+    "bonus": 5,
+    "capped": false
+  },
+  "movers": [
+    {
+      "symbol": "SMCI",
+      "name": "美超微",
+      "tag": "AI伺服器",
+      "close": 27.4,
+      "change": 1.42,
+      "pct": 5.47
+    },
+    {
+      "symbol": "NVDA",
+      "name": "輝達",
+      "tag": "AI晶片",
+      "close": 140.81,
+      "change": 5.88,
+      "pct": 4.36
+    },
+    {
+      "symbol": "DELL",
+      "name": "戴爾",
+      "tag": "AI伺服器",
+      "close": 360.77,
+      "change": 12.05,
+      "pct": 3.46
+    },
+    {
+      "symbol": "AVGO",
+      "name": "博通",
+      "tag": "AI晶片",
+      "close": 399.65,
+      "change": 10.71,
+      "pct": 2.75
+    },
+    {
+      "symbol": "AMD",
+      "name": "超微",
+      "tag": "AI晶片",
+      "close": 487.62,
+      "change": 11.98,
+      "pct": 2.52
+    },
+    {
+      "symbol": "INTC",
+      "name": "英特爾",
+      "tag": "IDM",
+      "close": 58,
+      "change": 1.13,
+      "pct": 1.99
+    },
+    {
+      "symbol": "QCOM",
+      "name": "高通",
+      "tag": "手機/消費",
+      "close": 164.19,
+      "change": 2.4,
+      "pct": 1.48
+    },
+    {
+      "symbol": "ASML",
+      "name": "艾司摩爾",
+      "tag": "半導體設備",
+      "close": 1365.01,
+      "change": 15.01,
+      "pct": 1.11
+    },
+    {
+      "symbol": "TSM",
+      "name": "台積電ADR",
+      "tag": "晶圓代工",
+      "close": 349.85,
+      "change": 2.76,
+      "pct": 0.8
+    },
+    {
+      "symbol": "AMAT",
+      "name": "應用材料",
+      "tag": "半導體設備",
+      "close": 302.12,
+      "change": 2.17,
+      "pct": 0.72
+    },
+    {
+      "symbol": "TSLA",
+      "name": "特斯拉",
+      "tag": "電動車",
+      "close": 394.02,
+      "change": 1.86,
+      "pct": 0.47
+    },
+    {
+      "symbol": "MSFT",
+      "name": "微軟",
+      "tag": "雲端資本支出",
+      "close": 460.21,
+      "change": 1.3,
+      "pct": 0.28
+    },
+    {
+      "symbol": "AAPL",
+      "name": "蘋果",
+      "tag": "手機/消費",
+      "close": 342.43,
+      "change": 0.89,
+      "pct": 0.26
+    },
+    {
+      "symbol": "ARM",
+      "name": "安謀",
+      "tag": "IP",
+      "close": 187.6,
+      "change": 0.47,
+      "pct": 0.25
+    },
+    {
+      "symbol": "AMZN",
+      "name": "亞馬遜",
+      "tag": "雲端資本支出",
+      "close": 273.24,
+      "change": 0.41,
+      "pct": 0.15
+    },
+    {
+      "symbol": "GOOGL",
+      "name": "Alphabet",
+      "tag": "雲端資本支出",
+      "close": 289.42,
+      "change": -0.5,
+      "pct": -0.17
+    },
+    {
+      "symbol": "META",
+      "name": "Meta",
+      "tag": "雲端資本支出",
+      "close": 730.22,
+      "change": -1.82,
+      "pct": -0.25
+    },
+    {
+      "symbol": "MU",
+      "name": "美光",
+      "tag": "記憶體",
+      "close": 771.03,
+      "change": -2.89,
+      "pct": -0.37
+    }
+  ]
+}

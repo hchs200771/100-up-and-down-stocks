@@ -1,0 +1,6060 @@
+{
+  "generatedAt": "2026-09-06T16:02:28.125Z",
+  "month": "2025-06",
+  "combinedJanFeb": false,
+  "basis": {
+    "publishedAt": "115/09/06",
+    "coverage": 1849,
+    "monthsAvailable": 22,
+    "priceHistoryDays": 38
+  },
+  "weights": {
+    "accel": 30,
+    "yoy": 20,
+    "momSa": 20,
+    "streak": 15,
+    "high": 10,
+    "cum": 5
+  },
+  "filters": {
+    "minRev": 100000,
+    "minBase": 30000,
+    "minMonths": 15,
+    "skipIndustries": [
+      "建材營造"
+    ]
+  },
+  "filtered": {
+    "small": 520,
+    "base": 3,
+    "industry": 110,
+    "short": 19
+  },
+  "scored": 968,
+  "ranked": [
+    {
+      "rank": 1,
+      "code": "5314",
+      "name": "世紀*",
+      "market": "tpex",
+      "industry": "其他",
+      "score": 80,
+      "rev": 216079,
+      "yoy": 5.618039816232772,
+      "accel": 2.2700219871474463,
+      "momSa": null,
+      "streak": 7,
+      "highMonths": 24,
+      "cumYoy": 2.8780343503337256,
+      "price": {
+        "close": 32,
+        "ma20": 42.255,
+        "aboveMa20": false,
+        "r20": -0.36381709741550694
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 29.9,
+          "detail": "YoY +561.8%，比前三月均值 +334.8% 快 +227.0pp（全市場前 0%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 20,
+          "detail": "單月營收 2.2 億，年增 +561.8%（全市場前 0%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 7 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +287.8%"
+        }
+      ],
+      "reason": "YoY +561.8%，比前三月均值 +334.8% 快 +227.0pp（全市場前 0%）；單月營收 2.2 億，年增 +561.8%（全市場前 0%）"
+    },
+    {
+      "rank": 2,
+      "code": "8104",
+      "name": "錸寶",
+      "market": "twse",
+      "industry": "光電業",
+      "score": 79,
+      "rev": 498153,
+      "yoy": 1.811675593911036,
+      "accel": 0.849625902083122,
+      "momSa": null,
+      "streak": 6,
+      "highMonths": 24,
+      "cumYoy": 0.78869929657737,
+      "price": {
+        "close": 30.65,
+        "ma20": 30.874999999999993,
+        "aboveMa20": false,
+        "r20": 0.05145797598627788
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 28.9,
+          "detail": "YoY +181.2%，比前三月均值 +96.2% 快 +85.0pp（全市場前 2%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.8,
+          "detail": "單月營收 5.0 億，年增 +181.2%（全市場前 1%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 6 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +78.9%"
+        }
+      ],
+      "reason": "YoY +181.2%，比前三月均值 +96.2% 快 +85.0pp（全市場前 2%）；單月營收 5.0 億，年增 +181.2%（全市場前 1%）"
+    },
+    {
+      "rank": 3,
+      "code": "2345",
+      "name": "智邦",
+      "market": "twse",
+      "industry": "通信網路業",
+      "score": 78,
+      "rev": 24543014,
+      "yoy": 1.8475612890141373,
+      "accel": 0.5508445407213352,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 1.3891612414598562,
+      "price": {
+        "close": 2100,
+        "ma20": 2153.25,
+        "aboveMa20": false,
+        "r20": 0.09947643979057585
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 28.2,
+          "detail": "YoY +184.8%，比前三月均值 +129.7% 快 +55.1pp（全市場前 3%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.8,
+          "detail": "單月營收 245.4 億，年增 +184.8%（全市場前 1%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +138.9%"
+        }
+      ],
+      "reason": "YoY +184.8%，比前三月均值 +129.7% 快 +55.1pp（全市場前 3%）；單月營收 245.4 億，年增 +184.8%（全市場前 1%）"
+    },
+    {
+      "rank": 4,
+      "code": "5439",
+      "name": "高技",
+      "market": "tpex",
+      "industry": "電子零組件業",
+      "score": 78,
+      "rev": 903156,
+      "yoy": 1.6902221507336517,
+      "accel": 0.6967993795697542,
+      "momSa": null,
+      "streak": 8,
+      "highMonths": 24,
+      "cumYoy": 0.9272519802848869,
+      "price": {
+        "close": 261.5,
+        "ma20": 242.275,
+        "aboveMa20": true,
+        "r20": 0.3375959079283888
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 28.6,
+          "detail": "YoY +169.0%，比前三月均值 +99.3% 快 +69.7pp（全市場前 2%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.7,
+          "detail": "單月營收 9.0 億，年增 +169.0%（全市場前 1%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 8 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +92.7%"
+        }
+      ],
+      "reason": "YoY +169.0%，比前三月均值 +99.3% 快 +69.7pp（全市場前 2%）；單月營收 9.0 億，年增 +169.0%（全市場前 1%）"
+    },
+    {
+      "rank": 5,
+      "code": "6831",
+      "name": "邁科",
+      "market": "twse",
+      "industry": "電腦及週邊設備業",
+      "score": 78,
+      "rev": 389294,
+      "yoy": 1.3625505986879238,
+      "accel": 0.7145980830432478,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 0.6540928312576955,
+      "price": {
+        "close": 605,
+        "ma20": 604.175,
+        "aboveMa20": true,
+        "r20": 0.18395303326810186
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 28.6,
+          "detail": "YoY +136.3%，比前三月均值 +64.8% 快 +71.5pp（全市場前 2%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.5,
+          "detail": "單月營收 3.9 億，年增 +136.3%（全市場前 1%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +65.4%"
+        }
+      ],
+      "reason": "YoY +136.3%，比前三月均值 +64.8% 快 +71.5pp（全市場前 2%）；單月營收 3.9 億，年增 +136.3%（全市場前 1%）"
+    },
+    {
+      "rank": 6,
+      "code": "6894",
+      "name": "衛司特",
+      "market": "tpex",
+      "industry": "綠能環保",
+      "score": 78,
+      "rev": 142419,
+      "yoy": 1.2179499159035694,
+      "accel": 0.8523170873039758,
+      "momSa": null,
+      "streak": 8,
+      "highMonths": 24,
+      "cumYoy": 0.5388139981200968,
+      "price": {
+        "close": 353,
+        "ma20": 338.575,
+        "aboveMa20": true,
+        "r20": 0.16694214876033064
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 29,
+          "detail": "YoY +121.8%，比前三月均值 +36.6% 快 +85.2pp（全市場前 2%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.2,
+          "detail": "單月營收 1.4 億，年增 +121.8%（全市場前 2%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 8 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +53.9%"
+        }
+      ],
+      "reason": "YoY +121.8%，比前三月均值 +36.6% 快 +85.2pp（全市場前 2%）；單月營收 1.4 億，年增 +121.8%（全市場前 2%）"
+    },
+    {
+      "rank": 7,
+      "code": "3062",
+      "name": "建漢",
+      "market": "twse",
+      "industry": "通信網路業",
+      "score": 77,
+      "rev": 513796,
+      "yoy": 0.8216163514208221,
+      "accel": 0.5359629684189822,
+      "momSa": null,
+      "streak": 8,
+      "highMonths": 24,
+      "cumYoy": 0.4150266422188671,
+      "price": {
+        "close": 20.65,
+        "ma20": 20.535000000000004,
+        "aboveMa20": true,
+        "r20": 0.09259259259259256
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 28,
+          "detail": "YoY +82.2%，比前三月均值 +28.6% 快 +53.6pp（全市場前 3%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 18.6,
+          "detail": "單月營收 5.1 億，年增 +82.2%（全市場前 4%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 8 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +41.5%"
+        }
+      ],
+      "reason": "YoY +82.2%，比前三月均值 +28.6% 快 +53.6pp（全市場前 3%）；單月營收 5.1 億，年增 +82.2%（全市場前 4%）"
+    },
+    {
+      "rank": 8,
+      "code": "4714",
+      "name": "永捷",
+      "market": "tpex",
+      "industry": "化學工業",
+      "score": 77,
+      "rev": 130966,
+      "yoy": 1.338177533385703,
+      "accel": 0.5293579273711143,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 1.0462554530022694,
+      "price": {
+        "close": 10.65,
+        "ma20": 10.655000000000003,
+        "aboveMa20": false,
+        "r20": 0.07793522267206465
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 27.9,
+          "detail": "YoY +133.8%，比前三月均值 +80.9% 快 +52.9pp（全市場前 4%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.4,
+          "detail": "單月營收 1.3 億，年增 +133.8%（全市場前 1%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +104.6%"
+        }
+      ],
+      "reason": "YoY +133.8%，比前三月均值 +80.9% 快 +52.9pp（全市場前 4%）；單月營收 1.3 億，年增 +133.8%（全市場前 1%）"
+    },
+    {
+      "rank": 9,
+      "code": "6667",
+      "name": "信紘科",
+      "market": "tpex",
+      "industry": "其他電子業",
+      "score": 77,
+      "rev": 670305,
+      "yoy": 1.3622001458963995,
+      "accel": 0.4269896454257399,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 1.0947567661678672,
+      "price": {
+        "close": 239.5,
+        "ma20": 224.175,
+        "aboveMa20": true,
+        "r20": 0.08863636363636362
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 27.1,
+          "detail": "YoY +136.2%，比前三月均值 +93.5% 快 +42.7pp（全市場前 5%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.5,
+          "detail": "單月營收 6.7 億，年增 +136.2%（全市場前 1%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +109.5%"
+        }
+      ],
+      "reason": "YoY +136.2%，比前三月均值 +93.5% 快 +42.7pp（全市場前 5%）；單月營收 6.7 億，年增 +136.2%（全市場前 1%）"
+    },
+    {
+      "rank": 10,
+      "code": "4441",
+      "name": "振大環球",
+      "market": "twse",
+      "industry": "紡織纖維",
+      "score": 76,
+      "rev": 742984,
+      "yoy": 0.8370004079563858,
+      "accel": 0.41524860427973276,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 0.5083354578722643,
+      "price": {
+        "close": 175,
+        "ma20": 183.55,
+        "aboveMa20": false,
+        "r20": 0.011560693641618602
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 26.9,
+          "detail": "YoY +83.7%，比前三月均值 +42.2% 快 +41.5pp（全市場前 5%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 18.6,
+          "detail": "單月營收 7.4 億，年增 +83.7%（全市場前 4%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +50.8%"
+        }
+      ],
+      "reason": "YoY +83.7%，比前三月均值 +42.2% 快 +41.5pp（全市場前 5%）；單月營收 7.4 億，年增 +83.7%（全市場前 4%）"
+    },
+    {
+      "rank": 11,
+      "code": "5292",
+      "name": "華懋",
+      "market": "twse",
+      "industry": "綠能環保",
+      "score": 76,
+      "rev": 299263,
+      "yoy": 0.883507672167466,
+      "accel": 0.47928615260762547,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 0.37777353495999,
+      "price": {
+        "close": 220.5,
+        "ma20": 197.15,
+        "aboveMa20": true,
+        "r20": 0.41800643086816724
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 27.2,
+          "detail": "YoY +88.4%，比前三月均值 +40.4% 快 +47.9pp（全市場前 5%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 18.7,
+          "detail": "單月營收 3.0 億，年增 +88.4%（全市場前 3%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +37.8%"
+        }
+      ],
+      "reason": "YoY +88.4%，比前三月均值 +40.4% 快 +47.9pp（全市場前 5%）；單月營收 3.0 億，年增 +88.4%（全市場前 3%）"
+    },
+    {
+      "rank": 12,
+      "code": "8932",
+      "name": "智通*",
+      "market": "tpex",
+      "industry": "數位雲端",
+      "score": 76,
+      "rev": 251380,
+      "yoy": 0.9706032218868812,
+      "accel": 0.4196832176934986,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 0.6425696056015189,
+      "price": {
+        "close": 91.4,
+        "ma20": 99.70500000000001,
+        "aboveMa20": false,
+        "r20": -0.06829765545361866
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 27,
+          "detail": "YoY +97.1%，比前三月均值 +55.1% 快 +42.0pp（全市場前 5%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19,
+          "detail": "單月營收 2.5 億，年增 +97.1%（全市場前 3%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +64.3%"
+        }
+      ],
+      "reason": "YoY +97.1%，比前三月均值 +55.1% 快 +42.0pp（全市場前 5%）；單月營收 2.5 億，年增 +97.1%（全市場前 3%）"
+    },
+    {
+      "rank": 13,
+      "code": "3231",
+      "name": "緯創",
+      "market": "twse",
+      "industry": "電腦及週邊設備業",
+      "score": 75,
+      "rev": 209182302,
+      "yoy": 1.3559970858400536,
+      "accel": 0.300996971654536,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 0.87364920456878,
+      "price": {
+        "close": 198,
+        "ma20": 183.625,
+        "aboveMa20": true,
+        "r20": 0.16814159292035402
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 26,
+          "detail": "YoY +135.6%，比前三月均值 +105.5% 快 +30.1pp（全市場前 7%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.5,
+          "detail": "單月營收 2091.8 億，年增 +135.6%（全市場前 1%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +87.4%"
+        }
+      ],
+      "reason": "YoY +135.6%，比前三月均值 +105.5% 快 +30.1pp（全市場前 7%）；單月營收 2091.8 億，年增 +135.6%（全市場前 1%）"
+    },
+    {
+      "rank": 14,
+      "code": "3684",
+      "name": "榮昌",
+      "market": "tpex",
+      "industry": "通信網路業",
+      "score": 75,
+      "rev": 133780,
+      "yoy": 0.6073917431633584,
+      "accel": 0.5114120047585806,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 0.2539239520659884,
+      "price": {
+        "close": 54.3,
+        "ma20": 52.334999999999994,
+        "aboveMa20": true,
+        "r20": 0.1172839506172838
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 27.7,
+          "detail": "YoY +60.7%，比前三月均值 +9.6% 快 +51.1pp（全市場前 4%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 17.6,
+          "detail": "單月營收 1.3 億，年增 +60.7%（全市場前 6%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +25.4%"
+        }
+      ],
+      "reason": "YoY +60.7%，比前三月均值 +9.6% 快 +51.1pp（全市場前 4%）；單月營收 1.3 億，年增 +60.7%（全市場前 6%）"
+    },
+    {
+      "rank": 15,
+      "code": "2756",
+      "name": "聯發國際",
+      "market": "tpex",
+      "industry": "觀光餐旅",
+      "score": 74,
+      "rev": 105311,
+      "yoy": 0.9140146489522183,
+      "accel": 0.2536497436650945,
+      "momSa": null,
+      "streak": 6,
+      "highMonths": 24,
+      "cumYoy": 0.5598784817676057,
+      "price": {
+        "close": 62.2,
+        "ma20": 59.67,
+        "aboveMa20": true,
+        "r20": 0.10676156583629903
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 24.9,
+          "detail": "YoY +91.4%，比前三月均值 +66.0% 快 +25.4pp（全市場前 9%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 18.8,
+          "detail": "單月營收 1.1 億，年增 +91.4%（全市場前 3%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 6 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +56.0%"
+        }
+      ],
+      "reason": "YoY +91.4%，比前三月均值 +66.0% 快 +25.4pp（全市場前 9%）；單月營收 1.1 億，年增 +91.4%（全市場前 3%）"
+    },
+    {
+      "rank": 16,
+      "code": "6101",
+      "name": "寬魚國際",
+      "market": "tpex",
+      "industry": "文化創意業",
+      "score": 74,
+      "rev": 201404,
+      "yoy": 1.2939735981867262,
+      "accel": 1.1797674489982448,
+      "momSa": null,
+      "streak": 4,
+      "highMonths": 24,
+      "cumYoy": 0.08623385280644857,
+      "price": {
+        "close": 37.95,
+        "ma20": 36.8375,
+        "aboveMa20": true,
+        "r20": 0.0905172413793105
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 29.4,
+          "detail": "YoY +129.4%，比前三月均值 +11.4% 快 +118.0pp（全市場前 1%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.4,
+          "detail": "單月營收 2.0 億，年增 +129.4%（全市場前 2%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 10,
+          "detail": "連 4 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +8.6%"
+        }
+      ],
+      "reason": "YoY +129.4%，比前三月均值 +11.4% 快 +118.0pp（全市場前 1%）；單月營收 2.0 億，年增 +129.4%（全市場前 2%）"
+    },
+    {
+      "rank": 17,
+      "code": "6695",
+      "name": "芯鼎",
+      "market": "twse",
+      "industry": "半導體業",
+      "score": 74,
+      "rev": 123323,
+      "yoy": 0.6949518272653554,
+      "accel": 0.3308575489340631,
+      "momSa": null,
+      "streak": 9,
+      "highMonths": 24,
+      "cumYoy": 0.3176448831457037,
+      "price": {
+        "close": 49.5,
+        "ma20": 49.147499999999994,
+        "aboveMa20": true,
+        "r20": 0.05882352941176472
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 26.3,
+          "detail": "YoY +69.5%，比前三月均值 +36.4% 快 +33.1pp（全市場前 6%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 17.9,
+          "detail": "單月營收 1.2 億，年增 +69.5%（全市場前 5%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 9 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +31.8%"
+        }
+      ],
+      "reason": "YoY +69.5%，比前三月均值 +36.4% 快 +33.1pp（全市場前 6%）；單月營收 1.2 億，年增 +69.5%（全市場前 5%）"
+    },
+    {
+      "rank": 18,
+      "code": "3709",
+      "name": "鑫聯大投控",
+      "market": "tpex",
+      "industry": "電腦及週邊設備業",
+      "score": 72,
+      "rev": 4425448,
+      "yoy": 1.0724744713383552,
+      "accel": 0.17169461827977528,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 0.7499977077839199,
+      "price": {
+        "close": 65.7,
+        "ma20": 69.46000000000001,
+        "aboveMa20": false,
+        "r20": -0.06940509915014148
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 22.4,
+          "detail": "YoY +107.2%，比前三月均值 +90.1% 快 +17.2pp（全市場前 13%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.1,
+          "detail": "單月營收 44.3 億，年增 +107.2%（全市場前 2%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +75.0%"
+        }
+      ],
+      "reason": "YoY +107.2%，比前三月均值 +90.1% 快 +17.2pp（全市場前 13%）；單月營收 44.3 億，年增 +107.2%（全市場前 2%）"
+    },
+    {
+      "rank": 19,
+      "code": "6438",
+      "name": "迅得",
+      "market": "twse",
+      "industry": "其他電子業",
+      "score": 71,
+      "rev": 612058,
+      "yoy": 0.4694246979201928,
+      "accel": 0.24528804013308014,
+      "momSa": null,
+      "streak": 6,
+      "highMonths": 24,
+      "cumYoy": 0.2630070026806548,
+      "price": {
+        "close": 156.5,
+        "ma20": 145.7,
+        "aboveMa20": true,
+        "r20": 0.1992337164750957
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 24.5,
+          "detail": "YoY +46.9%，比前三月均值 +22.4% 快 +24.5pp（全市場前 9%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 16.5,
+          "detail": "單月營收 6.1 億，年增 +46.9%（全市場前 9%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 6 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +26.3%"
+        }
+      ],
+      "reason": "YoY +46.9%，比前三月均值 +22.4% 快 +24.5pp（全市場前 9%）；單月營收 6.1 億，年增 +46.9%（全市場前 9%）"
+    },
+    {
+      "rank": 20,
+      "code": "3498",
+      "name": "陽程",
+      "market": "tpex",
+      "industry": "其他電子業",
+      "score": 70,
+      "rev": 213367,
+      "yoy": 3.1167493102317234,
+      "accel": 2.235352224751817,
+      "momSa": null,
+      "streak": 3,
+      "highMonths": 24,
+      "cumYoy": 1.4330524632511223,
+      "price": {
+        "close": 194,
+        "ma20": 156.465,
+        "aboveMa20": true,
+        "r20": 1.079314040728832
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 29.9,
+          "detail": "YoY +311.7%，比前三月均值 +88.1% 快 +223.5pp（全市場前 0%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.9,
+          "detail": "單月營收 2.1 億，年增 +311.7%（全市場前 0%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 5,
+          "detail": "連 3 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +143.3%"
+        }
+      ],
+      "reason": "YoY +311.7%，比前三月均值 +88.1% 快 +223.5pp（全市場前 0%）；單月營收 2.1 億，年增 +311.7%（全市場前 0%）"
+    },
+    {
+      "rank": 21,
+      "code": "4114",
+      "name": "健喬",
+      "market": "tpex",
+      "industry": "生技醫療業",
+      "score": 70,
+      "rev": 574632,
+      "yoy": 0.5146008777132012,
+      "accel": 0.409118115427278,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 12,
+      "cumYoy": 0.16862208366792975,
+      "price": {
+        "close": 29.8,
+        "ma20": 29.7875,
+        "aboveMa20": true,
+        "r20": 0.018803418803418737
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 26.8,
+          "detail": "YoY +51.5%，比前三月均值 +10.5% 快 +40.9pp（全市場前 5%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 16.8,
+          "detail": "單月營收 5.7 億，年增 +51.5%（全市場前 8%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 6,
+          "detail": "單月營收創 12 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +16.9%"
+        }
+      ],
+      "reason": "YoY +51.5%，比前三月均值 +10.5% 快 +40.9pp（全市場前 5%）；單月營收 5.7 億，年增 +51.5%（全市場前 8%）"
+    },
+    {
+      "rank": 22,
+      "code": "9951",
+      "name": "皇田",
+      "market": "tpex",
+      "industry": "電機機械",
+      "score": 69,
+      "rev": 569171,
+      "yoy": 0.35201755907064247,
+      "accel": 0.2171530670789262,
+      "momSa": null,
+      "streak": 7,
+      "highMonths": 24,
+      "cumYoy": 0.184393422521262,
+      "price": {
+        "close": 50.4,
+        "ma20": 53.325,
+        "aboveMa20": false,
+        "r20": -0.03076923076923077
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 24.2,
+          "detail": "YoY +35.2%，比前三月均值 +13.5% 快 +21.7pp（全市場前 10%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 15.1,
+          "detail": "單月營收 5.7 億，年增 +35.2%（全市場前 12%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 7 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +18.4%"
+        }
+      ],
+      "reason": "YoY +35.2%，比前三月均值 +13.5% 快 +21.7pp（全市場前 10%）；單月營收 5.7 億，年增 +35.2%（全市場前 12%）"
+    },
+    {
+      "rank": 23,
+      "code": "2454",
+      "name": "聯發科",
+      "market": "twse",
+      "industry": "半導體業",
+      "score": 68,
+      "rev": 56433621,
+      "yoy": 0.3096061371497336,
+      "accel": 0.1958748775332047,
+      "momSa": null,
+      "streak": 6,
+      "highMonths": 24,
+      "cumYoy": 0.1647361660985447,
+      "price": {
+        "close": 4415,
+        "ma20": 3930,
+        "aboveMa20": true,
+        "r20": 0.4015873015873015
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 23.6,
+          "detail": "YoY +31.0%，比前三月均值 +11.4% 快 +19.6pp（全市場前 11%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 6 個月 YoY 為正"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 14.1,
+          "detail": "單月營收 564.3 億，年增 +31.0%（全市場前 15%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +16.5%"
+        }
+      ],
+      "reason": "YoY +31.0%，比前三月均值 +11.4% 快 +19.6pp（全市場前 11%）；連 6 個月 YoY 為正"
+    },
+    {
+      "rank": 24,
+      "code": "3339",
+      "name": "泰谷",
+      "market": "tpex",
+      "industry": "光電業",
+      "score": 68,
+      "rev": 107222,
+      "yoy": 1.1715408295528191,
+      "accel": 0.9941341911772781,
+      "momSa": null,
+      "streak": 3,
+      "highMonths": 24,
+      "cumYoy": 0.28140303291037205,
+      "price": {
+        "close": 43.8,
+        "ma20": 39.44,
+        "aboveMa20": true,
+        "r20": 0.37735849056603765
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 29.2,
+          "detail": "YoY +117.2%，比前三月均值 +17.7% 快 +99.4pp（全市場前 1%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.2,
+          "detail": "單月營收 1.1 億，年增 +117.2%（全市場前 2%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 5,
+          "detail": "連 3 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +28.1%"
+        }
+      ],
+      "reason": "YoY +117.2%，比前三月均值 +17.7% 快 +99.4pp（全市場前 1%）；單月營收 1.1 億，年增 +117.2%（全市場前 2%）"
+    },
+    {
+      "rank": 25,
+      "code": "3528",
+      "name": "安馳",
+      "market": "twse",
+      "industry": "電子通路業",
+      "score": 68,
+      "rev": 693533,
+      "yoy": 0.5357546983885861,
+      "accel": 0.14802596774722615,
+      "momSa": null,
+      "streak": 8,
+      "highMonths": 24,
+      "cumYoy": 0.40876251154373566,
+      "price": {
+        "close": 83.3,
+        "ma20": 85.64499999999998,
+        "aboveMa20": false,
+        "r20": 0.06114649681528661
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 21.1,
+          "detail": "YoY +53.6%，比前三月均值 +38.8% 快 +14.8pp（全市場前 15%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 17,
+          "detail": "單月營收 6.9 億，年增 +53.6%（全市場前 8%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 8 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +40.9%"
+        }
+      ],
+      "reason": "YoY +53.6%，比前三月均值 +38.8% 快 +14.8pp（全市場前 15%）；單月營收 6.9 億，年增 +53.6%（全市場前 8%）"
+    },
+    {
+      "rank": 26,
+      "code": "6140",
+      "name": "訊達電腦",
+      "market": "tpex",
+      "industry": "資訊服務業",
+      "score": 68,
+      "rev": 238286,
+      "yoy": 1.2894724199886625,
+      "accel": 0.764649289711551,
+      "momSa": null,
+      "streak": 9,
+      "highMonths": 0,
+      "cumYoy": 0.525650165356256,
+      "price": {
+        "close": 16.7,
+        "ma20": 16.764999999999997,
+        "aboveMa20": false,
+        "r20": 0.05031446540880502
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 28.8,
+          "detail": "YoY +128.9%，比前三月均值 +52.5% 快 +76.5pp（全市場前 2%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.3,
+          "detail": "單月營收 2.4 億，年增 +128.9%（全市場前 2%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 9 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +52.6%"
+        }
+      ],
+      "reason": "YoY +128.9%，比前三月均值 +52.5% 快 +76.5pp（全市場前 2%）；單月營收 2.4 億，年增 +128.9%（全市場前 2%）"
+    },
+    {
+      "rank": 27,
+      "code": "8271",
+      "name": "宇瞻",
+      "market": "twse",
+      "industry": "半導體業",
+      "score": 68,
+      "rev": 969104,
+      "yoy": 0.5862818531807348,
+      "accel": 0.2890865528766083,
+      "momSa": null,
+      "streak": 4,
+      "highMonths": 24,
+      "cumYoy": 0.24307293080762715,
+      "price": {
+        "close": 217,
+        "ma20": 227.6,
+        "aboveMa20": false,
+        "r20": -0.024719101123595544
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 25.6,
+          "detail": "YoY +58.6%，比前三月均值 +29.7% 快 +28.9pp（全市場前 7%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 17.4,
+          "detail": "單月營收 9.7 億，年增 +58.6%（全市場前 7%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 10,
+          "detail": "連 4 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +24.3%"
+        }
+      ],
+      "reason": "YoY +58.6%，比前三月均值 +29.7% 快 +28.9pp（全市場前 7%）；單月營收 9.7 億，年增 +58.6%（全市場前 7%）"
+    },
+    {
+      "rank": 28,
+      "code": "2359",
+      "name": "所羅門",
+      "market": "twse",
+      "industry": "其他電子業",
+      "score": 67,
+      "rev": 428060,
+      "yoy": 0.949662045218532,
+      "accel": 0.6574654028955131,
+      "momSa": null,
+      "streak": 6,
+      "highMonths": 0,
+      "cumYoy": 0.4618891781427825,
+      "price": {
+        "close": 142,
+        "ma20": 145.325,
+        "aboveMa20": false,
+        "r20": 0.03649635036496357
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 28.4,
+          "detail": "YoY +95.0%，比前三月均值 +29.2% 快 +65.7pp（全市場前 3%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 18.9,
+          "detail": "單月營收 4.3 億，年增 +95.0%（全市場前 3%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 6 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +46.2%"
+        }
+      ],
+      "reason": "YoY +95.0%，比前三月均值 +29.2% 快 +65.7pp（全市場前 3%）；單月營收 4.3 億，年增 +95.0%（全市場前 3%）"
+    },
+    {
+      "rank": 29,
+      "code": "2414",
+      "name": "精技",
+      "market": "twse",
+      "industry": "電子通路業",
+      "score": 67,
+      "rev": 2719385,
+      "yoy": 0.3900483764448015,
+      "accel": 0.14897015063493493,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 0.27438918178255456,
+      "price": {
+        "close": 52.5,
+        "ma20": 53.73499999999999,
+        "aboveMa20": false,
+        "r20": -0.050632911392405
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 21.1,
+          "detail": "YoY +39.0%，比前三月均值 +24.1% 快 +14.9pp（全市場前 15%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 15.6,
+          "detail": "單月營收 27.2 億，年增 +39.0%（全市場前 11%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +27.4%"
+        }
+      ],
+      "reason": "YoY +39.0%，比前三月均值 +24.1% 快 +14.9pp（全市場前 15%）；單月營收 27.2 億，年增 +39.0%（全市場前 11%）"
+    },
+    {
+      "rank": 30,
+      "code": "3265",
+      "name": "台星科",
+      "market": "tpex",
+      "industry": "半導體業",
+      "score": 67,
+      "rev": 418859,
+      "yoy": 0.2866630419089571,
+      "accel": 0.19025477475197078,
+      "momSa": null,
+      "streak": 6,
+      "highMonths": 24,
+      "cumYoy": 0.11566758861847282,
+      "price": {
+        "close": 176.5,
+        "ma20": 167.8,
+        "aboveMa20": true,
+        "r20": 0.2883211678832116
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 23.2,
+          "detail": "YoY +28.7%，比前三月均值 +9.6% 快 +19.0pp（全市場前 11%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 6 個月 YoY 為正"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 13.8,
+          "detail": "單月營收 4.2 億，年增 +28.7%（全市場前 16%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +11.6%"
+        }
+      ],
+      "reason": "YoY +28.7%，比前三月均值 +9.6% 快 +19.0pp（全市場前 11%）；連 6 個月 YoY 為正"
+    },
+    {
+      "rank": 31,
+      "code": "5269",
+      "name": "祥碩",
+      "market": "twse",
+      "industry": "半導體業",
+      "score": 67,
+      "rev": 1117633,
+      "yoy": 0.9066866837835763,
+      "accel": 0.5184093560140564,
+      "momSa": null,
+      "streak": 6,
+      "highMonths": 0,
+      "cumYoy": 0.4556571808532941,
+      "price": {
+        "close": 1430,
+        "ma20": 1408,
+        "aboveMa20": true,
+        "r20": -0.01379310344827589
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 27.8,
+          "detail": "YoY +90.7%，比前三月均值 +38.8% 快 +51.8pp（全市場前 4%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 18.8,
+          "detail": "單月營收 11.2 億，年增 +90.7%（全市場前 3%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 6 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +45.6%"
+        }
+      ],
+      "reason": "YoY +90.7%，比前三月均值 +38.8% 快 +51.8pp（全市場前 4%）；單月營收 11.2 億，年增 +90.7%（全市場前 3%）"
+    },
+    {
+      "rank": 32,
+      "code": "6683",
+      "name": "雍智科技",
+      "market": "tpex",
+      "industry": "半導體業",
+      "score": 67,
+      "rev": 185723,
+      "yoy": 0.44085245698148934,
+      "accel": 0.14528714742145632,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 0.29438443303451267,
+      "price": {
+        "close": 1360,
+        "ma20": 1187.75,
+        "aboveMa20": true,
+        "r20": 0.45299145299145294
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 20.9,
+          "detail": "YoY +44.1%，比前三月均值 +29.6% 快 +14.5pp（全市場前 15%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 16.1,
+          "detail": "單月營收 1.9 億，年增 +44.1%（全市場前 10%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +29.4%"
+        }
+      ],
+      "reason": "YoY +44.1%，比前三月均值 +29.6% 快 +14.5pp（全市場前 15%）；單月營收 1.9 億，年增 +44.1%（全市場前 10%）"
+    },
+    {
+      "rank": 33,
+      "code": "3257",
+      "name": "虹冠電",
+      "market": "twse",
+      "industry": "半導體業",
+      "score": 65,
+      "rev": 106465,
+      "yoy": 0.4131459138029441,
+      "accel": 0.19720870403660448,
+      "momSa": null,
+      "streak": 4,
+      "highMonths": 24,
+      "cumYoy": 0.1467859116671104,
+      "price": {
+        "close": 49.7,
+        "ma20": 50.230000000000004,
+        "aboveMa20": false,
+        "r20": 0.014285714285714235
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 23.6,
+          "detail": "YoY +41.3%，比前三月均值 +21.6% 快 +19.7pp（全市場前 11%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 15.9,
+          "detail": "單月營收 1.1 億，年增 +41.3%（全市場前 10%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 10,
+          "detail": "連 4 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +14.7%"
+        }
+      ],
+      "reason": "YoY +41.3%，比前三月均值 +21.6% 快 +19.7pp（全市場前 11%）；單月營收 1.1 億，年增 +41.3%（全市場前 10%）"
+    },
+    {
+      "rank": 34,
+      "code": "3260",
+      "name": "威剛",
+      "market": "tpex",
+      "industry": "半導體業",
+      "score": 65,
+      "rev": 4698271,
+      "yoy": 0.5904841184188967,
+      "accel": 0.5067084600486407,
+      "momSa": null,
+      "streak": 3,
+      "highMonths": 24,
+      "cumYoy": 0.08484108753423225,
+      "price": {
+        "close": 400.5,
+        "ma20": 407.05,
+        "aboveMa20": false,
+        "r20": 0.016497461928933976
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 27.7,
+          "detail": "YoY +59.0%，比前三月均值 +8.4% 快 +50.7pp（全市場前 4%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 17.5,
+          "detail": "單月營收 47.0 億，年增 +59.0%（全市場前 6%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 5,
+          "detail": "連 3 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +8.5%"
+        }
+      ],
+      "reason": "YoY +59.0%，比前三月均值 +8.4% 快 +50.7pp（全市場前 4%）；單月營收 47.0 億，年增 +59.0%（全市場前 6%）"
+    },
+    {
+      "rank": 35,
+      "code": "5465",
+      "name": "富驊",
+      "market": "tpex",
+      "industry": "電腦及週邊設備業",
+      "score": 65,
+      "rev": 433014,
+      "yoy": 0.7618954615365836,
+      "accel": 0.35350670633524056,
+      "momSa": null,
+      "streak": 7,
+      "highMonths": 0,
+      "cumYoy": 0.3295717937792928,
+      "price": {
+        "close": 24.3,
+        "ma20": 23.2575,
+        "aboveMa20": true,
+        "r20": 0.15714285714285725
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 26.5,
+          "detail": "YoY +76.2%，比前三月均值 +40.8% 快 +35.4pp（全市場前 6%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 18.2,
+          "detail": "單月營收 4.3 億，年增 +76.2%（全市場前 4%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 7 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +33.0%"
+        }
+      ],
+      "reason": "YoY +76.2%，比前三月均值 +40.8% 快 +35.4pp（全市場前 6%）；單月營收 4.3 億，年增 +76.2%（全市場前 4%）"
+    },
+    {
+      "rank": 36,
+      "code": "6203",
+      "name": "海韻電",
+      "market": "tpex",
+      "industry": "電子零組件業",
+      "score": 65,
+      "rev": 230687,
+      "yoy": 0.6525211859853721,
+      "accel": 0.49027444740708315,
+      "momSa": null,
+      "streak": 6,
+      "highMonths": 0,
+      "cumYoy": 0.2474037665127118,
+      "price": {
+        "close": 60.7,
+        "ma20": 61.17,
+        "aboveMa20": false,
+        "r20": -0.07469512195121941
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 27.5,
+          "detail": "YoY +65.3%，比前三月均值 +16.2% 快 +49.0pp（全市場前 4%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 17.8,
+          "detail": "單月營收 2.3 億，年增 +65.3%（全市場前 6%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 6 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +24.7%"
+        }
+      ],
+      "reason": "YoY +65.3%，比前三月均值 +16.2% 快 +49.0pp（全市場前 4%）；單月營收 2.3 億，年增 +65.3%（全市場前 6%）"
+    },
+    {
+      "rank": 37,
+      "code": "6462",
+      "name": "神盾",
+      "market": "tpex",
+      "industry": "半導體業",
+      "score": 65,
+      "rev": 486528,
+      "yoy": 0.5844256502610163,
+      "accel": 0.4613358179363407,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 0,
+      "cumYoy": 0.15871805624388435,
+      "price": {
+        "close": 101.5,
+        "ma20": 98.9,
+        "aboveMa20": true,
+        "r20": 0.10566448801742934
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 27.2,
+          "detail": "YoY +58.4%，比前三月均值 +12.3% 快 +46.1pp（全市場前 5%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 17.3,
+          "detail": "單月營收 4.9 億，年增 +58.4%（全市場前 7%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +15.9%"
+        }
+      ],
+      "reason": "YoY +58.4%，比前三月均值 +12.3% 快 +46.1pp（全市場前 5%）；單月營收 4.9 億，年增 +58.4%（全市場前 7%）"
+    },
+    {
+      "rank": 38,
+      "code": "2374",
+      "name": "佳能",
+      "market": "twse",
+      "industry": "光電業",
+      "score": 64,
+      "rev": 881599,
+      "yoy": 0.6271097912771608,
+      "accel": 0.33325190168277524,
+      "momSa": null,
+      "streak": 3,
+      "highMonths": 24,
+      "cumYoy": 0.3690540042987607,
+      "price": {
+        "close": 68.3,
+        "ma20": 68.405,
+        "aboveMa20": false,
+        "r20": 0.09105431309904155
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 26.4,
+          "detail": "YoY +62.7%，比前三月均值 +29.4% 快 +33.3pp（全市場前 6%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 17.7,
+          "detail": "單月營收 8.8 億，年增 +62.7%（全市場前 6%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 5,
+          "detail": "連 3 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +36.9%"
+        }
+      ],
+      "reason": "YoY +62.7%，比前三月均值 +29.4% 快 +33.3pp（全市場前 6%）；單月營收 8.8 億，年增 +62.7%（全市場前 6%）"
+    },
+    {
+      "rank": 39,
+      "code": "2751",
+      "name": "王座",
+      "market": "tpex",
+      "industry": "觀光餐旅",
+      "score": 64,
+      "rev": 150485,
+      "yoy": 0.26271229106531524,
+      "accel": 0.13075732036746493,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 0.13528942406416555,
+      "price": {
+        "close": 52.5,
+        "ma20": 52.62750000000001,
+        "aboveMa20": false,
+        "r20": 0.009615384615384581
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 20.4,
+          "detail": "YoY +26.3%，比前三月均值 +13.2% 快 +13.1pp（全市場前 16%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 13.4,
+          "detail": "單月營收 1.5 億，年增 +26.3%（全市場前 17%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +13.5%"
+        }
+      ],
+      "reason": "YoY +26.3%，比前三月均值 +13.2% 快 +13.1pp（全市場前 16%）；連 12 個月 YoY 為正"
+    },
+    {
+      "rank": 40,
+      "code": "2820",
+      "name": "華票",
+      "market": "twse",
+      "industry": "金融保險業（其中金控公司係控股公司，其申報之「營業收入」係認列所有子公司損益之合計數）",
+      "score": 64,
+      "rev": 362790,
+      "yoy": 0.9985236518682965,
+      "accel": 0.12484271486331955,
+      "momSa": null,
+      "streak": 4,
+      "highMonths": 24,
+      "cumYoy": 0.2975940885032704,
+      "price": {
+        "close": 17.1,
+        "ma20": 16.472500000000004,
+        "aboveMa20": true,
+        "r20": 0.030120481927710774
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 19.9,
+          "detail": "YoY +99.9%，比前三月均值 +87.4% 快 +12.5pp（全市場前 17%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19,
+          "detail": "單月營收 3.6 億，年增 +99.9%（全市場前 2%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 10,
+          "detail": "連 4 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +29.8%"
+        }
+      ],
+      "reason": "YoY +99.9%，比前三月均值 +87.4% 快 +12.5pp（全市場前 17%）；單月營收 3.6 億，年增 +99.9%（全市場前 2%）"
+    },
+    {
+      "rank": 41,
+      "code": "3167",
+      "name": "大量",
+      "market": "twse",
+      "industry": "電機機械",
+      "score": 64,
+      "rev": 434357,
+      "yoy": 1.5007311793289269,
+      "accel": 0.0606867479592097,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 1.3783005189040582,
+      "price": {
+        "close": 803,
+        "ma20": 680.9,
+        "aboveMa20": true,
+        "r20": 0.6642487046632124
+      },
+      "components": [
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.6,
+          "detail": "單月營收 4.3 億，年增 +150.1%（全市場前 1%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 14.4,
+          "detail": "YoY +150.1%，比前三月均值 +144.0% 快 +6.1pp（全市場前 26%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +137.8%"
+        }
+      ],
+      "reason": "單月營收 4.3 億，年增 +150.1%（全市場前 1%）；連 12 個月 YoY 為正"
+    },
+    {
+      "rank": 42,
+      "code": "3712",
+      "name": "永崴投控",
+      "market": "twse",
+      "industry": "電腦及週邊設備業",
+      "score": 64,
+      "rev": 5165531,
+      "yoy": 1.4314971964165344,
+      "accel": 1.4930192024855062,
+      "momSa": null,
+      "streak": 1,
+      "highMonths": 24,
+      "cumYoy": 0.5865871548524881,
+      "price": {
+        "close": 21.2,
+        "ma20": 20.6175,
+        "aboveMa20": true,
+        "r20": 0.24705882352941178
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 29.6,
+          "detail": "YoY +143.1%，比前三月均值 -6.2% 快 +149.3pp（全市場前 1%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.6,
+          "detail": "單月營收 51.7 億，年增 +143.1%（全市場前 1%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +58.7%"
+        }
+      ],
+      "reason": "YoY +143.1%，比前三月均值 -6.2% 快 +149.3pp（全市場前 1%）；單月營收 51.7 億，年增 +143.1%（全市場前 1%）"
+    },
+    {
+      "rank": 43,
+      "code": "6112",
+      "name": "邁達特",
+      "market": "twse",
+      "industry": "資訊服務業",
+      "score": 64,
+      "rev": 2171536,
+      "yoy": 0.42201197443236693,
+      "accel": 0.18780832241768927,
+      "momSa": null,
+      "streak": 4,
+      "highMonths": 24,
+      "cumYoy": 0.15469964295964034,
+      "price": {
+        "close": 45.9,
+        "ma20": 44.30749999999999,
+        "aboveMa20": true,
+        "r20": 0.20630749014454675
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 23,
+          "detail": "YoY +42.2%，比前三月均值 +23.4% 快 +18.8pp（全市場前 12%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 16,
+          "detail": "單月營收 21.7 億，年增 +42.2%（全市場前 10%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 10,
+          "detail": "連 4 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +15.5%"
+        }
+      ],
+      "reason": "YoY +42.2%，比前三月均值 +23.4% 快 +18.8pp（全市場前 12%）；單月營收 21.7 億，年增 +42.2%（全市場前 10%）"
+    },
+    {
+      "rank": 44,
+      "code": "6640",
+      "name": "均華",
+      "market": "tpex",
+      "industry": "半導體業",
+      "score": 64,
+      "rev": 339669,
+      "yoy": 1.7779331664949214,
+      "accel": 1.7476785441003533,
+      "momSa": null,
+      "streak": 2,
+      "highMonths": 24,
+      "cumYoy": 0.043867759195410416,
+      "price": {
+        "close": 1250,
+        "ma20": 1001.15,
+        "aboveMa20": true,
+        "r20": 0.5822784810126582
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 29.8,
+          "detail": "YoY +177.8%，比前三月均值 +3.0% 快 +174.8pp（全市場前 0%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.7,
+          "detail": "單月營收 3.4 億，年增 +177.8%（全市場前 1%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +4.4%"
+        }
+      ],
+      "reason": "YoY +177.8%，比前三月均值 +3.0% 快 +174.8pp（全市場前 0%）；單月營收 3.4 億，年增 +177.8%（全市場前 1%）"
+    },
+    {
+      "rank": 45,
+      "code": "8088",
+      "name": "品安",
+      "market": "tpex",
+      "industry": "半導體業",
+      "score": 64,
+      "rev": 122410,
+      "yoy": 1.2505147815855273,
+      "accel": 0.9942579803978253,
+      "momSa": null,
+      "streak": 4,
+      "highMonths": 0,
+      "cumYoy": 0.27505403397386097,
+      "price": {
+        "close": 43.15,
+        "ma20": 45.85249999999999,
+        "aboveMa20": false,
+        "r20": 0.02494061757719712
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 29.2,
+          "detail": "YoY +125.1%，比前三月均值 +25.6% 快 +99.4pp（全市場前 1%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.3,
+          "detail": "單月營收 1.2 億，年增 +125.1%（全市場前 2%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 10,
+          "detail": "連 4 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +27.5%"
+        }
+      ],
+      "reason": "YoY +125.1%，比前三月均值 +25.6% 快 +99.4pp（全市場前 1%）；單月營收 1.2 億，年增 +125.1%（全市場前 2%）"
+    },
+    {
+      "rank": 46,
+      "code": "3419",
+      "name": "譁裕",
+      "market": "twse",
+      "industry": "通信網路業",
+      "score": 63,
+      "rev": 167374,
+      "yoy": 0.2677831557100765,
+      "accel": 0.12434927917096728,
+      "momSa": null,
+      "streak": 9,
+      "highMonths": 24,
+      "cumYoy": 0.21317809256292652,
+      "price": {
+        "close": 11.7,
+        "ma20": 12.002499999999996,
+        "aboveMa20": false,
+        "r20": -0.02092050209205021
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 19.8,
+          "detail": "YoY +26.8%，比前三月均值 +14.3% 快 +12.4pp（全市場前 17%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 9 個月 YoY 為正"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 13.4,
+          "detail": "單月營收 1.7 億，年增 +26.8%（全市場前 16%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +21.3%"
+        }
+      ],
+      "reason": "YoY +26.8%，比前三月均值 +14.3% 快 +12.4pp（全市場前 17%）；連 9 個月 YoY 為正"
+    },
+    {
+      "rank": 47,
+      "code": "1541",
+      "name": "錩泰",
+      "market": "twse",
+      "industry": "電機機械",
+      "score": 62,
+      "rev": 350492,
+      "yoy": 0.528330353638861,
+      "accel": 0.26279931638517134,
+      "momSa": null,
+      "streak": 6,
+      "highMonths": 0,
+      "cumYoy": 0.26756931643099136,
+      "price": {
+        "close": 21.3,
+        "ma20": 21.639999999999997,
+        "aboveMa20": false,
+        "r20": 0.01670644391408116
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 25.1,
+          "detail": "YoY +52.8%，比前三月均值 +26.6% 快 +26.3pp（全市場前 8%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 16.9,
+          "detail": "單月營收 3.5 億，年增 +52.8%（全市場前 8%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 6 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +26.8%"
+        }
+      ],
+      "reason": "YoY +52.8%，比前三月均值 +26.6% 快 +26.3pp（全市場前 8%）；單月營收 3.5 億，年增 +52.8%（全市場前 8%）"
+    },
+    {
+      "rank": 48,
+      "code": "3611",
+      "name": "鼎翰",
+      "market": "tpex",
+      "industry": "電腦及週邊設備業",
+      "score": 62,
+      "rev": 1030833,
+      "yoy": 0.5793196641065592,
+      "accel": 0.06120526435754703,
+      "momSa": null,
+      "streak": 9,
+      "highMonths": 24,
+      "cumYoy": 0.5061887164963232,
+      "price": {
+        "close": 183,
+        "ma20": 186.075,
+        "aboveMa20": false,
+        "r20": 0.011049723756906049
+      },
+      "components": [
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 17.3,
+          "detail": "單月營收 10.3 億，年增 +57.9%（全市場前 7%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 9 個月 YoY 為正"
+        },
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 14.4,
+          "detail": "YoY +57.9%，比前三月均值 +51.8% 快 +6.1pp（全市場前 26%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +50.6%"
+        }
+      ],
+      "reason": "單月營收 10.3 億，年增 +57.9%（全市場前 7%）；連 9 個月 YoY 為正"
+    },
+    {
+      "rank": 49,
+      "code": "6024",
+      "name": "群益期",
+      "market": "twse",
+      "industry": "金融保險業（其中金控公司係控股公司，其申報之「營業收入」係認列所有子公司損益之合計數）",
+      "score": 62,
+      "rev": 234454,
+      "yoy": 0.5630683484892931,
+      "accel": 0.2483690884064253,
+      "momSa": null,
+      "streak": 10,
+      "highMonths": 0,
+      "cumYoy": 0.3062948297953847,
+      "price": {
+        "close": 63.4,
+        "ma20": 61.455000000000005,
+        "aboveMa20": true,
+        "r20": 0.004754358161648042
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 24.8,
+          "detail": "YoY +56.3%，比前三月均值 +31.5% 快 +24.8pp（全市場前 9%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 17.2,
+          "detail": "單月營收 2.3 億，年增 +56.3%（全市場前 7%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 10 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +30.6%"
+        }
+      ],
+      "reason": "YoY +56.3%，比前三月均值 +31.5% 快 +24.8pp（全市場前 9%）；單月營收 2.3 億，年增 +56.3%（全市場前 7%）"
+    },
+    {
+      "rank": 50,
+      "code": "6116",
+      "name": "彩晶",
+      "market": "twse",
+      "industry": "光電業",
+      "score": 62,
+      "rev": 926988,
+      "yoy": 0.5688473984213163,
+      "accel": 0.2742108885715165,
+      "momSa": null,
+      "streak": 7,
+      "highMonths": 0,
+      "cumYoy": 0.25206179081683855,
+      "price": {
+        "close": 14.05,
+        "ma20": 13.847500000000002,
+        "aboveMa20": true,
+        "r20": 0.17573221757322188
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 25.3,
+          "detail": "YoY +56.9%，比前三月均值 +29.5% 快 +27.4pp（全市場前 8%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 17.2,
+          "detail": "單月營收 9.3 億，年增 +56.9%（全市場前 7%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 7 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +25.2%"
+        }
+      ],
+      "reason": "YoY +56.9%，比前三月均值 +29.5% 快 +27.4pp（全市場前 8%）；單月營收 9.3 億，年增 +56.9%（全市場前 7%）"
+    },
+    {
+      "rank": 51,
+      "code": "6173",
+      "name": "信昌電",
+      "market": "tpex",
+      "industry": "電子零組件業",
+      "score": 62,
+      "rev": 390341,
+      "yoy": 0.21925172107900104,
+      "accel": 0.13006041322399747,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 0.11228981357377843,
+      "price": {
+        "close": 260.5,
+        "ma20": 204.325,
+        "aboveMa20": true,
+        "r20": 0.772108843537415
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 20.3,
+          "detail": "YoY +21.9%，比前三月均值 +8.9% 快 +13.0pp（全市場前 16%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 11.8,
+          "detail": "單月營收 3.9 億，年增 +21.9%（全市場前 21%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +11.2%"
+        }
+      ],
+      "reason": "YoY +21.9%，比前三月均值 +8.9% 快 +13.0pp（全市場前 16%）；連 12 個月 YoY 為正"
+    },
+    {
+      "rank": 52,
+      "code": "6209",
+      "name": "今國光",
+      "market": "twse",
+      "industry": "光電業",
+      "score": 62,
+      "rev": 249640,
+      "yoy": 0.4214620036214143,
+      "accel": 0.3390767719085584,
+      "momSa": null,
+      "streak": 9,
+      "highMonths": 0,
+      "cumYoy": 0.24617675598769995,
+      "price": {
+        "close": 81.5,
+        "ma20": 72.655,
+        "aboveMa20": true,
+        "r20": 0.2936507936507937
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 26.5,
+          "detail": "YoY +42.1%，比前三月均值 +8.2% 快 +33.9pp（全市場前 6%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 16,
+          "detail": "單月營收 2.5 億，年增 +42.1%（全市場前 10%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 9 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +24.6%"
+        }
+      ],
+      "reason": "YoY +42.1%，比前三月均值 +8.2% 快 +33.9pp（全市場前 6%）；單月營收 2.5 億，年增 +42.1%（全市場前 10%）"
+    },
+    {
+      "rank": 53,
+      "code": "6691",
+      "name": "洋基工程",
+      "market": "twse",
+      "industry": "其他電子業",
+      "score": 62,
+      "rev": 2063168,
+      "yoy": 0.7862756285437975,
+      "accel": 0.1949817934942586,
+      "momSa": null,
+      "streak": 10,
+      "highMonths": 0,
+      "cumYoy": 0.5888618166009942,
+      "price": {
+        "close": 619,
+        "ma20": 660.95,
+        "aboveMa20": false,
+        "r20": -0.015898251192368873
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 23.5,
+          "detail": "YoY +78.6%，比前三月均值 +59.1% 快 +19.5pp（全市場前 11%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 18.4,
+          "detail": "單月營收 20.6 億，年增 +78.6%（全市場前 4%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 10 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +58.9%"
+        }
+      ],
+      "reason": "YoY +78.6%，比前三月均值 +59.1% 快 +19.5pp（全市場前 11%）；單月營收 20.6 億，年增 +78.6%（全市場前 4%）"
+    },
+    {
+      "rank": 54,
+      "code": "7703",
+      "name": "銳澤",
+      "market": "tpex",
+      "industry": "其他電子業",
+      "score": 62,
+      "rev": 227529,
+      "yoy": 0.5880357628928579,
+      "accel": 0.2553549560570758,
+      "momSa": null,
+      "streak": 11,
+      "highMonths": 0,
+      "cumYoy": 0.38494218078842124,
+      "price": {
+        "close": 187.5,
+        "ma20": 176.45,
+        "aboveMa20": true,
+        "r20": 0.20192307692307687
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 25,
+          "detail": "YoY +58.8%，比前三月均值 +33.3% 快 +25.5pp（全市場前 8%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 17.4,
+          "detail": "單月營收 2.3 億，年增 +58.8%（全市場前 7%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 11 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +38.5%"
+        }
+      ],
+      "reason": "YoY +58.8%，比前三月均值 +33.3% 快 +25.5pp（全市場前 8%）；單月營收 2.3 億，年增 +58.8%（全市場前 7%）"
+    },
+    {
+      "rank": 55,
+      "code": "1513",
+      "name": "中興電",
+      "market": "twse",
+      "industry": "電機機械",
+      "score": 61,
+      "rev": 2616009,
+      "yoy": 0.20975094754249368,
+      "accel": 0.11868084243553256,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 0.10426123254628283,
+      "price": {
+        "close": 165.5,
+        "ma20": 162.9,
+        "aboveMa20": true,
+        "r20": 0.10702341137123739
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 19.5,
+          "detail": "YoY +21.0%，比前三月均值 +9.1% 快 +11.9pp（全市場前 18%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 11.2,
+          "detail": "單月營收 26.2 億，年增 +21.0%（全市場前 22%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +10.4%"
+        }
+      ],
+      "reason": "YoY +21.0%，比前三月均值 +9.1% 快 +11.9pp（全市場前 18%）；連 12 個月 YoY 為正"
+    },
+    {
+      "rank": 56,
+      "code": "2801",
+      "name": "彰銀",
+      "market": "twse",
+      "industry": "金融保險業（其中金控公司係控股公司，其申報之「營業收入」係認列所有子公司損益之合計數）",
+      "score": 61,
+      "rev": 4397290,
+      "yoy": 0.21025708491772876,
+      "accel": 0.12922151500157075,
+      "momSa": null,
+      "streak": 7,
+      "highMonths": 24,
+      "cumYoy": 0.08576734499217653,
+      "price": {
+        "close": 26.6,
+        "ma20": 24.455000000000002,
+        "aboveMa20": true,
+        "r20": 0.08793456032719837
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 20.2,
+          "detail": "YoY +21.0%，比前三月均值 +8.1% 快 +12.9pp（全市場前 16%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 7 個月 YoY 為正"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 11.3,
+          "detail": "單月營收 44.0 億，年增 +21.0%（全市場前 22%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +8.6%"
+        }
+      ],
+      "reason": "YoY +21.0%，比前三月均值 +8.1% 快 +12.9pp（全市場前 16%）；連 7 個月 YoY 為正"
+    },
+    {
+      "rank": 57,
+      "code": "2891",
+      "name": "中信金",
+      "market": "twse",
+      "industry": "金融保險業（其中金控公司係控股公司，其申報之「營業收入」係認列所有子公司損益之合計數）",
+      "score": 61,
+      "rev": 26892657,
+      "yoy": 0.5925575042109184,
+      "accel": 0.5870201322474111,
+      "momSa": null,
+      "streak": 1,
+      "highMonths": 24,
+      "cumYoy": 0.20117689667558203,
+      "price": {
+        "close": 68.4,
+        "ma20": 65.28999999999999,
+        "aboveMa20": true,
+        "r20": 0.10322580645161294
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 28.3,
+          "detail": "YoY +59.3%，比前三月均值 +0.6% 快 +58.7pp（全市場前 3%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 17.5,
+          "detail": "單月營收 268.9 億，年增 +59.3%（全市場前 6%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +20.1%"
+        }
+      ],
+      "reason": "YoY +59.3%，比前三月均值 +0.6% 快 +58.7pp（全市場前 3%）；單月營收 268.9 億，年增 +59.3%（全市場前 6%）"
+    },
+    {
+      "rank": 58,
+      "code": "3114",
+      "name": "好德",
+      "market": "tpex",
+      "industry": "電子零組件業",
+      "score": 61,
+      "rev": 313505,
+      "yoy": 0.4033285437397325,
+      "accel": 0.27668506936759696,
+      "momSa": null,
+      "streak": 3,
+      "highMonths": 24,
+      "cumYoy": 0.13748585809178526,
+      "price": {
+        "close": 31.8,
+        "ma20": 33.535,
+        "aboveMa20": false,
+        "r20": 0.096551724137931
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 25.3,
+          "detail": "YoY +40.3%，比前三月均值 +12.7% 快 +27.7pp（全市場前 8%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 15.8,
+          "detail": "單月營收 3.1 億，年增 +40.3%（全市場前 10%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 5,
+          "detail": "連 3 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +13.7%"
+        }
+      ],
+      "reason": "YoY +40.3%，比前三月均值 +12.7% 快 +27.7pp（全市場前 8%）；單月營收 3.1 億，年增 +40.3%（全市場前 10%）"
+    },
+    {
+      "rank": 59,
+      "code": "3135",
+      "name": "凌航",
+      "market": "twse",
+      "industry": "半導體業",
+      "score": 61,
+      "rev": 643976,
+      "yoy": 0.5919785025450357,
+      "accel": 0.10944079405438406,
+      "momSa": null,
+      "streak": 4,
+      "highMonths": 24,
+      "cumYoy": 0.29944821975890945,
+      "price": {
+        "close": 173,
+        "ma20": 167.425,
+        "aboveMa20": true,
+        "r20": 0.16891891891891886
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 18.8,
+          "detail": "YoY +59.2%，比前三月均值 +48.3% 快 +10.9pp（全市場前 19%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 17.5,
+          "detail": "單月營收 6.4 億，年增 +59.2%（全市場前 6%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 10,
+          "detail": "連 4 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +29.9%"
+        }
+      ],
+      "reason": "YoY +59.2%，比前三月均值 +48.3% 快 +10.9pp（全市場前 19%）；單月營收 6.4 億，年增 +59.2%（全市場前 6%）"
+    },
+    {
+      "rank": 60,
+      "code": "4173",
+      "name": "久裕",
+      "market": "tpex",
+      "industry": "生技醫療業",
+      "score": 61,
+      "rev": 155819,
+      "yoy": 0.36998188819919453,
+      "accel": 0.2796624108396994,
+      "momSa": null,
+      "streak": 10,
+      "highMonths": 0,
+      "cumYoy": 0.22788300910921677,
+      "price": {
+        "close": 17.15,
+        "ma20": 17.482499999999998,
+        "aboveMa20": false,
+        "r20": -0.02279202279202286
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 25.5,
+          "detail": "YoY +37.0%，比前三月均值 +9.0% 快 +28.0pp（全市場前 8%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 15.3,
+          "detail": "單月營收 1.6 億，年增 +37.0%（全市場前 12%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 10 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +22.8%"
+        }
+      ],
+      "reason": "YoY +37.0%，比前三月均值 +9.0% 快 +28.0pp（全市場前 8%）；單月營收 1.6 億，年增 +37.0%（全市場前 12%）"
+    },
+    {
+      "rank": 61,
+      "code": "5474",
+      "name": "聰泰",
+      "market": "tpex",
+      "industry": "電腦及週邊設備業",
+      "score": 61,
+      "rev": 141162,
+      "yoy": 0.6010570728609019,
+      "accel": 0.563166873562867,
+      "momSa": null,
+      "streak": 2,
+      "highMonths": 24,
+      "cumYoy": 0.09238705218071641,
+      "price": {
+        "close": 149,
+        "ma20": 150.925,
+        "aboveMa20": false,
+        "r20": 0.1287878787878789
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 28.2,
+          "detail": "YoY +60.1%，比前三月均值 +3.8% 快 +56.3pp（全市場前 3%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 17.6,
+          "detail": "單月營收 1.4 億，年增 +60.1%（全市場前 6%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +9.2%"
+        }
+      ],
+      "reason": "YoY +60.1%，比前三月均值 +3.8% 快 +56.3pp（全市場前 3%）；單月營收 1.4 億，年增 +60.1%（全市場前 6%）"
+    },
+    {
+      "rank": 62,
+      "code": "8033",
+      "name": "雷虎",
+      "market": "twse",
+      "industry": "其他",
+      "score": 61,
+      "rev": 188743,
+      "yoy": 0.729365951988272,
+      "accel": 0.5414026746792329,
+      "momSa": null,
+      "streak": 2,
+      "highMonths": 24,
+      "cumYoy": 0.17637204136790796,
+      "price": {
+        "close": 176,
+        "ma20": 181.95,
+        "aboveMa20": false,
+        "r20": 0.12101910828025475
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 28.1,
+          "detail": "YoY +72.9%，比前三月均值 +18.8% 快 +54.1pp（全市場前 3%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 18.1,
+          "detail": "單月營收 1.9 億，年增 +72.9%（全市場前 5%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +17.6%"
+        }
+      ],
+      "reason": "YoY +72.9%，比前三月均值 +18.8% 快 +54.1pp（全市場前 3%）；單月營收 1.9 億，年增 +72.9%（全市場前 5%）"
+    },
+    {
+      "rank": 63,
+      "code": "8473",
+      "name": "山林水",
+      "market": "twse",
+      "industry": "綠能環保",
+      "score": 61,
+      "rev": 341882,
+      "yoy": 0.7726768362870862,
+      "accel": 0.18897078579623539,
+      "momSa": null,
+      "streak": 8,
+      "highMonths": 0,
+      "cumYoy": 0.5000954040680294,
+      "price": {
+        "close": 45.7,
+        "ma20": 43.9325,
+        "aboveMa20": true,
+        "r20": 0.1311881188118813
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 23.1,
+          "detail": "YoY +77.3%，比前三月均值 +58.4% 快 +18.9pp（全市場前 12%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 18.4,
+          "detail": "單月營收 3.4 億，年增 +77.3%（全市場前 4%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 8 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +50.0%"
+        }
+      ],
+      "reason": "YoY +77.3%，比前三月均值 +58.4% 快 +18.9pp（全市場前 12%）；單月營收 3.4 億，年增 +77.3%（全市場前 4%）"
+    },
+    {
+      "rank": 64,
+      "code": "2404",
+      "name": "漢唐",
+      "market": "twse",
+      "industry": "其他電子業",
+      "score": 60,
+      "rev": 5794137,
+      "yoy": 0.5486531259388188,
+      "accel": 0.48507537563893605,
+      "momSa": null,
+      "streak": 3,
+      "highMonths": 12,
+      "cumYoy": 0.11333507356927153,
+      "price": {
+        "close": 1070,
+        "ma20": 1094.5,
+        "aboveMa20": false,
+        "r20": 0.054187192118226646
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 27.3,
+          "detail": "YoY +54.9%，比前三月均值 +6.4% 快 +48.5pp（全市場前 4%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 17,
+          "detail": "單月營收 57.9 億，年增 +54.9%（全市場前 7%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 6,
+          "detail": "單月營收創 12 個月新高"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 5,
+          "detail": "連 3 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +11.3%"
+        }
+      ],
+      "reason": "YoY +54.9%，比前三月均值 +6.4% 快 +48.5pp（全市場前 4%）；單月營收 57.9 億，年增 +54.9%（全市場前 7%）"
+    },
+    {
+      "rank": 65,
+      "code": "3030",
+      "name": "德律",
+      "market": "twse",
+      "industry": "其他電子業",
+      "score": 60,
+      "rev": 760276,
+      "yoy": 0.47125894045886607,
+      "accel": 0.19027213265499981,
+      "momSa": null,
+      "streak": 6,
+      "highMonths": 0,
+      "cumYoy": 0.33379168990880426,
+      "price": {
+        "close": 284,
+        "ma20": 289.15,
+        "aboveMa20": false,
+        "r20": 0.11372549019607847
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 23.3,
+          "detail": "YoY +47.1%，比前三月均值 +28.1% 快 +19.0pp（全市場前 11%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 16.5,
+          "detail": "單月營收 7.6 億，年增 +47.1%（全市場前 9%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 6 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +33.4%"
+        }
+      ],
+      "reason": "YoY +47.1%，比前三月均值 +28.1% 快 +19.0pp（全市場前 11%）；單月營收 7.6 億，年增 +47.1%（全市場前 9%）"
+    },
+    {
+      "rank": 66,
+      "code": "3416",
+      "name": "融程電",
+      "market": "twse",
+      "industry": "電腦及週邊設備業",
+      "score": 60,
+      "rev": 333775,
+      "yoy": 0.5572149052211197,
+      "accel": 0.5340170880032526,
+      "momSa": null,
+      "streak": 1,
+      "highMonths": 24,
+      "cumYoy": 0.13017073267246992,
+      "price": {
+        "close": 172.5,
+        "ma20": 178.925,
+        "aboveMa20": false,
+        "r20": 0.04229607250755296
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 27.9,
+          "detail": "YoY +55.7%，比前三月均值 +2.3% 快 +53.4pp（全市場前 3%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 17.1,
+          "detail": "單月營收 3.3 億，年增 +55.7%（全市場前 7%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +13.0%"
+        }
+      ],
+      "reason": "YoY +55.7%，比前三月均值 +2.3% 快 +53.4pp（全市場前 3%）；單月營收 3.3 億，年增 +55.7%（全市場前 7%）"
+    },
+    {
+      "rank": 67,
+      "code": "3520",
+      "name": "華盈",
+      "market": "tpex",
+      "industry": "電子零組件業",
+      "score": 60,
+      "rev": 127706,
+      "yoy": 0.6364591609216024,
+      "accel": 0.4866935145574012,
+      "momSa": null,
+      "streak": 2,
+      "highMonths": 24,
+      "cumYoy": 0.21537538065120643,
+      "price": {
+        "close": 17.6,
+        "ma20": 18.04,
+        "aboveMa20": false,
+        "r20": 0.07975460122699385
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 27.4,
+          "detail": "YoY +63.6%，比前三月均值 +15.0% 快 +48.7pp（全市場前 4%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 17.8,
+          "detail": "單月營收 1.3 億，年增 +63.6%（全市場前 6%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +21.5%"
+        }
+      ],
+      "reason": "YoY +63.6%，比前三月均值 +15.0% 快 +48.7pp（全市場前 4%）；單月營收 1.3 億，年增 +63.6%（全市場前 6%）"
+    },
+    {
+      "rank": 68,
+      "code": "4903",
+      "name": "聯光通",
+      "market": "tpex",
+      "industry": "通信網路業",
+      "score": 60,
+      "rev": 226036,
+      "yoy": 1.136385546723628,
+      "accel": 0.2863060077677878,
+      "momSa": null,
+      "streak": 1,
+      "highMonths": 24,
+      "cumYoy": 0.5582234864436093,
+      "price": {
+        "close": 36.95,
+        "ma20": 36.705,
+        "aboveMa20": true,
+        "r20": 0.04674220963172826
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 25.6,
+          "detail": "YoY +113.6%，比前三月均值 +85.0% 快 +28.6pp（全市場前 7%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.1,
+          "detail": "單月營收 2.3 億，年增 +113.6%（全市場前 2%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +55.8%"
+        }
+      ],
+      "reason": "YoY +113.6%，比前三月均值 +85.0% 快 +28.6pp（全市場前 7%）；單月營收 2.3 億，年增 +113.6%（全市場前 2%）"
+    },
+    {
+      "rank": 69,
+      "code": "6625",
+      "name": "必應",
+      "market": "twse",
+      "industry": "其他",
+      "score": 60,
+      "rev": 414835,
+      "yoy": 2.1453581827004733,
+      "accel": 1.796453118909494,
+      "momSa": null,
+      "streak": 3,
+      "highMonths": 0,
+      "cumYoy": 0.5264737563316813,
+      "price": {
+        "close": 75.3,
+        "ma20": 76.57499999999999,
+        "aboveMa20": false,
+        "r20": 0.018944519621109546
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 29.8,
+          "detail": "YoY +214.5%，比前三月均值 +34.9% 快 +179.6pp（全市場前 0%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.9,
+          "detail": "單月營收 4.1 億，年增 +214.5%（全市場前 0%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 5,
+          "detail": "連 3 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +52.6%"
+        }
+      ],
+      "reason": "YoY +214.5%，比前三月均值 +34.9% 快 +179.6pp（全市場前 0%）；單月營收 4.1 億，年增 +214.5%（全市場前 0%）"
+    },
+    {
+      "rank": 70,
+      "code": "7744",
+      "name": "崴寶",
+      "market": "tpex",
+      "industry": "電子零組件業",
+      "score": 60,
+      "rev": 179556,
+      "yoy": 0.6802447994160747,
+      "accel": 0.17351208458812117,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 0,
+      "cumYoy": 0.7386028071975905,
+      "price": {
+        "close": 545,
+        "ma20": 473.875,
+        "aboveMa20": true,
+        "r20": 0.4552736982643524
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 22.6,
+          "detail": "YoY +68.0%，比前三月均值 +50.7% 快 +17.4pp（全市場前 12%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 17.9,
+          "detail": "單月營收 1.8 億，年增 +68.0%（全市場前 5%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +73.9%"
+        }
+      ],
+      "reason": "YoY +68.0%，比前三月均值 +50.7% 快 +17.4pp（全市場前 12%）；單月營收 1.8 億，年增 +68.0%（全市場前 5%）"
+    },
+    {
+      "rank": 71,
+      "code": "1560",
+      "name": "中砂",
+      "market": "twse",
+      "industry": "電機機械",
+      "score": 59,
+      "rev": 715653,
+      "yoy": 0.2460202907281437,
+      "accel": 0.06948669045259873,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 0.16953622832872162,
+      "price": {
+        "close": 695,
+        "ma20": 688.75,
+        "aboveMa20": true,
+        "r20": 0.17003367003366998
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 15.6,
+          "detail": "YoY +24.6%，比前三月均值 +17.7% 快 +6.9pp（全市場前 24%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 12.9,
+          "detail": "單月營收 7.2 億，年增 +24.6%（全市場前 18%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +17.0%"
+        }
+      ],
+      "reason": "YoY +24.6%，比前三月均值 +17.7% 快 +6.9pp（全市場前 24%）；連 12 個月 YoY 為正"
+    },
+    {
+      "rank": 72,
+      "code": "3032",
+      "name": "偉訓",
+      "market": "twse",
+      "industry": "電子零組件業",
+      "score": 59,
+      "rev": 690928,
+      "yoy": 0.5056145007310946,
+      "accel": 0.17907112443927448,
+      "momSa": null,
+      "streak": 6,
+      "highMonths": 0,
+      "cumYoy": 0.2514711665857483,
+      "price": {
+        "close": 78.8,
+        "ma20": 79.60999999999999,
+        "aboveMa20": false,
+        "r20": 0.06630581867388341
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 22.6,
+          "detail": "YoY +50.6%，比前三月均值 +32.7% 快 +17.9pp（全市場前 12%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 16.7,
+          "detail": "單月營收 6.9 億，年增 +50.6%（全市場前 8%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 6 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +25.1%"
+        }
+      ],
+      "reason": "YoY +50.6%，比前三月均值 +32.7% 快 +17.9pp（全市場前 12%）；單月營收 6.9 億，年增 +50.6%（全市場前 8%）"
+    },
+    {
+      "rank": 73,
+      "code": "3037",
+      "name": "欣興",
+      "market": "twse",
+      "industry": "電子零組件業",
+      "score": 59,
+      "rev": 10928735,
+      "yoy": 0.2318793858376087,
+      "accel": 0.07874551429738985,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 0.15245630194249782,
+      "price": {
+        "close": 902,
+        "ma20": 996.8,
+        "aboveMa20": false,
+        "r20": 0.3110465116279071
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 16.4,
+          "detail": "YoY +23.2%，比前三月均值 +15.3% 快 +7.9pp（全市場前 23%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 12.5,
+          "detail": "單月營收 109.3 億，年增 +23.2%（全市場前 19%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +15.2%"
+        }
+      ],
+      "reason": "YoY +23.2%，比前三月均值 +15.3% 快 +7.9pp（全市場前 23%）；連 12 個月 YoY 為正"
+    },
+    {
+      "rank": 74,
+      "code": "3587",
+      "name": "閎康",
+      "market": "tpex",
+      "industry": "其他電子業",
+      "score": 59,
+      "rev": 503058,
+      "yoy": 0.15698179861178185,
+      "accel": 0.11805346102186279,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 0.05561404778004153,
+      "price": {
+        "close": 255,
+        "ma20": 246.525,
+        "aboveMa20": true,
+        "r20": 0.11597374179431075
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 19.4,
+          "detail": "YoY +15.7%，比前三月均值 +3.9% 快 +11.8pp（全市場前 18%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 9.2,
+          "detail": "單月營收 5.0 億，年增 +15.7%（全市場前 27%）"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +5.6%"
+        }
+      ],
+      "reason": "YoY +15.7%，比前三月均值 +3.9% 快 +11.8pp（全市場前 18%）；連 12 個月 YoY 為正"
+    },
+    {
+      "rank": 75,
+      "code": "5607",
+      "name": "遠雄港",
+      "market": "twse",
+      "industry": "航運業",
+      "score": 59,
+      "rev": 345566,
+      "yoy": 0.21786232854504695,
+      "accel": 0.08384295836116182,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 0.14596182920240852,
+      "price": {
+        "close": 56.8,
+        "ma20": 51.777499999999996,
+        "aboveMa20": true,
+        "r20": 0.1568228105906313
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 17,
+          "detail": "YoY +21.8%，比前三月均值 +13.4% 快 +8.4pp（全市場前 22%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 11.7,
+          "detail": "單月營收 3.5 億，年增 +21.8%（全市場前 21%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +14.6%"
+        }
+      ],
+      "reason": "YoY +21.8%，比前三月均值 +13.4% 快 +8.4pp（全市場前 22%）；連 12 個月 YoY 為正"
+    },
+    {
+      "rank": 76,
+      "code": "6124",
+      "name": "業強",
+      "market": "tpex",
+      "industry": "電子零組件業",
+      "score": 59,
+      "rev": 194660,
+      "yoy": 0.7133451863326703,
+      "accel": 0.2957391105694185,
+      "momSa": null,
+      "streak": 4,
+      "highMonths": 0,
+      "cumYoy": 0.31907357754296894,
+      "price": {
+        "close": 27.15,
+        "ma20": 26.619999999999997,
+        "aboveMa20": true,
+        "r20": 0.06889763779527569
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 25.8,
+          "detail": "YoY +71.3%，比前三月均值 +41.8% 快 +29.6pp（全市場前 7%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 18,
+          "detail": "單月營收 1.9 億，年增 +71.3%（全市場前 5%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 10,
+          "detail": "連 4 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +31.9%"
+        }
+      ],
+      "reason": "YoY +71.3%，比前三月均值 +41.8% 快 +29.6pp（全市場前 7%）；單月營收 1.9 億，年增 +71.3%（全市場前 5%）"
+    },
+    {
+      "rank": 77,
+      "code": "2383",
+      "name": "台光電",
+      "market": "twse",
+      "industry": "電子零組件業",
+      "score": 58,
+      "rev": 8035115,
+      "yoy": 0.5315252381644908,
+      "accel": 0.03681192321260984,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 0.5585938407980264,
+      "price": {
+        "close": 5415,
+        "ma20": 5472,
+        "aboveMa20": false,
+        "r20": 0.32073170731707323
+      },
+      "components": [
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 16.9,
+          "detail": "單月營收 80.4 億，年增 +53.2%（全市場前 8%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 11.3,
+          "detail": "YoY +53.2%，比前三月均值 +49.5% 快 +3.7pp（全市場前 31%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +55.9%"
+        }
+      ],
+      "reason": "單月營收 80.4 億，年增 +53.2%（全市場前 8%）；連 12 個月 YoY 為正"
+    },
+    {
+      "rank": 78,
+      "code": "3289",
+      "name": "宜特",
+      "market": "tpex",
+      "industry": "其他電子業",
+      "score": 58,
+      "rev": 433065,
+      "yoy": 0.18408532884195794,
+      "accel": 0.09858063120368395,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 0.1004434237724332,
+      "price": {
+        "close": 140,
+        "ma20": 139.125,
+        "aboveMa20": true,
+        "r20": 0.04868913857677892
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 18.1,
+          "detail": "YoY +18.4%，比前三月均值 +8.6% 快 +9.9pp（全市場前 20%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 10.4,
+          "detail": "單月營收 4.3 億，年增 +18.4%（全市場前 24%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +10.0%"
+        }
+      ],
+      "reason": "YoY +18.4%，比前三月均值 +8.6% 快 +9.9pp（全市場前 20%）；連 12 個月 YoY 為正"
+    },
+    {
+      "rank": 79,
+      "code": "6138",
+      "name": "茂達",
+      "market": "tpex",
+      "industry": "半導體業",
+      "score": 58,
+      "rev": 625377,
+      "yoy": 0.27455504083250615,
+      "accel": 0.059586303536017876,
+      "momSa": null,
+      "streak": 7,
+      "highMonths": 24,
+      "cumYoy": 0.20897063610124045,
+      "price": {
+        "close": 286.5,
+        "ma20": 286.925,
+        "aboveMa20": false,
+        "r20": -0.003478260869565264
+      },
+      "components": [
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 7 個月 YoY 為正"
+        },
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 14.2,
+          "detail": "YoY +27.5%，比前三月均值 +21.5% 快 +6.0pp（全市場前 26%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 13.6,
+          "detail": "單月營收 6.3 億，年增 +27.5%（全市場前 16%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +20.9%"
+        }
+      ],
+      "reason": "連 7 個月 YoY 為正；YoY +27.5%，比前三月均值 +21.5% 快 +6.0pp（全市場前 26%）"
+    },
+    {
+      "rank": 80,
+      "code": "9955",
+      "name": "佳龍",
+      "market": "twse",
+      "industry": "綠能環保",
+      "score": 58,
+      "rev": 162889,
+      "yoy": 0.9309253419948316,
+      "accel": 0.6721669043837601,
+      "momSa": null,
+      "streak": 2,
+      "highMonths": 12,
+      "cumYoy": 0.11172753595367224,
+      "price": {
+        "close": 23.85,
+        "ma20": 24.167500000000004,
+        "aboveMa20": false,
+        "r20": 0.043763676148796504
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 28.5,
+          "detail": "YoY +93.1%，比前三月均值 +25.9% 快 +67.2pp（全市場前 3%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 18.8,
+          "detail": "單月營收 1.6 億，年增 +93.1%（全市場前 3%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 6,
+          "detail": "單月營收創 12 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +11.2%"
+        }
+      ],
+      "reason": "YoY +93.1%，比前三月均值 +25.9% 快 +67.2pp（全市場前 3%）；單月營收 1.6 億，年增 +93.1%（全市場前 3%）"
+    },
+    {
+      "rank": 81,
+      "code": "2480",
+      "name": "敦陽科",
+      "market": "twse",
+      "industry": "資訊服務業",
+      "score": 57,
+      "rev": 843112,
+      "yoy": 0.328683296903145,
+      "accel": 0.16920133908257062,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 0,
+      "cumYoy": 0.1997405321491852,
+      "price": {
+        "close": 156,
+        "ma20": 157.075,
+        "aboveMa20": false,
+        "r20": 0
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 22.3,
+          "detail": "YoY +32.9%，比前三月均值 +15.9% 快 +16.9pp（全市場前 13%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 14.6,
+          "detail": "單月營收 8.4 億，年增 +32.9%（全市場前 14%）"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +20.0%"
+        }
+      ],
+      "reason": "YoY +32.9%，比前三月均值 +15.9% 快 +16.9pp（全市場前 13%）；連 12 個月 YoY 為正"
+    },
+    {
+      "rank": 82,
+      "code": "4721",
+      "name": "美琪瑪",
+      "market": "tpex",
+      "industry": "化學工業",
+      "score": 57,
+      "rev": 311272,
+      "yoy": 0.8734509386153393,
+      "accel": 0.5499844024989806,
+      "momSa": null,
+      "streak": 3,
+      "highMonths": 0,
+      "cumYoy": 0.30336803385786504,
+      "price": {
+        "close": 71.8,
+        "ma20": 72.57,
+        "aboveMa20": false,
+        "r20": 0.10461538461538455
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 28.1,
+          "detail": "YoY +87.3%，比前三月均值 +32.3% 快 +55.0pp（全市場前 3%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 18.7,
+          "detail": "單月營收 3.1 億，年增 +87.3%（全市場前 3%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 5,
+          "detail": "連 3 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +30.3%"
+        }
+      ],
+      "reason": "YoY +87.3%，比前三月均值 +32.3% 快 +55.0pp（全市場前 3%）；單月營收 3.1 億，年增 +87.3%（全市場前 3%）"
+    },
+    {
+      "rank": 83,
+      "code": "8054",
+      "name": "安國",
+      "market": "tpex",
+      "industry": "半導體業",
+      "score": 57,
+      "rev": 329228,
+      "yoy": 0.6249185635599077,
+      "accel": 0.6906088069210586,
+      "momSa": null,
+      "streak": 1,
+      "highMonths": 12,
+      "cumYoy": 0.029225312310009466,
+      "price": {
+        "close": 82.5,
+        "ma20": 82.17,
+        "aboveMa20": true,
+        "r20": -0.017857142857142905
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 28.5,
+          "detail": "YoY +62.5%，比前三月均值 -6.6% 快 +69.1pp（全市場前 2%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 17.7,
+          "detail": "單月營收 3.3 億，年增 +62.5%（全市場前 6%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 6,
+          "detail": "單月營收創 12 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +2.9%"
+        }
+      ],
+      "reason": "YoY +62.5%，比前三月均值 -6.6% 快 +69.1pp（全市場前 2%）；單月營收 3.3 億，年增 +62.5%（全市場前 6%）"
+    },
+    {
+      "rank": 84,
+      "code": "2349",
+      "name": "錸德",
+      "market": "twse",
+      "industry": "光電業",
+      "score": 56,
+      "rev": 765750,
+      "yoy": 0.23739177366759212,
+      "accel": 0.10484385458869175,
+      "momSa": null,
+      "streak": 4,
+      "highMonths": 24,
+      "cumYoy": 0.04626287376924587,
+      "price": {
+        "close": 10.95,
+        "ma20": 11.014999999999997,
+        "aboveMa20": false,
+        "r20": 0.0682926829268291
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 18.6,
+          "detail": "YoY +23.7%，比前三月均值 +13.3% 快 +10.5pp（全市場前 19%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 12.7,
+          "detail": "單月營收 7.7 億，年增 +23.7%（全市場前 18%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 10,
+          "detail": "連 4 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +4.6%"
+        }
+      ],
+      "reason": "YoY +23.7%，比前三月均值 +13.3% 快 +10.5pp（全市場前 19%）；單月營收 7.7 億，年增 +23.7%（全市場前 18%）"
+    },
+    {
+      "rank": 85,
+      "code": "2451",
+      "name": "創見",
+      "market": "twse",
+      "industry": "半導體業",
+      "score": 56,
+      "rev": 1052487,
+      "yoy": 0.5381007983608976,
+      "accel": 0.209968945831792,
+      "momSa": null,
+      "streak": 4,
+      "highMonths": 0,
+      "cumYoy": 0.22689463919138042,
+      "price": {
+        "close": 284.5,
+        "ma20": 292,
+        "aboveMa20": false,
+        "r20": 0.0556586270871986
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 24,
+          "detail": "YoY +53.8%，比前三月均值 +32.8% 快 +21.0pp（全市場前 10%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 17,
+          "detail": "單月營收 10.5 億，年增 +53.8%（全市場前 8%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 10,
+          "detail": "連 4 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +22.7%"
+        }
+      ],
+      "reason": "YoY +53.8%，比前三月均值 +32.8% 快 +21.0pp（全市場前 10%）；單月營收 10.5 億，年增 +53.8%（全市場前 8%）"
+    },
+    {
+      "rank": 86,
+      "code": "6206",
+      "name": "飛捷",
+      "market": "twse",
+      "industry": "電腦及週邊設備業",
+      "score": 56,
+      "rev": 482999,
+      "yoy": 0.3629101436843234,
+      "accel": 0.27677887521356126,
+      "momSa": null,
+      "streak": 2,
+      "highMonths": 24,
+      "cumYoy": 0.22635031783713067,
+      "price": {
+        "close": 138.5,
+        "ma20": 139.725,
+        "aboveMa20": false,
+        "r20": 0.1260162601626016
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 25.4,
+          "detail": "YoY +36.3%，比前三月均值 +8.6% 快 +27.7pp（全市場前 8%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 15.2,
+          "detail": "單月營收 4.8 億，年增 +36.3%（全市場前 12%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +22.6%"
+        }
+      ],
+      "reason": "YoY +36.3%，比前三月均值 +8.6% 快 +27.7pp（全市場前 8%）；單月營收 4.8 億，年增 +36.3%（全市場前 12%）"
+    },
+    {
+      "rank": 87,
+      "code": "6246",
+      "name": "臺龍",
+      "market": "tpex",
+      "industry": "光電業",
+      "score": 56,
+      "rev": 138178,
+      "yoy": 0.2779350017572091,
+      "accel": 0.16036482790629125,
+      "momSa": null,
+      "streak": 7,
+      "highMonths": 0,
+      "cumYoy": 0.20601132848093107,
+      "price": {
+        "close": 12.8,
+        "ma20": 12.469999999999999,
+        "aboveMa20": true,
+        "r20": 0.07112970711297084
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 21.9,
+          "detail": "YoY +27.8%，比前三月均值 +11.8% 快 +16.0pp（全市場前 14%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 7 個月 YoY 為正"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 13.7,
+          "detail": "單月營收 1.4 億，年增 +27.8%（全市場前 16%）"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +20.6%"
+        }
+      ],
+      "reason": "YoY +27.8%，比前三月均值 +11.8% 快 +16.0pp（全市場前 14%）；連 7 個月 YoY 為正"
+    },
+    {
+      "rank": 88,
+      "code": "2645",
+      "name": "長榮航太",
+      "market": "twse",
+      "industry": "航運業",
+      "score": 55,
+      "rev": 1614521,
+      "yoy": 0.3004965907214461,
+      "accel": 0.14349818767956105,
+      "momSa": null,
+      "streak": 11,
+      "highMonths": 0,
+      "cumYoy": 0.15324663456706933,
+      "price": {
+        "close": 173.5,
+        "ma20": 181.35,
+        "aboveMa20": false,
+        "r20": -0.04670329670329665
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 20.9,
+          "detail": "YoY +30.0%，比前三月均值 +15.7% 快 +14.3pp（全市場前 15%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 11 個月 YoY 為正"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 14,
+          "detail": "單月營收 16.1 億，年增 +30.0%（全市場前 15%）"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +15.3%"
+        }
+      ],
+      "reason": "YoY +30.0%，比前三月均值 +15.7% 快 +14.3pp（全市場前 15%）；連 11 個月 YoY 為正"
+    },
+    {
+      "rank": 89,
+      "code": "3130",
+      "name": "一零四",
+      "market": "twse",
+      "industry": "數位雲端",
+      "score": 55,
+      "rev": 244055,
+      "yoy": 0.14151609689474687,
+      "accel": 0.08221526409010896,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 0.08502268292482107,
+      "price": {
+        "close": 210,
+        "ma20": 208.2,
+        "aboveMa20": true,
+        "r20": 0.024390243902439046
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 16.9,
+          "detail": "YoY +14.2%，比前三月均值 +5.9% 快 +8.2pp（全市場前 22%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 8.4,
+          "detail": "單月營收 2.4 億，年增 +14.2%（全市場前 29%）"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +8.5%"
+        }
+      ],
+      "reason": "YoY +14.2%，比前三月均值 +5.9% 快 +8.2pp（全市場前 22%）；連 12 個月 YoY 為正"
+    },
+    {
+      "rank": 90,
+      "code": "6167",
+      "name": "久正",
+      "market": "tpex",
+      "industry": "光電業",
+      "score": 55,
+      "rev": 114573,
+      "yoy": 0.7257308972601708,
+      "accel": 0.4091411083948477,
+      "momSa": null,
+      "streak": 3,
+      "highMonths": 0,
+      "cumYoy": 0.20201973968909148,
+      "price": {
+        "close": 10.2,
+        "ma20": 10.502500000000001,
+        "aboveMa20": false,
+        "r20": 0.020000000000000018
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 26.9,
+          "detail": "YoY +72.6%，比前三月均值 +31.7% 快 +40.9pp（全市場前 5%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 18.1,
+          "detail": "單月營收 1.1 億，年增 +72.6%（全市場前 5%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 5,
+          "detail": "連 3 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +20.2%"
+        }
+      ],
+      "reason": "YoY +72.6%，比前三月均值 +31.7% 快 +40.9pp（全市場前 5%）；單月營收 1.1 億，年增 +72.6%（全市場前 5%）"
+    },
+    {
+      "rank": 91,
+      "code": "6727",
+      "name": "亞泰金屬",
+      "market": "tpex",
+      "industry": "電子零組件業",
+      "score": 55,
+      "rev": 185923,
+      "yoy": 0.5190159889539776,
+      "accel": 0.622733143457611,
+      "momSa": null,
+      "streak": 2,
+      "highMonths": 24,
+      "cumYoy": -0.10919046258906273,
+      "price": {
+        "close": 541,
+        "ma20": 439.25,
+        "aboveMa20": true,
+        "r20": 0.7508090614886731
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 28.4,
+          "detail": "YoY +51.9%，比前三月均值 -10.4% 快 +62.3pp（全市場前 3%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 16.8,
+          "detail": "單月營收 1.9 億，年增 +51.9%（全市場前 8%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        }
+      ],
+      "reason": "YoY +51.9%，比前三月均值 -10.4% 快 +62.3pp（全市場前 3%）；單月營收 1.9 億，年增 +51.9%（全市場前 8%）"
+    },
+    {
+      "rank": 92,
+      "code": "3015",
+      "name": "全漢",
+      "market": "twse",
+      "industry": "電子零組件業",
+      "score": 54,
+      "rev": 1220891,
+      "yoy": 0.34382106322136385,
+      "accel": 0.11473870168985725,
+      "momSa": null,
+      "streak": 7,
+      "highMonths": 0,
+      "cumYoy": 0.1992939393636568,
+      "price": {
+        "close": 53.3,
+        "ma20": 54.214999999999996,
+        "aboveMa20": false,
+        "r20": 0.04921259842519676
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 19.3,
+          "detail": "YoY +34.4%，比前三月均值 +22.9% 快 +11.5pp（全市場前 18%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 7 個月 YoY 為正"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 14.9,
+          "detail": "單月營收 12.2 億，年增 +34.4%（全市場前 13%）"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +19.9%"
+        }
+      ],
+      "reason": "YoY +34.4%，比前三月均值 +22.9% 快 +11.5pp（全市場前 18%）；連 7 個月 YoY 為正"
+    },
+    {
+      "rank": 93,
+      "code": "3332",
+      "name": "幸康",
+      "market": "tpex",
+      "industry": "電子零組件業",
+      "score": 54,
+      "rev": 130280,
+      "yoy": 0.3709932018605435,
+      "accel": 0.11140830669958007,
+      "momSa": null,
+      "streak": 7,
+      "highMonths": 0,
+      "cumYoy": 0.2055889129270143,
+      "price": {
+        "close": 61,
+        "ma20": 62.475,
+        "aboveMa20": false,
+        "r20": -0.0785498489425982
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 18.9,
+          "detail": "YoY +37.1%，比前三月均值 +26.0% 快 +11.1pp（全市場前 18%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 15.4,
+          "detail": "單月營收 1.3 億，年增 +37.1%（全市場前 12%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 7 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +20.6%"
+        }
+      ],
+      "reason": "YoY +37.1%，比前三月均值 +26.0% 快 +11.1pp（全市場前 18%）；單月營收 1.3 億，年增 +37.1%（全市場前 12%）"
+    },
+    {
+      "rank": 94,
+      "code": "4744",
+      "name": "皇將",
+      "market": "tpex",
+      "industry": "生技醫療業",
+      "score": 54,
+      "rev": 250670,
+      "yoy": 1.3270948216639744,
+      "accel": 1.3005963671864618,
+      "momSa": null,
+      "streak": 1,
+      "highMonths": 0,
+      "cumYoy": 0.17004464149047482,
+      "price": {
+        "close": 27.35,
+        "ma20": 28.427500000000002,
+        "aboveMa20": false,
+        "r20": -0.05689655172413788
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 29.4,
+          "detail": "YoY +132.7%，比前三月均值 +2.6% 快 +130.1pp（全市場前 1%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.4,
+          "detail": "單月營收 2.5 億，年增 +132.7%（全市場前 2%）"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +17.0%"
+        }
+      ],
+      "reason": "YoY +132.7%，比前三月均值 +2.6% 快 +130.1pp（全市場前 1%）；單月營收 2.5 億，年增 +132.7%（全市場前 2%）"
+    },
+    {
+      "rank": 95,
+      "code": "4771",
+      "name": "望隼",
+      "market": "twse",
+      "industry": "生技醫療業",
+      "score": 54,
+      "rev": 300854,
+      "yoy": 0.3778268316586826,
+      "accel": 0.200138407130921,
+      "momSa": null,
+      "streak": 4,
+      "highMonths": 0,
+      "cumYoy": 0.12357633146682168,
+      "price": {
+        "close": 208.5,
+        "ma20": 201.1,
+        "aboveMa20": true,
+        "r20": 0.14876033057851235
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 23.7,
+          "detail": "YoY +37.8%，比前三月均值 +17.8% 快 +20.0pp（全市場前 10%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 15.5,
+          "detail": "單月營收 3.0 億，年增 +37.8%（全市場前 11%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 10,
+          "detail": "連 4 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +12.4%"
+        }
+      ],
+      "reason": "YoY +37.8%，比前三月均值 +17.8% 快 +20.0pp（全市場前 10%）；單月營收 3.0 億，年增 +37.8%（全市場前 11%）"
+    },
+    {
+      "rank": 96,
+      "code": "5283",
+      "name": "禾聯碩",
+      "market": "twse",
+      "industry": "電器電纜",
+      "score": 54,
+      "rev": 695394,
+      "yoy": 0.2251479915433403,
+      "accel": 0.16181151485107376,
+      "momSa": null,
+      "streak": 6,
+      "highMonths": 0,
+      "cumYoy": 0.10958937957236015,
+      "price": {
+        "close": 54.2,
+        "ma20": 55.15000000000001,
+        "aboveMa20": false,
+        "r20": 0.011194029850746245
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 22,
+          "detail": "YoY +22.5%，比前三月均值 +6.3% 快 +16.2pp（全市場前 13%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 6 個月 YoY 為正"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 12.1,
+          "detail": "單月營收 7.0 億，年增 +22.5%（全市場前 20%）"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +11.0%"
+        }
+      ],
+      "reason": "YoY +22.5%，比前三月均值 +6.3% 快 +16.2pp（全市場前 13%）；連 6 個月 YoY 為正"
+    },
+    {
+      "rank": 97,
+      "code": "5289",
+      "name": "宜鼎",
+      "market": "tpex",
+      "industry": "電腦及週邊設備業",
+      "score": 54,
+      "rev": 1030756,
+      "yoy": 0.37520863157698114,
+      "accel": 0.017816653053484954,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 0.293378159313163,
+      "price": {
+        "close": 1360,
+        "ma20": 1437,
+        "aboveMa20": false,
+        "r20": 0.1333333333333333
+      },
+      "components": [
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 15.4,
+          "detail": "單月營收 10.3 億，年增 +37.5%（全市場前 11%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 8.9,
+          "detail": "YoY +37.5%，比前三月均值 +35.7% 快 +1.8pp（全市場前 35%）"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +29.3%"
+        }
+      ],
+      "reason": "單月營收 10.3 億，年增 +37.5%（全市場前 11%）；連 12 個月 YoY 為正"
+    },
+    {
+      "rank": 98,
+      "code": "6125",
+      "name": "廣運",
+      "market": "tpex",
+      "industry": "電機機械",
+      "score": 54,
+      "rev": 295892,
+      "yoy": 0.7631194770681016,
+      "accel": 1.0380747433339677,
+      "momSa": null,
+      "streak": 1,
+      "highMonths": 12,
+      "cumYoy": -0.03846095173893682,
+      "price": {
+        "close": 51.5,
+        "ma20": 50.235,
+        "aboveMa20": true,
+        "r20": 0.16252821670428896
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 29.3,
+          "detail": "YoY +76.3%，比前三月均值 -27.5% 快 +103.8pp（全市場前 1%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 18.3,
+          "detail": "單月營收 3.0 億，年增 +76.3%（全市場前 4%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 6,
+          "detail": "單月營收創 12 個月新高"
+        }
+      ],
+      "reason": "YoY +76.3%，比前三月均值 -27.5% 快 +103.8pp（全市場前 1%）；單月營收 3.0 億，年增 +76.3%（全市場前 4%）"
+    },
+    {
+      "rank": 99,
+      "code": "6218",
+      "name": "豪勉",
+      "market": "tpex",
+      "industry": "通信網路業",
+      "score": 54,
+      "rev": 178998,
+      "yoy": 1.4797118514926924,
+      "accel": 1.4878084519362926,
+      "momSa": null,
+      "streak": 2,
+      "highMonths": 0,
+      "cumYoy": 0.13657665594298884,
+      "price": {
+        "close": 42.25,
+        "ma20": 37.13,
+        "aboveMa20": true,
+        "r20": 0.3990066225165563
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 29.6,
+          "detail": "YoY +148.0%，比前三月均值 -0.8% 快 +148.8pp（全市場前 1%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.6,
+          "detail": "單月營收 1.8 億，年增 +148.0%（全市場前 1%）"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +13.7%"
+        }
+      ],
+      "reason": "YoY +148.0%，比前三月均值 -0.8% 快 +148.8pp（全市場前 1%）；單月營收 1.8 億，年增 +148.0%（全市場前 1%）"
+    },
+    {
+      "rank": 100,
+      "code": "6533",
+      "name": "晶心科",
+      "market": "twse",
+      "industry": "半導體業",
+      "score": 54,
+      "rev": 107240,
+      "yoy": 1.241076653013458,
+      "accel": 1.3562240019874285,
+      "momSa": null,
+      "streak": 1,
+      "highMonths": 0,
+      "cumYoy": 0.12042435461887413,
+      "price": {
+        "close": 264,
+        "ma20": 247.85,
+        "aboveMa20": true,
+        "r20": 0.33333333333333326
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 29.5,
+          "detail": "YoY +124.1%，比前三月均值 -11.5% 快 +135.6pp（全市場前 1%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.2,
+          "detail": "單月營收 1.1 億，年增 +124.1%（全市場前 2%）"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +12.0%"
+        }
+      ],
+      "reason": "YoY +124.1%，比前三月均值 -11.5% 快 +135.6pp（全市場前 1%）；單月營收 1.1 億，年增 +124.1%（全市場前 2%）"
+    },
+    {
+      "rank": 101,
+      "code": "8043",
+      "name": "蜜望實",
+      "market": "tpex",
+      "industry": "電子零組件業",
+      "score": 54,
+      "rev": 419405,
+      "yoy": 0.3364806429306626,
+      "accel": 0.2465466551247108,
+      "momSa": null,
+      "streak": 4,
+      "highMonths": 0,
+      "cumYoy": 0.08416588695528948,
+      "price": {
+        "close": 142,
+        "ma20": 138.475,
+        "aboveMa20": true,
+        "r20": 0.07169811320754715
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 24.6,
+          "detail": "YoY +33.6%，比前三月均值 +9.0% 快 +24.7pp（全市場前 9%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 14.9,
+          "detail": "單月營收 4.2 億，年增 +33.6%（全市場前 13%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 10,
+          "detail": "連 4 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +8.4%"
+        }
+      ],
+      "reason": "YoY +33.6%，比前三月均值 +9.0% 快 +24.7pp（全市場前 9%）；單月營收 4.2 億，年增 +33.6%（全市場前 13%）"
+    },
+    {
+      "rank": 102,
+      "code": "1533",
+      "name": "車王電",
+      "market": "twse",
+      "industry": "汽車工業",
+      "score": 53,
+      "rev": 350211,
+      "yoy": 0.9530817792451147,
+      "accel": 0.716079439933862,
+      "momSa": null,
+      "streak": 2,
+      "highMonths": 0,
+      "cumYoy": 0.24641480061404963,
+      "price": {
+        "close": 30.95,
+        "ma20": 31.83250000000001,
+        "aboveMa20": false,
+        "r20": -0.02211690363349128
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 28.7,
+          "detail": "YoY +95.3%，比前三月均值 +23.7% 快 +71.6pp（全市場前 2%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 18.9,
+          "detail": "單月營收 3.5 億，年增 +95.3%（全市場前 3%）"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +24.6%"
+        }
+      ],
+      "reason": "YoY +95.3%，比前三月均值 +23.7% 快 +71.6pp（全市場前 2%）；單月營收 3.5 億，年增 +95.3%（全市場前 3%）"
+    },
+    {
+      "rank": 103,
+      "code": "4111",
+      "name": "濟生",
+      "market": "tpex",
+      "industry": "生技醫療業",
+      "score": 53,
+      "rev": 123627,
+      "yoy": 0.3791191628923942,
+      "accel": 0.0957195169858866,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 0,
+      "cumYoy": 0.2503915636898124,
+      "price": {
+        "close": 28.7,
+        "ma20": 29.602500000000003,
+        "aboveMa20": false,
+        "r20": -0.04173622704507518
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 17.9,
+          "detail": "YoY +37.9%，比前三月均值 +28.3% 快 +9.6pp（全市場前 20%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 15.5,
+          "detail": "單月營收 1.2 億，年增 +37.9%（全市場前 11%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +25.0%"
+        }
+      ],
+      "reason": "YoY +37.9%，比前三月均值 +28.3% 快 +9.6pp（全市場前 20%）；單月營收 1.2 億，年增 +37.9%（全市場前 11%）"
+    },
+    {
+      "rank": 104,
+      "code": "5443",
+      "name": "均豪",
+      "market": "tpex",
+      "industry": "半導體業",
+      "score": 53,
+      "rev": 518630,
+      "yoy": 1.0102561319730845,
+      "accel": 0.9331144529194463,
+      "momSa": null,
+      "streak": 2,
+      "highMonths": 0,
+      "cumYoy": 0.11606960188450866,
+      "price": {
+        "close": 112.5,
+        "ma20": 103.17,
+        "aboveMa20": true,
+        "r20": 0.3586956521739131
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 29.1,
+          "detail": "YoY +101.0%，比前三月均值 +7.7% 快 +93.3pp（全市場前 1%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.1,
+          "detail": "單月營收 5.2 億，年增 +101.0%（全市場前 2%）"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +11.6%"
+        }
+      ],
+      "reason": "YoY +101.0%，比前三月均值 +7.7% 快 +93.3pp（全市場前 1%）；單月營收 5.2 億，年增 +101.0%（全市場前 2%）"
+    },
+    {
+      "rank": 105,
+      "code": "6160",
+      "name": "欣技",
+      "market": "tpex",
+      "industry": "電腦及週邊設備業",
+      "score": 53,
+      "rev": 121179,
+      "yoy": 0.4114378894647952,
+      "accel": 0.3637255668146671,
+      "momSa": null,
+      "streak": 3,
+      "highMonths": 0,
+      "cumYoy": 0.09878023170347561,
+      "price": {
+        "close": 14.75,
+        "ma20": 14.5575,
+        "aboveMa20": true,
+        "r20": 0.06115107913669071
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 26.7,
+          "detail": "YoY +41.1%，比前三月均值 +4.8% 快 +36.4pp（全市場前 6%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 15.9,
+          "detail": "單月營收 1.2 億，年增 +41.1%（全市場前 10%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 5,
+          "detail": "連 3 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +9.9%"
+        }
+      ],
+      "reason": "YoY +41.1%，比前三月均值 +4.8% 快 +36.4pp（全市場前 6%）；單月營收 1.2 億，年增 +41.1%（全市場前 10%）"
+    },
+    {
+      "rank": 106,
+      "code": "8289",
+      "name": "泰藝",
+      "market": "tpex",
+      "industry": "電子零組件業",
+      "score": 53,
+      "rev": 142365,
+      "yoy": 0.3289738994062954,
+      "accel": 0.11043673419124414,
+      "momSa": null,
+      "streak": 10,
+      "highMonths": 0,
+      "cumYoy": 0.18328578323660705,
+      "price": {
+        "close": 44.5,
+        "ma20": 44.790000000000006,
+        "aboveMa20": false,
+        "r20": 0.1835106382978724
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 18.9,
+          "detail": "YoY +32.9%，比前三月均值 +21.9% 快 +11.0pp（全市場前 19%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 10 個月 YoY 為正"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 14.6,
+          "detail": "單月營收 1.4 億，年增 +32.9%（全市場前 14%）"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +18.3%"
+        }
+      ],
+      "reason": "YoY +32.9%，比前三月均值 +21.9% 快 +11.0pp（全市場前 19%）；連 10 個月 YoY 為正"
+    },
+    {
+      "rank": 107,
+      "code": "1449",
+      "name": "佳和",
+      "market": "twse",
+      "industry": "紡織纖維",
+      "score": 52,
+      "rev": 345469,
+      "yoy": 0.5495357703520969,
+      "accel": 0.7825159381394337,
+      "momSa": null,
+      "streak": 1,
+      "highMonths": 12,
+      "cumYoy": -0.14591436617085463,
+      "price": {
+        "close": 12.25,
+        "ma20": 12.34,
+        "aboveMa20": false,
+        "r20": 0.03813559322033888
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 28.9,
+          "detail": "YoY +55.0%，比前三月均值 -23.3% 快 +78.3pp（全市場前 2%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 17.1,
+          "detail": "單月營收 3.5 億，年增 +55.0%（全市場前 7%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 6,
+          "detail": "單月營收創 12 個月新高"
+        }
+      ],
+      "reason": "YoY +55.0%，比前三月均值 -23.3% 快 +78.3pp（全市場前 2%）；單月營收 3.5 億，年增 +55.0%（全市場前 7%）"
+    },
+    {
+      "rank": 108,
+      "code": "5498",
+      "name": "凱崴",
+      "market": "tpex",
+      "industry": "電子零組件業",
+      "score": 52,
+      "rev": 115750,
+      "yoy": 0.13293790619372015,
+      "accel": 0.055048759921350124,
+      "momSa": null,
+      "streak": 8,
+      "highMonths": 24,
+      "cumYoy": 0.10526480335146626,
+      "price": {
+        "close": 53.4,
+        "ma20": 50.8,
+        "aboveMa20": true,
+        "r20": 0.30243902439024395
+      },
+      "components": [
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 8 個月 YoY 為正"
+        },
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 13.8,
+          "detail": "YoY +13.3%，比前三月均值 +7.8% 快 +5.5pp（全市場前 27%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 8,
+          "detail": "單月營收 1.2 億，年增 +13.3%（全市場前 30%）"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +10.5%"
+        }
+      ],
+      "reason": "連 8 個月 YoY 為正；YoY +13.3%，比前三月均值 +7.8% 快 +5.5pp（全市場前 27%）"
+    },
+    {
+      "rank": 109,
+      "code": "6275",
+      "name": "元山",
+      "market": "tpex",
+      "industry": "電子零組件業",
+      "score": 52,
+      "rev": 365671,
+      "yoy": 0.27364901342714343,
+      "accel": 0.10915775188543786,
+      "momSa": null,
+      "streak": 10,
+      "highMonths": 0,
+      "cumYoy": 0.1426660873615464,
+      "price": {
+        "close": 48.15,
+        "ma20": 44.38999999999999,
+        "aboveMa20": true,
+        "r20": 0.20074812967581046
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 18.8,
+          "detail": "YoY +27.4%，比前三月均值 +16.4% 快 +10.9pp（全市場前 19%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 10 個月 YoY 為正"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 13.6,
+          "detail": "單月營收 3.7 億，年增 +27.4%（全市場前 16%）"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +14.3%"
+        }
+      ],
+      "reason": "YoY +27.4%，比前三月均值 +16.4% 快 +10.9pp（全市場前 19%）；連 10 個月 YoY 為正"
+    },
+    {
+      "rank": 110,
+      "code": "1773",
+      "name": "勝一",
+      "market": "twse",
+      "industry": "化學工業",
+      "score": 51,
+      "rev": 1037720,
+      "yoy": 0.17781255923283057,
+      "accel": 0.13712395454525828,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 0,
+      "cumYoy": 0.060031249781253404,
+      "price": {
+        "close": 162.5,
+        "ma20": 158.375,
+        "aboveMa20": true,
+        "r20": 0.09797297297297303
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 20.7,
+          "detail": "YoY +17.8%，比前三月均值 +4.1% 快 +13.7pp（全市場前 15%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 10.2,
+          "detail": "單月營收 10.4 億，年增 +17.8%（全市場前 25%）"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +6.0%"
+        }
+      ],
+      "reason": "YoY +17.8%，比前三月均值 +4.1% 快 +13.7pp（全市場前 15%）；連 12 個月 YoY 為正"
+    },
+    {
+      "rank": 111,
+      "code": "3004",
+      "name": "豐達科",
+      "market": "twse",
+      "industry": "鋼鐵工業",
+      "score": 51,
+      "rev": 339481,
+      "yoy": 0.2219194747791784,
+      "accel": 0.10499660139610634,
+      "momSa": null,
+      "streak": 10,
+      "highMonths": 0,
+      "cumYoy": 0.1304186065101156,
+      "price": {
+        "close": 121.5,
+        "ma20": 123.525,
+        "aboveMa20": false,
+        "r20": -0.07954545454545459
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 18.6,
+          "detail": "YoY +22.2%，比前三月均值 +11.7% 快 +10.5pp（全市場前 19%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 10 個月 YoY 為正"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 12,
+          "detail": "單月營收 3.4 億，年增 +22.2%（全市場前 20%）"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +13.0%"
+        }
+      ],
+      "reason": "YoY +22.2%，比前三月均值 +11.7% 快 +10.5pp（全市場前 19%）；連 10 個月 YoY 為正"
+    },
+    {
+      "rank": 112,
+      "code": "3296",
+      "name": "勝德",
+      "market": "twse",
+      "industry": "電子零組件業",
+      "score": 51,
+      "rev": 163314,
+      "yoy": 0.25370590718919117,
+      "accel": 0.18384846644353847,
+      "momSa": null,
+      "streak": 4,
+      "highMonths": 0,
+      "cumYoy": 0.06402081267681226,
+      "price": {
+        "close": 23.9,
+        "ma20": 23.490000000000002,
+        "aboveMa20": true,
+        "r20": 0.052863436123347984
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 22.8,
+          "detail": "YoY +25.4%，比前三月均值 +7.0% 快 +18.4pp（全市場前 12%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 13.2,
+          "detail": "單月營收 1.6 億，年增 +25.4%（全市場前 17%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 10,
+          "detail": "連 4 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +6.4%"
+        }
+      ],
+      "reason": "YoY +25.4%，比前三月均值 +7.0% 快 +18.4pp（全市場前 12%）；單月營收 1.6 億，年增 +25.4%（全市場前 17%）"
+    },
+    {
+      "rank": 113,
+      "code": "3715",
+      "name": "定穎投控",
+      "market": "twse",
+      "industry": "電子零組件業",
+      "score": 51,
+      "rev": 1573915,
+      "yoy": 0.1904272079495184,
+      "accel": 0.14304305435226508,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 0,
+      "cumYoy": 0.09304173052144904,
+      "price": {
+        "close": 118,
+        "ma20": 113.99000000000001,
+        "aboveMa20": true,
+        "r20": 0.20408163265306123
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 20.8,
+          "detail": "YoY +19.0%，比前三月均值 +4.7% 快 +14.3pp（全市場前 15%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 10.6,
+          "detail": "單月營收 15.7 億，年增 +19.0%（全市場前 23%）"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +9.3%"
+        }
+      ],
+      "reason": "YoY +19.0%，比前三月均值 +4.7% 快 +14.3pp（全市場前 15%）；連 12 個月 YoY 為正"
+    },
+    {
+      "rank": 114,
+      "code": "6191",
+      "name": "精成科",
+      "market": "twse",
+      "industry": "電子零組件業",
+      "score": 51,
+      "rev": 3125792,
+      "yoy": 0.6231202539007328,
+      "accel": 0.10053046339961524,
+      "momSa": null,
+      "streak": 4,
+      "highMonths": 0,
+      "cumYoy": 0.37172234986099983,
+      "price": {
+        "close": 82.5,
+        "ma20": 83.48499999999999,
+        "aboveMa20": false,
+        "r20": 0.03643216080402012
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 18.2,
+          "detail": "YoY +62.3%，比前三月均值 +52.3% 快 +10.1pp（全市場前 20%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 17.6,
+          "detail": "單月營收 31.3 億，年增 +62.3%（全市場前 6%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 10,
+          "detail": "連 4 個月 YoY 為正"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +37.2%"
+        }
+      ],
+      "reason": "YoY +62.3%，比前三月均值 +52.3% 快 +10.1pp（全市場前 20%）；單月營收 31.3 億，年增 +62.3%（全市場前 6%）"
+    },
+    {
+      "rank": 115,
+      "code": "2230",
+      "name": "泰茂",
+      "market": "tpex",
+      "industry": "居家生活",
+      "score": 50,
+      "rev": 127286,
+      "yoy": 0.4847657708100037,
+      "accel": 0.6217710839713049,
+      "momSa": null,
+      "streak": 1,
+      "highMonths": 0,
+      "cumYoy": 0.32112109814477674,
+      "price": {
+        "close": 22.8,
+        "ma20": 23.982499999999998,
+        "aboveMa20": false,
+        "r20": 0.08056872037914697
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 28.3,
+          "detail": "YoY +48.5%，比前三月均值 -13.7% 快 +62.2pp（全市場前 3%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 16.7,
+          "detail": "單月營收 1.3 億，年增 +48.5%（全市場前 8%）"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +32.1%"
+        }
+      ],
+      "reason": "YoY +48.5%，比前三月均值 -13.7% 快 +62.2pp（全市場前 3%）；單月營收 1.3 億，年增 +48.5%（全市場前 8%）"
+    },
+    {
+      "rank": 116,
+      "code": "2883",
+      "name": "凱基金",
+      "market": "twse",
+      "industry": "金融保險業（其中金控公司係控股公司，其申報之「營業收入」係認列所有子公司損益之合計數）",
+      "score": 50,
+      "rev": 14290190,
+      "yoy": 2.2797367065133693,
+      "accel": 34.58587507542806,
+      "momSa": null,
+      "streak": 1,
+      "highMonths": 0,
+      "cumYoy": -0.02430013815184051,
+      "price": {
+        "close": 36.7,
+        "ma20": 31.860000000000003,
+        "aboveMa20": true,
+        "r20": 0.2590051457975988
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 30,
+          "detail": "YoY +228.0%，比前三月均值 -3230.6% 快 +3458.6pp（全市場前 0%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 19.9,
+          "detail": "單月營收 142.9 億，年增 +228.0%（全市場前 0%）"
+        }
+      ],
+      "reason": "YoY +228.0%，比前三月均值 -3230.6% 快 +3458.6pp（全市場前 0%）；單月營收 142.9 億，年增 +228.0%（全市場前 0%）"
+    },
+    {
+      "rank": 117,
+      "code": "2937",
+      "name": "集雅社",
+      "market": "tpex",
+      "industry": "居家生活",
+      "score": 50,
+      "rev": 382862,
+      "yoy": 0.2392842576827714,
+      "accel": 0.08932036670237195,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 0,
+      "cumYoy": 0.13535108912057936,
+      "price": {
+        "close": 44.3,
+        "ma20": 46.537499999999994,
+        "aboveMa20": false,
+        "r20": -0.06638566912539523
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 17.4,
+          "detail": "YoY +23.9%，比前三月均值 +15.0% 快 +8.9pp（全市場前 21%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 12.8,
+          "detail": "單月營收 3.8 億，年增 +23.9%（全市場前 18%）"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +13.5%"
+        }
+      ],
+      "reason": "YoY +23.9%，比前三月均值 +15.0% 快 +8.9pp（全市場前 21%）；連 12 個月 YoY 為正"
+    },
+    {
+      "rank": 118,
+      "code": "6803",
+      "name": "崑鼎",
+      "market": "tpex",
+      "industry": "綠能環保",
+      "score": 50,
+      "rev": 886493,
+      "yoy": 0.1824415710524281,
+      "accel": 0.025940885252841633,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 24,
+      "cumYoy": 0.15394781916778788,
+      "price": {
+        "close": 270.5,
+        "ma20": 270,
+        "aboveMa20": true,
+        "r20": 0.0018518518518517713
+      },
+      "components": [
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 10.3,
+          "detail": "單月營收 8.9 億，年增 +18.2%（全市場前 24%）"
+        },
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 10,
+          "detail": "YoY +18.2%，比前三月均值 +15.7% 快 +2.6pp（全市場前 33%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +15.4%"
+        }
+      ],
+      "reason": "連 12 個月 YoY 為正；單月營收 8.9 億，年增 +18.2%（全市場前 24%）"
+    },
+    {
+      "rank": 119,
+      "code": "1229",
+      "name": "聯華",
+      "market": "twse",
+      "industry": "食品工業",
+      "score": 49,
+      "rev": 2140098,
+      "yoy": 0.2302397478009035,
+      "accel": 0.42186326838696697,
+      "momSa": null,
+      "streak": 1,
+      "highMonths": 24,
+      "cumYoy": -0.06552582600451151,
+      "price": {
+        "close": 41.85,
+        "ma20": 41.355000000000004,
+        "aboveMa20": true,
+        "r20": 0.023227383863080764
+      },
+      "components": [
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 27.1,
+          "detail": "YoY +23.0%，比前三月均值 -19.2% 快 +42.2pp（全市場前 5%）"
+        },
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 12.3,
+          "detail": "單月營收 21.4 億，年增 +23.0%（全市場前 19%）"
+        },
+        {
+          "key": "high",
+          "label": "營收新高",
+          "pts": 10,
+          "detail": "單月營收創 24 個月新高"
+        }
+      ],
+      "reason": "YoY +23.0%，比前三月均值 -19.2% 快 +42.2pp（全市場前 5%）；單月營收 21.4 億，年增 +23.0%（全市場前 19%）"
+    },
+    {
+      "rank": 120,
+      "code": "3090",
+      "name": "日電貿",
+      "market": "twse",
+      "industry": "電子零組件業",
+      "score": 49,
+      "rev": 1269905,
+      "yoy": 0.4272396132453249,
+      "accel": 0.05250379531380217,
+      "momSa": null,
+      "streak": 12,
+      "highMonths": 0,
+      "cumYoy": 0.3808991276333513,
+      "price": {
+        "close": 176.5,
+        "ma20": 161.525,
+        "aboveMa20": true,
+        "r20": 0.39525691699604737
+      },
+      "components": [
+        {
+          "key": "yoy",
+          "label": "年增",
+          "pts": 16.1,
+          "detail": "單月營收 12.7 億，年增 +42.7%（全市場前 10%）"
+        },
+        {
+          "key": "streak",
+          "label": "連續成長",
+          "pts": 15,
+          "detail": "連 12 個月 YoY 為正"
+        },
+        {
+          "key": "accel",
+          "label": "成長加速",
+          "pts": 13.4,
+          "detail": "YoY +42.7%，比前三月均值 +37.5% 快 +5.3pp（全市場前 28%）"
+        },
+        {
+          "key": "cum",
+          "label": "累計成長",
+          "pts": 5,
+          "detail": "年度累計 YoY +38.1%"
+        }
+      ],
+      "reason": "單月營收 12.7 億，年增 +42.7%（全市場前 10%）；連 12 個月 YoY 為正"
+    }
+  ]
+}

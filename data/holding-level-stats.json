@@ -1,0 +1,191 @@
+{
+  "generatedBy": "scripts/research-holding-level.py",
+  "source": "加權指數日線（價格指數，不含息）",
+  "split": "2022-01-01",
+  "horizonDays": 60,
+  "positions": [
+    50,
+    50,
+    100,
+    100,
+    100
+  ],
+  "periods": {
+    "train": {
+      "level": {
+        "from": "2000-04-08",
+        "to": "2021-12-30",
+        "cagr": 5.9,
+        "mdd": -45.5,
+        "sharpe": 0.43,
+        "winRate": 100,
+        "payoff": null,
+        "trades": 1,
+        "avgHoldDays": 5392,
+        "exposure": 85,
+        "adjustments": 172
+      },
+      "legacy": {
+        "from": "2000-04-08",
+        "to": "2021-12-30",
+        "cagr": 6.7,
+        "mdd": -19.3,
+        "sharpe": 0.64,
+        "winRate": 27,
+        "payoff": 12.18,
+        "trades": 73,
+        "avgHoldDays": 63,
+        "exposure": 57,
+        "adjustments": 777
+      },
+      "buyHold": {
+        "from": "2000-04-08",
+        "to": "2021-12-30",
+        "cagr": 2.8,
+        "mdd": -66.0,
+        "sharpe": 0.24,
+        "winRate": 100,
+        "payoff": null,
+        "trades": 1,
+        "avgHoldDays": 5392,
+        "exposure": 100,
+        "adjustments": 0
+      },
+      "forward": [
+        {
+          "level": 0,
+          "days": 771,
+          "share": 14,
+          "fwd60Avg": -4.1,
+          "fwd60Win": 45,
+          "fwd60WorstDip": -13.0,
+          "fwd60P10Dip": -28.3
+        },
+        {
+          "level": 1,
+          "days": 832,
+          "share": 15,
+          "fwd60Avg": 3.6,
+          "fwd60Win": 68,
+          "fwd60WorstDip": -7.1,
+          "fwd60P10Dip": -21.7
+        },
+        {
+          "level": 2,
+          "days": 1081,
+          "share": 20,
+          "fwd60Avg": 3.3,
+          "fwd60Win": 66,
+          "fwd60WorstDip": -5.3,
+          "fwd60P10Dip": -12.7
+        },
+        {
+          "level": 3,
+          "days": 1625,
+          "share": 30,
+          "fwd60Avg": 2.0,
+          "fwd60Win": 66,
+          "fwd60WorstDip": -5.0,
+          "fwd60P10Dip": -12.9
+        },
+        {
+          "level": 4,
+          "days": 1083,
+          "share": 20,
+          "fwd60Avg": 1.0,
+          "fwd60Win": 57,
+          "fwd60WorstDip": -6.0,
+          "fwd60P10Dip": -14.2
+        }
+      ]
+    },
+    "valid": {
+      "level": {
+        "from": "2022-01-03",
+        "to": "2026-10-08",
+        "cagr": 24.8,
+        "mdd": -23.4,
+        "sharpe": 1.28,
+        "winRate": 100,
+        "payoff": null,
+        "trades": 1,
+        "avgHoldDays": 1155,
+        "exposure": 88,
+        "adjustments": 30
+      },
+      "legacy": {
+        "from": "2022-01-03",
+        "to": "2026-10-08",
+        "cagr": 19.8,
+        "mdd": -17.2,
+        "sharpe": 1.42,
+        "winRate": 40,
+        "payoff": 22.16,
+        "trades": 10,
+        "avgHoldDays": 105,
+        "exposure": 62,
+        "adjustments": 151
+      },
+      "buyHold": {
+        "from": "2022-01-03",
+        "to": "2026-10-08",
+        "cagr": 23.5,
+        "mdd": -31.6,
+        "sharpe": 1.09,
+        "winRate": 100,
+        "payoff": null,
+        "trades": 1,
+        "avgHoldDays": 1155,
+        "exposure": 100,
+        "adjustments": 0
+      },
+      "forward": [
+        {
+          "level": 0,
+          "days": 108,
+          "share": 10,
+          "fwd60Avg": 2.4,
+          "fwd60Win": 57,
+          "fwd60WorstDip": -6.5,
+          "fwd60P10Dip": -13.2
+        },
+        {
+          "level": 1,
+          "days": 173,
+          "share": 16,
+          "fwd60Avg": 0.6,
+          "fwd60Win": 55,
+          "fwd60WorstDip": -9.5,
+          "fwd60P10Dip": -18.3
+        },
+        {
+          "level": 2,
+          "days": 152,
+          "share": 14,
+          "fwd60Avg": 4.0,
+          "fwd60Win": 72,
+          "fwd60WorstDip": -5.0,
+          "fwd60P10Dip": -13.3
+        },
+        {
+          "level": 3,
+          "days": 385,
+          "share": 35,
+          "fwd60Avg": 6.7,
+          "fwd60Win": 69,
+          "fwd60WorstDip": -5.5,
+          "fwd60P10Dip": -14.6
+        },
+        {
+          "level": 4,
+          "days": 277,
+          "share": 25,
+          "fwd60Avg": 10.5,
+          "fwd60Win": 82,
+          "fwd60WorstDip": -4.2,
+          "fwd60P10Dip": -10.4
+        }
+      ]
+    }
+  }
+}

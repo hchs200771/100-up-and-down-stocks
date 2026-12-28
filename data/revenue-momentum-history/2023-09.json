@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-09-06T16:01:57.904Z",
+  "month": "2023-09",
+  "combinedJanFeb": false,
+  "basis": {
+    "publishedAt": "115/09/06",
+    "coverage": 1794,
+    "monthsAvailable": 1,
+    "priceHistoryDays": 38
+  },
+  "weights": {
+    "accel": 30,
+    "yoy": 20,
+    "momSa": 20,
+    "streak": 15,
+    "high": 10,
+    "cum": 5
+  },
+  "filters": {
+    "minRev": 100000,
+    "minBase": 30000,
+    "minMonths": 15,
+    "skipIndustries": [
+      "建材營造"
+    ]
+  },
+  "filtered": {
+    "small": 518,
+    "base": 7,
+    "industry": 104,
+    "short": 1165
+  },
+  "scored": 0,
+  "ranked": []
+}
