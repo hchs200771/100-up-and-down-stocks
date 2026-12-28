@@ -1,0 +1,723 @@
+{
+  "date": "2026-12-28",
+  "rule": "v2-2026-12-22",
+  "holdingLevelPct": 25,
+  "weightPct": 0.45,
+  "long": [
+    {
+      "code": "1537",
+      "name": "廣隆",
+      "close": 113.5,
+      "stop": 111.63,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "1603",
+      "name": "華電",
+      "close": 30.1,
+      "stop": 29.5,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": false,
+        "foreignStreak3": null
+      }
+    },
+    {
+      "code": "2006",
+      "name": "東和鋼鐵",
+      "close": 89.9,
+      "stop": 86.45,
+      "sector": "鋼鐵/金屬加工",
+      "factors": {
+        "mainstream15": true,
+        "weakSector": false,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "2023",
+      "name": "燁輝",
+      "close": 13.95,
+      "stop": 13.75,
+      "sector": "鋼鐵/金屬加工",
+      "factors": {
+        "mainstream15": true,
+        "weakSector": false,
+        "marginUp": false,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "2207",
+      "name": "和泰車",
+      "close": 568,
+      "stop": 540.35,
+      "sector": "車用電子/汽車銷售",
+      "factors": {
+        "mainstream15": false,
+        "weakSector": false,
+        "marginUp": null,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "2301",
+      "name": "光寶科",
+      "close": 215.5,
+      "stop": 208.58,
+      "sector": "電源供應器/UPS",
+      "factors": {
+        "mainstream15": false,
+        "weakSector": false,
+        "marginUp": false,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "2352",
+      "name": "佳世達",
+      "close": 27.25,
+      "stop": 26.2,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "2379",
+      "name": "瑞昱",
+      "close": 890,
+      "stop": 730.05,
+      "sector": "IC設計/矽智財",
+      "factors": {
+        "mainstream15": false,
+        "weakSector": false,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "2397",
+      "name": "友通",
+      "close": 70.4,
+      "stop": 61.58,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "2495",
+      "name": "普安",
+      "close": 29.05,
+      "stop": 28.68,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "2497",
+      "name": "怡利電",
+      "close": 34.15,
+      "stop": 33.34,
+      "sector": "車用電子/汽車銷售",
+      "factors": {
+        "mainstream15": false,
+        "weakSector": false,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "2605",
+      "name": "新興",
+      "close": 31.9,
+      "stop": 31.13,
+      "sector": "散裝航運",
+      "factors": {
+        "mainstream15": true,
+        "weakSector": false,
+        "marginUp": true,
+        "foreignStreak3": null
+      }
+    },
+    {
+      "code": "2617",
+      "name": "台航",
+      "close": 28.8,
+      "stop": 27.75,
+      "sector": "散裝航運",
+      "factors": {
+        "mainstream15": true,
+        "weakSector": false,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "3023",
+      "name": "信邦",
+      "close": 309,
+      "stop": 288.27,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": false,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "3059",
+      "name": "華晶科",
+      "close": 37.25,
+      "stop": 35.77,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": false,
+        "foreignStreak3": null
+      }
+    },
+    {
+      "code": "3090",
+      "name": "日電貿",
+      "close": 120.5,
+      "stop": 115.6,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "3168",
+      "name": "眾福科",
+      "close": 41,
+      "stop": 40.38,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "3224",
+      "name": "三顧",
+      "close": 32.6,
+      "stop": 30.69,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": false,
+        "foreignStreak3": null
+      }
+    },
+    {
+      "code": "3226",
+      "name": "龍鋒",
+      "close": 49.4,
+      "stop": 47.78,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": false,
+        "foreignStreak3": null
+      }
+    },
+    {
+      "code": "3332",
+      "name": "幸康",
+      "close": 64.6,
+      "stop": 62.98,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": null
+      }
+    },
+    {
+      "code": "3402",
+      "name": "漢科",
+      "close": 112,
+      "stop": 107.25,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "3413",
+      "name": "京鼎",
+      "close": 237.5,
+      "stop": 237.4,
+      "sector": "半導體設備/測試介面",
+      "factors": {
+        "mainstream15": false,
+        "weakSector": true,
+        "marginUp": true,
+        "foreignStreak3": null
+      }
+    },
+    {
+      "code": "3501",
+      "name": "維熹",
+      "close": 35,
+      "stop": 34.4,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": null
+      }
+    },
+    {
+      "code": "3537",
+      "name": "堡達",
+      "close": 46.2,
+      "stop": 45.11,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "3680",
+      "name": "家登",
+      "close": 418,
+      "stop": 376.23,
+      "sector": "半導體設備/測試介面",
+      "factors": {
+        "mainstream15": false,
+        "weakSector": true,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "3689",
+      "name": "湧德",
+      "close": 96.1,
+      "stop": 93.51,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": null
+      }
+    },
+    {
+      "code": "4153",
+      "name": "鈺緯",
+      "close": 36.45,
+      "stop": 32.35,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": null
+      }
+    },
+    {
+      "code": "4167",
+      "name": "松瑞藥",
+      "close": 17.45,
+      "stop": 17.18,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": false,
+        "foreignStreak3": null
+      }
+    },
+    {
+      "code": "4541",
+      "name": "晟田",
+      "close": 51,
+      "stop": 49.04,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": false,
+        "foreignStreak3": null
+      }
+    },
+    {
+      "code": "4961",
+      "name": "天鈺",
+      "close": 184,
+      "stop": 181.15,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "5009",
+      "name": "榮剛",
+      "close": 29.05,
+      "stop": 28.44,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "5309",
+      "name": "系統電",
+      "close": 47.15,
+      "stop": 46.42,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "5321",
+      "name": "美而快",
+      "close": 44,
+      "stop": 43.58,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": false,
+        "foreignStreak3": null
+      }
+    },
+    {
+      "code": "5353",
+      "name": "台林",
+      "close": 38.25,
+      "stop": 26.89,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "5469",
+      "name": "瀚宇博",
+      "close": 69.5,
+      "stop": 69.1,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "5536",
+      "name": "聖暉*",
+      "close": 740,
+      "stop": 684.6,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "5607",
+      "name": "遠雄港",
+      "close": 48.2,
+      "stop": 47.85,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": null
+      }
+    },
+    {
+      "code": "6191",
+      "name": "精成科",
+      "close": 74.7,
+      "stop": 72.73,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "6201",
+      "name": "亞弘電",
+      "close": 46.95,
+      "stop": 46.4,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "6409",
+      "name": "旭隼",
+      "close": 777,
+      "stop": 744.6,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "6425",
+      "name": "易發",
+      "close": 71.4,
+      "stop": 70.85,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": false,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "6613",
+      "name": "朋億*",
+      "close": 224,
+      "stop": 220.45,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": null
+      }
+    },
+    {
+      "code": "6654",
+      "name": "天正國際",
+      "close": 146,
+      "stop": 143.45,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": null
+      }
+    },
+    {
+      "code": "6670",
+      "name": "復盛應用",
+      "close": 290,
+      "stop": 281.8,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": false,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "6754",
+      "name": "匯僑設計",
+      "close": 40.75,
+      "stop": 39.71,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": null
+      }
+    },
+    {
+      "code": "6776",
+      "name": "展碁國際",
+      "close": 50.6,
+      "stop": 49.99,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": false,
+        "foreignStreak3": null
+      }
+    },
+    {
+      "code": "6782",
+      "name": "視陽",
+      "close": 349.5,
+      "stop": 334.55,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": false,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "6884",
+      "name": "海柏特",
+      "close": 38,
+      "stop": 31.82,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "6923",
+      "name": "中台",
+      "close": 63.5,
+      "stop": 61.86,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": false,
+        "foreignStreak3": null
+      }
+    },
+    {
+      "code": "6952",
+      "name": "大武山",
+      "close": 40.5,
+      "stop": 40.42,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": false,
+        "foreignStreak3": null
+      }
+    },
+    {
+      "code": "7716",
+      "name": "昱臺國際",
+      "close": 23,
+      "stop": 22.71,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": false,
+        "foreignStreak3": null
+      }
+    },
+    {
+      "code": "7805",
+      "name": "威聯通",
+      "close": 452.5,
+      "stop": 375.18,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": false,
+        "foreignStreak3": null
+      }
+    },
+    {
+      "code": "8016",
+      "name": "矽創",
+      "close": 253,
+      "stop": 250.25,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": false,
+        "foreignStreak3": null
+      }
+    },
+    {
+      "code": "8071",
+      "name": "能率網通",
+      "close": 18.75,
+      "stop": 15.73,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": false
+      }
+    },
+    {
+      "code": "9962",
+      "name": "有益",
+      "close": 9.79,
+      "stop": 9.76,
+      "sector": null,
+      "factors": {
+        "mainstream15": null,
+        "weakSector": null,
+        "marginUp": true,
+        "foreignStreak3": null
+      }
+    }
+  ]
+}

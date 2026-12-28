@@ -1,46 +1,29 @@
 {
-  "generatedAt": "2026-12-24T15:48:04.263Z",
-  "tradingDate": "2026-12-24",
+  "generatedAt": "2026-12-28T15:36:10.162Z",
+  "tradingDate": "2026-12-28",
   "warnings": [
     "2 檔在 Yahoo 上的歷史不到 251 個交易日，不判斷：7710、7823"
   ],
   "universe": {
-    "candidates": 81,
-    "priced": 79
+    "candidates": 75,
+    "priced": 73
   },
-  "signals": [
-    {
-      "code": "6199",
-      "name": "天品",
-      "market": "tpex",
-      "close": 190,
-      "chg": 1.33,
-      "prevHigh": 188.5,
-      "prevHighDate": "2026-12-21",
-      "gap": 3,
-      "stop": 187.81,
-      "risk": 1.15,
-      "ma20": 181,
-      "money20": 1576,
-      "limitUp": false,
-      "dup": true
-    }
-  ],
+  "signals": [],
   "others": [
     {
-      "code": "6922",
-      "name": "宸曜",
-      "market": "tpex",
-      "close": 266,
-      "chg": 9.92,
-      "prevHigh": 260,
-      "prevHighDate": "2026-12-21",
-      "gap": 3,
-      "stop": 256.24,
-      "risk": 3.67,
-      "ma20": 218,
-      "money20": 112,
-      "limitUp": true,
+      "code": "2397",
+      "name": "友通",
+      "market": "twse",
+      "close": 70.4,
+      "chg": 5.23,
+      "prevHigh": 68.1,
+      "prevHighDate": "2026-08-12",
+      "gap": 93,
+      "stop": 67.03,
+      "risk": 4.79,
+      "ma20": 61.57,
+      "money20": 34,
+      "limitUp": false,
       "dup": false
     }
   ],
@@ -61,10 +44,10 @@
         "d60": {
           "status": "open"
         },
-        "lastClose": 190,
-        "lastDate": "2026-12-24",
-        "ret": 21.19,
-        "held": 41
+        "lastClose": 190.5,
+        "lastDate": "2026-12-28",
+        "ret": 21.52,
+        "held": 42
       },
       {
         "code": "6782",
@@ -81,10 +64,10 @@
         "d60": {
           "status": "open"
         },
-        "lastClose": 361,
-        "lastDate": "2026-12-24",
-        "ret": 15.66,
-        "held": 20
+        "lastClose": 349.5,
+        "lastDate": "2026-12-28",
+        "ret": 11.96,
+        "held": 21
       },
       {
         "code": "6199",
@@ -101,10 +84,10 @@
         "d60": {
           "status": "open"
         },
-        "lastClose": 190,
-        "lastDate": "2026-12-24",
-        "ret": 8.28,
-        "held": 17
+        "lastClose": 190.5,
+        "lastDate": "2026-12-28",
+        "ret": 8.57,
+        "held": 18
       },
       {
         "code": "2254",
@@ -122,9 +105,9 @@
           "status": "open"
         },
         "lastClose": 141,
-        "lastDate": "2026-12-24",
+        "lastDate": "2026-12-28",
         "ret": 23.08,
-        "held": 14
+        "held": 15
       },
       {
         "code": "4105",
@@ -141,10 +124,10 @@
         "d60": {
           "status": "open"
         },
-        "lastClose": 92,
-        "lastDate": "2026-12-24",
-        "ret": 7.89,
-        "held": 10
+        "lastClose": 91.9,
+        "lastDate": "2026-12-28",
+        "ret": 7.77,
+        "held": 11
       },
       {
         "code": "8272",
@@ -161,30 +144,10 @@
         "d60": {
           "status": "open"
         },
-        "lastClose": 221.5,
-        "lastDate": "2026-12-24",
-        "ret": 76.6,
-        "held": 10
-      },
-      {
-        "code": "2412",
-        "name": "中華電",
-        "market": "twse",
-        "date": "2026-12-15",
-        "entry": 172.5,
-        "stop": 168.83,
-        "risk": 2.13,
-        "gap": 18,
-        "ma20": {
-          "status": "open"
-        },
-        "d60": {
-          "status": "open"
-        },
-        "lastClose": 170,
-        "lastDate": "2026-12-24",
-        "ret": -2.05,
-        "held": 7
+        "lastClose": 207.5,
+        "lastDate": "2026-12-28",
+        "ret": 65.4,
+        "held": 11
       },
       {
         "code": "7765",
@@ -201,10 +164,10 @@
         "d60": {
           "status": "open"
         },
-        "lastClose": 688,
-        "lastDate": "2026-12-24",
-        "ret": 47.68,
-        "held": 7
+        "lastClose": 643,
+        "lastDate": "2026-12-28",
+        "ret": 37.98,
+        "held": 8
       }
     ],
     "closed": [
@@ -237,6 +200,36 @@
         "lastDate": "2026-12-16",
         "ret": -4.63,
         "held": 1
+      },
+      {
+        "code": "2412",
+        "name": "中華電",
+        "market": "twse",
+        "date": "2026-12-15",
+        "entry": 172.5,
+        "stop": 168.83,
+        "risk": 2.13,
+        "gap": 18,
+        "ma20": {
+          "status": "closed",
+          "exitDate": "2026-12-28",
+          "exit": 168.83,
+          "reason": "stop",
+          "ret": -2.73,
+          "held": 8
+        },
+        "d60": {
+          "status": "closed",
+          "exitDate": "2026-12-28",
+          "exit": 168.83,
+          "reason": "stop",
+          "ret": -2.73,
+          "held": 8
+        },
+        "lastClose": 169,
+        "lastDate": "2026-12-28",
+        "ret": -2.63,
+        "held": 8
       },
       {
         "code": "6690",
@@ -1022,16 +1015,16 @@
     "total": 35,
     "stats": {
       "ma20": {
-        "n": 27,
-        "win": 7.4,
-        "avg": -3.73,
-        "payoff": 1.25
+        "n": 28,
+        "win": 7.1,
+        "avg": -3.69,
+        "payoff": 1.27
       },
       "d60": {
-        "n": 27,
-        "win": 3.7,
-        "avg": -4.32,
-        "payoff": 0.93
+        "n": 28,
+        "win": 3.6,
+        "avg": -4.26,
+        "payoff": 0.94
       }
     }
   }

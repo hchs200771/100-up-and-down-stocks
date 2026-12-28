@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-24T15:48:00.886Z",
-  "requestedTradingDate": "2026-12-24",
+  "generatedAt": "2026-12-28T15:35:59.834Z",
+  "requestedTradingDate": "2026-12-28",
   "stale": false,
   "rule": {
     "lookback": 40,
@@ -13,16 +13,16 @@
     "flowDefinition": "上市外資及陸資（不含外資自營商），元",
     "execution": "觸發後下一交易日收盤進場；連賣或停損後下一交易日收盤出場；進場後第40交易日收盤到期"
   },
-  "tradingDate": "2026-12-24",
+  "tradingDate": "2026-12-28",
   "today": {
-    "spot": 25299859370,
-    "spotYi": 252.9985937,
-    "buyRatio": 0.5004059891516679,
+    "spot": 1706151188,
+    "spotYi": 17.06151188,
+    "buyRatio": 0.03374596911340197,
     "sellRatio": 0,
     "buyThresholdYi": 758.379993,
     "sellThresholdYi": 2248.49751114,
-    "buyGapYi": 505.3813993,
-    "sellGapYi": 2501.49610484,
+    "buyGapYi": 741.31848112,
+    "sellGapYi": 2265.55902302,
     "buyCandidate": false,
     "sellCandidate": false,
     "buyTriggered": false,

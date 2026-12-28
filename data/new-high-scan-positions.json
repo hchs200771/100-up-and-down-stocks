@@ -314,10 +314,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 190,
-  "lastDate": "2026-12-24",
-  "ret": 21.19,
-  "held": 41
+  "lastClose": 190.5,
+  "lastDate": "2026-12-28",
+  "ret": 21.52,
+  "held": 42
  },
  {
   "code": "6925",
@@ -574,10 +574,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 361,
-  "lastDate": "2026-12-24",
-  "ret": 15.66,
-  "held": 20
+  "lastClose": 349.5,
+  "lastDate": "2026-12-28",
+  "ret": 11.96,
+  "held": 21
  },
  {
   "code": "6199",
@@ -594,10 +594,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 190,
-  "lastDate": "2026-12-24",
-  "ret": 8.28,
-  "held": 17
+  "lastClose": 190.5,
+  "lastDate": "2026-12-28",
+  "ret": 8.57,
+  "held": 18
  },
  {
   "code": "2597",
@@ -735,9 +735,9 @@
    "status": "open"
   },
   "lastClose": 141,
-  "lastDate": "2026-12-24",
+  "lastDate": "2026-12-28",
   "ret": 23.08,
-  "held": 14
+  "held": 15
  },
  {
   "code": "6150",
@@ -874,10 +874,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 92,
-  "lastDate": "2026-12-24",
-  "ret": 7.89,
-  "held": 10
+  "lastClose": 91.9,
+  "lastDate": "2026-12-28",
+  "ret": 7.77,
+  "held": 11
  },
  {
   "code": "8272",
@@ -894,10 +894,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 221.5,
-  "lastDate": "2026-12-24",
-  "ret": 76.6,
-  "held": 10
+  "lastClose": 207.5,
+  "lastDate": "2026-12-28",
+  "ret": 65.4,
+  "held": 11
  },
  {
   "code": "2412",
@@ -909,15 +909,25 @@
   "risk": 2.13,
   "gap": 18,
   "ma20": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-28",
+   "exit": 168.83,
+   "reason": "stop",
+   "ret": -2.73,
+   "held": 8
   },
   "d60": {
-   "status": "open"
+   "status": "closed",
+   "exitDate": "2026-12-28",
+   "exit": 168.83,
+   "reason": "stop",
+   "ret": -2.73,
+   "held": 8
   },
-  "lastClose": 170,
-  "lastDate": "2026-12-24",
-  "ret": -2.05,
-  "held": 7
+  "lastClose": 169,
+  "lastDate": "2026-12-28",
+  "ret": -2.63,
+  "held": 8
  },
  {
   "code": "7765",
@@ -934,10 +944,10 @@
   "d60": {
    "status": "open"
   },
-  "lastClose": 688,
-  "lastDate": "2026-12-24",
-  "ret": 47.68,
-  "held": 7
+  "lastClose": 643,
+  "lastDate": "2026-12-28",
+  "ret": 37.98,
+  "held": 8
  },
  {
   "code": "6245",

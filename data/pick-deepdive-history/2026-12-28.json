@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-28",
+  "generatedAt": "2026-12-28T15:43:02.768Z",
+  "items": [
+    {
+      "pick": {
+        "code": "2006",
+        "name": "東和鋼鐵",
+        "side": "long",
+        "close": 89.9,
+        "industry": "鋼鐵工業",
+        "score": 5,
+        "signals": [
+          {
+            "label": "營收核心",
+            "detail": "11 月營收年增 34%，近 24 個月最高",
+            "tone": "pos"
+          },
+          {
+            "label": "營收連三月增",
+            "detail": "11 月營收年增 34%，連續 3 個月比上月多",
+            "tone": "pos"
+          },
+          {
+            "label": "接近一年高點",
+            "detail": "收盤價在近一年最高收盤價的 95% 以上（已還原除權息）。",
+            "tone": "pos"
+          },
+          {
+            "label": "毛利率上升",
+            "detail": "最新一季毛利率高於前一季。",
+            "tone": "pos"
+          },
+          {
+            "label": "營收兩項都中",
+            "detail": "同時符合「營收核心」與「營收連三月增」。",
+            "tone": "pos"
+          }
+        ]
+      },
+      "status": "failed",
+      "analysis": null,
+      "error": "worker exit 1"
+    },
+    {
+      "pick": {
+        "code": "2379",
+        "name": "瑞昱",
+        "side": "long",
+        "close": 890,
+        "industry": "半導體業",
+        "score": 3,
+        "signals": [
+          {
+            "label": "營收核心",
+            "detail": "11 月營收年增 55%，近 24 個月最高",
+            "tone": "pos"
+          },
+          {
+            "label": "接近一年高點",
+            "detail": "收盤價在近一年最高收盤價的 95% 以上（已還原除權息）。",
+            "tone": "pos"
+          },
+          {
+            "label": "毛利率上升",
+            "detail": "最新一季毛利率高於前一季。",
+            "tone": "pos"
+          }
+        ]
+      },
+      "status": "failed",
+      "analysis": null,
+      "error": "worker exit 1"
+    },
+    {
+      "pick": {
+        "code": "6782",
+        "name": "視陽",
+        "side": "long",
+        "close": 349.5,
+        "industry": "生技醫療業",
+        "score": 4,
+        "signals": [
+          {
+            "label": "營收核心",
+            "detail": "11 月營收年增 56%，近 24 個月最高",
+            "tone": "pos"
+          },
+          {
+            "label": "營收連三月增",
+            "detail": "11 月營收年增 56%，連續 3 個月比上月多",
+            "tone": "pos"
+          },
+          {
+            "label": "接近一年高點",
+            "detail": "收盤價在近一年最高收盤價的 95% 以上（已還原除權息）。",
+            "tone": "pos"
+          },
+          {
+            "label": "營收兩項都中",
+            "detail": "同時符合「營收核心」與「營收連三月增」。",
+            "tone": "pos"
+          }
+        ]
+      },
+      "status": "failed",
+      "analysis": null,
+      "error": "worker exit 1"
+    },
+    {
+      "pick": {
+        "code": "2397",
+        "name": "友通",
+        "side": "long",
+        "close": 70.4,
+        "industry": "電腦及週邊設備業",
+        "score": 3,
+        "signals": [
+          {
+            "label": "營收核心",
+            "detail": "11 月營收年增 56%，近 24 個月最高",
+            "tone": "pos"
+          },
+          {
+            "label": "接近一年高點",
+            "detail": "收盤價在近一年最高收盤價的 95% 以上（已還原除權息）。",
+            "tone": "pos"
+          },
+          {
+            "label": "毛利率上升",
+            "detail": "最新一季毛利率高於前一季。",
+            "tone": "pos"
+          }
+        ]
+      },
+      "status": "failed",
+      "analysis": null,
+      "error": "worker exit 1"
+    },
+    {
+      "pick": {
+        "code": "5353",
+        "name": "台林",
+        "side": "long",
+        "close": 38.25,
+        "industry": "通信網路業",
+        "score": 3,
+        "signals": [
+          {
+            "label": "營收核心",
+            "detail": "11 月營收年增 37%，近 24 個月最高",
+            "tone": "pos"
+          },
+          {
+            "label": "接近一年高點",
+            "detail": "收盤價在近一年最高收盤價的 95% 以上（已還原除權息）。",
+            "tone": "pos"
+          },
+          {
+            "label": "毛利率上升",
+            "detail": "最新一季毛利率高於前一季。",
+            "tone": "pos"
+          },
+          {
+            "label": "提醒",
+            "detail": "注意股",
+            "tone": "neg"
+          }
+        ]
+      },
+      "status": "failed",
+      "analysis": null,
+      "error": "worker exit 1"
+    }
+  ]
+}
