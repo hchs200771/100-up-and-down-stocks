@@ -405,7 +405,7 @@ test("foreign spot production card: fresh snapshot, states, recent trades and st
   const { renderForeignSpotSignal } = await import("../scripts/lib/foreign-spot-card");
   const { calculateForeignSpotSignal, RULE } = await import("../scripts/fetch-foreign-spot-signal");
   const { readFileSync } = await import("node:fs");
-  const data = JSON.parse(readFileSync(new URL("../data/backtest/foreign-spot-shock/daily.json", import.meta.url), "utf8"));
+  const data = JSON.parse(readFileSync(new URL("../data/foreign-spot-history.json", import.meta.url), "utf8")).filter((r: { date: string }) => r.date <= "2026-11-05");
   const report = { ...calculateForeignSpotSignal(data), generatedAt: "2026-11-10T00:00:00Z", requestedTradingDate: "2026-11-05", stale: false, rule: RULE };
   const html = renderForeignSpotSignal(report, report.tradingDate);
   assert.ok(html.includes("外資大買大賣訊號"));

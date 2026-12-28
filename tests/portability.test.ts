@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -39,6 +39,13 @@ test("every untracked data file is published or ignored, so another machine gets
   const loose = execFileSync("git", ["ls-files", "-o", "--exclude-standard", "--", "data"], { encoding: "utf8" }).split("\n").filter(Boolean)
     .filter((f) => !listed.some((p) => f === p || f.startsWith(`${p}/`)));
   assert.deepEqual(loose, [], "新的資料檔要列進 publish-github-pages.sh 的 HISTORY_PATHS，或加進 .gitignore");
+});
+
+test("tests only read data files that git carries", () => {
+  const tracked = new Set(execFileSync("git", ["ls-files", "--", "data", "research"], { encoding: "utf8", maxBuffer: 1 << 26 }).split("\n"));
+  const reads = readdirSync("tests").filter((f) => f.endsWith(".ts")).flatMap((f) => [...readFileSync(join("tests", f), "utf8").matchAll(/new URL\("\.\.\/((?:data|research)\/[^"]+)"/g)].map((m) => [f, m[1]]));
+  assert.ok(reads.length > 0);
+  assert.deepEqual(reads.filter(([, file]) => !tracked.has(file)), [], "測試讀的檔案沒進版控，換一台電腦就會失敗");
 });
 
 test("a day with only half of the market is not complete", () => {

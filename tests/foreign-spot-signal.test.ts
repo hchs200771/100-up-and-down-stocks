@@ -80,7 +80,7 @@ test("live classification is based on entry date including 2026-11-10", () => {
 });
 
 test("original 2018–2026-11-05 no-stop reference: all 13 dates and rounded returns", () => {
-  const d = JSON.parse(readFileSync(new URL("../data/backtest/foreign-spot-shock/daily.json", import.meta.url), "utf8"));
+  const d = JSON.parse(readFileSync(new URL("../data/foreign-spot-history.json", import.meta.url), "utf8")).filter((r: SpotDay) => r.date <= "2026-11-05");
   assert.deepEqual(compareResearch(d), { matched: true, n: 13, mismatches: [] });
   const trades = replay(d, { stopLoss: null }).trades;
   for (const t of trades) assert.equal(t.entryDate, d[d.findIndex((r: SpotDay) => r.date === t.eventDate) + 1].date);
