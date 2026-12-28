@@ -104,8 +104,10 @@ export function parseIndexMonth(json: any): Map<string, number> {
 
 async function main() {
   const historyPath = resolve("data/foreign-spot-history.json");
-  const seed: SpotDay[] = JSON.parse(readFileSync("data/backtest/foreign-spot-shock/daily.json", "utf8")).map(({ date, close, spot }: SpotDay) => ({ date, close, spot }));
-  const history: SpotDay[] = existsSync(historyPath) ? JSON.parse(readFileSync(historyPath, "utf8")) : seed;
+  // 歷史檔進版控，換機器直接沿用；只有歷史檔不見時才回頭用回測種子（data/backtest，不進版控）。
+  const seedPath = "data/backtest/foreign-spot-shock/daily.json";
+  if (!existsSync(historyPath) && !existsSync(seedPath)) throw new Error("缺少 data/foreign-spot-history.json，請先 git pull 取回");
+  const history: SpotDay[] = JSON.parse(readFileSync(existsSync(historyPath) ? historyPath : seedPath, "utf8")).map(({ date, close, spot }: SpotDay) => ({ date, close, spot }));
   const market = JSON.parse(readFileSync("data/market-latest.json", "utf8"));
   const requestedTradingDate = String(market.tradingDate ?? market.date ?? market.timestamp).replace(/\//g, "-").slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(requestedTradingDate)) throw new Error("market-latest missing trading date");
@@ -141,7 +143,7 @@ async function main() {
   const report: ForeignSpotReport = { generatedAt: new Date().toISOString(), requestedTradingDate, stale: replay.tradingDate !== requestedTradingDate, rule: RULE, ...replay, events: replay.events.filter(e => e.date >= cutoff.toISOString().slice(0, 10)) };
   writeFileSync(historyPath, JSON.stringify(history, null, 2) + "\n");
   writeFileSync("data/foreign-spot-signal-latest.json", JSON.stringify(report, null, 2) + "\n");
-  const comparison = compareResearch(seed);
+  const comparison = compareResearch(history);
   console.log(`[foreign-spot] 13筆比對（不加停損）: ${comparison.matched ? "PASS，事件日與報酬全部一致" : `FAIL: ${comparison.mismatches.join("; ")}；請檢查種子資料或成交時序，未調整規則`}`);
   const t = report.today;
   console.log(`[foreign-spot] ${report.tradingDate}${report.stale ? " stale" : ""}: ${t.spotYi.toFixed(2)}億，買 ${t.buyRatio?.toFixed(3) ?? "NA"}倍／賣 ${t.sellRatio?.toFixed(3) ?? "NA"}倍，距大買 ${t.buyGapYi?.toFixed(2)}億／大賣 ${t.sellGapYi?.toFixed(2)}億；觸發 buy=${t.buyTriggered} sell=${t.sellTriggered}；持倉 ${report.position.status}`);

@@ -1,3 +1,4 @@
+import { factorById, type BoardRow, type FactorBoard } from "./factor-registry";
 import { renderFuturesBadge, type FuturesMeta } from "./futures-badge.ts";
 
 type Stock = {
@@ -10,9 +11,6 @@ type Stock = {
   flags?: { lowLiquidity?: boolean; disposition?: boolean; attention?: boolean };
 };
 type Market = { tradingDate: string; stockMap: Record<string, Stock>; closeMap: Record<string, number> };
-type Group = { category: string; stocks: string[]; entryAction?: string; stage?: string };
-type PickRow = { code: string; reason: string; metrics?: { ma20?: string } };
-type Picks = { date: string; short: PickRow[]; long: PickRow[] };
 type Side = "多" | "空";
 export type Evidence = {
   code: string;
@@ -24,9 +22,6 @@ export type Evidence = {
   futures?: FuturesMeta;
   dayTrade?: number;
   basis: string;
-  group?: string;
-  action?: string;
-  ma20?: string;
   canPrioritize: boolean;
 };
 const levels = ["優先評估", "等待確認", "提前觀察", "放棄交易"] as const;
@@ -49,18 +44,19 @@ export type FocusResearch = {
 };
 export type Focus = { date: string; items: (Rating & Evidence & { research?: FocusResearch })[]; reason: string };
 
-export function pool(
-  date: string,
-  market: Market,
-  analysis: { date: string; gainers: Group[]; losers: Group[]; playbook?: string },
-  picks: Picks | undefined,
-  reversals: { longs: { code: string; reason: string }[]; shorts: { code: string; reason: string }[] },
-  signal: string | undefined,
-  crash: boolean,
-) {
-  if (date !== market.tradingDate || date !== analysis.date) throw Error("交易候選日期不符");
+export function pool(date: string, market: Market, board?: FactorBoard | null): Evidence[] {
+  if (market.tradingDate !== date) throw Error("交易候選日期不符");
+  if (!board || board.date !== date) return [];
   const out = new Map<string, Evidence>();
-  const add = (code: string, side: Side, basis: string, ma20?: string) => {
+  const add = (row: BoardRow, side: Side, canPrioritize: boolean, hedge = false) => {
+    const { code } = row;
+    if (out.has(code)) return;
+    const basis = [
+      ...row.reasons.map(r => r.text),
+      ...row.confirms.map(id => factorById(id)?.name),
+      ...row.alerts,
+      hedge ? "只能搭配多單避險" : "",
+    ].filter(Boolean).join("；");
     const s = market.stockMap[code],
       close = market.closeMap[code];
     if (
@@ -76,61 +72,15 @@ export function pool(
     const pct = parseFloat(s.pct),
       net = s.chips?.totalNet;
     if (!Number.isFinite(pct) || Math.abs(pct) >= 8) return;
-    const existing = out.get(code);
-    if (existing) {
-      if (existing.side === side) {
-        existing.basis += "；" + basis;
-        existing.ma20 ??= ma20;
-      }
-      return;
-    }
-    const group = (side === "多" ? analysis.gainers : analysis.losers).find((g) =>
-      g.stocks.some((x) => x.includes("(" + code + ")")),
-    );
-    const entry = analysis.playbook?.split("\n").find((line) => /^可現在介入[：:]/.test(line)) ?? "";
-    const aligned =
-      side === "多"
-        ? signal === "green" &&
-          !crash &&
-          !!group &&
-          ["核心加碼", "標準持有"].includes(group.entryAction ?? "") &&
-          ["啟動", "擴散"].includes(group.stage ?? "") &&
-          entry.includes(s.name) &&
-          pct > 0 &&
-          (net ?? 0) > 0
-        : signal === "red" && !!s.futures && !crash && pct < 0 && (net ?? 0) < 0;
-    out.set(code, {
-      code,
-      name: s.name,
-      side,
-      pct,
-      close,
-      net,
-      futures: s.futures,
-      dayTrade: s.dayTradeRatio,
-      basis,
-      ma20,
-      group: group?.category,
-      action: group?.entryAction,
-      canPrioritize: aligned && (s.dayTradeRatio ?? 0) <= 40,
-    });
+    out.set(code, { code, name: s.name, side, pct, close, net, futures: s.futures,
+      dayTrade: s.dayTradeRatio, basis, canPrioritize });
   };
-  for (const r of reversals.longs) add(r.code, "多", r.reason);
-  for (const r of reversals.shorts) add(r.code, "空", r.reason);
-  for (const g of analysis.gainers) {
-    const entry = analysis.playbook?.split("\n")[0] ?? "";
-    for (const member of g.stocks) {
-      const code = member.match(/\((\d{4})\)/)?.[1];
-      if (code && market.stockMap[code]?.name && entry.includes(market.stockMap[code].name))
-        add(code, "多", "操作建議代表股");
-    }
+  for (const r of board.long.slice(0, 8)) add(r, "多", (board.level ?? 0) >= 2 && r.confirms.includes("near_high"));
+  for (const r of board.eventShort.slice(0, 3)) add(r, "空", r.day <= 1);
+  for (const code of board.hedge.slice(0, 3)) {
+    const row = board.avoid.find(r => r.code === code);
+    if (row) add(row, "空", false, true);
   }
-  // short is the short-horizon bullish list, never the short-selling universe.
-  if (picks?.date === date && Array.isArray(picks.short) && Array.isArray(picks.long))
-    for (const p of [...picks.short, ...picks.long]) {
-      if (out.size >= 18 && !out.has(p.code)) continue;
-      add(p.code, "多", p.reason.slice(0, 145), p.metrics?.ma20);
-    }
   return [...out.values()];
 }
 
@@ -146,7 +96,7 @@ export function assess(date: string, reason: unknown, ratings: unknown, candidat
       ![r.support, r.risk, r.confirm].every((t) => typeof t === "string" && t.trim())
     )
       throw Error("交易判讀格式或標的不符");
-    if (r.level === levels[0] && !e.canPrioritize) throw Error("優先評估與盤勢或操作建議矛盾");
+    if (r.level === levels[0] && !e.canPrioritize) throw Error("未符合名單優先條件");
     items.push({ ...e, level: r.level, support: r.support, risk: r.risk, confirm: r.confirm });
   }
   if (items.length > 3) throw Error("交易判讀超過三檔");
@@ -228,5 +178,5 @@ export function renderFocus(date: string, focus?: Focus) {
     </details>`,
       )
       .join("")}
-    <footer>每次最多列三檔。等待確認與提前觀察均未達優先條件。個股期標記為級距與原始保證金比例，未核實券源、合約流動性或交易成本。分級尚未回測。</footer></section>`;
+    <footer>只從多空名單挑出最多三檔。水位至少 50% 且接近一年高點才優先做多。財報短空只在公布當天或第 1 天優先評估。避險股只能搭配多單。等待確認與提前觀察均未達優先條件。個股期標記為級距與原始保證金比例，未核實券源、合約流動性或交易成本。分級尚未回測。</footer></section>`;
 }

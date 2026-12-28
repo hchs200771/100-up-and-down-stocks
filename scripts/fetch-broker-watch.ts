@@ -20,7 +20,7 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { renderSubpageNav } from "./lib/nav";
 import { yahooUrl } from "./lib/stock-links";
-import { closesOn, isTradingDay } from "./lib/twse-closes";
+import { closesOn, isTradingDay, localCloses } from "./lib/twse-closes";
 import { fetchStockFuturesMap, type StockFutures } from "./lib/stock-futures";
 import { isHeadOfficeOrForeign } from "./lib/broker-geo";
 import { p1UiSnippet } from "./lib/p1-ui";
@@ -794,10 +794,7 @@ async function main() {
     const report = await withFutures(await withMovingAverages(withRecent5(withWinnerActions({ ...latest, items: latest.items.filter((item) => item.pageId).map((item) => {
       const cached = byPageId.get(item.pageId) ?? byPair.get(`${item.stockCode}-${item.brokerCode}`);
       return { ...item, geo: item.geo ?? cached?.geo ?? "未知", geoReason: item.geoReason ?? cached?.geoReason ?? "" };
-    }) })), (date) => {
-      const cache = resolve(process.cwd(), `data/cache/close-${date}.json`);
-      return existsSync(cache) ? JSON.parse(readFileSync(cache, "utf8")) : undefined;
-    }));
+    }) })), (date) => localCloses(date) ?? undefined));
     writeFileSync(path, JSON.stringify(report, null, 2));
     writeFileSync(resolve(process.cwd(), "data/broker-watch.html"), renderHtml(report));
     console.log(`[broker-watch] render-only ${report.tradingDate}：追蹤 ${report.items.length} 組，近 5 日觸發 ${triggeredPairs(report.items).length} 組（無網路抓取）`);

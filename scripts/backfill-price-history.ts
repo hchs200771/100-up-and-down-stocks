@@ -17,16 +17,16 @@
  *
  * ## 做法
  *
- * 掃過去 N 天的每個平日，沒有檔案就去 TWSE / TPEx 抓當天全市場收盤。抓回來是空的
+ * 掃過去 N 天的每個平日，沒有檔案（或只存到半個市場）就去 TWSE / TPEx 抓當天全市場收盤。抓回來是空的
  * 就代表那天沒開盤（假日），略過。抓過的日子會快取在 data/cache/，重跑不會重抓。
  *
  * 用法：
  *   npx tsx scripts/backfill-price-history.ts          # 補最近 120 天
  *   npx tsx scripts/backfill-price-history.ts --days 400
  */
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { closesOn, isTradingDay } from "./lib/twse-closes";
+import { closesOn, isCompleteDay, isTradingDay } from "./lib/twse-closes";
 import { twNow } from "./lib/time";
 
 const DIR = "data/price-history";
@@ -57,10 +57,11 @@ async function main() {
   let already = 0;
   for (const iso of dates.reverse()) {
     const path = resolve(root, DIR, `${iso}.json`);
-    if (existsSync(path)) { already++; continue; }
+    const have: Record<string, number> | null = existsSync(path) ? JSON.parse(readFileSync(path, "utf-8")) : null;
+    if (have && isCompleteDay(have)) { already++; continue; }
     const closes = await closesOn(iso.replace(/-/g, ""), root);
     if (!isTradingDay(closes)) { holiday++; continue; }
-    writeFileSync(path, JSON.stringify(closes, null, 2));
+    writeFileSync(path, JSON.stringify({ ...have, ...closes }, null, 2));
     filled++;
     console.log(`[fill] ${iso} 補上 ${Object.keys(closes).length} 檔`);
   }

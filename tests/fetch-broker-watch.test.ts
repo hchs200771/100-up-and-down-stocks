@@ -217,14 +217,14 @@ test("main report broker summary uses recent5 instead of today's trigger and lin
   const render = runInNewContext(`${js}\nrenderHome`, {
     triggeredPairs, withRecent5,
     renderMarketRegime: () => "", renderHoldingLevel: () => "",
-    renderFocus: () => "", renderDecisionBoard: () => "", renderMoneyFlow: () => "",
+    renderFocus: () => "", renderToday: (_b: unknown, _c: unknown, story = "") => story, decisionFlow: () => "", decisionRegime: () => "", renderMoneyFlow: () => "",
     readDataJson: (path: string) => path === "data/broker-watch-latest.json"
       ? { tradingDate: "2026-10-22", notion: false, items: [pastHit, quiet] } : null,
   });
   const html = render({ a: { date: "2026-10-22", timestamp: "2026-10-22", summary: "摘要" }, tabs: [] });
-  assert.match(html, /近 5 日觸發 1 組：past-hit/);
+  assert.match(html, /近 5 日觸發 1 組，你的規則，不計分/);
   assert.doesNotMatch(html, /quiet/);
-  assert.match(html, /href="broker-watch.html">查看全部分點/);
+  assert.match(html, /href="broker-watch.html">贏家分點/);
 });
 
 test("net20: shared window excludes old/future trades, counts coverage, renders both sections", () => {

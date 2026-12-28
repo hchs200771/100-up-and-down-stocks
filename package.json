@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "lint": "tsc --noEmit",
+    "doctor": "node scripts/doctor.mjs",
     "audio:status": "node --import tsx scripts/audio-status.ts",
     "test": "node --import tsx --test tests/*.test.ts",
     "factors:audit": "node --import tsx scripts/audit-factor-evidence.ts",
@@ -20,6 +21,7 @@
     "report:send": "tsx scripts/send-report.ts",
     "report:score": "tsx scripts/score-report.ts",
     "report:picks": "tsx scripts/build-stock-picks.ts",
+    "report:board": "tsx scripts/build-factor-board.ts",
     "report:conf": "tsx scripts/fetch-investor-conferences.ts",
     "themes:refresh": "node --import tsx scripts/build-theme-radar.ts",
     "report:revenue": "tsx scripts/fetch-monthly-revenue.ts && tsx scripts/build-revenue-momentum.ts",

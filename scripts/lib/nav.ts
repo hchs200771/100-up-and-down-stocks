@@ -16,9 +16,8 @@ export const READ_ORDER = [
   "🎙️ KOL 觀點",
   "⚖️ 指數貢獻",
   "🔥 上漲族群",
-  "🏦 大戶籌碼",
-  "🎯 操作建議",
-  "👀 觀察名單",
+  "🧭 多空名單",
+  "🎯 產業主線",
 ];
 
 /** 不在 READ_ORDER 動線上、但確實是分頁的（主頁會把它們排在最後）。 */
@@ -26,15 +25,12 @@ export const EXTRA_TABS = ["🧊 下跌族群"];
 
 /** 子頁：獨立 HTML，不是 index 的分頁，所以用 <a> 而不是分頁鈕。 */
 export const SUBPAGES: { file: string; label: string }[] = [
-  { file: "hedge-fund-watch.html", label: "🚨 避險基金警示" },
-  { file: "cb-pledge.html", label: "🔐 設質+CB" },
   { file: "revenue.html", label: "📈 月營收" },
   { file: "themes.html", label: "📡 題材雷達" },
   { file: "broker-watch.html", label: "🕵️ 贏家分點" },
   { file: "revenue-decline.html", label: "📉 營收衰退" },
   { file: "target-price.html", label: "🎯 目標價" },
   { file: "investor-conf.html", label: "🎤 法說會" },
-  { file: "strong-tracking.html", label: "💪 強勢追蹤" },
   { file: "earnings-scan.html", label: "🧾 財報選股" },
   { file: "pick-deepdive.html", label: "🔬 選股深挖" },
   // 私人頁：內容加密（scripts/build-private-pages.ts），要密碼才看得到
@@ -42,15 +38,18 @@ export const SUBPAGES: { file: string; label: string }[] = [
   { file: "factor-lab.html", label: "🧪 因子驗證" },
 ];
 
-/** 太長的標籤在分頁列上用短名。只影響顯示，內部 label 不變。 */
-const SHORT: Record<string, string> = {
-  "設質+CB": "設質CB",
-};
+const trackingWhy = "回檔買進扣成本後沒有獲利，單獨買創新高也沒有贏過平均，現在只用接近一年高點來排序。";
+export const RETIRED_PAGES: { file: string; title: string; why: string }[] = [
+  { file: "cb-pledge.html", title: "設質與可轉債", why: "兩輪回測都沒通過。" },
+  { file: "strong-tracking.html", title: "強勢追蹤", why: trackingWhy },
+  { file: "pullback-scan.html", title: "回檔買進", why: trackingWhy },
+  { file: "new-high-scan.html", title: "創新高", why: trackingWhy },
+  { file: "hedge-fund-watch.html", title: "避險基金警示", why: "回測顯示這些訊號不能提前警告大跌。" },
+];
 
-/** label → 分頁列上的顯示文字：去掉開頭 emoji，再套短名表。 */
 export function navText(label: string): string {
   const bare = label.replace(/^\p{Extended_Pictographic}[️‍\p{Extended_Pictographic}]*\s*/u, "").trim();
-  return SHORT[bare] ?? bare;
+  return bare;
 }
 
 
@@ -62,10 +61,13 @@ export const HOME_LABEL = "🏠 總覽";
  * 主頁照這張表轉到新位置，而不是落回首頁。
  */
 export const TAB_ALIASES: Record<string, string> = {
-  "🏆 終極選股池": "👀 觀察名單",
+  "👀 觀察名單": "🧭 多空名單",
+  "🏦 大戶籌碼": "🧭 多空名單",
+  "🏆 終極選股池": "🧭 多空名單",
   "🌐 國際情勢": "📊 市場總覽",
   "國際情勢": "📊 市場總覽",
-  "🧭 長線策略": "🎯 操作建議",
+  "🧭 長線策略": "🎯 產業主線",
+  "🎯 操作建議": "🧭 多空名單",
 };
 
 /** 導覽項目：`tab` 是主頁分頁的 label，`file` 是 SUBPAGES 裡的子頁。 */
@@ -77,7 +79,7 @@ type NavItem = { tab: string } | { file: string };
  * SUBPAGES 新增子頁卻忘了放進這裡時，會自動補到「個股」最後，不會從導覽消失。
  */
 export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
-  { title: "大盤", items: [{ tab: "📊 市場總覽" }, { tab: "⚖️ 指數貢獻" }, { tab: "🎙️ KOL 觀點" }, { file: "hedge-fund-watch.html" }] },
+  { title: "大盤", items: [{ tab: "📊 市場總覽" }, { tab: "⚖️ 指數貢獻" }, { tab: "🎙️ KOL 觀點" }] },
   {
     title: "族群",
     items: [{ tab: "🔥 上漲族群" }, { tab: "🧊 下跌族群" }, { tab: "🔄 族群輪動" }, { file: "themes.html" }],
@@ -85,19 +87,17 @@ export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
   {
     title: "個股",
     items: [
-      { tab: "👀 觀察名單" },
+      { tab: "🧭 多空名單" },
       { file: "pick-deepdive.html" },
-      { tab: "🏦 大戶籌碼" },
       { file: "broker-watch.html" },
       { file: "target-price.html" },
       { file: "investor-conf.html" },
       { file: "earnings-scan.html" },
       { file: "revenue.html" },
       { file: "revenue-decline.html" },
-      { file: "cb-pledge.html" },
     ],
   },
-  { title: "策略", items: [{ tab: "🎯 操作建議" }, { file: "strong-tracking.html" }, { file: "review.html" }, { file: "factor-lab.html" }] },
+  { title: "策略", items: [{ tab: "🎯 產業主線" }, { file: "review.html" }, { file: "factor-lab.html" }] },
 ];
 
 function groupsWithLeftovers(): typeof NAV_GROUPS {
@@ -128,7 +128,7 @@ nav.gnav{display:block;position:sticky;top:0;z-index:40;margin:0 0 14px;padding:
 .gnav .gnav-btn{display:inline-block;border:1px solid var(--line,#e5e7eb);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;line-height:1.3;background:var(--card,#fff);color:var(--fg,#374151);text-decoration:none;cursor:pointer;white-space:nowrap}
 .gnav .gnav-btn:hover{border-color:var(--accent,#6366f1);color:var(--accent,#4338ca)}
 .gnav .gnav-btn.on{background:var(--accent,#4f46e5);border-color:var(--accent,#4f46e5);color:#fff}
-.gnav .gnav-caret{font-size:10px;margin-left:4px;opacity:.7}
+.gnav .gnav-caret{font-size:12px;margin-left:4px;opacity:.7}
 .gnav .gnav-menu{display:none;position:absolute;left:0;top:100%;padding-top:6px;z-index:41;min-width:168px}
 .gnav .gnav-g:nth-last-child(-n+2) .gnav-menu{left:auto;right:0}
 .gnav .gnav-menu-in{background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);border-radius:10px;box-shadow:0 8px 24px rgba(15,23,42,.14);padding:6px}
@@ -143,7 +143,8 @@ nav.gnav{display:block;position:sticky;top:0;z-index:40;margin:0 0 14px;padding:
 .gnav .gnav-subitem{flex:none;display:inline-block;border:0;border-radius:6px;padding:4px 10px;font-size:13px;font-weight:600;line-height:1.4;background:transparent;color:var(--muted,#6b7280);text-decoration:none;white-space:nowrap}
 .gnav .gnav-subitem:hover{color:var(--accent,#4338ca)}
 .gnav .gnav-subitem.on{background:var(--chip,#eef2ff);color:var(--accent,#4338ca)}
-@media (max-width:640px){.gnav .gnav-btn{padding:6px 11px;font-size:13px}}
+.gnav .gnav-btn,.gnav .gnav-item,.gnav .gnav-subitem{box-sizing:border-box;min-height:40px;line-height:22px;padding-block:9px}
+@media (max-width:640px){.gnav .gnav-btn{padding:8px 7px;font-size:13px}.gnav .gnav-top{gap:4px}}
 </style>`;
 
 /**

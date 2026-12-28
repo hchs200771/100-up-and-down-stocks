@@ -19,7 +19,7 @@
  *     → 只列出來；選股前瞻追蹤會自動略過這些日子。
  *
  * 用法：
- *   npx tsx scripts/backfill-missed-days.ts            # 檢查最近 30 個日曆天
+ *   npx tsx scripts/backfill-missed-days.ts            # 檢查最近 30 個日曆天（停跑更久會自動拉長）
  *   npx tsx scripts/backfill-missed-days.ts --days 60
  */
 import { spawnSync } from "node:child_process";
@@ -31,7 +31,12 @@ import { MIN_PRICE_DAYS } from "./lib/price-days";
 const ROOT = process.cwd();
 const args = process.argv.slice(2);
 const di = args.indexOf("--days");
-const DAYS = di >= 0 ? Math.max(1, +args[di + 1] || 30) : 30;
+// 預設檢查最近 30 天；停跑更久時，往回檢查到最後一次有收盤價的那天
+const datesIn = (dir: string) =>
+  existsSync(dir) ? readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).map((f) => f.slice(0, 10)) : [];
+const lastSaved = datesIn(resolve(ROOT, "data/price-history")).sort().at(-1);
+const gap = lastSaved ? Math.ceil((Date.now() - Date.parse(lastSaved)) / 86_400_000) + 3 : 0;
+const DAYS = di >= 0 ? Math.max(1, +args[di + 1] || 30) : Math.max(30, gap);
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const isoOf = (d: Date) => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
@@ -48,8 +53,6 @@ function run(script: string, ...scriptArgs: string[]): boolean {
   return r.status === 0;
 }
 
-const datesIn = (dir: string) =>
-  existsSync(dir) ? readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).map((f) => f.slice(0, 10)) : [];
 function datesOfArray(path: string): Set<string> {
   try {
     return new Set((JSON.parse(readFileSync(path, "utf8")) as { date: string }[]).map((x) => x.date));

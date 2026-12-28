@@ -11,16 +11,13 @@ const market = {
   },
   closeMap: { "1111": 20, "2222": 30 },
 };
-const analysis = {
-  date,
-  playbook: "可現在介入：甲",
-  gainers: [{ category: "電子", stocks: ["甲(1111)"], stage: "啟動", entryAction: "標準持有" }],
-  losers: [],
-};
-const rev = { longs: [], shorts: [{ code: "2222", reason: "反轉" }] };
+import type { FactorBoard } from "../scripts/lib/factor-registry";
+const row = {code:"1111",reasons:[{id:"rev_core",text:"營收成長"}],confirms:["near_high"],alerts:["提醒"]};
+const shortRow = {...row,code:"2222",day:1};
+const board = {date,level:2,long:[row],eventShort:[shortRow],hedge:[],avoid:[shortRow]} as unknown as FactorBoard;
 const rating = { code: "1111", side: "多", level: "優先評估", support: "強勢", risk: "<script>", confirm: "已確認" };
-test("priority needs aligned regime, playbook and side", () => {
-  const valid = pool(date, market, analysis, undefined, rev, "green", false);
+test("priority needs sufficient level and near high or fresh event", () => {
+  const valid = pool(date, market, board);
   const focus = assess(date, "順勢", [rating], valid);
   assert.match(renderFocus(date, focus), /優先評估 · 多方 甲/);
   assert.doesNotMatch(renderFocus(date, focus), /<script>/);
@@ -28,24 +25,25 @@ test("priority needs aligned regime, playbook and side", () => {
   for (const wrong of [{ code: "9999" }, { side: "空" }, { level: "買進" }, { risk: "" }])
     assert.throws(() => assess(date, "理由", [{ ...rating, ...wrong }], valid));
   assert.throws(() => assess(date, "理由", [rating, rating], valid));
-  assert.throws(() => assess(date, "理由", [rating], pool(date, market, analysis, undefined, rev, "red", true)));
-  const bearish = pool(date, market, analysis, undefined, rev, "red", false);
+  assert.throws(() => assess(date, "理由", [rating], pool(date, market, {...board,level:1})));
+  const bearish = pool(date, market, board);
   const short = assess(date, "反轉", [{ ...rating, code: "2222", side: "空" }], bearish);
   assert.match(renderFocus(date, short), /個股期\(級距1\)/);
   assert.match(renderFocus(date, assess(date, "急跌", [], valid)), /皆無優先/);
 });
-test("short horizon is bullish, stale snapshots excluded and no priority when playbook empty", () => {
-  const empty = { ...analysis, playbook: "可現在介入：今日無" };
-  const picks = { date, short: [{ code: "1111", reason: "外資買超" }], long: [] };
-  const result = pool(date, market, empty, picks, rev, "green", false).find((x) => x.code === "1111");
-  assert.equal(result?.side, "多");
-  assert.equal(result?.canPrioritize, false);
-  assert.equal(pool(date, market, empty, { ...picks, date: "2026-12-10" }, rev, "green", false).length, 1);
-  assert.throws(() => pool(date, market, { ...empty, date: "2026-12-10" }, picks, rev, "green", false));
+test("only current board rows qualify, hedge is never priority", () => {
+  assert.deepEqual(pool(date,market,{...board,date:"2026-12-10"}),[]);
+  assert.equal(pool(date,market,{...board,eventShort:[{...board.eventShort[0],day:2}]})[1].canPrioritize,false);
+  const hedge = pool(date,market,{...board,eventShort:[],hedge:["2222"]})[1];
+  assert.equal(hedge.canPrioritize,false);
+  assert.match(hedge.basis,/只能搭配多單避險/);
+  assert.match(pool(date,market,board)[0].basis,/營收成長；接近一年高點；提醒/);
+  for (const extra of [{pct:"-8%"},{pct:"+8%"},{amount:1},{flags:{attention:true}},{flags:{disposition:true}},{flags:{lowLiquidity:true}}])
+    assert.deepEqual(pool(date,{...market,stockMap:{"1111":{...stock,...extra}}},board),[]);
 });
 
 test("research stays collapsed with separate theses and HTTPS sources", () => {
-  const candidates = pool(date, market, analysis, undefined, rev, "red", false);
+  const candidates = pool(date, market, board);
   const f = assess(
     date,
     "觀察",

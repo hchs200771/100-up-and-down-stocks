@@ -1,5 +1,5 @@
 #!/bin/bash
-# 選股池完成後啟動；完全脫離主流程，不加入 AUX_PIDS、不等待。
+# 多空名單算好後啟動；完全脫離主流程，不加入 AUX_PIDS、不等待。
 set -u
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"

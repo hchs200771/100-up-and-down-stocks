@@ -17,6 +17,7 @@ import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { E01_HOSTS, displayBrokerCode, fetchE01, mergeHistory, parseBcdData, tradingDate, wireBrokerCode, type DayNet } from "./fetch-broker-watch";
 import { mergeQuotes, quoteDates } from "./lib/daily-quotes";
+import { localCloses } from "./lib/twse-closes";
 import { fetchWeek, readWide, wideDates, type Week, type WideRow } from "./scan-winner-brokers";
 
 export type ListName = "futures" | "nofutures";
@@ -66,7 +67,7 @@ export function thresholdFor(avgLots: number | null, close: number | null): { th
 
 /**
  * 寬表由新到舊掃，直到每檔都湊滿 20 個有成交量的日子與收盤為止，最多回看 40 個交易日（新上市或停牌不足 20 日就用現有日數；股 → 張 ÷1000）。
- * 收盤優先序：當日寬表 → data/cache/close-YYYYMMDD.json → 最近一次寬表收盤（<= 當日）。
+ * 收盤優先序：當日寬表 → 本機收盤（lib/twse-closes.ts）→ 最近一次寬表收盤（<= 當日）。
  */
 export function resolveMarket(date: string, stocks: string[], deps: Pick<ScanDeps, "wideDates" | "readWide" | "readCloses">): Map<string, StockMarket> {
   const wanted = new Set(stocks);
@@ -265,8 +266,7 @@ async function realReadDetail(pair: WinnerPair, date: string, worker: number): P
 }
 
 function realReadCloses(date: string): Record<string, number> | undefined {
-  const path = resolve("data/cache", `close-${date.replaceAll("-", "")}.json`);
-  return existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : undefined;
+  return localCloses(date.replaceAll("-", "")) ?? undefined;
 }
 
 const RECENT_SESSIONS = 5;

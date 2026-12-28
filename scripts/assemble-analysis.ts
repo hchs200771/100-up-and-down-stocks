@@ -1,8 +1,9 @@
 import { computeMarketRegime, type Ma20Fields, type MarketRegime } from "./lib/market-regime";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import * as OpenCC from "opencc-js";
 import { scrubStories } from "./check-story-facts";
+import { buildGroupTimeline, type TimelineSnapshot } from "./lib/group-timeline.ts";
 import { loadTaxonomy, normalizeCategory, type Taxonomy } from "./lib/taxonomy.ts";
 
 /**
@@ -58,11 +59,11 @@ const toTW = (s: string): string => toTWraw(s).replace(/臺/g, "台");
 const cwd = process.cwd();
 const classPath = resolve(cwd, "data/tmp/classification.json");
 const timelinePath = resolve(cwd, "data/group-timeline.json");
+const analysisHistoryDir = resolve(cwd, "data/analysis-history");
 const taxonomyPath = resolve(cwd, "data/taxonomy.json");
 const storiesDir = resolve(cwd, "data/tmp/stories");
 const intlMarketPath = resolve(cwd, "data/intl-market-latest.json");
 const intlBriefPath = resolve(cwd, "data/tmp/intl-brief.txt");
-const playbookPath = resolve(cwd, "data/tmp/playbook.txt");
 const rrgAlertsPath = resolve(cwd, "data/tw-rrg-alerts.json");
 const outPath = resolve(cwd, "data/analysis-latest.json");
 
@@ -135,6 +136,12 @@ function buildRrg():
   }
 }
 
+function timelineFromHistory(taxonomy: Taxonomy) {
+  const files = existsSync(analysisHistoryDir) ? readdirSync(analysisHistoryDir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort() : [];
+  const snaps = files.map((f) => JSON.parse(readFileSync(resolve(analysisHistoryDir, f), "utf8")) as TimelineSnapshot);
+  return { tradingDates: snaps.map((s) => s.date), categories: [...buildGroupTimeline(snaps, taxonomy).values()] };
+}
+
 /**
  * 用 group-timeline.json（score-report 產出、asOf 為前一交易日）機械推算今日強勢族群的連續天數標籤。
  * - 昨日 streak > 0（連續至昨日）→ 今日續強 = 連(streak+1)日
@@ -142,7 +149,6 @@ function buildRrg():
  * - 都不是 → 今日新進榜，不標（報告 legend 說明「無標籤＝今日新進榜」）
  */
 function buildStreakLookup(reportDate: string): (category: string) => string | undefined {
-  if (!existsSync(timelinePath)) return () => undefined;
   let taxonomy: Taxonomy = { categories: [] };
   if (existsSync(taxonomyPath)) {
     try {
@@ -152,11 +158,10 @@ function buildStreakLookup(reportDate: string): (category: string) => string | u
     }
   }
   try {
-    const tl = JSON.parse(readFileSync(timelinePath, "utf8")) as {
-      asOf?: string | null;
-      tradingDates?: string[];
-      categories?: Array<{ canonical: string; strongDates: string[]; streak: number }>;
-    };
+    // 換到新機器、還沒跑過 score-report 時沒有這個檔，就用進版控的歷史分析現算
+    const tl: { tradingDates?: string[]; categories?: Array<{ canonical: string; strongDates: string[] }> } = existsSync(timelinePath)
+      ? JSON.parse(readFileSync(timelinePath, "utf8"))
+      : timelineFromHistory(taxonomy);
     // timeline 已含今日快照（重跑情境）時，昨日 streak 要剔除今日再算
     const dates = (tl.tradingDates ?? []).filter((d) => d < reportDate);
     const recentDates = new Set(dates.slice(-10));
@@ -249,14 +254,6 @@ function main() {
   const intl = buildIntl();
   const rrg = buildRrg();
 
-  // 操作建議（🎯 操作建議 分頁）：由 finalizer 寫到 data/tmp/playbook.txt，純文字。
-  // 檔案不存在或空 → 不附 playbook 欄位，send-report 自動略過該分頁。
-  let playbook = "";
-  if (existsSync(playbookPath)) {
-    const txt = readFileSync(playbookPath, "utf8").trim();
-    if (txt) playbook = toTW(txt);
-  }
-
   const streakFor = buildStreakLookup(cls.date);
 
   const out = {
@@ -268,7 +265,6 @@ function main() {
     summary: toTW(typeof cls.summary === "string" ? cls.summary : ""),
     ...(intl ? { intl } : {}),
     ...(rrg ? { rrg } : {}),
-    ...(playbook ? { playbook } : {}),
   };
 
   // 機械事實檢查：擋掉「還沒公布的月營收」這類讀起來完全正常、但不可能存在的敘述。
@@ -291,8 +287,7 @@ function main() {
       `${out.losers.length} loser (${lWithStory} with story) groups, ` +
       `summary ${out.summary ? "set" : "EMPTY"}, ` +
       `intl ${intl ? `${intl.indices.length} idx / brief ${intl.summary ? "set" : "EMPTY"}` : "none"}, ` +
-      `rrg ${rrg ? `${rrg.alerts.length} alerts / ${rrg.regime.length} regime @ ${rrg.asOf}` : "none"}, ` +
-      `playbook ${playbook ? "set" : "none"}`,
+      `rrg ${rrg ? `${rrg.alerts.length} alerts / ${rrg.regime.length} regime @ ${rrg.asOf}` : "none"}`,
   );
 }
 

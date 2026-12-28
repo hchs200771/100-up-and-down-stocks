@@ -1,3 +1,4 @@
+import { factorById, type FactorBoard } from "./lib/factor-registry";
 import { spawn } from "node:child_process";
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -36,20 +37,17 @@ export interface DeepdiveSnapshot { date: string; generatedAt: string; items: De
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SCHEMA = resolve(ROOT, "scripts/schemas/pick-deepdive.schema.json");
 
-export function selectTopPicks(input: { long?: unknown[]; short?: unknown[] }): Pick[] {
-  // 兩張榜分數尺度不同，不能直接混排：短線取 3、長線取 2，一邊不足由另一邊補。
-  const [long, short] = (["long", "short"] as const).map((side) => {
-    const rows = input[side] ?? [];
-    if (!Array.isArray(rows)) throw new Error(`Invalid ${side} picks`);
-    return rows.map((row) => {
-      const p = row as Pick;
-      if (!p || typeof p.code !== "string" || !/^[a-zA-Z0-9]+$/.test(p.code) || typeof p.name !== "string" ||
-        typeof p.score !== "number" || !Number.isFinite(p.score) || !Array.isArray(p.signals)) throw new Error("Invalid pick");
-      return { ...p, side };
-    }).sort((a, b) => b.score - a.score);
+export function selectTopPicks(input: { long: FactorBoard["long"] }): Pick[] {
+  return input.long.slice(0, 5).map(row => {
+    if (!/^[a-zA-Z0-9]+$/.test(row.code) || !row.name) throw new Error("Invalid pick");
+    const signals = [
+      ...row.reasons.map(r => ({ label: factorById(r.id)?.name, detail: r.text, tone: "pos" })),
+      ...row.confirms.map(id => ({ label: factorById(id)?.name, detail: factorById(id)?.rule, tone: "pos" })),
+      ...row.alerts.map(detail => ({ label: "提醒", detail, tone: "neg" })),
+    ];
+    return { code: row.code, name: row.name, side: "long", close: row.close, industry: row.industry,
+      score: row.reasons.length + row.confirms.length, signals };
   });
-  const nShort = Math.min(short.length, Math.max(3, 5 - long.length));
-  return [...long.slice(0, 5 - nShort), ...short.slice(0, nShort)].sort((a, b) => b.score - a.score);
 }
 
 export function buildPickPrompt(template: string, pick: Pick, date: string): string {
@@ -177,11 +175,11 @@ export async function main(): Promise<void> {
   process.once("SIGINT", stop);
   let heartbeat: ReturnType<typeof setInterval> | undefined;
   try {
-    const input = JSON.parse(readFileSync(resolve(dataDir, "stock-picks-latest.json"), "utf8"));
+    const input = JSON.parse(readFileSync(resolve(dataDir, "factor-board-latest.json"), "utf8"));
     const date = input.date;
     if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date) || new Date(date).toISOString().slice(0, 10) !== date) throw new Error("Invalid trading date");
     const requestedDate = process.argv.indexOf("--date");
-    if (requestedDate >= 0 && process.argv[requestedDate + 1] !== date) throw new Error("Stock picks do not match requested trading date");
+    if (requestedDate >= 0 && process.argv[requestedDate + 1] !== date) throw new Error("Board does not match requested trading date");
     const template = readFileSync(resolve(ROOT, "scripts/prompts/pick-deepdive-worker.md"), "utf8");
     const snapshot: DeepdiveSnapshot = { date, generatedAt: new Date().toISOString(),
       items: selectTopPicks(input).map((pick) => ({ pick, status: "pending", analysis: null, error: "" })) };

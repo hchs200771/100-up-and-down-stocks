@@ -203,23 +203,25 @@ export function createFactorCalc(snaps: Map<string, RevenueSnapshot>, target: st
     const season = seasonSamples.length >= 2 ? median(seasonSamples) : null;
     const momSa = mom !== null && season !== null ? mom - season : null;
 
-    // 持續性：連續 YoY > 0 的月數
+    // 持續性：連續 YoY > 0 的月數。目標月是 1 月時，1+2 月合併值還沒公布，當月先用單月
     let streak = 0;
     for (let i = 0; i < 12; i++) {
-      const v = yoyOf(code, monthsBack(target, i));
+      const v = yoyOf(code, monthsBack(target, i), i === 0 && targetIsJan);
       if (v === null || v <= 0) break;
       streak++;
     }
 
     // 創新高
     const revAt = (m: string) => rowOf(code, m)?.rev ?? null;
-    const past = (n: number) =>
-      Array.from({ length: n }, (_, i) => revAt(monthsBack(target, i + 1))).filter((v): v is number => v !== null);
-    const p23 = past(23);
-    const p11 = past(11);
-    let highMonths = 0;
-    if (p23.length >= 20 && p.rev > Math.max(...p23)) highMonths = 24;
-    else if (p11.length >= 10 && row.rev > Math.max(...p11)) highMonths = 12;
+    const past = (n: number, from: number) =>
+      Array.from({ length: n }, (_, i) => revAt(monthsBack(target, i + from))).filter((v): v is number => v !== null);
+    // 2 月拿 1、2 月平均去比 1 月以前的 23 個月：合計對單月等於自動過關，單看 2 月又被農曆年壓低
+    const targetIsFeb = +target.slice(5, 7) === 2;
+    const isHigh = (months: number, need: number) => {
+      const before = past(months, targetIsFeb ? 2 : 1);
+      return before.length >= need && (targetIsFeb ? p.rev / 2 : row.rev) > Math.max(...before);
+    };
+    const highMonths = isHigh(23, 20) ? 24 : isHigh(11, 10) ? 12 : 0;
 
     const cumYoy = row.cumPrevY >= MIN_BASE ? row.cum / row.cumPrevY - 1 : null;
 

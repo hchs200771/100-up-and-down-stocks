@@ -24,7 +24,7 @@ description: 用頂尖波段交易員（Minervini、O'Neil、Qullamaggie、Rasch
 
 1. 交易與持倉：Notion「投資紀錄/反省」下**最新月份**的持股健檢頁（交易流水、目前持倉；欄位與費率依 `notion-trade-journal` skill 與月份頁原文）。只讀，不改。
 2. 淨值：Notion「2026 年資產淨值」最新一列的總淨值，用來算每筆風險佔淨值比例。沒有當日數字就用最近一筆並標明日期。
-3. 行情與籌碼：`data/market-latest.json`、`data/revenue-momentum-latest.json`、`data/stock-picks-latest.json`、`data/broker-watch-latest.json`、`data/investor-conf-latest.json`。大盤位階用加權指數相對 20／60 日線。
+3. 行情與籌碼：`data/market-latest.json`、`data/revenue-momentum-latest.json`、`data/factor-board-latest.json`（可以買／不要買名單與大盤水位）、`data/broker-watch-latest.json`、`data/investor-conf-latest.json`。大盤位階用加權指數相對 20／60 日線。
 4. 過去檢討：當月持股健檢頁裡之前的「交易檢討」段落（看錯誤標籤是否重複）。
 
 缺資料（停損、進場理由、淨值）就標「待補」，不要猜。

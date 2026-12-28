@@ -163,7 +163,8 @@ test("page builds with missing backtests and labels retained values with their d
     assert.match(body, /黃燈是常態提醒；紅燈才是要立刻檢查部位的時候。/);
     assert.match(body, /警示資料不完整/);
     assert.doesNotMatch(body, /\p{Extended_Pictographic}/u);
-    assert.equal(doc.querySelector("nav .gnav-subitem.on")?.getAttribute("href"), "hedge-fund-watch.html");
+    assert.equal(doc.querySelector('nav a[href="hedge-fund-watch.html"]'), null);
+    assert.ok(doc.querySelector("nav").textContent.includes("多空名單"));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

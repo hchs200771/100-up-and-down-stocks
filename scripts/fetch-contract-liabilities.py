@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""全市場季報的合約負債、存貨、總資產（研究用，不在每日報告裡跑）。
+"""全市場季報的合約負債、存貨、總資產（多因子名單的「預收訂單大減」用）。
 
 資料源：公開資訊觀測站整季財報打包（inline XBRL 的 HTML，一季一個 zip，約 100MB）
   https://mopsov.twse.com.tw/server-java/FileDownLoad?step=9&fileName=tifrs-2026Q2.zip&filePath=/home/html/nas/ifrs/2026/
@@ -10,10 +10,11 @@
 
 輸出：data/contract-liabilities-history/<YYYYQn>.json，單位千元；boardDate＝董事會通過財報日（實際公布日），reviewDate＝會計師核閱／查核報告日。
 用法：python3 scripts/fetch-contract-liabilities.py [--from 2019Q1] [--to 2026Q3] [--jobs 4]
+      python3 scripts/fetch-contract-liabilities.py --due   # 只補申報期限剛過的那一季（每日報告在背景呼叫）
 """
 import argparse, json, os, re, subprocess, sys, tempfile, time, zipfile
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 OUT = "data/contract-liabilities-history"
 TAGS = {
@@ -35,6 +36,20 @@ def quarters(a, b):
     while (y, q) <= (int(b[:4]), int(b[5])):
         yield f"{y}Q{q}"
         y, q = (y + 1, 1) if q == 4 else (y, q + 1)
+
+
+def prev_quarter(qs):
+    y, q = int(qs[:4]), int(qs[5])
+    return f"{y - 1}Q4" if q == 1 else f"{y}Q{q - 1}"
+
+
+def due_quarter(today):
+    """申報期限已過的最新一季；期限與 scripts/lib/gross-margin.ts 的 deadlineOf 相同。"""
+    y = today.year
+    for q, end in ((f"{y}Q3", date(y, 11, 14)), (f"{y}Q2", date(y, 8, 14)), (f"{y}Q1", date(y, 5, 15)), (f"{y - 1}Q4", date(y, 3, 31))):
+        if today > end:
+            return q
+    return f"{y - 1}Q3"
 
 
 def download(qs, tmpdir, tries=4):
@@ -138,6 +153,10 @@ def one(qs, tmpdir):
             kinds[code] = kind
     os.remove(path)
     prev = json.load(open(out)) if os.path.exists(out) else None
+    # 期限剛過時打包檔可能還沒收齊；寫下去之後就不會再抓，所以家數明顯少於上一季時先不存
+    last = f"{OUT}/{prev_quarter(qs)}.json"
+    if not prev and os.path.exists(last) and len(stocks) < 0.9 * len(json.load(open(last))["stocks"]):
+        raise RuntimeError(f"{qs} 只有 {len(stocks)} 家，還沒收齊，下次再抓")
     if not complete:
         # 殘檔：涵蓋率不到上次完整抓取的九成就不寫，下次再試；夠的話把殘檔缺的公司用上次的數字補上（只缺公布日）
         base = len(prev["stocks"]) if prev else 0
@@ -157,10 +176,12 @@ def main():
     ap.add_argument("--from", dest="a", default="2019Q1")
     ap.add_argument("--to", dest="b", default="2026Q3")
     ap.add_argument("--jobs", type=int, default=2)
+    ap.add_argument("--due", action="store_true")
     args = ap.parse_args()
+    if args.due:
+        args.a = args.b = due_quarter((datetime.now(timezone.utc) + timedelta(hours=8)).date())
     os.makedirs(OUT, exist_ok=True)
-    tmpdir = tempfile.mkdtemp(prefix="cl-zip-")
-    with ThreadPoolExecutor(args.jobs) as ex:
+    with tempfile.TemporaryDirectory(prefix="cl-zip-") as tmpdir, ThreadPoolExecutor(args.jobs) as ex:
         for f in [ex.submit(one, q, tmpdir) for q in reversed(list(quarters(args.a, args.b)))]:
             try:
                 print(f.result(), flush=True)

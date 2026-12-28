@@ -58,8 +58,6 @@ var DEFS={
 "公司":"該產業本期法說公司清單（代號＋名稱）。",
 "產業觀察":"跨公司彙總的產業趨勢觀察。",
 "量比":"量比 = 當日成交量 ÷ 近 20 日平均成交量。>1 代表比平常熱絡。",
-"外資連買":"外資連續 ≥3 日淨買（含今日，今日非淨買不顯示），吸籌訊號。",
-"投信連買":"投信連續 ≥3 日淨買（含今日，今日非淨買不顯示），吸籌訊號。",
 "小型期貨":"小型個股期貨合約 100 股（標準型 2,000 股），期交所掛牌。",
 "核心":"營收核心標記：過 YoY 門檻＋連 3 月 YoY 為正＋單月營收創 24 個月新高。",
 "動能":"營收動能標記：過 YoY 門檻＋連 3 個月 MoM 都在增加。",
@@ -75,7 +73,6 @@ var DEFS={
 "目前R":"紙上部位目前浮動報酬 ÷ 初始風險。",
 "持有天數":"進場至今交易日數。",
 "回檔":"收盤距近 10 日最高收盤的跌幅。",
-"動能":"近 1／3／6 個月任一段漲幅（回檔掃描要求任一段 ≥30%）。",
 "觸及支撐":"今天盤中碰到的支撐：前一日 EMA9、EMA21 或半年低點起算 AVWAP（1% 內）並收在其上。",
 "進場價":"紙上部位進場收盤價。","出場價":"紙上部位出場價（停損／跌破均線／滿天數）。",
 "創新高":"收盤 > 前 250 個交易日最高價（還原權值），且前高在 2～20 個交易日前；20 日均成交值 ≥3000 萬、排除收漲停。"
@@ -148,8 +145,6 @@ var SIGNALS=[
  {id:"ma20up",label:"20日線上",test:function(t){return /20日線上|站上月線/.test(t);}},
  {id:"small",label:"小型期貨",test:function(t,el){if(el.dataset.small!==undefined)return el.dataset.small==="1";return /小型/.test(t.replace(/沒有小型|無小型/g,""));}},
  {id:"futures",label:"有個股期貨",test:function(t,el){if(el.dataset.fut!==undefined)return el.dataset.fut==="1";return /個股期貨|期貨\\(/.test(t.replace(/沒有個股期貨|無個股期貨/g,""));}},
- {id:"foreign",label:"外資連買",test:function(t){return /外資連買/.test(t);}},
- {id:"trust",label:"投信連買",test:function(t){return /投信連買/.test(t);}},
  {id:"geo",label:"地緣分點",test:function(t){return /地緣|同生活圈/.test(t);}},
  {id:"core",label:"營收核心",test:function(t){return /核心/.test(t);}},
  {id:"momentum",label:"營收動能",test:function(t){return /動能/.test(t);}},
@@ -163,7 +158,7 @@ function items(){
 var activeSig=params.get("sig")||"";
 var sigItems=items();
 var page=(location.pathname.split("/").pop()||"index.html");
-var PAGE_SIG={"broker-watch.html":["ma20up","small","futures","geo"],"index.html":["foreign","trust","small"],"revenue.html":["core","momentum","small"],"revenue-decline.html":["small"],"strong-tracking.html":["newhigh","small"],"investor-conf.html":[]};
+var PAGE_SIG={"broker-watch.html":["ma20up","small","futures","geo"],"revenue.html":["core","momentum","small"],"revenue-decline.html":["small"],"strong-tracking.html":["newhigh","small"],"investor-conf.html":[]};
 var allowed=PAGE_SIG[page]||[];
 var avail=SIGNALS.filter(function(s){return allowed.indexOf(s.id)>=0;}).filter(function(s){
   return sigItems.some(function(el){return s.test(txt(el),el);});

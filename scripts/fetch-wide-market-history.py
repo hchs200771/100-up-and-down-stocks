@@ -313,10 +313,10 @@ def load_calendar(path: Path) -> list[str]:
     dates = set()
     for row in rows:
         date = normalize_date(row.get("date") if isinstance(row, dict) else None)
-        if date and "2005-01-01".replace("-", "") <= date <= "2026-12-31".replace("-", ""):
+        if date and date >= "20050101":
             dates.add(date)
     if not dates:
-        raise DataError("no 2005–2026 benchmark dates found")
+        raise DataError("no benchmark dates found since 2005")
     return sorted(dates)
 
 

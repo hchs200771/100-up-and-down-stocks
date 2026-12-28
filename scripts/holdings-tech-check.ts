@@ -2,6 +2,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { localCloseDates, localCloses } from "./lib/twse-closes.ts";
 import { validOhlcv, volumeProfileStop, type Ohlcv } from "./lib/volume-profile-stop.ts";
 
 export type Holding = { code: string; direction: "多" | "空"; stop?: number; weight?: number; averagePrice?: number };
@@ -182,13 +183,11 @@ export function checkPortfolio(holdings: Holding[], prices: Record<string, Price
 /** Local files only. Keep ~260 actual sessions per code; empty weekend caches contribute no observations. */
 export function loadPrices(codes: string[], date: string, root = process.cwd()) {
   const prices: Record<string, Price[]> = Object.fromEntries(codes.map((code) => [code, []]));
-  const cache = resolve(root, "data/cache");
   const stocks = [...new Set(codes.filter((code) => /^\d{4,6}$/.test(code)))];
-  if (existsSync(cache) && stocks.length) {
-    const files = readdirSync(cache).filter((file) => /^close-\d{8}\.json$/.test(file) && file.slice(6, 14) <= date.replace(/-/g, "")).sort().reverse();
-    for (const file of files) {
-      const data = JSON.parse(readFileSync(resolve(cache, file), "utf8"));
-      const day = `${file.slice(6, 10)}-${file.slice(10, 12)}-${file.slice(12, 14)}`;
+  if (stocks.length) {
+    for (const ymd of localCloseDates(root).filter((d) => d <= date.replace(/-/g, "")).reverse()) {
+      const data = localCloses(ymd, root) ?? {};
+      const day = `${ymd.slice(0, 4)}-${ymd.slice(4, 6)}-${ymd.slice(6, 8)}`;
       for (const code of stocks) if (prices[code].length < 260 && Number.isFinite(data[code]) && data[code] > 0) prices[code].push({ date: day, close: data[code] });
       if (stocks.every((code) => prices[code].length >= 260)) break;
     }

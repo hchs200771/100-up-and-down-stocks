@@ -13,12 +13,15 @@ TODAY=datetime.date.today()
 YEARS=range(FIRST,TODAY.year+1)
 # 每日流程會呼叫這支：過去年份的快取不會再變，但「今年」與減資／面額變更要每次重抓，
 # 否則新的除權息日不會進來，還原股價就會在除權息日出現假跌（原本結束日寫死在 2026-09-30）。
-def stale(path,year=None): return not path.exists() or year==TODAY.year
+# 某年的檔案要等那一年過完後再抓一次才算定案，否則年底最後幾天的除權息會漏掉。
+def stale(path,year): return not path.exists() or datetime.date.fromtimestamp(path.stat().st_mtime).year<=year
 def fetch(year):
  path=OUT/f'twse-ex-{year}.json'
  url=f'https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate={year}0101&endDate={year}1231&response=json'
  if not stale(path,year): return json.loads(path.read_text())
  with urllib.request.urlopen(url,timeout=45) as r: p=json.load(r)
+ # 新年度還沒有任何除權息時，證交所回「沒有符合條件的資料」，不是錯誤
+ if year==TODAY.year and '沒有符合條件' in str(p.get('stat')): return {'fields':[],'data':[]}
  if p.get('stat')!='OK' or not p.get('data'): raise RuntimeError(f'{year}: {p.get("stat")}')
  path.write_text(json.dumps(p,ensure_ascii=False))
  return p

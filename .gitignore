@@ -6,51 +6,42 @@ coverage/
 *.log
 .env*
 !.env.example
-
-# Daily report generated artifacts
-data/market-latest.json
-data/analysis-latest.json
-data/report-latest.html
-data/history.json
-data/memory/
-# 財經 KOL：已讀狀態、逐字稿快取、每日重點（本機狀態，重抓即可）
-data/kol/
-data/tmp/
-data/logs/
-data/price-history/
-data/price-ref/
-data/theme-radar/
-data/theme-radar.html
-data/analysis-history/
-data/scorecard.json
-data/backtest/*
-!data/backtest/intraday-pattern/
 __pycache__/
 
-# RRG：Yahoo 日線本機快取（可重抓）與 render 產物（發佈時內嵌進 data/site/index.html）
-data/cache/
-data/tw-rrg.html
-data/tw-rrg-embed.html
+# ── data/ 的原則 ─────────────────────────────────────────────
+# repo 公開，而且就是完整的公開狀態：歷史、*-latest.json、子頁都進版控，發布時一起 commit，
+# 換一台機器 git pull 就能接著跑。只有下面三類不進版控。
 
-# 帳戶持倉（真實金額與部位，絕不進版控）
+# 1. 私人資料（真實持倉、部位、金額），絕不進版控；只以加密形式發布（scripts/build-private-pages.ts）
 data/kgi-positions.json
 data/position-analysis.json
 data/holding-health-latest.json
-# 私人頁的原始資料：只以加密形式發布（scripts/build-private-pages.ts）
 data/trade-review-latest.json
 data/trade-discipline.json
 data/holdings-chip-latest.json
 data/holdings-tech-latest.json
-data/broker-scan/
-
-# 每日重抓/重算即可得的衍生產物（data/site/ 下的發佈副本仍追蹤）
-data/intl-market-latest.json
-data/world-markets-latest.json
-data/credit-spreads-latest.json
-data/group-timeline.json
-data/tw-rrg-data.json
-data/tw-rrg-alerts.json
-
-# 語音：音訊不進 git；持倉僅留本機
 data/audio-private/
-data/tmp/audio/
+
+# 2. 本機暫存與可重抓的快取
+data/tmp/
+data/logs/
+data/cache/
+data/price-ref/
+data/broker-scan/
+# 財經 KOL：逐字稿與已讀狀態（第三方內容，不公開；新機器會重抓近幾天）
+data/kol/
+# 研究用原始行情（約 1.7 GB）：每日流程用不到，重建指令見 README「研究資料」
+data/backtest/*
+!data/backtest/intraday-pattern/
+
+# 3. 每次執行都會由上面的資料重產的檔案
+data/report-latest.html
+data/history.json
+data/group-timeline.json
+data/factor-lab.html
+data/theme-radar.html
+data/tw-rrg.html
+data/tw-rrg-data.json
+data/audio-status.json
+data/revenue-industry-latest.json
+data/revenue-industry.html

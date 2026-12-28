@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { readAdjustments } from "./lib/price-adjust.ts";
 import { exRightRefs, tpexExRightRefs, refPricesOn } from "./lib/twse-closes.ts";
 
 type Prices = Record<string, number>;
@@ -87,11 +88,16 @@ export async function buildBreadthHistory() {
       if ((e as NodeJS.ErrnoException).code !== "ENOENT")
         console.warn(`[warn] twse-exright cache: ${(e as Error).message}`);
     }
+    // 進版控的除權息調整檔涵蓋的日子直接用：不必連網，每台電腦結果相同。只有它還沒更新到的日子才抓當天參考價。
+    const adj = readAdjustments();
+    const covered = (date: string) => !!adj && date >= adj.from && date <= adj.through;
+    const ratios: Record<string, Prices> = {};
+    for (const [code, events] of Object.entries(adj?.stocks ?? {}))
+      for (const [date, ratio] of events) if (ratio) (ratios[date] ??= {})[code] = ratio;
     const firstPending = files.findIndex(f => f.slice(0, 10) > last);
-    if (!noFetch && firstPending >= 0) {
-      const firstWindow = files[Math.max(0, firstPending - 59)].slice(0, 10);
-      const lastDate = files[files.length - 1].slice(0, 10);
-      const startYmd = firstWindow.replace(/-/g, ""), endYmd = lastDate.replace(/-/g, "");
+    const uncovered = firstPending < 0 ? [] : files.slice(Math.max(0, firstPending - 59)).map(f => f.slice(0, 10)).filter(d => !covered(d));
+    if (!noFetch && uncovered.length) {
+      const startYmd = uncovered[0].replace(/-/g, ""), endYmd = uncovered.at(-1)!.replace(/-/g, "");
       const results = await Promise.allSettled([
         exRightRefs(startYmd, endYmd),
         tpexExRightRefs(startYmd, endYmd),
@@ -142,7 +148,11 @@ export async function buildBreadthHistory() {
       const windowRefs: (Prices | null)[] = [];
       if (window.length === 60 && window.every(p => p !== null)) {
         // Sequential requests; overlapping windows reuse both successful and failed reads.
-        for (const f of files.slice(start, i + 1)) {
+        for (const [j, f] of files.slice(start, i + 1).entries()) {
+          if (covered(f.slice(0, 10))) {
+            windowRefs.push(Object.fromEntries(Object.entries(ratios[f.slice(0, 10)] ?? {}).map(([code, ratio]) => [code, ratio * (window[j - 1]?.[code] ?? 0)])));
+            continue;
+          }
           const daily = await refsFor(f);
           const official = exRights[f.slice(0, 10)];
           windowRefs.push(official ? { ...daily, ...official } : daily);

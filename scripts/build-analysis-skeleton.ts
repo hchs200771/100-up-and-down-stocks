@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+import type { FactorBoard } from "./lib/factor-registry";
 
 /**
  * 把 data/tmp/group-tasks/*.json 與 data/tmp/group-results/*.json 機械合併成
@@ -293,6 +294,22 @@ function pickStory(
   return { story: "", storySource: "none", needsRewrite: true, confidence: "low" };
 }
 
+/** 多空名單（build-factor-board.ts）的精簡版：定稿點名個股時不可以跟它矛盾。日期不同就不附。 */
+function loadFactorBoard(tradingDate: string) {
+  const p = resolve("data/factor-board-latest.json");
+  if (!existsSync(p)) return null;
+  const board = JSON.parse(readFileSync(p, "utf8")) as FactorBoard;
+  if (board.date !== tradingDate) {
+    console.warn(`多空名單是 ${board.date}，與交易日 ${tradingDate} 不同，骨架不附`);
+    return null;
+  }
+  return {
+    long: board.long.slice(0, 15).map((r) => ({ name: r.name, industry: r.industry, why: r.reasons.map((x) => x.text) })),
+    avoid: board.avoid.map((r) => r.name),
+    eventShort: board.eventShort.map((r) => r.name),
+  };
+}
+
 /**
  * 固定籃子的族群強弱分級（build-rrg-alerts.ts 的 sectorStrength），給 finalizer 寫「資金流向」。
  * 只收資料日落在交易日前 4 個日曆日內的版本（RRG 抓的是 Yahoo，偶爾晚一天）；過期或缺檔就略過。
@@ -390,12 +407,14 @@ function main() {
   });
 
   const sectorStrength = loadSectorStrength(market.tradingDate);
+  const factorBoard = loadFactorBoard(market.tradingDate);
   const out = {
     timestamp: market.timestamp,
     date: market.tradingDate,
     gainers,
     losers,
     ...(sectorStrength ? { sectorStrength } : {}),
+    ...(factorBoard ? { factorBoard } : {}),
     marketSummary: "",
     summary: "",
     longTermStrategy: "",

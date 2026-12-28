@@ -404,11 +404,15 @@ export function processTpexData(json: any): Stock[] {
     .filter((s: Stock | null): s is Stock => s !== null);
 }
 
-function deriveTradingDate(twseData: any, tpexData: any): { tradingDate: string; timestamp: string; rawDate: string } {
+export function deriveTradingDate(twseData: any, tpexData: any): { tradingDate: string; timestamp: string; rawDate: string } {
   const rawDate: string = twseData.date || tpexData.date || "";
   if (!/^\d{8}$/.test(rawDate)) {
     throw new Error("Market data response did not include a valid trading date.");
   }
+  // 兩個市場公布時間不同；2026-08-14 上櫃還沒更新就抓，781 檔被存成前一天的收盤。
+  const ymd = (v: unknown) => String(v ?? "").replace(/\D/g, "");
+  if (ymd(twseData.date).length === 8 && ymd(tpexData.date).length === 8 && ymd(twseData.date) !== ymd(tpexData.date))
+    throw new Error(`上市資料是 ${ymd(twseData.date)}、上櫃是 ${ymd(tpexData.date)}，不是同一個交易日；等兩邊都公布後再跑。`);
 
   const y = rawDate.slice(0, 4);
   const m = rawDate.slice(4, 6);

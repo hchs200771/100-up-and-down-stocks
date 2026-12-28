@@ -71,9 +71,6 @@ fi
 # 族群輪動 RRG 已由 build-site-html.ts 直接內嵌進 index.html 的「🔄 族群輪動」分頁，
 # 不再發佈獨立的 rrg.html 子頁（data/tw-rrg.html 只留給本地預覽）。
 [ -f "$PROJECT_DIR/data/tw-rrg-alerts.json" ] && cp "$PROJECT_DIR/data/tw-rrg-alerts.json" "$SITE_DIR/tw-rrg-alerts.json"
-# 董監設質+CB 事件池子頁（scripts/screen-cb-pledge.ts 產出；CB 日更、設質月更）
-[ -f "$PROJECT_DIR/data/cb-pledge.html" ] && cp "$PROJECT_DIR/data/cb-pledge.html" "$SITE_DIR/cb-pledge.html"
-[ -f "$PROJECT_DIR/data/hedge-fund-watch.html" ] && cp "$PROJECT_DIR/data/hedge-fund-watch.html" "$SITE_DIR/hedge-fund-watch.html"
 # 月營收動能名單子頁（scripts/build-revenue-momentum.ts 產出，每日更新——
 # 每月 1~10 號公司陸續公布，名單會天天長大）
 [ -f "$PROJECT_DIR/data/revenue.html" ] && cp "$PROJECT_DIR/data/revenue.html" "$SITE_DIR/revenue.html"
@@ -84,14 +81,9 @@ fi
 [ -f "$PROJECT_DIR/data/target-price.html" ] && cp "$PROJECT_DIR/data/target-price.html" "$SITE_DIR/target-price.html"
 # 法說會判讀子頁（scripts/fetch-investor-conferences.ts 在背景產出，跑到哪發佈到哪，沒跑完的下次補）
 [ -f "$PROJECT_DIR/data/investor-conf.html" ] && cp "$PROJECT_DIR/data/investor-conf.html" "$SITE_DIR/investor-conf.html"
-[ -f "$PROJECT_DIR/data/strong-tracking.html" ] && cp "$PROJECT_DIR/data/strong-tracking.html" "$SITE_DIR/strong-tracking.html"
-# 舊掃描網址保留重新導向（scripts/build-strong-tracking.ts 產出）
-[ -f "$PROJECT_DIR/data/pullback-scan.html" ] && cp "$PROJECT_DIR/data/pullback-scan.html" "$SITE_DIR/pullback-scan.html"
-
-[ -f "$PROJECT_DIR/data/new-high-scan.html" ] && cp "$PROJECT_DIR/data/new-high-scan.html" "$SITE_DIR/new-high-scan.html"
 # 財報選股子頁（scripts/build-earnings-scan.ts 產出，財報季每天更新）
 [ -f "$PROJECT_DIR/data/earnings-scan.html" ] && cp "$PROJECT_DIR/data/earnings-scan.html" "$SITE_DIR/earnings-scan.html"
-# 選股池前 5 檔深挖子頁（scripts/start-pick-deepdive.sh 背景產出，跑到哪發佈到哪）
+# 做多名單前 5 檔深挖子頁（scripts/start-pick-deepdive.sh 背景產出，跑到哪發佈到哪）
 [ -f "$PROJECT_DIR/data/pick-deepdive.html" ] && cp "$PROJECT_DIR/data/pick-deepdive.html" "$SITE_DIR/pick-deepdive.html"
 # 背景語音完成後更新播放器來源與 Podcast 訂閱（音訊放 GitHub Release）。
 [ -f "$PROJECT_DIR/data/audio-latest.json" ] && cp "$PROJECT_DIR/data/audio-latest.json" "$SITE_DIR/audio-latest.json"
@@ -116,16 +108,20 @@ if [ -z "${SITE_PASSWORD:-}" ] && ! grep -qsE '^SITE_PASSWORD=.+' "$PROJECT_DIR/
 fi
 while IFS= read -r f; do
   # 已下架頁面不可從 HEAD 補回；site 每次重建時也會移除舊副本。
-  case "$f" in data/site/revenue-picks.html|data/site/revenue-industry.html) continue ;; esac
+  case "$f" in
+    data/site/revenue-picks.html|data/site/revenue-industry.html) continue ;;
+    # 回測沒通過而下架的頁面：網址保留，由 sync-site-nav.ts 換成說明頁（名單在 lib/nav.ts 的 RETIRED_PAGES）
+    data/site/cb-pledge.html|data/site/strong-tracking.html|data/site/hedge-fund-watch.html|data/site/pullback-scan.html|data/site/new-high-scan.html) continue ;;
+  esac
   [ -e "$f" ] && continue
   mkdir -p "$(dirname "$f")"
   git show "HEAD:$f" > "$f" && echo "[publish] 這次沒產出 $f — 沿用上一版"
 done < <(git ls-tree -r --name-only HEAD -- data/site)
 node --import tsx "$SCRIPT_DIR/sync-site-nav.ts" "$SITE_DIR"
 
-# 累積型的歷史資料跟網站一起 commit，換一台機器 pull 下來就能接著跑、也能直接回測。
-# 只放「重抓很慢或抓不回來」的：Google News 只能往回查約 30 天、FactSet 速報回補要一小時、
-# 月營收 100 多個月；*-latest.json 與子頁 HTML 每次都會重產，不在這裡（網站副本在 data/site）。
+# repo 就是完整的公開狀態：累積型歷史、以及已追蹤的 *-latest.json 與子頁 HTML 都跟網站一起 commit。
+# 換一台機器 pull 下來可以接著跑，也可以只改版面重發，不會用舊資料蓋掉新頁面。
+# 這裡列「會長出新檔案」的歷史路徑；已追蹤檔案的更新由下面的 git add -u 一次帶上。
 HISTORY_PATHS=(
   data/tx-intraday-history
   data/otc-intraday-history
@@ -153,19 +149,52 @@ HISTORY_PATHS=(
   data/market-history.json
   data/margin-history.json
   data/sector-flows-history.json
+  data/price-history
+  data/analysis-history
+  data/memory
+  data/revenue-momentum-history
+  data/foreign-spot-history.json
+  data/factor-board-history
+  data/factor-board-latest.json
+  data/price-adjustments.json
+  data/theme-radar
+  data/contract-liabilities-history
+  data/financial-report-dates
+  # 只有最新一份的狀態檔：換電腦後要靠它們接著跑
+  data/analysis-latest.json
+  data/market-latest.json
+  data/intl-market-latest.json
+  data/world-markets-latest.json
+  data/credit-spreads-latest.json
+  data/scorecard.json
+  data/tw-rrg-alerts.json
+  data/tw-rrg-embed.html
+  data/foreign-spot-signal-latest.json
+  data/holding-level-stats.json
+  data/pick-deepdive-latest.json
+  data/pick-deepdive.html
+  data/audio-history.json
+  data/audio-latest.json
+  data/podcast.xml
 )
 # research/factor-lab 是手寫的追蹤內容（不是重產的資料），改了也要跟網站一起 commit。
 COMMIT_PATHS=(data/site research/factor-lab)
 for p in "${HISTORY_PATHS[@]}"; do [ -e "$p" ] && COMMIT_PATHS+=("$p"); done
 
 git add -- "${COMMIT_PATHS[@]}"
+# 已追蹤的資料檔只更新、不新增：沒被 .gitignore 排除的新檔要先列進上面的清單，才不會誤公開。
+git add -u -- data research/wide-market
+COMMIT_PATHS=(data research/factor-lab research/wide-market)
 
 if git diff --cached --quiet -- "${COMMIT_PATHS[@]}"; then
   echo "[publish] data/site and history unchanged — nothing to publish."
   exit 0
 fi
 
-git commit -m "chore: publish daily report site $(date +%Y-%m-%d)" -- "${COMMIT_PATHS[@]}"
+git commit -m "chore: publish daily report site $(date +%Y-%m-%d)" -- "${COMMIT_PATHS[@]}" || {
+  echo "[publish] git commit 失敗，網站沒有更新。新電腦請先執行 git config --global user.name 與 user.email。" >&2
+  exit 1
+}
 # push 失敗就等一下再試，最多 3 次；第 2 次起先 pull --rebase（遠端可能有別台機器的提交）。
 pushed=0
 for attempt in 1 2 3; do

@@ -1,108 +1,106 @@
 # 台股漲跌 100 盤後報告
 
-每天收盤後，自動整理台股漲幅與跌幅前 100 名，由 AI 分族群找原因、判斷資金階段，
-再疊上法人、集保大戶、董監設質、族群輪動等籌碼資料，產出一份盤後報告：
-寄到信箱，同時發佈到 GitHub Pages。
+每天收盤後抓全市場資料，用回測驗證過的因子產生「可以買／不要買」名單，
+再由 AI 把漲跌幅前 100 名分族群、找原因、寫成盤後總結，發佈到 GitHub Pages。
 
 網頁版：<https://hchs200771.github.io/100-up-and-down-stocks/>
 
-## 報告內容
+## 網站內容
 
-網頁版依建議閱讀順序分成下列分頁；信件版是同一份內容的靜態版本，沒有互動圖表，段落順序也不同（避免重點被 Gmail 截斷）。
+| 分類 | 頁面 |
+| --- | --- |
+| 今日 | 大盤水位與最多可抱檔數、可以買前 5、不要買前 5、放空、跟昨天比、14 天內的事件 |
+| 大盤 | 市場總覽、指數貢獻、KOL 觀點 |
+| 族群 | 上漲族群、下跌族群、族群輪動、題材雷達 |
+| 個股 | **多空名單**、選股深挖、贏家分點、目標價、法說會、財報選股、月營收、營收衰退 |
+| 策略 | 產業主線、交易檢討（加密）、因子驗證 |
 
-- **🌐 國際情勢**：美股、亞股、原物料、匯率與信用利差
-- **📊 市場總覽**：盤後總結，加上指數、成交量、法人買賣超、當沖比、散戶部位、融資與外資選擇權
-- **⚖️ 指數貢獻**：指數漲跌是哪些個股與產業推的、誰在拖
-- **🔥 上漲族群／🧊 下跌族群**：各族群的產業故事、資金階段（啟動／擴散／高潮／退潮）、進場評分與建議動作
-- **🔄 族群輪動**：台股族群 RRG 相對輪動圖與象限異動警示
-- **🏦 大戶籌碼**：集保大戶持股週增減，可切「背離」與「同向」兩種視角、200～1000 張門檻
-- **🎯 操作建議**：把當日結論收斂成可介入、再觀察、避開三類
-- **🧭 長線策略**：跳出當日波動的長線進出場想法
-- **🏆 終極選股池**：所有訊號統合後的長線 10 檔＋短線 10 檔，附入選理由與進出場計畫
+## 換一台電腦
 
-圖例（各種標記的意思）與 0–100 進場評分的算法，收在上漲／下跌族群分頁最上方的「本頁說明」，點開即可看。
-
-另有獨立子頁 `cb-pledge.html`：董監設質＋可轉債（CB）公司派作價候選池，每週更新。
-
-## 快速開始
-
-需要 Node.js 20 以上，以及 [Codex CLI](https://github.com/openai/codex) 與 [Claude Code](https://claude.com/claude-code) 均需登入。獨立 Claude 流程可只登入 Claude Code。
+需要：Node.js 20 以上、Python 3、Git、已登入的 [Claude Code](https://claude.com/claude-code)。macOS 測過；Linux 用到的指令都相容，但還沒有實際跑過。
+[Codex CLI](https://github.com/openai/codex) 有登入就會用，沒有也能跑。
 
 ```bash
-npm install
-cp .env.example .env.local   # 再把內容換成下面的變數
-npm run report
+git clone git@github.com:hchs200771/100-up-and-down-stocks.git
+cd 100-up-and-down-stocks
+npm run doctor    # 檢查環境與資料，只看不改
+npm run report    # 自動安裝套件、同步最新資料，再跑完整流程
 ```
 
-報告只發布到網頁（GitHub Pages），2026-10-07 起不再寄信，`.env.local` 沒有必填的變數。
+第一次下載約 400 MB，其中 260 MB 是研究用的盤中分鐘線（`data/backtest/intraday-pattern/`）。
 
-`npm run report` 會自動選引擎：本機有 `codex` 且已登入就用 Codex，沒有就用 Claude Code。
-要指定時用 `npm run report:codex`（Astra 版）、`npm run report:opus`（同一套流程，Astra 的步驟改由 Opus 5.6 做）或 `npm run report:claude`（獨立 Claude 流程），也可以設 `DAILY_REPORT_ENGINE=codex|opus|claude`。
+跑報告需要的歷史資料都在專案裡，拉下來就有。只有下面這些**不在專案裡，要自己搬**：
+
+| 要搬的東西 | 位置 | 沒搬會怎樣 |
+| --- | --- | --- |
+| 環境變數 | `.env.local` | `SITE_PASSWORD` 沒設：交易檢討頁沿用上一版。`GROQ_API_KEY` 沒設：沒有字幕的 Podcast、法說會影音不會轉成文字 |
+| 私人持倉與檢討 | `data/trade-discipline.json`、`data/trade-review-latest.json`、`data/holdings-*-latest.json`、`data/position-analysis.json`、`data/audio-private/` | 交易檢討頁不會更新，其他頁面不受影響 |
+| 代理的個人 skill 與記憶 | `~/.claude/skills/`、`~/.codex/skills/`、`~/.claude/projects/<專案>/memory/`（`<專案>` 是專案路徑把 `/` 換成 `-`，換路徑要改名） | 持股健檢、記帳等對話流程不記得你的規則 |
+| 登入狀態 | Claude Code、Codex、GitHub SSH 金鑰、`gh`、Notion connector、Chrome 的 X 與財報狗 | `npm run doctor` 會檢查前四項 |
+
+### 兩台電腦輪流跑
+
+- 開跑時會先把 GitHub 上的新版本拉下來。連不上網路就用現有資料繼續。
+- 如果 GitHub 有新版本，但這台有還沒提交的修改擋住，會停下來並說明怎麼處理，不會拿舊資料蓋掉新資料。
+  確定要用現有資料跑：`DAILY_REPORT_SKIP_SYNC=1 npm run report`。
+- 同一天在一台跑就好。兩台都跑時，後發佈的會蓋掉先發佈的同名檔案，各自新增的檔案都會保留。
+
+## 多空名單怎麼來
+
+唯一的因子清單在 `scripts/lib/factor-registry.ts`：每個因子的規則、回測數字、下架原因都寫在那裡，網站與報告都讀同一份。
+`scripts/lib/factor-board.ts` 用它每天產生名單，`scripts/build-factor-board.ts` 存到 `data/factor-board-latest.json` 與 `data/factor-board-history/`。
+
+- **做多**：股價在月線上、沒有任何「不要買」訊號，而且符合營收核心、營收連三月增、財報驚喜剛公布（5 個交易日內）其中一項。
+- **不要買**：營收年減 20% 以上、財報獲利退步最差 20%、合約負債減少最多 20%，中一項就算。
+- **操作**：隔天開盤買，單檔最多占資金 10%，同產業最多 2 檔，總檔數受大盤水位限制。收盤跌破成本 10%、出現不要買訊號或抱滿 60 個交易日就賣。
+
+要加新因子：先照 `AGENTS.md` 寫回測並記到因子驗證頁，通過後才改 `factor-registry.ts`。
 
 ## 每日流程
 
-兩種引擎跑的是同一條五段流程，只差由哪個 AI CLI 驅動：
+`npm run report` 會自動選引擎：本機有登入 `codex` 就用 Codex，沒有就用 Claude Code。
+要指定時用 `npm run report:codex`、`npm run report:opus`（同一套流程，Codex 的步驟改由 Claude Opus 做）或 `npm run report:claude`（獨立的 Claude 流程）。
 
-1. **fetch**：抓市場資料，寫入 `data/market-latest.json`（漲跌榜、全市場收盤、法人、當沖、注意／處置、家數、指數、微台散戶多空比）。
-   同時平行抓國際行情、信用利差、融資與選擇權、指數貢獻、集保大戶、設質＋CB、族群 RRG。
-2. **classify**：`score-report.ts` 先快照當日價格並更新族群記分板 `data/scorecard.json`；
-   接著由 controller 把漲跌股切成族群任務，`refine-group-tasks.ts` 再用固定規則修正容易誤分的股票。
-3. **research**：多個 worker 平行搜尋各族群最近兩天的新聞，寫出族群故事。
-4. **finalize**：`build-analysis-skeleton.ts` 先機械合併結果、判定資金階段與評分骨架，
-   finalizer 再補上產業判斷與盤後總結，寫入 `data/analysis-latest.json` 和 `data/memory/`。
-5. **send**：產生終極選股池與 HTML 報告、寄信，最後執行 `publish-github-pages.sh` 部署網頁版。
+1. **fetch**：抓市場資料，寫入 `data/market-latest.json`。同時平行抓國際行情、信用利差、融資與選擇權、指數貢獻、集保、月營收、財報公告、分點、族群輪動等。
+2. **classify**：把漲跌股切成族群任務，`refine-group-tasks.ts` 再用固定規則修正容易誤分的股票。
+3. **research**：多個 worker 平行搜尋各族群最近的新聞，寫出族群故事。
+4. **finalize**：`build-analysis-skeleton.ts` 先機械合併結果，finalizer 補上產業判斷與盤後總結，寫入 `data/analysis-latest.json` 和 `data/memory/`。
+5. **send**：重算多空名單，產生網頁 HTML（不寄信）。
+6. **publish**：`publish-github-pages.sh` 組成網站，連同當天的歷史資料一起提交並推上 GitHub。
 
-輔助步驟失敗時只會記 warning、略過對應區塊，不會中斷整份報告。
+輔助步驟失敗只會記 warning、略過對應區塊，不會中斷整份報告。
 
-### 斷點續跑
+### 中途失敗
 
-中途失敗時，可以從指定階段接回（Claude 版改用 `CLAUDE_REPORT_START_STAGE`）：
+直接再跑一次 `npm run report`，會從還沒完成的階段接著跑（6 小時內）。要從指定階段開始：
 
 ```bash
-CODEX_REPORT_START_STAGE=research npm run report:codex
+CODEX_REPORT_START_STAGE=research npm run report:codex   # Claude 版用 CLAUDE_REPORT_START_STAGE
 ```
 
-| 值 | 從哪裡開始 |
-| --- | --- |
-| `fetch` | 完整重跑（預設） |
-| `classify` | 沿用市場資料，從切族群開始 |
-| `research` | 沿用族群任務快照，重跑 worker 之後的步驟 |
-| `finalize` | 沿用 worker 結果，只重組 `analysis-latest.json` |
-| `send` | 只用現有分析產 HTML、寄信 |
-| `publish` | 只部署 GitHub Pages |
-
-只想看 HTML、不寄信也不部署時，加 `REPORT_DRY_RUN=1`（目前只有 Claude 版支援）。
+可用的值依序是 `fetch`、`classify`、`research`、`finalize`、`send`、`publish`。要整份重來設 `CODEX_REPORT_FRESH=1`（或 `CLAUDE_REPORT_FRESH=1`）。
 
 ### 模型與並行數
 
-Codex 流程預設使用 Astra Medium 三次，漲跌各一次分類、一次市場與產業總結。每次分類只提供單側名單及標準族群名稱。總結使用當日行情、首頁判讀、研究骨架與近期記憶摘要。Opus 5.5 先完成分析、操作建議與記憶。選股池和 KOL 整理後，Astra 在同一次總結挑出最多三檔多空觀察股，程式核對日期與方向後同步兩段總結至記憶。若 Astra 分類失敗，該側沿用規則分類。總結失敗則保留 Opus 原稿並略過交易重點，日誌會標明。Sonnet 負責族群、國際、逐場法說及選股研究，Opus 負責法說總覽，Haiku 負責 KOL 與公開口播。獨立 Claude 流程維持原設定。
-
 | 變數 | 預設值 | 用途 |
 | --- | --- | --- |
-| `CODEX_CONTROLLER_ENGINE`、`CODEX_FINALIZER_ENGINE` | `codex`、`claude` | 分類與報告組裝引擎 |
 | `CODEX_CONTROLLER_MODEL`、`CODEX_SUMMARY_MODEL` | `gpt-6.3-astra` | 分類與兩段總結 |
 | `CODEX_BRAIN_EFFORT` | `medium` | 分類及總結推理用量 |
-| `CLAUDE_FINALIZER_MODEL` | `claude-opus-5-5` | 報告組裝、策略與記憶 |
-| `CODEX_GROUP_WORKER_MODEL`、`CODEX_INTL_MODEL`、`CODEX_KOL_MODEL` | `sonnet`、`sonnet`、`haiku` | Claude 族群研究、國際與 KOL 摘要 |
-| `CODEX_CLAUDE_DRAFT`、`CODEX_CLAUDE_DRAFT_MODEL` | `0`、`sonnet` | 設為 `1` 可另產生平行底稿 |
+| `CLAUDE_FINALIZER_MODEL` | `claude-opus-5-5` | 報告組裝與記憶 |
+| `CODEX_GROUP_WORKER_MODEL`、`CODEX_INTL_MODEL`、`CODEX_KOL_MODEL` | `sonnet`、`sonnet`、`haiku` | 族群研究、國際與 KOL 摘要 |
+| `REPORT_OPUS_MODEL` | `claude-opus-5-6` | `report:opus` 取代 Codex 的步驟 |
 | `CODEX_GROUP_MAX_CONCURRENCY` | `10` | 同時跑幾個 worker |
-| `CODEX_REFINE_GROUP_TASKS` | `1` | 設 `0` 停用固定規則修正 |
-| `CLAUDE_CONTROLLER_MODEL` | `opus`（最新 Opus） | Claude 版的切族群任務 |
-| `CLAUDE_GROUP_WORKER_MODEL` | `haiku` | Claude 版的族群研究 |
-| `CLAUDE_REPORT_MAX_CONCURRENCY` | `10` | Claude 版同時跑幾個 worker |
+| `CLAUDE_CONTROLLER_MODEL`、`CLAUDE_GROUP_WORKER_MODEL` | `opus`、`haiku` | 獨立 Claude 流程的分類與族群研究 |
+
+若 Codex 分類失敗，該側沿用規則分類；總結失敗則保留 finalizer 原稿並略過交易重點，log 會標明。
 
 ## 常用指令
 
 ```bash
-npm run report:fetch     # 只重抓市場資料
-npx tsx scripts/backfill-missed-days.ts   # 補漏跑日的收盤價／融資／市場情緒（每日流程自動跑）
-npm run report:score     # 只重算族群記分板（當日快照已存在會跳過）
-npm run report:picks     # 只重算終極選股池
-npm run backtest:picks   # 選股池分數校準＋前 5 名前瞻追蹤（輸出 data/stock-picks-backtest.json，每日流程自動跑）
-npm run backtest:novel   # 新因子研究：日間／隔夜拆解、大盤殘差動能（需本機全市場歷史行情）
-npm run themes:refresh   # 重抓題材新聞觀察
+npm run doctor           # 檢查環境與資料
+npm run report:board     # 只重算多空名單
 npm run report:send      # 用現有分析重產網頁 HTML
-npm run screen:cb        # 重跑董監設質＋CB 篩選
+bash scripts/publish-github-pages.sh   # 組成網站並推上 GitHub
 npm run positions        # 分析凱基期貨持倉（見下方）
 ```
 
@@ -113,30 +111,46 @@ npm run positions        # 分析凱基期貨持倉（見下方）
 
 ## 資料檔
 
-**進版控**（其他機器 clone 下來就有）：
+這個 repo 是公開的，規則很簡單：公開市場資料全部進版控，私人資料絕不進版控。
 
-- `data/taxonomy.json` 保存族群標準名稱與別名。
-- `scripts/lib/stock-classification.ts` 按代號提供主業參考。每日分類會比對固定族群、月營收產業別與交易日前最近 40 份歷史分析。歷史題材可能變動或誤分，僅供輔助。備援不靠公司名稱單字推測產業，查無依據會標「待確認」。
-- 漲跌榜保留小族群。ETF 與 ETN 分區列出，發布前逐檔比對原榜成員與商品類別。可在兩個族群分頁搜尋代號、名稱或族群。
-- `data/sector-baskets.json`：RRG 固定族群籃子。改完一定要跑 `npx tsx scripts/verify-baskets.ts` 對帳代號
-- `data/tdcc-history/`、`data/cb-pledge-history/`：集保與設質的週快照（官方只提供最新一週，要自己累積）
-- `data/stock-picks-history/`：每日選股池快照
-- `data/site/`：GitHub Pages 發佈內容，這個目錄有變動時才會觸發部署
+| 類別 | 內容 | 換電腦 |
+| --- | --- | --- |
+| 歷史資料、`*-latest.json`、網站 | 下表列出的資料夾，以及 `data/site/` | 拉下來就有，發佈時自動提交 |
+| 私人資料 | 持倉、部位、交易檢討原文、私人語音 | 自己搬，見上面的表 |
+| 暫存與快取 | `data/tmp/`、`data/logs/`、`data/cache/`、`data/kol/` | 不用搬，會自動重抓 |
+| 研究用原始行情 | `data/backtest/`（約 1.7 GB） | 每日報告用不到，要做回測再重建 |
 
-**只在本機**（被 `.gitignore` 排除，換電腦不會跟著走）：
+### 補資料
 
-- `data/market-latest.json`、`data/analysis-latest.json`、`data/report-latest.html`：當日產物，每天覆蓋
-- `data/price-history/`、`data/analysis-history/`、`data/scorecard.json`：記分板與回測用的歷史資料
-- `data/memory/`：每日摘要，供 finalizer 比對連續幾天的族群變化
-- `data/kgi-positions.json`、`data/position-analysis.json`：帳戶持倉，**絕不進版控**
+漏跑幾天時，下次 `npm run report` 會自動補回「官方查得到歷史」的部分。要手動補：
 
-歷史資料只存在跑報告的那台機器上，要備份請自行處理。
+| 資料夾（`data/` 底下） | 內容 | 怎麼補 |
+| --- | --- | --- |
+| `price-history` | 全市場每日收盤價 | `npm run report:prices`（預設 120 天，`-- --days 400` 補更久） |
+| `daily-quotes`、`price-adjustments.json` | 收盤價與成交量、除權息調整 | `bash scripts/update-wide-market-daily.sh`（從上次算到的日子補到今天，至少近 21 天） |
+| `revenue-history` | 月營收 | `npx tsx scripts/fetch-monthly-revenue.ts --months 36` |
+| `financials-history` | 季報損益 | `npm run report:financials` |
+| `contract-liabilities-history` | 季報合約負債 | `python3 scripts/fetch-contract-liabilities.py --due` |
+| `margin-history.json`、`market-history.json` | 融資、市場情緒 | `npx tsx scripts/backfill-missed-days.ts` |
+| `winner-actions-history` | 贏家分點動作 | `npx tsx scripts/scan-winner-actions.ts --date YYYY-MM-DD` |
+| `factor-board-history` | 每日多空名單 | `npm run report:board -- --backfill 20`（補算的不計入上線後成績） |
+| `tx-intraday-history` | 台指期 1 分 K | 官方只留 30 天，超過就沒有 |
+| `tdcc-history`、`cb-pledge-history` | 集保大戶、董監設質 | 官方只給最新一期，**錯過補不回來** |
+| `otc-intraday-history` | 櫃買與加權 1 分鐘走勢 | 官方只給當天，**錯過補不回來** |
+| `analysis-history`、`memory`、`theme-radar` | 每日 AI 分析與題材 | **錯過補不回來** |
 
-## 週資料
+### 研究資料
 
-- **集保大戶**：資料日是週五，隔天才公布。`fetch-tdcc-holders.ts` 同一週重跑會跳過，
-  所以每天跑也只有一次真的抓取。要回補歷史用 `scripts/backfill-tdcc-history.ts`（只補流動性前 N 檔）。
-- **董監設質＋CB**：同一個 ISO 週內重跑，直接沿用上次結果。
+只有回測腳本（`scripts/research-*`、`scripts/backtest-*`）需要，依序執行：
+
+```bash
+npm run backtest:wide:fetch       # 全市場每日行情
+npm run backtest:wide:actions     # 除權息、減資參考價
+python3 scripts/fetch-chip-history.py --start 2019-01-01 --end $(date +%F)   # 三大法人與融資
+uv run --with numpy python scripts/research-factor-panel.py                 # 整理成研究用面板
+```
+
+證交所會限制連續請求，第一次重建很慢；從舊電腦複製 `data/backtest/` 比較快。
 
 ## 持倉分析（選用）
 
@@ -175,10 +189,3 @@ npm run lint     # TypeScript 型別檢查
 - `.claude/skills/`：Claude Code 手動流程（`daily-stock-report`）與維護說明（`stock-report-maintenance`）
 - `docs/wide-market-scan-conclusion.md`：全台股因子掃描的結論（17 條規則、81 個窗口）
 - [新因子研究判讀](docs/novel-factor-backtest-review.md)：包含沒有改善的結果、限制、尚未測的項目與重跑方式
-
-
-### 首頁交易重點
-
-綜合判讀與價格反轉初篩分開顯示。多方來源為反轉名單、多方操作建議及長短線選股池，空方從跌幅榜與有個股期的股票找出前五日走高、靠近區間高點後轉跌者。排除成交不足 5,000 萬元、當日漲跌達 8%、低流動性、注意與處置股。資料以總結當時已完成的快照為限，背景個股深挖及未完成法說不納入。
-
-「優先評估」是尚未回測的保守分級。五日急跌達 7%、趨勢資料缺失、當沖比超過 40% 時不升級。多方需綠燈、操作建議已列可介入、族群啟動或擴散且行動為核心加碼或標準持有、當日上漲與法人買超。空方需紅燈、個股期標記、當日下跌與法人賣超。符合仍須模型核對反證，可全部從缺。未核實實際期貨流動性與券源。

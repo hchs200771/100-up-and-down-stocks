@@ -1,18 +1,18 @@
 import { instrument } from "./lib/stock-classification";
 import { renderFuturesBadge } from "./lib/futures-badge";
 import { renderFocus, type Focus } from "./lib/trade-focus";
-import { renderDecisionBoard } from "./lib/decision-board";
+import { decisionRegime, decisionFlow } from "./lib/decision-board";
+import { renderToday, renderBoardPage } from "./lib/factor-board-view";
+import type { FactorBoard } from "./lib/factor-registry";
 import { renderForeignSpotSignal } from "./lib/foreign-spot-card";
-import { summarizeWatch, WATCH_LEVEL_LABELS, type WatchSnapshot } from "./lib/hedge-fund-watch";
 import type { ForeignSpotReport } from "./fetch-foreign-spot-signal";
 import { withRecent5, triggeredPairs, type BrokerReport } from "./fetch-broker-watch";
 import { computeMarketRegime, type Ma20Fields, type MarketRegime } from "./lib/market-regime";
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { significantInstitutionalBuys, type InstitutionalStrength } from "./institutional-strength.ts";
 import { HOME_LABEL, READ_ORDER, TAB_ALIASES, renderSiteNav } from "./lib/nav";
 import { linkifyStocks, yahooUrl } from "./lib/stock-links";
-import { futuresLabel, type StockFutures } from "./lib/stock-futures";
+import { type StockFutures } from "./lib/stock-futures";
 
 // 中文字型堆疊：先吃各平台的系統黑體（蘋方／思源／正黑），最後才退回 sans-serif。
 // 原本只寫 sans-serif，Windows/Android 常掉到細明體或簡中字型，數字與中文粗細也不一致。
@@ -62,35 +62,24 @@ interface MarginOptionsReport {
   } | null;
 }
 
-interface ScoreBreakdown {
-  trend: number; // A 趨勢基底 0-40
-  timing: number; // B 進場時機 0-35
-  chips: number; // C 籌碼確認 0-25
-  risk: number; // D 風險扣分 -30-0
-}
-
 interface CategoryGroup {
   category: string;
   stocks: string[];
   story?: string;
   confidence?: "high" | "medium" | "low";
-  stage?: string; // "啟動/擴散/高潮/退潮"（finalizer）或 "連N日/回歸"（時間軸機械標籤）
-  call?: "順勢" | "觀察" | "反轉";
   retreatSignal?: boolean;
-  entryScore?: number; // 0-100 進場評分
-  scoreBreakdown?: ScoreBreakdown;
-  entryAction?: string; // 核心加碼 / 標準持有 / 觀察不追 / 不碰減碼
-  entryRationale?: string; // 一句話說明分數來源與當前動作
 }
 
 interface StockMeta {
   pct: string | number;
   futures?: StockFutures;
-  chips?: { foreignNet: number; trustNet: number; dealerNet: number; totalNet: number; foreignRatio?: number; trustRatio?: number; foreignBuyStreak?: number; trustBuyStreak?: number; strength?: InstitutionalStrength };
+  chips?: { foreignNet: number; trustNet: number; dealerNet: number; totalNet: number; foreignRatio?: number; trustRatio?: number; };
   dayTradeRatio?: number;
   flags?: { attention?: boolean; disposition?: boolean; lowLiquidity?: boolean };
   overnightDump?: boolean;
   overnightDumpRepeat?: boolean;
+  /** 在多空名單的哪一邊 */
+  board?: "long" | "avoid";
 }
 
 interface MarketStock {
@@ -308,7 +297,6 @@ interface Analysis {
   marketSummary?: string;
   longTermStrategy?: string;
   tradeFocus?: Focus;
-  playbook?: string;
   intl?: IntlBlock;
   kol?: KolBlock;
   rrg?: RrgBlock;
@@ -348,17 +336,18 @@ function resolveStock(stockStr: string, stockMap: Record<string, StockMeta>, cod
   };
 }
 
+const boardBadge = (side: "long" | "avoid") => side === "long"
+  ? `<span style="font-size: 12px; background-color: #dcfce7; color: #166534; padding: 1px 4px; border-radius: 4px; margin-left: 3px; font-weight: bold; white-space: nowrap;">做多名單</span>`
+  : `<span style="font-size: 12px; background-color: #1f2937; color: #ffffff; padding: 1px 4px; border-radius: 4px; margin-left: 3px; font-weight: bold; white-space: nowrap;">不要買</span>`;
+
 function renderStockChipBadges(meta?: StockMeta): string {
   if (!meta) return "";
-  let badges = "";
+  let badges = meta.board ? boardBadge(meta.board) : "";
   const flags = meta.flags ?? {};
   if (flags.attention) badges += `<span style="font-size: 12px; color: #d97706; margin-left: 3px;">⚠</span>`;
   if (flags.disposition) badges += `<span style="font-size: 12px; color: #dc2626; margin-left: 3px;">⛔</span>`;
   if (meta.chips) {
-    for (const buy of significantInstitutionalBuys(meta.chips.strength)) {
-      badges += `<span title="${buy.detail}" style="font-size: 12px; background-color: #fee2e2; color: #991b1b; padding: 1px 4px; border-radius: 4px; margin-left: 3px;">${buy.label}</span>`;
-    }
-    const { foreignRatio, trustRatio, foreignBuyStreak, trustBuyStreak } = meta.chips;
+    const { foreignRatio, trustRatio } = meta.chips;
     if (foreignRatio !== undefined && Math.abs(foreignRatio) >= 0.2) {
       const sign = foreignRatio > 0 ? "+" : "";
       const color = foreignRatio > 0 ? "#dc2626" : "#16a34a";
@@ -368,12 +357,6 @@ function renderStockChipBadges(meta?: StockMeta): string {
       const sign = trustRatio > 0 ? "+" : "";
       const color = trustRatio > 0 ? "#dc2626" : "#16a34a";
       badges += `<span style="font-size: 12px; color: ${color}; margin-left: 3px;">投本比 ${sign}${trustRatio.toFixed(2)}%</span>`;
-    }
-    if (foreignBuyStreak !== undefined && foreignBuyStreak >= 3) {
-      badges += `<span style="font-size: 12px; background-color: #fee2e2; color: #991b1b; padding: 1px 4px; border-radius: 4px; margin-left: 3px;">外資連買${foreignBuyStreak}日</span>`;
-    }
-    if (trustBuyStreak !== undefined && trustBuyStreak >= 3) {
-      badges += `<span style="font-size: 12px; background-color: #fee2e2; color: #991b1b; padding: 1px 4px; border-radius: 4px; margin-left: 3px;">投信連買${trustBuyStreak}日</span>`;
     }
   }
   if (meta.dayTradeRatio !== undefined && meta.dayTradeRatio >= 40) {
@@ -385,62 +368,6 @@ function renderStockChipBadges(meta?: StockMeta): string {
     badges += `<span style="font-size: 12px; background-color: #e5e7eb; color: #374151; padding: 2px 4px; border-radius: 4px; margin-left: 3px;">疑似隔日沖</span>`;
   }
   return badges;
-}
-
-function renderScorePanel(g: CategoryGroup): string {
-  if (typeof g.entryScore !== "number") return "";
-  const s = Math.round(g.entryScore);
-  const b = g.scoreBreakdown ?? { trend: 0, timing: 0, chips: 0, risk: 0 };
-
-  let tierBg: string, tierColor: string, tierLabel: string;
-  if (s >= 85) {
-    tierBg = "#dcfce7";
-    tierColor = "#15803d";
-    tierLabel = "核心加碼";
-  } else if (s >= 70) {
-    tierBg = "#dbeafe";
-    tierColor = "#1d4ed8";
-    tierLabel = "標準持有";
-  } else if (s >= 55) {
-    tierBg = "#fef9c3";
-    tierColor = "#a16207";
-    tierLabel = "觀察不追";
-  } else {
-    tierBg = "#f3f4f6";
-    tierColor = "#6b7280";
-    tierLabel = "不碰／減碼";
-  }
-  const action = g.entryAction || tierLabel;
-
-  const cell = (label: string, val: number, max: number | null, isRisk = false): string => {
-    const valColor = isRisk && val < 0 ? "#dc2626" : "#1f2937";
-    const maxStr = max ? `<span style="color:#9ca3af; font-size:12px;">/${max}</span>` : "";
-    return `<div style="display:inline-block; text-align:center; min-width:54px; margin:0 1px;">
-      <div style="font-size:10px; color:#6b7280;">${label}</div>
-      <div style="font-size:14px; font-weight:bold; color:${valColor};">${val}${maxStr}</div>
-    </div>`;
-  };
-
-  const rationaleHtml = g.entryRationale
-    ? `<p style="margin:4px 0 0 0; font-size:11px; color:#374151; line-height:1.3;">${escHtml(g.entryRationale)}</p>`
-    : "";
-
-  return `<div style="background-color:${tierBg}; border:1px solid ${tierColor}; padding:5px 8px; border-radius:6px; margin-bottom:6px;">
-    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px;">
-      <div>
-        <span style="font-size:18px; font-weight:bold; color:${tierColor};">${s}</span>
-        <span style="font-size:10px; color:#6b7280;"> / 100</span>
-        <span style="font-size:10px; background-color:${tierColor}; color:#fff; padding:1px 6px; border-radius:10px; margin-left:5px;">${action}</span>
-      </div>
-      <div style="text-align:right;">
-        ${cell("趨勢", b.trend, 40)}
-        ${cell("時機", b.timing, 35)}
-        ${cell("籌碼", b.chips, 25)}
-        ${cell("風險", b.risk, null, true)}
-      </div>
-    </div>
-    ${rationaleHtml}
-  </div>`;
 }
 
 function renderCategoryBlock(
@@ -461,20 +388,8 @@ function renderCategoryBlock(
 
   // Header badges
   let headerBadges = "";
-  if (g.call) {
-    const callStyle: Record<string, string> = {
-      順勢: "background-color: #dc2626; color: white;",
-      觀察: "background-color: #fef3c7; color: #92400e;",
-      反轉: "background-color: #16a34a; color: white;",
-    };
-    const style = callStyle[g.call] ?? "background-color: #e5e7eb; color: #374151;";
-    headerBadges += `<span style="font-size: 11px; ${style} padding: 2px 6px; border-radius: 4px; margin-left: 6px; font-weight: bold;">${g.call}</span>`;
-  }
   if (g.confidence === "low") {
     headerBadges += `<span style="font-size: 11px; background-color: #e5e7eb; color: #6b7280; padding: 2px 6px; border-radius: 4px; margin-left: 6px;">⚠ 題材未經新聞驗證</span>`;
-  }
-  if (g.stage) {
-    headerBadges += `<span style="font-size: 11px; background-color: #e0e7ff; color: #4338ca; padding: 2px 6px; border-radius: 4px; margin-left: 6px;">${escHtml(g.stage)}</span>`;
   }
   if (kind === "loser" && g.retreatSignal) {
     headerBadges += `<span style="font-size: 11px; background-color: #fef9c3; color: #92400e; padding: 2px 6px; border-radius: 4px; margin-left: 6px;">🔻 退潮警訊</span>`;
@@ -515,7 +430,6 @@ function renderCategoryBlock(
     </h4>
     <div style="margin-bottom: 6px;">${stocksHtml}</div>
     ${storyHtml}
-    ${kind === "gainer" ? renderScorePanel(g) : ""}
   </div>`;
 }
 
@@ -1039,7 +953,7 @@ function renderTaiexTrend(t: TaiexTrend | null | undefined): string {
         ${li("<strong>被洗是常態。</strong>每條規則的短單合計都是虧的（虧掉 6～7 成），靠少數長波段賺回來；事前無法分辨哪一筆會變長波段。高點回落 8%、ATR 移動停利都更差。")}
         ${li("<strong>其他大盤因子都不顯著。</strong>動能、波動、融資、外資台指期淨多單、美股 SPY 都測過；融資 20 日減少之後 60 日反而偏弱，三個年代都一樣。")}
         ${li("<strong>季節是唯一方向一致的訊號，但還不夠顯著。</strong>11～4 月 25 年中有 19 年贏過 5～10 月（t=1.4）。「11～4 月全抱、5～10 月只在 MA20>MA60」年化 12.2%，是看過結果才挑出的組合，只做前瞻追蹤。")}
-        ${li("以上都是 1 倍名目本金；用台指期保證金開槓桿，報酬和回撤等比放大。完整數字見 docs/taiex-swing-results.md。")}
+        ${li("以上都是 1 倍名目本金；用台指期保證金開槓桿，報酬和回撤等比放大。")}
       </ul>
     </details>
   </div>`;
@@ -1132,46 +1046,18 @@ function renderLegend(): string {
   return `<div style="background-color: #f8fafc; border: 1px solid #e2e8f0; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
   <h3 style="margin-top: 0; color: #334155; font-size: 16px;">🔖 圖例說明</h3>
   <div style="font-size: 13px; line-height: 1.7;">
+    ${item(boardBadge("long"), "今天在多空名單的做多候選")}
+    ${item(boardBadge("avoid"), "今天在多空名單的「不要買」，理由看多空名單")}
     ${item(`<span style="background-color: #e0e7ff; color: #4338ca; padding: 1px 4px; border-radius: 4px; white-space: nowrap; font-size: 11px;">期貨(級距N XX% · 小型)</span>`, "個股有期貨合約；級距=保證金級距，%=原始保證金率；標「小型」代表另有小型期貨（100 股，標準型 2,000 股）")}
     ${item(`<span style="color: #dc2626; font-size: 11px;">外本比 +X%</span> / <span style="color: #16a34a; font-size: 11px;">外本比 −X%</span>`, "外資買賣超佔已發行股數比例（+買超紅、−賣超綠；顯示門檻 ≥ 0.2%）")}
     ${item(`<span style="color: #dc2626; font-size: 11px;">投本比 +X%</span> / <span style="color: #16a34a; font-size: 11px;">投本比 −X%</span>`, "投信買賣超佔已發行股數比例（與外本比同義，投信版；顯示門檻 ≥ 0.1%）")}
-    ${item(`<span style="background-color: #fee2e2; color: #991b1b; padding: 1px 4px; border-radius: 4px; font-size: 10px;">外資連買N日</span> / <span style="background-color: #fee2e2; color: #991b1b; padding: 1px 4px; border-radius: 4px; font-size: 10px;">投信連買N日</span>`, "法人連續 ≥ 3 日淨買，吸籌訊號（含今日，今日若非淨買則不顯示）")}
     ${item(`<span style="color: #6b7280; font-size: 11px;">沖X%</span>`, "當日當沖佔成交量比例（≥40% 才標，代表投機/隔日沖盤偏多）")}
     ${item(`<span style="color: #d97706; font-size: 11px;">⚠</span>`, "注意股")}
     ${item(`<span style="color: #dc2626; font-size: 11px;">⛔</span>`, "處置股")}
     ${item(`<span style="background-color: #fef9c3; color: #92400e; padding: 1px 4px; border-radius: 4px; white-space: nowrap; font-size: 11px;">🔻 退潮警訊</span>`, "前幾日強勢族群今天落入弱勢榜（換手/退潮）")}
     ${item(`<span style="background-color: #e5e7eb; color: #6b7280; padding: 1px 4px; border-radius: 4px; white-space: nowrap; font-size: 11px;">⚠ 題材未經新聞驗證</span>`, "該族群，因為沒有找到新聞，而是用 AI 模型裡的產業資料做推論，所以信心度比較低")}
-    ${item(`<span style="background-color: #dc2626; color: white; padding: 1px 4px; border-radius: 4px; white-space: nowrap; font-size: 11px; font-weight: bold;">順勢</span> / <span style="background-color: #fef3c7; color: #92400e; padding: 1px 4px; border-radius: 4px; white-space: nowrap; font-size: 11px; font-weight: bold;">觀察</span> / <span style="background-color: #16a34a; color: white; padding: 1px 4px; border-radius: 4px; white-space: nowrap; font-size: 11px; font-weight: bold;">反轉</span>`, "AI 操盤判斷（隔日記分板會回頭驗證勝率）：順勢=主流有連續性或法人認養，可加碼續抱；觀察=今日新進榜或訊號互相矛盾，先看一天再決定；反轉=當沖過熱、題材鬆散或預期熄火，不建議追價。沒把握的族群不標，避免灌水。有標記的族群排在最前面")}
-    ${item(`<span style="background-color: #e0e7ff; color: #4338ca; padding: 1px 4px; border-radius: 4px; white-space: nowrap; font-size: 11px;">連N日</span> / <span style="background-color: #e0e7ff; color: #4338ca; padding: 1px 4px; border-radius: 4px; white-space: nowrap; font-size: 11px;">回歸</span>`, "族群連續強勢天數（機械計算自歷史榜單）：連N日=連續 N 個交易日進強勢榜，天數越多主流地位越確立、但也越接近高潮；回歸=近 10 個交易日曾強勢、休息後再度進榜（二波行情，須觀察力道）；無此標籤=今日首次進榜的新面孔")}
-    ${item(`<span style="background-color: #e0e7ff; color: #4338ca; padding: 1px 4px; border-radius: 4px; white-space: nowrap; font-size: 11px;">啟動／擴散／高潮／退潮</span>`, "族群資金階段：依族群連續性＋法人買賣方向＋量能/當沖/退潮訊號綜合判斷（非精密公式）。啟動=剛進場龍頭先動；擴散=連日且成員增加；高潮=補漲股噴出、當沖飆高或法人開始調節；退潮=龍頭轉弱、補漲取代龍頭")}
     ${item(`<span style="background-color: #e5e7eb; color: #374151; padding: 1px 4px; border-radius: 4px; white-space: nowrap; font-size: 11px;">疑似隔日沖</span>`, "昨漲停今爆當沖收黑的投機出貨足跡")}
     ${item(`<span style="background-color: #dc2626; color: white; padding: 1px 4px; border-radius: 4px; white-space: nowrap; font-size: 11px;">隔日沖慣犯</span>`, "近期重複出現的隔日沖出貨足跡")}
-  </div>
-</div>`;
-}
-
-function renderScoringRubric(): string {
-  const axis = (name: string, range: string, desc: string) =>
-    `<div style="margin-bottom: 6px;"><span style="font-weight:bold; color:#1f2937;">${name}</span> <span style="color:#9ca3af;">${range}</span><br><span style="color:#64748b;">${desc}</span></div>`;
-  const tier = (badge: string, desc: string) =>
-    `<div style="margin-bottom: 4px;">${badge} <span style="color:#64748b;">${desc}</span></div>`;
-  const chip = (bg: string, color: string, label: string) =>
-    `<span style="background-color:${bg}; color:${color}; padding:1px 6px; border-radius:10px; font-size:11px; white-space:nowrap;">${label}</span>`;
-
-  return `<div style="background-color: #f8fafc; border: 1px solid #e2e8f0; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
-  <h3 style="margin-top: 0; color: #334155; font-size: 16px;">🧮 進場評分說明（強勢族群，0-100）</h3>
-  <p style="font-size: 13px; color: #64748b; line-height: 1.6; margin: 0 0 10px 0;">分數＝<strong>現在進場的 risk／reward</strong>，不是今天多強。剛起漲、上檔大下檔小→高分；漲多進入高潮→低分。四軸相加＝總分。</p>
-  <div style="font-size: 13px; line-height: 1.6;">
-    ${axis("趨勢", "0–40", "長線題材夠不夠硬：AI 基建、記憶體循環、先進封裝=高；補漲、單一事件、ETF=低")}
-    ${axis("時機", "0–35", "漲潮退潮階段，越早進場分越高。<strong>依榜單連續性＋籌碼判定，不看技術線型</strong>：啟動＝連續上榜≤1天、法人帶龍頭先動、尚未擴散；擴散＝連2天以上、成員增加或全面走強；高潮＝當沖飆高／投機股多／價漲但法人卻賣（過熱，是減碼點）；退潮＝前幾日強勢今天落入弱勢榜")}
-    ${axis("籌碼", "0–25", "法人是否真錢背書：外資＋投信同向買、龍頭先動加分")}
-    ${axis("風險", "−30–0", "投機假象扣分：當沖比高、投機股多、注意／處置／低流動、隔日沖")}
-  </div>
-  <div style="font-size: 13px; line-height: 1.7; margin-top: 10px; border-top: 1px solid #e2e8f0; padding-top: 10px;">
-    ${tier(chip("#dcfce7", "#15803d", "85+ 核心加碼"), "趨勢好＋剛啟動＋法人買，優先放錢")}
-    ${tier(chip("#dbeafe", "#1d4ed8", "70–84 標準持有"), "主升段、可續抱或加碼")}
-    ${tier(chip("#fef9c3", "#a16207", "55–69 觀察不追"), "等回測或擴散驗證再進")}
-    ${tier(chip("#f3f4f6", "#6b7280", "<55 不碰／減碼"), "高潮、退潮或純投機")}
   </div>
 </div>`;
 }
@@ -2211,426 +2097,6 @@ function renderStrengthTable(rows: SectorStrengthRow[] | undefined): string {
     <p style="font-size:11px; color:#9ca3af; margin:0 0 14px;">${STRENGTH_DEFINITION}</p>`;
 }
 
-/** build-tdcc-divergence.ts 的輸出（data/tdcc-divergence-latest.json） */
-interface DivergenceRow {
-  code: string;
-  name: string;
-  market: "twse" | "tpex";
-  cum: number;
-  dCum: number;
-  dHolders: number;
-  pricePct: number;
-  price20: number | null;
-  aboveMa20: boolean | null;
-  avgTop: number;
-  dAvgTop: number;
-  byLevel: Record<string, number>;
-  score: number;
-  lots: number;
-  close: number;
-  dilutionRisk: boolean;
-  streak: number;
-}
-
-interface DivergenceView {
-  key: string;
-  label: string;
-  desc: string;
-  byCutoff: Record<string, DivergenceRow[]>;
-}
-
-interface DivergenceReport {
-  generatedAt: string;
-  curDate: string;
-  prevDate: string;
-  curWeek: string;
-  prevWeek: string;
-  universe: number;
-  partial: boolean;
-  hasLevels: boolean;
-  filters: { minLots: number; minPrice: number; divergeMaxGain: number; divergeMinChange: number };
-  cutoffs: { key: string; lots: number; label: string }[];
-  views: DivergenceView[];
-  defaults: { view: string; cutoff: string };
-}
-
-/** 一列榜單。web 版的 JS 會用同一套欄位順序重畫，改這裡要同步改下方的 renderRow。 */
-function tdccRowHtml(r: DivergenceRow, i: number): string {
-  const cumColor = r.dCum > 0 ? "#dc2626" : "#16a34a";
-  const priceColor = r.pricePct > 0 ? "#dc2626" : r.pricePct < 0 ? "#16a34a" : "#6b7280";
-  const mkt = r.market === "twse" ? "上市" : "上櫃";
-  const badge = (bg: string, fg: string, text: string, title: string) =>
-    `<span title="${title}" style="display:inline-block; background:${bg}; color:${fg}; font-size:10px; border-radius:3px; padding:0 4px; margin-left:4px;">${text}</span>`;
-  const flags =
-    (r.streak >= 2 ? badge("#f3f4f6", "#6b7280", `連${r.streak}週`, "連續多週增加。⚠️ 這不是加分項——46 週回測裡「連 2 週以上」相對「本週才剛轉增」的下週報酬，5 個門檻 × 3 個視角沒有一格達到顯著。只當背景資訊看") : "") +
-    (r.dilutionRisk
-      ? badge("#fee2e2", "#991b1b", "股數變動?", "比例上升但大戶人數沒增加，可能是除權息／現增造成的股數變動，不是有人買進")
-      : "") +
-    (r.aboveMa20 ? badge("#dbeafe", "#1e40af", "站上20MA", "收盤在 20 日均線之上") : "");
-  const p20 =
-    r.price20 === null
-      ? `<span style="color:#d1d5db;">—</span>`
-      : `<span style="color:${r.price20 > 0 ? "#dc2626" : r.price20 < 0 ? "#16a34a" : "#6b7280"};">${r.price20 >= 0 ? "+" : ""}${r.price20.toFixed(1)}%</span>`;
-  return `<tr style="border-top:1px solid #f3f4f6;">
-    <td style="padding:4px 6px; color:#9ca3af; text-align:right;">${i + 1}</td>
-    <td style="padding:4px 6px; white-space:nowrap;">
-      <a href="https://tw.stock.yahoo.com/quote/${r.code}" target="_blank" style="color:#374151; text-decoration:none; font-weight:bold;">${r.code} ${r.name}</a>
-      <span style="color:#d1d5db; font-size:10px;"> ${mkt}</span>${flags}
-    </td>
-    <td style="padding:4px 6px; text-align:right; color:#6b7280; white-space:nowrap;">${r.close.toLocaleString()}</td>
-    <td style="padding:4px 6px; text-align:right; color:${priceColor}; white-space:nowrap;">${r.pricePct >= 0 ? "+" : ""}${r.pricePct.toFixed(1)}%</td>
-    <td style="padding:4px 6px; text-align:right; white-space:nowrap;">${p20}</td>
-    <td style="padding:4px 6px; text-align:right; font-weight:bold; color:${cumColor}; white-space:nowrap;">${r.dCum >= 0 ? "+" : ""}${r.dCum.toFixed(2)}</td>
-    <td style="padding:4px 6px; text-align:right; color:#9ca3af; white-space:nowrap;">${r.cum.toFixed(1)}%</td>
-    <td style="padding:4px 6px; text-align:right; color:${r.dHolders > 0 ? "#dc2626" : "#9ca3af"}; white-space:nowrap;">${r.dHolders >= 0 ? "+" : ""}${r.dHolders}</td>
-    <td style="padding:4px 6px; text-align:right; color:${r.dAvgTop > 0 ? "#dc2626" : r.dAvgTop < 0 ? "#16a34a" : "#d1d5db"}; white-space:nowrap;">${r.avgTop > 0 ? `${r.avgTop.toLocaleString()}<span style="color:#d1d5db; font-size:10px;">${r.dAvgTop >= 0 ? "+" : ""}${r.dAvgTop}</span>` : "—"}</td>
-  </tr>`;
-}
-
-/**
- * 大戶籌碼分頁：兩種視角 × 五種門檻，可切換。
- *
- * 這是**週資料**（TDCC 每週五結算、週六才拿得到），所以同一份榜單會在報告裡連續
- * 出現好幾天，直到下週六更新。標題會標出資料週期，避免誤以為是當日資料。
- *
- * **為什麼只有預設組合是伺服器端渲染、其他組合走 JSON + JS**：
- * 2 視角 × 5 門檻 × 20 檔 = 200 列 HTML，全部展開約 160KB，會超過 Gmail 102KB 的
- * 截斷門檻，信件會被切掉尾巴。改成只渲染預設那張表、其餘壓成精簡 JSON（短 key）
- * 由 JS 現畫，信件端只看到一張完整的表，網頁端才有切換器。
- *
- * 切換器本身預設 `display:none`，由 JS 打開——沒有 JS 的信件不會出現一排點不動的按鈕。
- */
-function renderTdcc(d: DivergenceReport | null | undefined): string {
-  if (!d || !d.views || d.views.length === 0) return "";
-  const defView = d.views.find((v) => v.key === d.defaults.view) ?? d.views[0];
-  const defCut = d.cutoffs.find((c) => c.key === d.defaults.cutoff) ?? d.cutoffs[0];
-  const defRows = defView.byCutoff[defCut.key] ?? [];
-  if (defRows.length === 0) return "";
-
-  // 精簡 key，控制信件體積
-  const payload = {
-    v: d.views.map((v) => ({
-      k: v.key,
-      l: v.label,
-      d: v.desc,
-      c: Object.fromEntries(
-        Object.entries(v.byCutoff).map(([ck, rows]) => [
-          ck,
-          rows.map((r) => [
-            r.code, r.name, r.market === "twse" ? 1 : 0, r.close, r.pricePct,
-            r.price20, r.dCum, r.cum, r.dHolders, r.avgTop, r.dAvgTop,
-            r.streak, r.dilutionRisk ? 1 : 0, r.aboveMa20 ? 1 : 0,
-          ]),
-        ]),
-      ),
-    })),
-    c: d.cutoffs,
-  };
-
-  const btn = (active: boolean) =>
-    `display:inline-block; padding:3px 10px; margin:0 4px 4px 0; border-radius:12px; font-size:11px; cursor:pointer; border:1px solid ${active ? "#15803d" : "#d1d5db"}; background:${active ? "#15803d" : "#fff"}; color:${active ? "#fff" : "#6b7280"};`;
-
-  const viewBtns = d.views
-    .map((v) => `<span class="tdcc-view" data-k="${v.key}" style="${btn(v.key === defView.key)}">${v.label}</span>`)
-    .join("");
-  const cutBtns = d.cutoffs
-    .map((c) => `<span class="tdcc-cut" data-k="${c.key}" style="${btn(c.key === defCut.key)}">${c.label}</span>`)
-    .join("");
-
-  const partialNote = d.partial
-    ? `<div style="background:#fef2f2; border:1px solid #fecaca; border-radius:6px; padding:8px 10px; font-size:11px; color:#991b1b; line-height:1.6; margin-bottom:10px;">
-        ⚠️ 這期的對照週是<strong>限定範圍回補</strong>的快照（只涵蓋流動性前段的個股，非全市場），
-        所以榜單看不到未被回補的股票。等每週快照自然累積後就會恢復全市場比較。
-      </div>`
-    : "";
-
-  return `<div style="background-color:#f0fdf4; border:1px solid #bbf7d0; padding:15px; border-radius:8px; margin-bottom:20px;">
-      <h3 style="margin-top:0; color:#15803d;">🏦 大戶籌碼</h3>
-      <p style="font-size:13px; color:#4b5563; margin:0 0 10px; line-height:1.7;">
-        比較 <strong>${d.prevDate}</strong>（${d.prevWeek}）→ <strong>${d.curDate}</strong>（${d.curWeek}）兩週的集保持股分級，
-        比較範圍 ${d.universe} 檔（成交 ≥${d.filters.minLots} 張、股價 ≥${d.filters.minPrice} 元）。
-      </p>
-      <div class="tdcc-ctrl" style="display:none; margin-bottom:10px;">
-        <div style="font-size:11px; color:#9ca3af; margin-bottom:3px;">視角</div>
-        <div>${viewBtns}</div>
-        <div style="font-size:11px; color:#9ca3af; margin:6px 0 3px;">大戶門檻</div>
-        <div>${cutBtns}</div>
-      </div>
-      <div class="tdcc-desc" style="font-size:12px; color:#4b5563; background:#fff; border-radius:6px; padding:8px 10px; line-height:1.7; margin-bottom:10px;">${defView.desc}</div>
-      <div style="font-size:11px; color:#6b7280; line-height:1.7; margin-bottom:10px;">
-        <strong>怎麼看</strong>：「大戶增減」是<span style="color:#15803d; font-weight:bold;">該門檻以上全部級距的累計比例</span>週變化——
-        用累計而不是單一級距，是因為 900 張的人加碼到 1100 張會跨級，只看某一級會把加碼誤讀成減碼。
-        「大戶人數」同步增加才代表真的有新的人進場；比例漲但人數沒動會標「股數變動?」。
-        「千張均張」是級 15 的平均每人持股張數——TDCC 沒有更高的分級，這是判斷「超大戶是否在集中」最接近的指標。
-        <br>「連N週」是灰色的、<strong>不加分</strong>：46 週回測（2025-09 ~ 2026-08）裡「連 2 週以上」相對「本週才剛轉為增加」的下週報酬，
-        5 個門檻 × 3 個視角共 15 格，7 格正、8 格負，介於 −0.77% ~ +0.54%/週，<strong>|t| 全部小於 1.7，沒有一格顯著</strong>。
-        直覺上「連兩週買代表大戶看好」，但資料上看不出這個效果——多等一次確認既沒多賺也沒少賺。排序分數裡原本有的連續加碼加分已經移除。
-        <br>同一份回測還顯示：<strong>「大戶增加」本身在這一年沒有預測力</strong>（增加組相對減碼組的 t 值全部落在 ±1.6 以內）。
-        <strong>所以這是觀察名單，不是買賣訊號</strong>。
-      </div>
-      ${partialNote}
-      <div style="overflow-x:auto;">
-      <table style="width:100%; border-collapse:collapse; font-size:12px; min-width:680px;">
-        <thead><tr style="color:#9ca3af; font-size:11px;">
-          <th style="padding:2px 6px; text-align:right;">#</th>
-          <th style="padding:2px 6px; text-align:left;">個股</th>
-          <th style="padding:2px 6px; text-align:right;">收盤</th>
-          <th style="padding:2px 6px; text-align:right;" title="兩份快照之間的收盤價變化">週漲跌</th>
-          <th style="padding:2px 6px; text-align:right;" title="近 20 個交易日漲跌幅">20日</th>
-          <th class="tdcc-h-d" style="padding:2px 6px; text-align:right;" title="該門檻以上累計持股比例的週增減（百分點）">${defCut.label}增減</th>
-          <th class="tdcc-h-c" style="padding:2px 6px; text-align:right;" title="該門檻以上累計持股比例">總計</th>
-          <th style="padding:2px 6px; text-align:right;" title="該門檻涵蓋級距的持有人數週增減">人數</th>
-          <th style="padding:2px 6px; text-align:right;" title="級15（1000張以上）平均每人持股張數與其週增減">千張均張</th>
-        </tr></thead>
-        <tbody class="tdcc-body">${defRows.map((r, i) => tdccRowHtml(r, i)).join("")}</tbody>
-      </table>
-      </div>
-      <div class="tdcc-empty" style="display:none; font-size:12px; color:#9ca3af; padding:12px 0;">這個門檻與視角的組合本週沒有符合條件的個股。</div>
-      <div style="font-size:11px; color:#9ca3af; margin-top:10px; line-height:1.6;">
-        資料源：集保結算所「集保戶股權分散表」，每週五結算、隔天公布，所以這份榜單一週更新一次。
-        排序用標準化分數（z-score）而非絕對門檻——大型股大戶比例週變動 1% 已是巨量、小型股 1% 只是雜訊，
-        絕對門檻會讓榜單被小型股洗版。
-      </div>
-      <script type="application/json" class="tdcc-data">${JSON.stringify(payload).replace(/</g, "\\u003c")}</script>
-      <script>
-      (function(){
-        var root=document.currentScript&&document.currentScript.parentNode; if(!root) return;
-        var raw=root.querySelector('.tdcc-data'); if(!raw) return;
-        var D=JSON.parse(raw.textContent), view='${defView.key}', cut='${defCut.key}';
-        var ctrl=root.querySelector('.tdcc-ctrl'); if(ctrl) ctrl.style.display='block';
-        var body=root.querySelector('.tdcc-body'), desc=root.querySelector('.tdcc-desc');
-        var empty=root.querySelector('.tdcc-empty'), table=body.parentNode;
-        var hD=root.querySelector('.tdcc-h-d');
-        function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-        function col(v){return v>0?'#dc2626':v<0?'#16a34a':'#6b7280'}
-        function badge(bg,fg,t){return '<span style="display:inline-block;background:'+bg+';color:'+fg+';font-size:10px;border-radius:3px;padding:0 4px;margin-left:4px;">'+t+'</span>'}
-        function row(r,i){
-          var f=(r[11]>=2?badge('#fef3c7','#92400e','連'+r[11]+'週'):'')+(r[12]?badge('#fee2e2','#991b1b','股數變動?'):'')+(r[13]?badge('#dbeafe','#1e40af','站上20MA'):'');
-          var p20=r[5]===null?'<span style="color:#d1d5db;">—</span>':'<span style="color:'+col(r[5])+';">'+(r[5]>=0?'+':'')+r[5].toFixed(1)+'%</span>';
-          var av=r[9]>0?r[9].toLocaleString()+'<span style="color:#d1d5db;font-size:10px;">'+(r[10]>=0?'+':'')+r[10]+'</span>':'—';
-          var td='padding:4px 6px;text-align:right;white-space:nowrap;';
-          return '<tr style="border-top:1px solid #f3f4f6;">'+
-            '<td style="padding:4px 6px;color:#9ca3af;text-align:right;">'+(i+1)+'</td>'+
-            '<td style="padding:4px 6px;white-space:nowrap;"><a href="https://tw.stock.yahoo.com/quote/'+r[0]+'" target="_blank" style="color:#374151;text-decoration:none;font-weight:bold;">'+r[0]+' '+esc(r[1])+'</a><span style="color:#d1d5db;font-size:10px;"> '+(r[2]?'上市':'上櫃')+'</span>'+f+'</td>'+
-            '<td style="'+td+'color:#6b7280;">'+r[3].toLocaleString()+'</td>'+
-            '<td style="'+td+'color:'+col(r[4])+';">'+(r[4]>=0?'+':'')+r[4].toFixed(1)+'%</td>'+
-            '<td style="'+td+'">'+p20+'</td>'+
-            '<td style="'+td+'font-weight:bold;color:'+col(r[6])+';">'+(r[6]>=0?'+':'')+r[6].toFixed(2)+'</td>'+
-            '<td style="'+td+'color:#9ca3af;">'+r[7].toFixed(1)+'%</td>'+
-            '<td style="'+td+'color:'+(r[8]>0?'#dc2626':'#9ca3af')+';">'+(r[8]>=0?'+':'')+r[8]+'</td>'+
-            '<td style="'+td+'color:'+(r[10]>0?'#dc2626':r[10]<0?'#16a34a':'#d1d5db')+';">'+av+'</td></tr>';
-        }
-        function paint(){
-          var v=null,i; for(i=0;i<D.v.length;i++) if(D.v[i].k===view) v=D.v[i];
-          if(!v) return;
-          var rows=(v.c[cut]||[]);
-          desc.textContent=v.d;
-          var cl=''; for(i=0;i<D.c.length;i++) if(D.c[i].key===cut) cl=D.c[i].label;
-          if(hD) hD.textContent=cl+'增減';
-          body.innerHTML=rows.map(row).join('');
-          table.parentNode.style.display=rows.length?'':'none';
-          empty.style.display=rows.length?'none':'block';
-          [].forEach.call(root.querySelectorAll('.tdcc-view'),function(b){mark(b,b.getAttribute('data-k')===view)});
-          [].forEach.call(root.querySelectorAll('.tdcc-cut'),function(b){mark(b,b.getAttribute('data-k')===cut)});
-        }
-        function mark(b,on){b.style.borderColor=on?'#15803d':'#d1d5db';b.style.background=on?'#15803d':'#fff';b.style.color=on?'#fff':'#6b7280';}
-        [].forEach.call(root.querySelectorAll('.tdcc-view'),function(b){b.onclick=function(){view=b.getAttribute('data-k');paint()}});
-        [].forEach.call(root.querySelectorAll('.tdcc-cut'),function(b){b.onclick=function(){cut=b.getAttribute('data-k');paint()}});
-      })();
-      </script>
-    </div>`;
-}
-
-// ---------- 觀察名單（build-stock-picks.ts 的輸出） ----------
-
-interface PickSignal { label: string; detail: string; tone: "pos" | "neg" }
-interface PickEntry {
-  rank: number;
-  code: string;
-  name: string;
-  close: number;
-  score: number;
-  type: string;
-  sector: string | null;
-  futures: StockFutures | null;
-  reason: string;
-  signals: PickSignal[];
-  themeRadar?: Array<{ id: string; name: string; ratio: number; z: number; recentMentions: number }>;
-  plan: { entry: string; stop: string; exit: string };
-  metrics: Record<string, string>;
-}
-interface PicksReport {
-  generatedAt: string;
-  date: string;
-  basis: { tdccWeek?: string | null; cbWeek?: string | null; cbAsOf?: string | null; revenueMonth?: string | null; revenueCarried?: number; themeRadarAsOf?: string | null; rrgAsOf?: string | null; priceHistoryDays?: number };
-  /** 資料不足、今天不出榜的原因 */
-  blocked?: string | null;
-  regimeNotes: string[];
-  themeRadar?: { signals: Array<{ id: string; name: string; tickers: string[]; ratio: number; z: number; recentMentions: number }>; warnings: string[] } | null;
-  long: PickEntry[];
-  short: PickEntry[];
-}
-
-/**
- * 觀察名單分頁：長線 10 檔＋短線 10 檔，各自一張理由表格。
- * 版面策略——20 檔全攤開會太擠，所以每張榜單先給「可一眼掃完」的表格
- * （代號/收盤/分數/型態/一句話理由），個股完整訊號與進出場計畫收進
- * 每檔一個 <details>，要看再點開。信件版沒有可靠的 <details> 支援，
- * 只出表格、明細導去網頁版。
- */
-/** 與 renderFuturesBadge 同一種呈現，讓選股池和漲跌 100 名單看起來一致 */
-function renderPickFutures(p: PickEntry): string {
-  if (!p.futures) return "";
-  const label = futuresLabel(p.futures);
-  return `<span style="font-size:11px; background-color:#e0e7ff; color:#4338ca; padding:1px 5px; border-radius:4px; margin-left:4px; white-space:nowrap;">期貨(${label})</span>`;
-}
-
-function renderPicks(picks: PicksReport | null): string {
-  if (!picks) return "";
-  if (picks.blocked) {
-    return `<div style="background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:12px 14px; margin-bottom:20px; font-size:13px; color:#92400e; line-height:1.7;"><strong>👀 觀察名單（${picks.date}）今天不出榜</strong><br>${escHtml(picks.blocked)}。</div>`;
-  }
-  if (!picks.long.length && !picks.short.length) return "";
-
-  // 對應資料建置器的證據家族：營運、價格、產業、法人；觀察註記不加來源。
-  const sources = (p: PickEntry): number => new Set(p.signals.filter((s) => s.tone === "pos").flatMap((s) => {
-    if (/^營運|^營收/.test(s.label)) return ["營運"];
-    if (/^動能/.test(s.label)) return ["價格"];
-    if (/^產業趨勢|^族群趨勢/.test(s.label)) return ["產業"];
-    if (/^(外資|投信|法人合計)/.test(s.label)) return ["法人"];
-    return [];
-  })).size;
-  const ordered = (list: PickEntry[]) => [...list].sort((a, b) => sources(b) - sources(a) || a.code.localeCompare(b.code));
-  const tracking = readDataJson<{ byHorizon?: Record<string, { avgExcessPct: number; avgNetReturnPct?: number | null; entryDates: number }> }>("data/stock-picks-backtest.json");
-  const trackingText = (["long", "short"] as const).map((kind) => `${kind === "long" ? "長線" : "短線"} ` + [5, 20].map((days) => {
-    const row = tracking?.byHorizon?.[`${kind}:T+${days}`];
-    return row && Number.isFinite(row.avgExcessPct) && Number.isFinite(row.entryDates)
-      ? `T+${days} 超額 ${row.avgExcessPct > 0 ? "+" : ""}${row.avgExcessPct.toFixed(2)}%${typeof row.avgNetReturnPct === "number" ? `、扣成本報酬 ${row.avgNetReturnPct > 0 ? "+" : ""}${row.avgNetReturnPct.toFixed(2)}%` : ""}（${row.entryDates} 個進場日）`
-      : `T+${days} 尚無追蹤數據`;
-  }).join("、")).join("；");
-
-  const escapeTheme = (value: string): string => value.replace(/[&<>"']/g, (char) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-  })[char] ?? char);
-  const themeNote = (p: PickEntry): string => (p.themeRadar ?? []).map((theme) =>
-    `題材新聞觀察：${escapeTheme(theme.name)}（近 4 週占比 ${theme.ratio.toFixed(1)} 倍、${theme.recentMentions} 篇；不計分）`,
-  ).join("；");
-
-  const metricLabel: Record<string, string> = {
-    r10: "近兩週", r20: "近一月", ma10: "MA10", ma20: "MA20", ma60: "MA60", high20: "20日高",
-    dayTrade: "當沖比", instNet: "法人買賣超", quadrant: "RRG 族群", tdcc: "集保觀察", cb: "CB+設質事件", revenue: "營運品質",
-  };
-
-  const table = (list: PickEntry[], accent: string): string => {
-    const rows = list
-      .map((p) => {
-        const badges = p.signals
-          .filter((s) => s.tone === "pos")
-          .slice(0, 4)
-          .map((s) => `<span style="background:#eef2ff; color:#4f46e5; border-radius:10px; padding:1px 6px; font-size:11px; white-space:nowrap; margin-right:3px;">${s.label}</span>`)
-          .join("");
-        const warn = p.signals.filter((s) => s.tone === "neg").map((s) => s.label).join("、");
-        return `<tr style="border-top:1px solid #f1f5f9;">
-          <td style="padding:6px 8px; white-space:nowrap;"><a href="https://tw.stock.yahoo.com/quote/${p.code}" target="_blank" style="text-decoration:none;"><strong style="color:#1f2937;">${p.name}</strong> <span style="color:#9ca3af; font-size:12px;">${p.code}</span></a>${renderPickFutures(p)}</td>
-          <td style="padding:6px 8px; text-align:right; white-space:nowrap;">${p.close}</td>
-          <td style="padding:6px 8px; text-align:center;"><span style="color:#9ca3af; font-size:11px;">${p.score}</span></td>
-          <td style="padding:6px 8px; white-space:nowrap; font-size:12px; color:#6b7280;">${p.type}</td>
-          <td style="padding:6px 8px; font-size:12px; line-height:1.6; color:#4b5563;">${badges}${badges ? "<br>" : ""}${escHtml(p.reason)}${themeNote(p) ? `<br><span style="color:#0369a1;">${themeNote(p)}</span>` : ""}${warn ? `<br><span style="color:#b45309;">⚠ ${warn}</span>` : ""}</td>
-        </tr>`;
-      })
-      .join("");
-    return `<div style="overflow-x:auto;"><table style="border-collapse:collapse; width:100%; font-size:13px; min-width:560px;">
-      <tr style="color:#6b7280; font-size:12px; text-align:left;">
-        <th style="padding:4px 8px;">個股</th><th style="padding:4px 8px; text-align:right;">收盤</th><th style="padding:4px 8px;">分數（未驗證）</th><th style="padding:4px 8px;">型態</th><th style="padding:4px 8px;">入選理由</th>
-      </tr>${rows}</table></div>`;
-  };
-
-  const detailBlocks = (list: PickEntry[]): string =>
-    list
-      .map((p) => {
-        const sigRows = p.signals
-          .map((s) => `<li style="color:${s.tone === "pos" ? "#166534" : "#b45309"};"><strong>${escHtml(s.label)}</strong>：${escHtml(s.detail)}</li>`)
-          .join("");
-        const mRows = Object.entries(p.metrics)
-          .filter(([, v]) => v && v !== "—")
-          .map(([k, v]) => `<span style="display:inline-block; margin:0 12px 3px 0; white-space:nowrap;"><span style="color:#9ca3af;">${metricLabel[k] ?? k}</span> <strong style="color:#374151;">${v}</strong></span>`)
-          .join("");
-        return `<details style="border:1px solid #e5e7eb; border-radius:6px; margin-bottom:6px; background:#fff;">
-        <summary style="cursor:pointer; padding:8px 12px; font-size:13px; user-select:none;"><strong>${p.name}</strong> <a href="https://tw.stock.yahoo.com/quote/${p.code}" target="_blank" style="color:#9ca3af; text-decoration:none;">${p.code} ↗</a>${renderPickFutures(p)} · ${p.type} <span style="color:#9ca3af; font-size:12px;">— 點開看訊號明細與進出場</span></summary>
-        <div style="padding:4px 14px 12px; font-size:13px; line-height:1.7;">
-          <ul style="margin:6px 0; padding-left:18px;">${sigRows}${themeNote(p) ? `<li style="color:#0369a1;">${themeNote(p)}</li>` : ""}</ul>
-          <div style="background:#f8fafc; border-radius:6px; padding:8px 10px; margin:8px 0;">
-            <div>🎯 <strong>進場</strong>：${p.plan.entry}</div>
-            <div>🛑 <strong>停損</strong>：${p.plan.stop}</div>
-            <div>🚪 <strong>出場</strong>：${p.plan.exit}</div>
-          </div>
-          <div style="font-size:12px;">${mRows}</div>
-        </div>
-      </details>`;
-      })
-      .join("");
-
-  const listSection = (title: string, hint: string, list: PickEntry[], accent: string, border: string, bg: string): string => {
-    if (!list.length) return "";
-    return `<div style="background:${bg}; border:1px solid ${border}; border-radius:8px; padding:12px 14px; margin-bottom:16px;">
-      <h3 style="margin:0 0 4px; color:#1f2937; font-size:15px;">${title}</h3>
-      <p style="font-size:12px; color:#6b7280; margin:0 0 8px; line-height:1.6;">${hint}</p>
-      ${table(list, accent)}
-      <div style="margin-top:10px;">${detailBlocks(list)}</div>
-    </div>`;
-  };
-
-  const regime = picks.regimeNotes.length
-    ? `<div style="background:#fffbeb; border:1px solid #fde68a; border-radius:6px; padding:8px 12px; font-size:12px; color:#92400e; line-height:1.7; margin-bottom:12px;"><strong>大盤狀態提醒</strong>（來自族群輪動）：${picks.regimeNotes.map((n) => `<div>· ${n}</div>`).join("")}<div>新倉總額以首頁「抱股水位」為上限，不另外打折。</div></div>`
-    : "";
-
-  const basis = picks.basis;
-  const themeOverview = picks.themeRadar
-    ? `<div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:6px; padding:8px 12px; margin-bottom:12px; font-size:12px; color:#1e3a8a; line-height:1.7;">
-        <strong>題材新聞加速觀察</strong>（最近 4 個完整週對比前 12 週；不計入選股分數）
-        ${picks.themeRadar.signals.length
-          ? picks.themeRadar.signals.map((signal) => `<div>· ${escapeTheme(signal.name)}：提及占比 ${signal.ratio.toFixed(1)} 倍、${signal.recentMentions} 篇；關聯個股 ${signal.tickers.join("、")}</div>`).join("")
-          : "<div>目前沒有符合門檻的題材；首次啟用需要累積約 16 週 RSS 文章。</div>"}
-        ${picks.themeRadar.warnings.length ? "<div>部分 RSS 來源缺漏，本次不發加速訊號。</div>" : ""}
-      </div>` : "";
-  // 型態名稱由 build-stock-picks.ts 的 toPick() 決定；這裡說明同一個價格判斷
-  // 在長線榜與波段榜各代表什麼，避免把「等待確認」誤讀成營收尚未公布。
-  const typeGuide = `<div style="background:#fff; border:1px solid #cbd5e1; border-radius:8px; padding:12px 14px; margin-bottom:16px; font-size:12px; color:#475569; line-height:1.7;">
-    <h4 style="margin:0 0 6px; color:#334155; font-size:14px;">📖 選股型態怎麼看</h4>
-    <div><strong>營運先行·等待確認</strong>（長線）：營收已通過篩選，但價格符合以下任一情況：未站上 MA20、近 20 日漲幅低於 5%、距 20 日高點超過 5%。「等待」指價格，並非營收尚未公布。</div>
-    <div><strong>營運成長·趨勢確認</strong>（長線）：營收已通過篩選，且未觸發上述價格等待條件；仍須看營運能否延續，並依進場與風控計畫執行。</div>
-    <div><strong>回檔觀察</strong>（波段）：距 20 日高點超過 5%；若有營運訊號，也檢查是否站上 MA20 與近 20 日漲幅。這表示短線仍待價格確認，不表示已經落底。</div>
-    <div><strong>動能順勢</strong>（波段）：未觸發價格等待條件；依個股計畫等回測 MA10 不破或整理後突破，再考慮進場。</div>
-    <div style="border-top:1px solid #e2e8f0; margin-top:7px; padding-top:7px;"><strong>RRG 怎麼用：</strong>個股依所屬族群對應四象限；領先／改善可提供產業趨勢分，長線遇弱化會扣分。短線與當日族群訊號取較高分，不重複累加；RRG 是族群佐證，並非單獨的買進條件。</div>
-  </div>`;
-  return `<div style="background-color:#f8fafc; border:1px solid #e2e8f0; padding:15px; border-radius:8px; margin-bottom:20px;">
-    <h3 style="margin-top:0; color:#334155;">👀 觀察名單（${picks.date}）</h3>
-    <p style="font-size:12px; color:#64748b;">僅供觀察，非排名推薦。前瞻追蹤：${trackingText}。</p>
-    <p style="font-size:13px; color:#4b5563; line-height:1.7; margin:0 0 10px;">
-      長線榜先要求營收成長，再用 TTM 營收、毛利率、產業趨勢與法人確認；波段榜分開看價格、法人、族群與營運催化。
-      集保與 CB+設質只作觀察或風險註記，不再單獨構成長線理由；同一檔可以同時出現在兩榜。
-      依獨立訊號來源數排列，同來源不重複計數；分數尚未驗證排序效果，不同天不可直接比大小。
-    </p>
-    ${typeGuide}
-    ${regime}
-    ${themeOverview}
-    ${listSection(
-      "🐢 長線觀察（3 個月～1 年）",
-      "先看營運成長能否延續，再由毛利率、產業趨勢與法人確認。技術面管理建倉節奏；長期論點由營收品質與產業假設決定。",
-      ordered(picks.long), "#0d9488", "#99f6e4", "#f0fdfa",
-    )}
-    ${listSection(
-      "⚡ 短線觀察（2 週～3 個月）",
-      "看價格確認、法人、族群與營運催化；相同價格訊號只算一個證據家族。嚴設停損，催化未兌現或趨勢轉弱就走。",
-      ordered(picks.short), "#ea580c", "#fed7aa", "#fff7ed",
-    )}
-    <p style="font-size:11px; color:#9ca3af; line-height:1.6; margin:4px 0 0;">
-      資料基準：營收 ${basis.revenueMonth ?? "—"}${basis.revenueCarried ? `（${basis.revenueCarried} 檔還沒公布，沿用上個月）` : ""}、題材新聞 ${basis.themeRadarAsOf ?? "—"}（觀察）、集保 ${basis.tdccWeek ?? "—"}（週）、CB+設質 ${basis.cbAsOf ?? basis.cbWeek ?? "—"}（CB 日頻／設質月頻）、RRG ${basis.rrgAsOf ?? "—"}、價格序列 ${basis.priceHistoryDays ?? 0} 個交易日。
-      純規則計算（無 AI 判讀），每日快照存於 stock-picks-history 供回測。非投資建議。
-    </p>
-  </div>`;
-}
-
 /**
  * 頁面層級的樣式。
  *
@@ -2673,8 +2139,7 @@ interface HomeInput {
   a: Analysis;
   market?: MarketBlock | null;
   mo?: MarginOptionsReport | null;
-  picks?: PicksReport | null;
-  tdcc?: DivergenceReport | null;
+  board?: FactorBoard | null;
   taiexTrend?: TaiexTrend | null;
   /** 今天實際有輸出的分頁；不在裡面的分頁不給連結，免得點了落回首頁。 */
   tabs: string[];
@@ -2888,10 +2353,11 @@ function renderHome(h: HomeInput): string {
       })).then(function(results) {
         var a = results[0], status = results[1];
         if (!a || a.date !== date) {
-          title.textContent = status && status.date === date && status.state === 'running' ? '⏳ 語音版製作中'
-            : '今天沒有語音版';
+          // 沒有語音就整塊不顯示，不佔首頁最上面的位置
+          title.textContent = '⏳ 語音版製作中';
           player.hidden = true;
-          document.getElementById('daily-audio-feed').hidden = true; box.hidden = false; return;
+          document.getElementById('daily-audio-feed').hidden = true;
+          box.hidden = !(status && status.date === date && status.state === 'running'); return;
         }
         if (a.date !== date || !a.url || !Number.isFinite(a.durationSec)) { box.hidden = true; return; }
         var url = new URL(a.url);
@@ -2908,13 +2374,13 @@ function renderHome(h: HomeInput): string {
   })();
   </script>`;
 
-  // 1. 盤後總結
+  // 盤後總結
   const summary = `<div style="background:#eef2ff; border:1px solid #c7d2fe; border-radius:10px; padding:12px 14px; margin-bottom:12px;">
       <div style="font-size:12px; font-weight:bold; color:#4f46e5; margin-bottom:4px;">📝 今天的結論 · ${a.timestamp}</div>
       ${renderSummaryParagraphs(a, "margin:0; font-size:14px; line-height:1.8; color:#1f2937;")}
     </div>`;
 
-  // 2. 市場溫度計：每格一個數字＋一行補充。inline-block 讓寬螢幕排成一列、手機自動折行。
+  // 市場溫度計：每格一個數字＋一行補充。inline-block 讓寬螢幕排成一列、手機自動折行。
   const tiles: string[] = [];
   const tile = (label: string, value: string, sub: string, color = "#111827", href?: string) => {
     const tag = href ? "a" : "div";
@@ -2967,121 +2433,29 @@ function renderHome(h: HomeInput): string {
   }
   const gauges = tiles.length ? card("🌡️ 市場溫度計", `<div style="margin-bottom:-6px;">${tiles.join("")}</div>`, more(tabHref("📊 市場總覽"), "儀表板")) : "";
 
-  // 3. 操作三分類：playbook 是「可現在介入：…；…\n需關注：…\n避開：…」的文字，拆成三列。
-  // 每段開頭的「族群（代表股）」加粗；格式對不上就整段原文照放，不硬拆。
-  const BUCKETS = [
-    { key: "可現在介入", title: "可介入", color: "#dc2626", bg: "#fef2f2" },
-    { key: "需關注", title: "觀察", color: "#d97706", bg: "#fffbeb" },
-    { key: "避開", title: "避開", color: "#16a34a", bg: "#f0fdf4" },
-  ];
-  let playbook = "";
-  if (a.playbook) {
-    const lines = a.playbook.split(/\n+/).map((l) => l.trim()).filter(Boolean);
-    const parsed = BUCKETS.map((b) => {
-      const line = lines.find((l) => l.startsWith(b.key));
-      return { ...b, items: line ? line.replace(new RegExp(`^${b.key}[：:]\\s*`), "").replace(/。$/, "").split("；").filter(Boolean) : [] };
-    });
-    const body = parsed.some((p) => p.items.length)
-      ? parsed
-          .filter((p) => p.items.length)
-          .map(
-            (p) => `<div style="background:${p.bg}; border-left:4px solid ${p.color}; border-radius:6px; padding:8px 10px; margin-bottom:6px;">
-          <div style="font-size:12px; font-weight:800; color:${p.color}; margin-bottom:2px;">${p.title}</div>
-          ${p.items
-            .map((it) => {
-              const itEsc = escHtml(it);
-              const mm = /^([^，,（]+（[^）]*）)(.*)$/.exec(itEsc);
-              return `<div style="font-size:13px; line-height:1.7; color:#374151;">· ${mm ? `<strong style="color:#111827;">${mm[1]}</strong>${mm[2]}` : itEsc}</div>`;
-            })
-            .join("")}
-        </div>`,
-          )
-          .join("")
-      : `<p style="margin:0; font-size:13px; line-height:1.8;">${escHtml(a.playbook).replace(/\n/g, "<br>")}</p>`;
-    playbook = card("🎯 多方操作建議", body, more(tabHref("🎯 操作建議"), "含長線策略"));
-  }
-
-  // 4. 各名單今天的狀態。右側標資料日期：日資料若不是今天，標橘色提醒是舊的。
-  const rows: string[] = [];
-  const row = (title: string, text: string, href: string | null, asOf: string, daily = false) => {
-    const stale = daily && asOf !== a.date;
-    rows.push(`<tr>
-      <td style="padding:7px 8px 7px 0; border-top:1px solid #f1f5f9; white-space:nowrap; vertical-align:top; font-size:13px; font-weight:bold;">${href ? `<a href="${href}" style="color:#4338ca; text-decoration:none;">${title}</a>` : title}</td>
-      <td style="padding:7px 8px; border-top:1px solid #f1f5f9; font-size:13px; line-height:1.6; color:#374151;">${text}</td>
-      <td style="padding:7px 0 7px 8px; border-top:1px solid #f1f5f9; white-space:nowrap; vertical-align:top; text-align:right; font-size:11px; color:${stale ? "#d97706" : "#9ca3af"};">${asOf}${stale ? " 舊" : ""}</td>
-    </tr>`);
-  };
-  if (h.picks) {
-    row("👀 觀察名單", h.picks.blocked ? escHtml(h.picks.blocked) : `長線 ${h.picks.long.length}、短線 ${h.picks.short.length} 檔`, tabHref("👀 觀察名單"), h.picks.date, true);
-  }
   const bw = readDataJson<BrokerReport>("data/broker-watch-latest.json");
-  if (bw) {
-    const hit = triggeredPairs(withRecent5(bw).items);
-    row(
-      "🕵️ 贏家分點",
-      (hit.length ? `近 5 日觸發 ${hit.length} 組：${hit.slice(0, 4).map((i) => `${escHtml(i.stockName)}${i.futures ? `（期貨${i.futures.small ? "·小型" : ""}）` : ""}（${escHtml(i.broker)}）`).join("、")}${hit.length > 4 ? " 等" : ""}` : `近 5 日沒有觸發（追蹤 ${bw.items.length} 組）`) + `；<a href="broker-watch.html">查看全部分點</a>`,
-      "broker-watch.html",
-      bw.tradingDate,
-      true,
-    );
-  }
-  // 回測（docs/target-price-backtest.md）：空間大小沒有預測力，共識「下修」後 60 日約跑輸 3%。
-  // 所以這列先講近 7 日被下修的（警訊），空間 ≥ 門檻的檔數只當附註。
-  type TargetRow = { name: string; qualified: boolean; stale: boolean; lastEvent: { date: string; direction: "up" | "down" } };
-  const tp = readDataJson<{ closeDate: string; gate: number; rows: TargetRow[] }>("data/target-price-latest.json");
-  if (tp) {
-    const weekAgo = new Date(Date.parse(`${tp.closeDate}T00:00:00+08:00`) - 7 * 86_400_000).toISOString().slice(0, 10);
-    const down = tp.rows.filter((r) => !r.stale && r.lastEvent.direction === "down" && r.lastEvent.date > weekAgo);
-    const downText = down.length
-      ? `近 7 日共識被下修 ${down.length} 檔：${down.slice(0, 4).map((r) => escHtml(r.name)).join("、")}${down.length > 4 ? " 等" : ""}（回測之後 60 日約跑輸 3%）`
-      : "近 7 日沒有共識被下修";
-    row("🎯 目標價", `${downText}；空間 ≥${Math.round(tp.gate * 100)}% 有 ${tp.rows.filter((r) => r.qualified).length} 檔（只當參考）`, "target-price.html", tp.closeDate, true);
-  }
-  if (h.tdcc) {
-    row("🏦 大戶籌碼", `${h.tdcc.universe} 檔的集保大戶週變化（${h.tdcc.prevWeek} → ${h.tdcc.curWeek}）`, tabHref("🏦 大戶籌碼"), h.tdcc.curWeek);
-  }
-  const rev = readDataJson<{ month: string; partial: boolean; counts: Record<string, number> }>("data/revenue-momentum-latest.json");
-  if (rev) {
-    row("📈 月營收", `YoY≥20% 共 ${rev.counts["門檻"] ?? 0} 家，核心 ${rev.counts["核心"] ?? 0}、動能 ${rev.counts["動能"] ?? 0}${rev.partial ? "（公布中，名單每天增加）" : ""}`, "revenue.html", `${rev.month} 營收`);
-  }
+  const tp = readDataJson<{ closeDate: string; rows: { stale: boolean; lastEvent: { date: string; direction: string } }[] }>("data/target-price-latest.json");
+  const cuts = tp?.rows.filter(r => {
+    const age = Date.parse(a.date) - Date.parse(r.lastEvent?.date);
+    return !r.stale && r.lastEvent?.direction === "down" && age >= 0 && age < 7 * 86400000;
+  }).length;
+  const rev = readDataJson<{ month: string; counts: Record<string, number> }>("data/revenue-momentum-latest.json");
   const dec = readDataJson<{ active: string; lists: { month: string; entries: unknown[] }[] }>("data/revenue-decline-latest.json");
-  const decList = dec?.lists.find((l) => l.month === dec.active);
-  if (dec && decList) {
-    row("📉 營收衰退", `YoY≤−20% 共 ${decList.entries.length} 家（避開／放空候選）`, "revenue-decline.html", `${dec.active} 營收`);
-  }
-  const cb = readDataJson<{ isoWeek: string; candidates: unknown[] }>("data/cb-pledge-latest.json");
-  if (cb) {
-    row("🔐 設質CB", `事件觀察池 ${cb.candidates.length} 檔`, "cb-pledge.html", cb.isoWeek);
-  }
-  const hedge = readDataJson<WatchSnapshot>("data/hedge-fund-watch-latest.json");
-  if (hedge) {
-    const watch = hedge.level ? hedge : summarizeWatch(hedge.momentum, hedge.cot);
-    const status = `${WATCH_LEVEL_LABELS[watch.level]}：${watch.lit.join("；") || watch.status}`;
-    row("🚨 避險基金警示", escHtml(status + (watch.incomplete ? "（資料不完整）" : "")), "hedge-fund-watch.html", escHtml(hedge.asOf));
-  }
-  const pb = readDataJson<{ tradingDate: string; regime: { ok: boolean } | null; signals: { name: string }[]; watch: unknown[]; positions: { open: unknown[] } }>("data/pullback-scan-latest.json");
-  if (pb) {
-    const sigText = pb.signals.length ? `今日觸發 ${pb.signals.length} 檔：${pb.signals.slice(0, 4).map((s) => escHtml(s.name)).join("、")}${pb.signals.length > 4 ? " 等" : ""}` : "今日沒有觸發";
-    const regText = pb.regime ? (pb.regime.ok ? "" : "（大盤在 EMA50 下，不進場）") : "";
-    row("🪃 回檔買進", `${sigText}${regText}；明日觀察 ${pb.watch.length} 檔、紙上部位 ${pb.positions.open.length} 檔（前瞻追蹤）`, "strong-tracking.html#pullback", pb.tradingDate, true);
-  }
-  const nh = readDataJson<{ tradingDate: string; signals: { name: string }[]; positions: { open: unknown[] } }>("data/new-high-scan-latest.json");
-  if (nh) {
-    const sigText = nh.signals.length ? `今日觸發 ${nh.signals.length} 檔：${nh.signals.slice(0, 4).map((s) => escHtml(s.name)).join("、")}${nh.signals.length > 4 ? " 等" : ""}` : "今日沒有觸發";
-    row("🚀 創新高", `${sigText}；紙上部位 ${nh.positions.open.length} 檔（前瞻追蹤）`, "strong-tracking.html#new-high", nh.tradingDate, true);
-  }
-  const es = readDataJson<{ tradingDate: string; seasons: { quarter: string; filed: number; rows: { name: string; side: string | null; date: string }[] }[]; positions: { open: unknown[] } }>("data/earnings-scan-latest.json");
-  const esq = es?.seasons.at(-1);
-  if (es && esq) {
-    const today = esq.rows.filter((r) => r.side === "top" && r.date === es.tradingDate);
-    const sigText = today.length ? `今日新增候選 ${today.length} 檔：${today.slice(0, 4).map((s) => escHtml(s.name)).join("、")}${today.length > 4 ? " 等" : ""}` : "今日沒有新增候選";
-    row("🧾 財報選股", `${esq.quarter} 已公布 ${esq.filed} 家；${sigText}；紙上部位 ${es.positions.open.length} 檔（前瞻追蹤）`, "earnings-scan.html", es.tradingDate, true);
-  }
-  const lists = rows.length
-    ? card("📋 名單與訊號", `<table style="width:100%; border-collapse:collapse;">${rows.join("")}</table>`)
-    : "";
-
-  // 5. 背景與自我檢討，各一句
+  const decList = dec?.lists.find(l => l.month === dec.active);
+  const es = readDataJson<{ tradingDate: string; seasons: { quarter: string; filed: number }[] }>("data/earnings-scan-latest.json");
+  const season = es?.seasons.at(-1);
+  const conf = readDataJson<{ date: string; items: unknown[] }>("data/investor-conf-latest.json");
+  const source = (label: string, href: string, date?: string, text?: string) =>
+    `<p><a href="${href}.html">${label}</a>　${date && text ? escHtml(date + " · " + text) : "今天沒有資料"}</p>`;
+  const lists = [
+    source("月營收","revenue",rev?.month,rev && `年增至少 20% 有 ${rev.counts["門檻"] ?? 0} 家`),
+    source("營收衰退","revenue-decline",dec?.active,decList && `年減至少 20% 有 ${decList.entries.length} 家`),
+    source("財報選股","earnings-scan",es?.tradingDate,season && `${season.quarter} 已公布 ${season.filed} 家`),
+    source("目標價","target-price",tp?.closeDate,`近 7 日下修 ${cuts} 檔`),
+    source("贏家分點","broker-watch",bw?.tradingDate,bw && `近 5 日觸發 ${triggeredPairs(withRecent5(bw).items).length} 組，你的規則，不計分`),
+    source("法說會","investor-conf",conf?.date,conf && `共 ${conf.items.length} 場`),
+  ].join("");
+  // 背景
   const ctx: string[] = [];
   // 只放第一句，其餘看詳細分頁
   const line = (title: string, full: string | undefined, href: string | null) => {
@@ -3093,15 +2467,36 @@ function renderHome(h: HomeInput): string {
   };
   line("🌐 國際", a.intl?.summary, tabHref("📊 市場總覽"));
   line("🎙️ KOL", a.kol?.overview, tabHref("🎙️ KOL 觀點"));
-  const context = ctx.length ? card("🧭 背景", `<div style="margin-top:-7px;">${ctx.join("")}</div>`) : "";
+  const context = ctx.length ? card("🌐 國際與 KOL", `<div style="margin-top:-7px;">${ctx.join("")}</div>`) : "";
 
-  return `<div style="margin-bottom:20px;">${audioPlayer}${renderFocus(a.date,a.tradeFocus)}${renderDecisionBoard(a.date)}<!--WORLD_MARKETS-->${renderHoldingLevel(h.taiexTrend, h.mo)}${renderMarketRegime(a.intl)}${renderMoneyFlow(a.rrg, more(tabHref("🔄 族群輪動"), "族群輪動"))}${summary}${gauges}${playbook}${lists}${context}</div>`;
+  const b = h.board?.date === a.date ? h.board : null;
+  const focus = a.tradeFocus?.date === a.date ? a.tradeFocus : undefined;
+  const items = focus?.items?.filter(i => b && (i.side === "多" ? b.long.some(r => r.code === i.code)
+    : b.eventShort.some(r => r.code === i.code) || b.hedge.includes(i.code))) ?? [];
+  const fold = (title: string, note: string, body: string) =>
+    `<details class="fb-fold"><summary>${title}<span>${escHtml(note || "今天沒有資料")}</span></summary>${body || "今天沒有資料"}</details>`;
+  const flow = decisionFlow(a.date);
+  const leaders = a.rrg?.sectorStrength?.filter(r => r.tier === "主流").slice(0,3).map(r => r.short).join("、");
+  const brief = (text?: string) => {
+    const first = text?.trim().split(/[。；\n]/)[0] ?? "";
+    return first.length > 65 ? first.slice(0, 64) + "…" : first;
+  };
+  const story = fold("盤後總結", brief(a.marketSummary || a.summary), summary)
+    + fold("資金往哪走", leaders ? "主流族群有" + leaders : flow === "今天沒有資料" ? flow : "看各族群成交比重",
+      renderMoneyFlow(a.rrg, more(tabHref("🔄 族群輪動"), "族群輪動")) + flow);
+  return `${audioPlayer}${renderToday(b, { date:a.date, market:m, taiexTrend:h.taiexTrend }, story)}
+    ${items.length && focus ? fold("今日交易重點", items.map(i => i.name+" · "+i.level).join("、"),
+      renderFocus(a.date,{...focus,items,reason:items.length === focus.items.length ? focus.reason : "只列出今天仍在多空名單的股票。"})) : ""}
+    ${fold("大盤水位細節", b?.level == null ? "大盤水位未確認" : `亮 ${b.level} 燈，水位上限 ${b.level*25}%`,
+      renderHoldingLevel(h.taiexTrend,h.mo) + decisionRegime(a.date) + renderMarketRegime(a.intl))}
+    ${fold("市場溫度計", m?.breadth ? `上漲 ${m.breadth.up} 家，下跌 ${m.breadth.down} 家` : "台股與國際市場", gauges + "<!--WORLD_MARKETS-->")}
+    ${fold("其他名單", "月營收、財報選股、目標價、贏家分點、法說會", lists)}
+    ${fold("國際與 KOL",brief(a.intl?.summary || a.kol?.overview),context)}`;
 }
 
 function sortGroupsByMemberCount(groups: CategoryGroup[]): CategoryGroup[] {
   // 族群共振是主訊號：一起發動的公司越多，越能代表資金進駐。
   // 「其他／個股事件整理」不是共同題材，固定放最後；同檔數維持 controller 原始順序。
-  // entryScore 只顯示、不參與排序。
   const isMisc = (group: CategoryGroup) => /^其他/.test(group.category);
   return groups
     .map((group, index) => ({ group, index }))
@@ -3109,7 +2504,7 @@ function sortGroupsByMemberCount(groups: CategoryGroup[]): CategoryGroup[] {
     .map(({ group }) => group);
 }
 
-function renderHtml(a: Analysis, stockMap: Record<string, StockMeta>, codeByName: Map<string, string>, market?: MarketBlock | null, retailHistory?: MarketHistoryEntry[], contrib?: IndexContribution | null, tdcc?: DivergenceReport | null, marginHistory?: MarginHistoryEntry[], mo?: MarginOptionsReport | null, picks?: PicksReport | null, sentiment?: SentimentHistory, taiexTrend?: TaiexTrend | null, foreignSpot?: ForeignSpotReport | null): string {
+function renderHtml(a: Analysis, stockMap: Record<string, StockMeta>, codeByName: Map<string, string>, market?: MarketBlock | null, retailHistory?: MarketHistoryEntry[], contrib?: IndexContribution | null, marginHistory?: MarginHistoryEntry[], mo?: MarginOptionsReport | null, board?: FactorBoard | null, sentiment?: SentimentHistory, taiexTrend?: TaiexTrend | null, foreignSpot?: ForeignSpotReport | null): string {
   const groupList = (groups: CategoryGroup[], kind: "gainer" | "loser") => {
     const ordered = sortGroupsByMemberCount(groups);
     const funds = new Set(ordered.filter(g=>g.stocks.length && g.stocks.every(label=>instrument(resolveStock(label,stockMap,codeByName)))));
@@ -3146,57 +2541,44 @@ function renderHtml(a: Analysis, stockMap: Record<string, StockMeta>, codeByName
   const losersHtml = groupList(a.losers,"loser");
   const longTermStrategyHtml = a.longTermStrategy
     ? `<div style="background-color: #eef6ff; border: 1px solid #bfdbfe; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
-      <h3 style="margin-top: 0; color: #1d4ed8;">🧭 長線策略與進出場</h3>
+      <h3 style="margin-top: 0; color: #1d4ed8;">🎯 產業主線</h3>
+      <p style="font-size: 12px; color: #64748b; margin: 0 0 8px;">產業趨勢的看法，不是買賣訊號。要買什麼、不要買什麼看「多空名單」。</p>
       <p style="line-height: 1.7; margin-bottom: 0; color: #1e3a8a;">${escHtml(a.longTermStrategy).replace(/\n/g, "<br>")}</p>
-    </div>`
-    : "";
-  const playbookHtml = a.playbook
-    ? `<div style="background-color: #fff7ed; border: 1px solid #fed7aa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
-      <h3 style="margin-top: 0; color: #c2410c;">🎯 多方操作建議</h3>
-      <p style="line-height: 1.7; margin-bottom: 0; color: #7c2d12;">${escHtml(a.playbook).replace(/\n/g, "<br>")}</p>
     </div>`
     : "";
   const marketDashboardHtml = renderMarketDashboard(market, retailHistory, marginHistory, mo, sentiment, taiexTrend, foreignSpot);
   const intlHtml = renderIntl(a.intl);
   const kolHtml = renderKol(a.kol);
-  const rrgHtml = renderRrg(a.rrg);
+  const rrgHtml = renderRrg(a.rrg) || "今天沒有資料";
   const contribHtml = renderIndexContribution(contrib);
-  const tdccHtml = renderTdcc(tdcc);
   const legendHtml = renderLegend();
-  const rubricHtml = renderScoringRubric();
 
   const summaryHtml = `<div style="background-color: #f3f4f6; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
       <h3 style="margin-top: 0; color: #1f2937;">📝 盤後總結</h3>
       ${renderSummaryParagraphs(a, "line-height: 1.6; margin-bottom: 0;")}
     </div>`;
 
-  // 圖例／評分說明放在會用到它們的分頁**最上方的摺疊區塊**（<details>，預設收合）。
-  // badge 都出現在上漲/下跌族群；進場評分只有強勢族群有，所以評分說明只附在上漲。
+  // 圖例放在會用到它的分頁**最上方的摺疊區塊**（<details>，預設收合）。
   const foldNote = (label: string, inner: string) =>
     `<details style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:14px;">
       <summary style="cursor:pointer; padding:9px 14px; font-size:13px; font-weight:bold; color:#475569; user-select:none;">📖 ${label}（點開）</summary>
       <div style="padding:0 10px;">${inner}</div>
     </details>`;
-  const groupGHtml = `${foldNote("本頁說明：圖例與進場評分", legendHtml + rubricHtml)}<h3 style="color: #dc2626; margin-top: 0;">🔥 強勢焦點（族群共振：檔數多→少）</h3>${gainersHtml}`;
+  const groupGHtml = `${foldNote("本頁說明：圖例", legendHtml)}<h3 style="color: #dc2626; margin-top: 0;">🔥 強勢焦點（族群共振：檔數多→少）</h3>${gainersHtml}`;
   const groupLHtml = `${foldNote("本頁說明：圖例", legendHtml)}<h3 style="color: #16a34a; margin-top: 0;">🧊 弱勢焦點（族群共振：檔數多→少）</h3>${losersHtml}`;
 
   // 每個區塊都是一個 tab panel，由頂端導覽列（lib/nav.ts）的 #tab= 連結切換，預設落在首頁。
   const sections: Array<{ label: string; html: string }> = [
     { label: "🔥 上漲族群", html: groupGHtml },
     { label: "🧊 下跌族群", html: groupLHtml },
-    // 操作建議：可現在介入 / 需關注 / 避開，放在族群後、總覽前，方便快速決策。
-    // 長線策略併在操作建議下面：短線三分類＋長線主線，都是「我要怎麼做」。
-    { label: "🎯 操作建議", html: playbookHtml + longTermStrategyHtml },
+    { label: "🎯 產業主線", html: longTermStrategyHtml },
     // 盤後總結與市場儀表板都是整體市場觀點，合併成一個「市場總覽」tab。
     { label: "📊 市場總覽", html: `${summaryHtml}${marketDashboardHtml}${intlHtml}` },
     // 指數貢獻：把當日指數漲跌拆回產業與個股，緊接在市場總覽之後回答「這幾點是誰推的」
     { label: "⚖️ 指數貢獻", html: contribHtml },
     // 族群輪動：中期資金流向，放在市場總覽之後
     { label: "🔄 族群輪動", html: rrgHtml },
-    // 大戶籌碼：週資料（TDCC 每週五結算），與每日資料放在一起時要留意更新頻率不同
-    { label: "🏦 大戶籌碼", html: tdccHtml },
-    // 觀察名單：動線上排在操作建議之後，彙整個股訊號供追蹤
-    { label: "👀 觀察名單", html: renderPicks(picks ?? null) },
+    { label: "🧭 多空名單", html: renderBoardPage(board?.date === a.date ? board : null) },
     { label: "🎙️ KOL 觀點", html: kolHtml },
   ].filter((s) => s.html && s.html.trim());
 
@@ -3212,9 +2594,9 @@ function renderHtml(a: Analysis, stockMap: Record<string, StockMeta>, codeByName
       <h1 style="margin:0; font-size:24px; line-height:1.35; color:#111827; font-weight:800;">📈 台股盤後資金流向與 AI 總結 <span style="display:inline-block; vertical-align:middle; font-size:14px; font-weight:bold; color:#4338ca; background:#eef2ff; border:1px solid #c7d2fe; border-radius:999px; padding:2px 10px; white-space:nowrap;">${a.timestamp}</span></h1>
     </div>`;
 
-  sections.unshift({ label: HOME_LABEL, html: renderHome({ a, market, mo, picks, tdcc, taiexTrend, tabs: sections.map((s) => s.label) }) });
+  sections.unshift({ label: HOME_LABEL, html: renderHome({ a, market, mo, board, taiexTrend, tabs: sections.map((s) => s.label) }) });
 
-  // 敘述文字裡提到的公司（盤後總結、族群故事、操作建議、KOL…）一律接上 Yahoo 連結；
+  // 敘述文字裡提到的公司（盤後總結、族群故事、產業主線、KOL…）一律接上 Yahoo 連結；
   // 表格與 chip 本來就有連結，linkifyStocks 會跳過既有的 <a>。
   const panelsHtml = linkifyStocks(
     sections.map((s) => `<div class="tabpanel" data-label="${s.label}">${s.html}</div>`).join(""),
@@ -3229,7 +2611,7 @@ function renderHtml(a: Analysis, stockMap: Record<string, StockMeta>, codeByName
     ${renderSiteNav("index.html", HOME_LABEL)}
     ${panelsHtml}
     <div style="text-align:center; margin-top:32px; padding:18px 0 24px; border-top:1px solid #e5e7eb; color:#9ca3af; font-size:12px;">
-      Generated via Claude Code workflow
+      台股盤後報告
     </div>
   </div>
   <script>
@@ -3418,30 +2800,12 @@ async function main() {
     }
   }
 
-  // 大戶籌碼背離（build-tdcc-divergence.ts 的輸出）。這是週資料，不做「當日新鮮度」
-  // 檢查——同一份榜單本來就會連續出現好幾天，直到下週六 TDCC 更新。
-  const tdccPath = resolve(process.cwd(), "data/tdcc-divergence-latest.json");
-  let tdcc: DivergenceReport | null = null;
-  if (existsSync(tdccPath)) {
-    try {
-      tdcc = JSON.parse(readFileSync(tdccPath, "utf-8"));
-    } catch {
-      console.warn("tdcc-divergence-latest.json 無法解析，略過");
-    }
-  }
-
-  // 觀察名單（build-stock-picks.ts 的輸出）。交易日對不上代表是舊榜單，寧缺勿舊。
-  const picksPath = resolve(process.cwd(), "data/stock-picks-latest.json");
-  let picks: PicksReport | null = null;
-  if (existsSync(picksPath)) {
-    try {
-      const parsed: PicksReport = JSON.parse(readFileSync(picksPath, "utf-8"));
-      if (parsed.date === analysis.date || !analysis.date) picks = parsed;
-      else console.warn(`stock-picks 交易日 ${parsed.date} 與分析 ${analysis.date} 不符，觀察名單分頁略過`);
-    } catch {
-      console.warn("stock-picks-latest.json 無法解析，略過");
-    }
-  }
+  const snapshot = readDataJson<FactorBoard>("data/factor-board-latest.json");
+  const board = snapshot && snapshot.date === analysis.date &&
+    [snapshot.long, snapshot.avoid, snapshot.eventShort, snapshot.hedge, snapshot.calendar].every(Array.isArray) &&
+    snapshot.changes ? snapshot : null;
+  for (const side of ["long", "avoid"] as const)
+    for (const r of board?.[side] ?? []) if (stockMap[r.code]) stockMap[r.code].board = side;
 
   let foreignSpot: ForeignSpotReport | null = null;
   const foreignSpotPath = resolve(process.cwd(), "data/foreign-spot-signal-latest.json");
@@ -3458,7 +2822,7 @@ async function main() {
     }
   }
 
-  const html = renderHtml(analysis, stockMap, codeByName, marketBlock, retailHistory, contrib, tdcc, marginHistory, marginOptions, picks, loadSentimentHistory(), taiexTrend, foreignSpot);
+  const html = renderHtml(analysis, stockMap, codeByName, marketBlock, retailHistory, contrib, marginHistory, marginOptions, board, loadSentimentHistory(), taiexTrend, foreignSpot);
   const htmlOutPath = resolve(process.cwd(), "data/report-latest.html");
   writeFileSync(htmlOutPath, html, "utf-8");
   console.log(`Wrote HTML preview to ${htmlOutPath}（${(html.length / 1024).toFixed(0)}KB）`);

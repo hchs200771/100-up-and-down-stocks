@@ -119,3 +119,27 @@ test("--no-fetch builds from local refs and falls back on missing days without n
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("tracked price adjustments replace per-day fetches, so a new machine needs no network", async () => {
+  const root = mkdtempSync(resolve(tmpdir(), "breadth-tracked-"));
+  const cwd = process.cwd(), originalFetch = globalThis.fetch;
+  let networkAttempts = 0;
+  try {
+    mkdirSync(resolve(root, "data/price-history"), { recursive: true });
+    const days = Array.from({ length: 60 }, (_, i) => new Date(Date.UTC(2026, 0, i + 1)).toISOString().slice(0, 10));
+    // 2330 最後一天除息 5 元（參考價 95）後收 96：還原後站上均線；6488 沒有除息、收 96：跌破
+    for (const [i, date] of days.entries())
+      writeFileSync(resolve(root, `data/price-history/${date}.json`), JSON.stringify({ "2330": i === 59 ? 96 : 100, "6488": i === 59 ? 96 : 100 }));
+    writeFileSync(resolve(root, "data/price-adjustments.json"), JSON.stringify({ from: days[0], through: days[59], stocks: { "2330": [[days[59], 0.95]] } }));
+    process.chdir(root);
+    globalThis.fetch = (async () => { networkAttempts++; throw new Error("NETWORK ATTEMPT"); }) as typeof fetch;
+    await buildBreadthHistory();
+    assert.equal(networkAttempts, 0);
+    const [point] = JSON.parse(readFileSync(resolve(root, "data/breadth-history.json"), "utf8"));
+    assert.deepEqual(point, { date: days[59], pctAboveMa60: 50, pctAboveMa20: 50, n: 2 });
+  } finally {
+    process.chdir(cwd);
+    globalThis.fetch = originalFetch;
+    rmSync(root, { recursive: true, force: true });
+  }
+});

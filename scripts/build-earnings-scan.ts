@@ -9,7 +9,7 @@
  *   門檻用「前 4 季全部公司」的第 20／80 百分位（每天掃描時只知道過去），回測一樣成立
  *
  * 讀：data/market-latest.json、data/financials-history（fetch-quarterly-financials.ts 在申報期限前每天重抓當季）、
- *     data/cache/close-*.json（公布日收盤）、公開資訊觀測站「每日重大訊息」、Yahoo 日線（還原、開盤價）
+ *     本機收盤 lib/twse-closes.ts（公布日收盤）、公開資訊觀測站「每日重大訊息」、Yahoo 日線（還原、開盤價）
  * 寫：data/earnings-scan-latest.json、data/earnings-scan.html、
  *     data/earnings-scan-history/filings-<Q>.json（公布日）、data/earnings-scan-positions.json（紙上部位）
  *
@@ -20,7 +20,9 @@ import { resolve } from "node:path";
 
 import { deadlineOf, loadFinancials, prevQuarter } from "./lib/gross-margin";
 import { renderEarningsScan } from "./lib/earnings-scan-page";
+import { isReportFiling } from "./lib/report-filings";
 import { twDate } from "./lib/time";
+import { localCloses } from "./lib/twse-closes";
 
 const ROOT = process.cwd();
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36";
@@ -49,15 +51,6 @@ function activeQuarters(today: string): string[] {
   const started: string[] = [];
   while (windowOf(q)[0] <= today) { started.push(q); q = nextQuarter(q); }
   return started.slice(-2);
-}
-
-const FIN = /財務報/, OK = /通過|承認|核准|提報/, BAD = /更正|重編|補正|重新/;
-function subjectSeason(s: string): number | null {
-  if (/第\s*[一1１]\s*季|[一1１]\s*季|Q1/.test(s)) return 1;
-  if (/第\s*[二2２]\s*季|上半年|半年度|Q2/.test(s)) return 2;
-  if (/第\s*[三3３]\s*季|前三季|Q3/.test(s)) return 3;
-  if (/年度.{0,8}財務報/.test(s) && !s.includes("季")) return 4;
-  return null;
 }
 
 type Filing = { date: string; time: string; subject: string; seen?: string };
@@ -105,9 +98,7 @@ async function updateFilings(q: string, today: string, warnings: string[]): Prom
       try { rows = await fetchDay(d, typek); } catch { ok = false; failed++; continue; }
       for (const [dt, tm, code, , subj] of rows) {
         if (dt < lo || dt > hi || !/^\d{4}$/.test(code)) continue;
-        const ss = subjectSeason(subj);
-        if (ss !== null && ss !== +q[5]) continue;
-        if (!FIN.test(subj) || !OK.test(subj) || BAD.test(subj)) continue;
+        if (!isReportFiling(subj, +q[5])) continue;
         const cur = store.stocks[code];
         if (!cur || dt + tm < cur.date + cur.time) store.stocks[code] = { ...cur, date: dt, time: tm, subject: subj.slice(0, 60) };
       }
@@ -151,12 +142,12 @@ function metrics(code: string, q: string, px: number): Metrics | null {
   };
 }
 
-/** 某日（含）以前最近一天的全市場收盤（本地快取） */
+/** 某日（含）以前最近一天的全市場收盤（本機快取或 data/price-history） */
 const closeCache = new Map<string, Record<string, number> | null>();
 function closesOnOrBefore(d: string): Record<string, number> | null {
   for (let i = 0; i < 10; i++) {
     const k = addDays(d, -i).replaceAll("-", "");
-    if (!closeCache.has(k)) closeCache.set(k, readJson<Record<string, number>>(`data/cache/close-${k}.json`));
+    if (!closeCache.has(k)) closeCache.set(k, localCloses(k));
     const c = closeCache.get(k);
     if (c && Object.keys(c).length > 500) return c;
   }
@@ -265,8 +256,11 @@ async function main() {
       const side = m.surp == null ? null : m.surp >= cut.hi ? "top" : m.surp <= cut.lo ? "bottom" : null;
       const snap = fin.get(q)!.stocks[code];
       rows.push({ code, name: snap.n, market: snap.m, date: f.date, time: f.time, seen: f.seen, px, side, ...m, surp: m.surp == null ? null : +(m.surp * 100).toFixed(2) });
-      if (side && !positions.some((p) => p.code === code && p.quarter === q))
-        pending.push({ code, name: snap.n, market: snap.m, quarter: q, side, announce: f.date, after: f.seen > f.date ? f.seen : f.date, surp: +(m.surp! * 100).toFixed(2), ...(firstRun ? { backfill: true } : {}), d20: { status: "open" }, d60: { status: "open" } });
+      if (side && !positions.some((p) => p.code === code && p.quarter === q)) {
+        // 可進場的日子早就過了才入選（第一次建檔、資料或門檻修正），報酬是事後補算的，不算即時追蹤
+        const after = f.seen > f.date ? f.seen : f.date;
+        pending.push({ code, name: snap.n, market: snap.m, quarter: q, side, announce: f.date, after, surp: +(m.surp! * 100).toFixed(2), ...(after < tradingDate ? { backfill: true } : {}), d20: { status: "open" }, d60: { status: "open" } });
+      }
     }
     writeFileSync(resolve(ROOT, `${HISTORY_DIR}/filings-${q}.json`), JSON.stringify(store));
     const [lo, hi] = windowOf(q);

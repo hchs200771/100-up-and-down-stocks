@@ -1,3 +1,4 @@
+import { FACTORS } from "./factor-registry";
 /**
  * /factor-lab.html — 因子驗證子頁。內容放在 research/factor-lab/（追蹤檔），不是每日更新；
  * 發佈時由 scripts/build-factor-lab.ts 重產。這裡只負責排版（純函式）。
@@ -69,7 +70,7 @@ const DOC_BASE = "https://github.com/hchs200771/100-up-and-down-stocks/blob/main
 const tag = (c?: string) => (c ? `<span class="tag">${esc(c)}</span>` : "");
 
 export function renderFactorLabPage(input: FactorExperiment[], svgs: Map<string, string> | Record<string, string>): string {
-  const experiments = [...input].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  const experiments = input.filter(e => e.verdict !== "不成立").sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   const getSvg = (key: string) => (svgs instanceof Map ? svgs.get(key) : svgs[key]) ?? "";
   const renderStats = (stats: FactorStat[]) => stats
     .map((s) => {
@@ -223,9 +224,14 @@ figure.chart{padding:8px}
 ${renderSubpageNav("factor-lab.html")}
 <h1>🧪 因子驗證</h1>
 <p class="sub">有新點子就回測一次，結果記在這裡。不是每日更新。共 ${experiments.length} 個實驗，最新 ${esc(latest)}。</p>
+<h2>現在用哪些因子</h2>
+<p><a href="#2026-12-26-multi-factor">看多因子名單的驗證</a></p>
+${["進場","排序","避開","放空","提醒"].map(role => `<details><summary style="cursor:pointer;line-height:44px">${role} · ${FACTORS.filter(f => f.role === role).map(f => esc(f.name)).join("、")}</summary>
+${FACTORS.filter(f => f.role === role).map(f => `<h3>${esc(f.name)}（${f.status}）</h3><p>${esc(f.rule)}</p><p>${esc(f.evidence)}</p>`).join("")}</details>`).join("")}
 <h2 class="index-heading">全部實驗</h2>
 <ul class="idx">${index}</ul>
 ${experiments.map(section).join("\n")}
+<footer>另有 ${input.length - experiments.length} 個驗證後沒有用的想法已下架，紀錄保留在專案裡，避免重複測試。</footer>
 </div>
 <script>
 (() => {

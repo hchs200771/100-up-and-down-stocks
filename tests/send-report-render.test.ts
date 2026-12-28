@@ -283,12 +283,12 @@ test("renderCategoryBadges: no badges for high confidence with no stage", () => 
 
 // Compile the actual render functions without executing the report script or touching data/.
 // Keep these checks tied to production code rather than copying the new renderer here.
-async function actualHomeRenderer(hedgeSnapshot: unknown = null) {
+async function actualHomeRenderer() {
   const { readFileSync } = await import("node:fs");
   const { runInNewContext } = await import("node:vm");
   const ts = await import("typescript");
   const { computeMarketRegime } = await import("../scripts/lib/market-regime.ts");
-  const { WATCH_LEVEL_LABELS, summarizeWatch } = await import("../scripts/lib/hedge-fund-watch.ts");
+
   const { renderFocus } = await import("../scripts/lib/trade-focus.ts");
   const source = readFileSync(new URL("../scripts/send-report.ts", import.meta.url), "utf8");
   const ast = ts.createSourceFile("send-report.ts", source, ts.ScriptTarget.Latest, true);
@@ -301,8 +301,8 @@ async function actualHomeRenderer(hedgeSnapshot: unknown = null) {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
   }).outputText;
   return runInNewContext(`${js}\nrenderHome`, {
-    computeMarketRegime, WATCH_LEVEL_LABELS, summarizeWatch, renderFocus, renderHoldingLevel: () => "", renderDecisionBoard: (date: string) => date ? `盤勢測試-${date}` : "",
-    readDataJson: (path: string) => path === "data/hedge-fund-watch-latest.json" ? hedgeSnapshot : null,
+    computeMarketRegime, renderFocus, renderHoldingLevel: () => "", renderToday: (_b: unknown, _c: unknown, story = "") => story, decisionFlow: () => "", decisionRegime: (date: string) => date ? `盤勢測試-${date}` : "",
+    readDataJson: () => null,
   });
 }
 
@@ -343,35 +343,14 @@ test("actual renderHome: money flow chips toggle and link to member technical an
   } finally { dom.window.close(); }
 });
 
-test("actual renderHome: hedge fund row prefixes each level and separates the reasons", async () => {
-  const { JSDOM } = await import("jsdom");
-  const date = "2026-11-20";
-  const cases = [
-    { level: "red", lit: ["MTUM/SPY 11/20 新亮燈", "標普 500 槓桿基金極端偏多"], expected: "紅燈：MTUM/SPY 11/20 新亮燈；標普 500 槓桿基金極端偏多" },
-    { level: "yellow", lit: ["MTUM/SPY 警戒期至 2027-02-19"], expected: "黃燈：MTUM/SPY 警戒期至 2027-02-19（資料不完整）", incomplete: true },
-    { level: "green", status: "平靜", lit: [], expected: "綠燈：平靜" },
-  ];
-  for (const { expected, ...snapshot } of cases) {
-    const renderHome = await actualHomeRenderer({ ...snapshot, asOf: date });
-    const dom = new JSDOM(renderHome({ a: { date, summary: "摘要" }, tabs: [] }));
-    try {
-      const row = dom.window.document.querySelector('a[href="hedge-fund-watch.html"]')?.closest("tr");
-      assert.equal(row?.cells[1].textContent, expected);
-      assert.equal(row?.cells[2].textContent, date);
-    } finally {
-      dom.window.close();
-    }
-  }
-});
-
-test("actual renderHome: international signal precedes daily figures and supports legacy data", async () => {
+test("actual renderHome: international signal follows summary and supports legacy data", async () => {
   const renderHome = await actualHomeRenderer();
   const html = renderHome({
     a: { date: "2026-10-15", timestamp: "2026-10-15", summary: "今日摘要", intl: { indices: [{ key: "sp500", name: "標普500", close: 6000 }] } },
     tabs: [],
   });
   assert.ok(html.includes('class="market-regime"'));
-  assert.ok(html.indexOf("國際多空燈號") < html.indexOf("今天的結論"));
+  assert.ok(html.indexOf("國際多空燈號") > html.indexOf("今天的結論"));
   assert.ok(html.includes("資料缺"));
   assert.ok(html.includes("綠＝偏多"));
   assert.ok(html.includes("table-layout:fixed"));
@@ -385,16 +364,16 @@ test("actual renderHome: signal renders even without intl", async () => {
   assert.ok(html.includes("黃燈"));
 });
 
-test("actual renderHome: audio status distinguishes running, failed and not started", async () => {
+test("actual renderHome: audio box shows only while running and never exposes errors", async () => {
   const { JSDOM } = await import("jsdom");
   const renderHome = await actualHomeRenderer();
   const date = "2026-11-03";
   const message = '<img src=x onerror="alert(1)">';
-  for (const [status, expected] of [
-    [{ date, state: "running" }, "⏳ 語音版製作中"],
-    [{ date, state: "failed", message }, "⚠️ 語音版失敗：" + message],
-    [{ date: "2026-11-02", state: "running" }, "語音版尚未啟動"],
-    [null, "語音版尚未啟動"],
+  for (const [status, shown] of [
+    [{ date, state: "running" }, true],
+    [{ date, state: "failed", message }, false],
+    [{ date: "2026-11-02", state: "running" }, false],
+    [null, false],
   ] as const) {
     const dom = new JSDOM(renderHome({ a: { date, summary: "摘要" }, tabs: [] }), {
       url: "https://example.org/", runScripts: "outside-only",
@@ -412,8 +391,8 @@ test("actual renderHome: audio status distinguishes running, failed and not star
       dom.window.eval(dom.window.document.querySelector("script")!.textContent!);
       await new Promise((r) => setTimeout(r, 0));
       const doc = dom.window.document;
-      assert.equal(doc.querySelector("#daily-audio")!.hidden, false);
-      assert.equal(doc.querySelector("#daily-audio-title")!.textContent, expected);
+      assert.equal(doc.querySelector("#daily-audio")!.hidden, !shown);
+      if (shown) assert.equal(doc.querySelector("#daily-audio-title")!.textContent, "⏳ 語音版製作中");
       assert.equal(doc.querySelector("#daily-audio-title img"), null);
       assert.equal(doc.querySelector("audio")!.hidden, true);
       assert.equal(doc.querySelector("#daily-audio-feed")!.hidden, true);
@@ -526,7 +505,7 @@ test("retail trend: skips crowded first month and handles missing TAIEX", async 
 });
 
 // Exercise the real section assembly, summary markup, linkification and hash routing.
-async function actualSummaryReport(picksHtml = "") {
+async function actualSummaryReport(boardHtml = "") {
   const { readFileSync } = await import("node:fs");
   const { runInNewContext } = await import("node:vm");
   const ts = await import("typescript");
@@ -547,9 +526,9 @@ async function actualSummaryReport(picksHtml = "") {
     sortGroupsByMemberCount: (groups: unknown[]) => groups,
     renderCategoryBlock: blank, renderMarketDashboard: () => '<div id="dashboard">市場儀表板</div>',
     renderIntl: (intl: { summary: string }) => intl ? `<h3>🌐 國際情勢</h3><p>${intl.summary}</p>` : "",
-    renderKol: blank, renderRrg: blank, renderIndexContribution: blank, renderTdcc: blank,
-    renderLegend: blank, renderScoringRubric: blank, renderPicks: () => picksHtml,
-    renderMarketRegime: blank, renderHoldingLevel: blank, renderMoneyFlow: blank, renderDecisionBoard: blank, renderFocus: blank, readDataJson: () => null,
+    renderKol: blank, renderRrg: blank, renderIndexContribution: blank,
+    renderLegend: blank, renderScoringRubric: blank, renderBoardPage: () => boardHtml,
+    renderMarketRegime: blank, renderHoldingLevel: blank, renderMoneyFlow: blank, renderToday: (_b: unknown, _c: unknown, story = "") => story, decisionFlow: () => "", decisionRegime: blank, renderFocus: blank, readDataJson: () => null,
   });
 }
 
@@ -613,15 +592,15 @@ test("international content follows dashboard in market tab and old hashes still
 });
 
 
-test("舊選股池 hash 轉入觀察名單，頁面只呈現新名稱", async () => {
+test("舊選股池 hash 轉入多空名單，頁面只呈現新名稱", async () => {
   const { JSDOM } = await import("jsdom");
-  const render = await actualSummaryReport("<p>觀察名單內容</p>");
+  const render = await actualSummaryReport("<p>多空名單內容</p>");
   const html = render({ summary: "摘要", gainers: [], losers: [] }, {}, new Map());
   const dom = new JSDOM(html, { url: `https://example.org/#tab=${encodeURIComponent("🏆 終極選股池")}`, runScripts: "outside-only" });
   try {
     const doc = dom.window.document;
     dom.window.eval(doc.scripts[doc.scripts.length - 1].textContent!);
-    assert.equal(reportPanel(doc, "👀 觀察名單")!.style.display, "");
+    assert.equal(reportPanel(doc, "🧭 多空名單")!.style.display, "");
     assert.equal(reportPanel(doc, "🏠 總覽")!.style.display, "none");
     assert.ok(!html.includes("終極選股池"));
   } finally { dom.window.close(); }

@@ -583,6 +583,9 @@ log "進度 1/5：已經抓回上市/上櫃資料，交易日 $(market_trading_d
 if stage_enabled fetch; then
   bash "$PROJECT_DIR/scripts/start-investor-conf.sh" | tee -a "$LOG_FILE" \
     || log "[warn] 法說會判讀背景啟動失敗；法說會子頁沿用上次結果"
+  # 合約負債一季抓一次，檔案大、官方伺服器慢，所以在背景抓、不等它
+  bash "$PROJECT_DIR/scripts/start-contract-liabilities.sh" | tee -a "$LOG_FILE" \
+    || log "[warn] 合約負債背景檢查啟動失敗；沿用上一季"
 fi
 
 # 漏跑的日子先補：收盤價、融資、市場情緒序列，並列出補不回來的選股池日期。
@@ -647,9 +650,6 @@ if stage_enabled fetch || ! aux_done_today; then
     || log "[warn] fetch-credit-spreads.ts failed; 信用利差略過，不影響台股報告" &
   AUX_PIDS="$AUX_PIDS $!"
   INTL_DATA_PIDS="$INTL_DATA_PIDS $!"
-  timed hedge-fund-watch run_tsx scripts/fetch-hedge-fund-watch.ts \
-    || log "[warn] fetch-hedge-fund-watch.ts failed; 避險基金警示沿用上次結果" &
-  AUX_PIDS="$AUX_PIDS $!"
   timed theme-radar run_tsx scripts/build-theme-radar.ts \
     || log "[warn] build-theme-radar.ts failed; 題材觀察欄位略過，不影響選股分數" &
   AUX_PIDS="$AUX_PIDS $!"
@@ -902,6 +902,11 @@ if stage_enabled finalize; then
     log "等待 RRG 族群強弱完成（finalizer 要用）"
     wait "$RRG_PID" 2>/dev/null || log "[warn] RRG 子行程非零結束；資金流向分級可能缺漏"
   fi
+  # 多空名單先算一次給定稿用。等大盤趨勢與除權息更新好才算，否則除息會被當成跌破月線；送出前會再算一次。
+  for _p in "$TREND_PID" "$WIDE_PID"; do
+    [ -z "$_p" ] || wait "$_p" 2>/dev/null || log "[warn] 盤勢輔助資料缺漏"
+  done
+  timed factor-board run_tsx scripts/build-factor-board.ts || log "[warn] build-factor-board.ts failed; 定稿不附多空名單"
   log "進度 3.9/5：組 analysis skeleton"
   if ! timed skeleton run_tsx scripts/build-analysis-skeleton.ts "$TASK_DIR" "$RESULT_DIR"; then
     log "build-analysis-skeleton.ts exited non-zero"
@@ -910,9 +915,6 @@ if stage_enabled finalize; then
   fi
 
   {
-    for pid in "$TREND_PID" "$WIDE_PID"; do
-      [ -z "$pid" ] || wait "$pid" || log "[warn] 盤勢輔助資料缺漏"
-    done
     if [ -n "$DRAFT_PID" ] && ! wait "$DRAFT_PID"; then
       log "[warn] Claude 底稿失敗，直接使用研究結果"
       rm -f "$DRAFT_FILE"
@@ -967,7 +969,7 @@ if stage_enabled finalize; then
   log "進度 4/5：finalizer 已產出 data/analysis-latest.json"
 
   # 弱勢族群不得列為可介入：要在選股池與網站之前改，三處才會一致
-  run_tsx scripts/enforce-sector-tier.ts || log "[warn] enforce-sector-tier.ts failed; 操作建議可能與族群分級矛盾"
+  run_tsx scripts/enforce-sector-tier.ts || log "[warn] enforce-sector-tier.ts failed; 只影響內部比較用的族群分數"
 
   # finalizer 自己寫 analysis-latest.json、不帶 intl；與 Claude runner 一樣在這裡併入國際情勢
   # （數字表 + 若有 data/tmp/intl-brief.txt 則含判讀）。缺這步時國際情勢分頁會整個消失。
@@ -987,7 +989,6 @@ if [ ! -f "$PROJECT_DIR/data/analysis-latest.json" ]; then
 fi
 
 if stage_enabled send; then
-  # 終極選股池：統合大戶/CB設質/法人/RRG/分類/動能，需要 analysis-latest.json，所以排在 send 階段開頭
   # 到這裡才收輔助資料。正常情況它們早在 research 那十幾分鐘裡跑完了，這個 wait 是零成本。
   if [ -n "$AUX_PIDS" ]; then
     log "進度 4.5/5：等背景輔助資料收尾"
@@ -1004,8 +1005,11 @@ if stage_enabled send; then
   fi
   run_tsx scripts/attach-kol.ts || log "[warn] attach-kol.ts failed"
 
-  timed stock-picks run_tsx scripts/build-stock-picks.ts || log "[warn] build-stock-picks.ts failed; 觀察名單分頁略過，不影響其他區塊"
-  # 等到 Opus 操作建議、選股池與當日 KOL 齊備，才做一次總結。
+  # 首頁與「多空名單」的唯一來源；輔助資料到齊後重算一次
+  timed factor-board run_tsx scripts/build-factor-board.ts || log "[warn] build-factor-board.ts failed; 首頁名單今天沒有資料"
+  # 舊選股池已從網站下架，只繼續記錄，供新舊規則比較
+  timed stock-picks run_tsx scripts/build-stock-picks.ts || log "[warn] build-stock-picks.ts failed; 舊選股池今天沒記錄"
+  # 等到 Opus 定稿、多空名單與當日 KOL 齊備，才做一次總結。
   if [ "${FINALIZER_OK:-1}" = 1 ]; then
     SUMMARY_FILE="$TMP_DIR/astra-summary.json"
     SUMMARY_PROMPT="$(mktemp "$TMP_DIR/astra-input-XXXXXX")" || exit 1
@@ -1019,15 +1023,13 @@ if stage_enabled send; then
     fi
     rm -f "$SUMMARY_PROMPT"
   fi
-  # 選股池前 5 檔深挖（新聞／公告／YouTube／社群）：背景跑、不等它，跑完自己重新發佈
+  # 做多名單前 5 檔深挖（新聞／公告／YouTube／社群）：背景跑、不等它，跑完自己重新發佈
   bash "$PROJECT_DIR/scripts/start-pick-deepdive.sh" --date "$(market_trading_date)" | tee -a "$LOG_FILE" \
     || log "[warn] pick-deepdive launcher failed"
   # 前 5 名前瞻追蹤（docs/wide-market-scan-conclusion.md）：只更新 data/stock-picks-backtest.json，失敗不影響報告
   timed picks-tracking run_tsx scripts/backtest-stock-picks.ts --quiet \
     || log "[warn] backtest-stock-picks.ts failed; 前 5 名追蹤略過"
   log "進度 5/5：開始產生 HTML（Codex 流程不寄信）"
-  timed strong-tracking run_tsx scripts/build-strong-tracking.ts \
-    || log "[warn] build-strong-tracking.ts failed; 強勢追蹤沿用上次結果"
   if ! timed send-report run_tsx scripts/send-report.ts data/analysis-latest.json --no-email; then
     log "send-report.ts --no-email exited non-zero"
     notify "每日股市報告 ❌" "報告分析成功，但 HTML 產出失敗。Log: $LOG_FILE"

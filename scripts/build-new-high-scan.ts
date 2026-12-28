@@ -9,7 +9,7 @@
  * 很久沒創高的第一根（前高 120～250 日前）反而最差，第一根黑 K 出場會虧，所以都不用。
  * 先做「前瞻追蹤」，兩種出場同時記紙上部位，不是下單訊號。
  *
- * 讀：data/market-latest.json（交易日、收盤對帳、成交值）、data/cache/close-*.json（初篩）、
+ * 讀：data/market-latest.json（交易日、收盤對帳、成交值）、本機收盤 lib/twse-closes.ts（初篩）、
  *     data/revenue-history（上市／上櫃別）、Yahoo 日線（還原）
  * 寫：data/new-high-scan-latest.json（HTML 由 build-strong-tracking.ts 合併產生）
  *     data/new-high-scan-history/<date>.json（每日訊號）、data/new-high-scan-positions.json（紙上部位）
@@ -20,6 +20,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { resolve } from "node:path";
 
 import { sma } from "./lib/pullback-signal";
+import { localCloseDates, localCloses } from "./lib/twse-closes";
 
 const ROOT = process.cwd();
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36";
@@ -119,10 +120,10 @@ async function main() {
     for (const [code, v] of Object.entries(readJson<{ stocks: Record<string, { m?: string }> }>(`data/revenue-history/${f}`)?.stocks ?? {})) if (v.m) marketOf.set(code, v.m);
 
   // 初篩：用本地全市場收盤快取，挑接近一年高點的普通股
-  const files = readdirSync(resolve(ROOT, "data/cache")).filter((f) => /^close-\d{8}\.json$/.test(f) && f.slice(6, 14) < ymd).sort();
+  const files = localCloseDates(ROOT).filter((d) => d < ymd);
   const hist: Record<string, number>[] = [];
-  for (let i = files.length - 1; i >= 0 && hist.length < LOOKBACK; i--) { const d = readJson<Record<string, number>>(`data/cache/${files[i]}`); if (d && Object.keys(d).length > 500) hist.push(d); }
-  if (hist.length < LOOKBACK) warnings.push(`本地收盤快取只有 ${hist.length} 個交易日（要 ${LOOKBACK}），初篩可能漏掉`);
+  for (let i = files.length - 1; i >= 0 && hist.length < LOOKBACK; i--) { const d = localCloses(files[i], ROOT); if (d && Object.keys(d).length > 500) hist.push(d); }
+  if (hist.length < LOOKBACK) warnings.push(`本機收盤只有 ${hist.length} 個交易日（要 ${LOOKBACK}），初篩可能漏掉`);
   const candidates = Object.entries(market.closeMap).filter(([code, c]) => {
     if (!/^[1-9]\d{3}$/.test(code) || !(c >= 10) || !((market.stockMap[code]?.amount ?? 0) >= PRE_MONEY)) return false;
     let m = 0; for (const d of hist) m = Math.max(m, d[code] ?? 0);

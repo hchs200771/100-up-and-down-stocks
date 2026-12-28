@@ -52,9 +52,11 @@ async function main() {
   }
   const byId = new Map(previous.map((article) => [article.id, article]));
   for (const article of incoming) if (!byId.has(article.id)) byId.set(article.id, article);
-  const articles = [...byId.values()].sort((a, b) => a.publishedAt.localeCompare(b.publishedAt));
+  const collected = [...byId.values()].sort((a, b) => a.publishedAt.localeCompare(b.publishedAt));
   const cached: ThemeTags = existsSync(tagPath) ? JSON.parse(readFileSync(tagPath, "utf8")) : {};
-  const tagged = await tagArticles(articles, cached);
+  const tagged = await tagArticles(collected, cached);
+  // 內文只給標題材用，標完就清掉：data/theme-radar 進版控（repo 公開），只留標題、來源與連結。
+  const articles = collected.map((a) => (Object.hasOwn(tagged.tags, a.id) ? { ...a, body: "" } : a));
   const cachedAliases: ThemeAliases = existsSync(aliasPath) ? JSON.parse(readFileSync(aliasPath, "utf8")) : {};
   const merged = await mergeThemes(tagged.tags, cachedAliases);
   const signals = scoreThemes(articles, tagged.tags, date, warnings, merged.aliases);

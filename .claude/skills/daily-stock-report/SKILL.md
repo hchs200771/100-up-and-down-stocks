@@ -8,7 +8,7 @@ description: 台股盤後分析工作流。抓當日漲跌幅前 100 名、用 C
 這個 Skill 取代了早期（已移除的）前端 App 裡呼叫 Gemini API 的邏輯。
 AI 的工作（分類、族群故事、盤後總結）由 Claude 在對話裡直接完成，不呼叫任何 LLM API。
 
-工作目錄：`/Users/huangguanxue/Desktop/Projects/100-up-and-down-stocks`
+工作目錄：這個 repo 的最上層（以下路徑都從這裡算起）
 
 ## 執行順序總覽（先讀這段，決定什麼跟什麼平行）
 
@@ -18,7 +18,7 @@ AI 的工作（分類、族群故事、盤後總結）由 Claude 在對話裡直
 |---|---|---|---|
 | A 主線 | Step 1 抓盤 → Step 2 讀記憶 → Step 3 分類 → Step 4 spawn workers | 立刻 | 全程 |
 | B 背景 script | Step 1.8 RRG 三支（依序 chain） | **t=0，跟 Step 1 同時**，不必等抓盤 | Step 6 assemble |
-| C 背景 script | Step 1.5 記分板、Step 1.6 國際數字、Step 1.65 信用利差、Step 1.66 指數貢獻、Step 1.67 集保、Step 1.68 融資選擇權、Step 1.69 選股池（互不相依，同時丟） | Step 1 一跑完 | 1.5 → Step 5 寫總結；1.6/1.65 → Step 4.5 國際 worker 與 Step 6 assemble；其餘 → Step 7 送報告時直接讀檔 |
+| C 背景 script | Step 1.5 記分板、Step 1.6 國際數字、Step 1.65 信用利差、Step 1.66 指數貢獻、Step 1.67 集保、Step 1.68 融資選擇權（互不相依，同時丟） | Step 1 一跑完 | 1.5 → Step 5 寫總結；1.6/1.65 → Step 4.5 國際 worker 與 Step 6 assemble；其餘 → Step 7 送報告時直接讀檔 |
 | D 背景 worker | Step 1.7 題材偵察、**Step 4.5 國際情勢 worker** | Step 1.6/1.65 一跑完（約 t+15s） | 1.7 → Step 3 分類；4.5 → Step 6 assemble |
 
 **具體怎麼做**：用 Bash tool 的 `run_in_background: true` 把 B 和 C 丟出去，主對話繼續往下跑 Step 2 / Step 3。**不要**用 `;` 或 `&&` 把互不相依的 script 串成一條 bash 依序執行——那等於自己放棄平行。
@@ -28,6 +28,7 @@ AI 的工作（分類、族群故事、盤後總結）由 Claude 在對話裡直
 - Step 1.8 三支彼此 chain（build → alerts → render），但整組**不依賴當日盤後資料**（只讀 `sector-baskets.json` + Yahoo），所以可以最早開跑。它是整條鏈最慢的一塊，排最後跑是今天最大的浪費來源
 - Step 1.7 題材偵察 worker 要在 Step 3 分類前寫完檔 → Step 1 一跑完就 spawn
 - **Step 4.5 國際情勢 worker 不要等 Step 4，Step 1.6/1.65 一跑完就 spawn**。它只讀 `intl-market-latest.json`／`credit-spreads-latest.json`，跟台股分類完全無關；而它是 sonnet、要讀框架檔又要 WebSearch，實測 148 秒、是全批 worker 裡最慢的一個。跟族群 worker 同批 spawn 會讓它變成 Step 6 的唯一瓶頸（2026-09-02 實測族群 worker 全部 75 秒內寫完，卻為了它多等 70 秒）
+- Step 1.69 多空名單要等 Step 1.5 寫好當日收盤價
 - Step 5 寫總結前要有 `scorecard.json` / `group-timeline.json`（水線 C）
 - Step 6 assemble 前要有全部 stories、`intl-brief.txt`、RRG alerts
 
@@ -112,7 +113,7 @@ FRED 有 T+1 時差，`asOf` 通常是前一個美國交易日。數字會經 `a
 
 ### 報告的「🏠 總覽」分頁
 
-`send-report.ts` 會自動把一個總覽分頁插到最前面，列出每個分頁**在回答什麼問題**（不是內容摘要），並給第一次看的人一條建議閱讀動線：市場總覽（含國際情勢） → 指數貢獻 → 上漲族群 → 族群輪動 → 操作建議。
+`send-report.ts` 會自動把一個總覽分頁插到最前面，列出每個分頁**在回答什麼問題**（不是內容摘要），並給第一次看的人一條建議閱讀動線：市場總覽（含國際情勢） → 族群輪動 → 指數貢獻 → 上漲族群 → 多空名單。
 
 兩個維護重點：
 
@@ -259,15 +260,15 @@ npx tsx scripts/fetch-tdcc-holders.ts && npx tsx scripts/build-tdcc-divergence.t
 - **融資序列的日期軸不一定跟微臺對齊**（來自不同檔案）。對不上的日子畫成**斷點，不要內插**。
 - 改欄位時，伺服器端的 SVG 與 JS 裡的 `paint()`／`row()` 要一起改——兩邊是各自獨立的繪製程式碼，改一邊不會報錯，只會讓信件版與網頁版長得不一樣。
 
-### Step 1.69 — 終極選股池（純 script，可跳過）
+### Step 1.69 — 多空名單（純 script，必跑）
 
 ```
-npx tsx scripts/build-stock-picks.ts
+npx tsx scripts/build-factor-board.ts
 ```
 
-**水線 C，背景執行**：與 Step 1.5／1.6／1.65／1.66／1.67／1.68 同批平行丟。它讀當日 `market-latest.json` 與大戶／CB 等訊號，輸出 `data/stock-picks-latest.json`，`send-report.ts` 據此產出「終極選股池」分頁。
+首頁的「可以買／不要買／放空」與「🧭 多空名單」分頁都讀它的輸出 `data/factor-board-latest.json`。因子規則與回測數字只寫在 `scripts/lib/factor-registry.ts`，總結與族群故事不要另外給買賣建議。
 
-**一定要在 Step 7 產 HTML 之前跑完。** 檔案裡的交易日與 `analysis.date` 不符時該分頁會被整個略過（2026-09-02 實測漏跑，信件少了這個分頁，只好補跑再重產一次網頁版）。
+**排在 Step 1.5 之後、Step 7 產 HTML 之前。** 它要用當日收盤價（Step 1.5 寫入 `data/price-history/`），沒跑的話首頁名單會是空的。
 
 ### Step 1.7 — 題材偵察 worker（背景 spawn，越早越好）
 
@@ -417,12 +418,9 @@ console.log(JSON.stringify({tradingDate: d.tradingDate, timestamp: d.timestamp, 
 rm -rf data/tmp/stories
 mkdir -p data/tmp/stories
 rm -f data/tmp/intl-brief.txt
-rm -f data/tmp/playbook.txt
 ```
 
 （`theme-scan.md` **不要**在這裡清——它是 Step 1.7 在更早就開始寫的當日產出；正確的清除時機是 Step 1.7 spawn 之前 `rm -f data/tmp/theme-scan.md`。）
-
-（`playbook.txt` 是 shell 管線 finalizer 的產物；互動流程不產它，但若留著舊檔，assemble 會把前一天的操作建議混進今天的報告，一定要清。）
 
 再用 Write 寫：
 

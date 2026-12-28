@@ -47,7 +47,7 @@ function home() {
   const links = ast.statements.filter((n) => ts.isVariableStatement(n) && /^const (YAHOO_QUOTE|CHART_LINKS)\b/.test(n.getText(ast)));
   const summary = ast.statements.find((n) => ts.isFunctionDeclaration(n) && n.name?.text === "renderSummaryParagraphs")!;
   const js = ts.transpileModule([...links, summary, node].map((n) => n.getText(ast)).join("\n"), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
-  const render = runInNewContext(`${js}\nrenderHome`, { escHtml: (s: string) => s, readDataJson: () => null, renderMarketRegime: () => "", renderHoldingLevel: () => "", renderDecisionBoard: () => "", renderMoneyFlow: () => "", renderFocus: () => "" });
+  const render = runInNewContext(`${js}\nrenderHome`, { escHtml: (s: string) => s, readDataJson: () => null, renderMarketRegime: () => "", renderHoldingLevel: () => "", renderToday: (_b: unknown, _c: unknown, story = "") => story, decisionFlow: () => "", decisionRegime: () => "", renderMoneyFlow: () => "", renderFocus: () => "" });
   return render({ a: { date: "2026-11-03", summary: "摘要" }, tabs: [] });
 }
 
@@ -66,7 +66,7 @@ test("rendered home includes top audio player, subscription and Media Session su
   }
 });
 
-test("home audio shows only matching date and reports missing current audio as no audio today", async () => {
+test("home audio shows only matching date and hides the box when there is no audio today", async () => {
   for (const state of ["current", "old", "future", "failed"]) {
     const dom = new JSDOM(home(), { url: "https://example.org/", runScripts: "outside-only" });
     try {
@@ -78,7 +78,7 @@ test("home audio shows only matching date and reports missing current audio as n
       await new Promise((r) => setTimeout(r, 0));
       const box = dom.window.document.querySelector<HTMLElement>("#daily-audio")!;
       if (state === "current") { assert.equal(box.hidden, false); assert.ok(box.textContent?.includes("約 12 分鐘")); }
-      else { assert.equal(box.hidden, false); assert.ok(box.textContent?.includes("今天沒有語音版")); assert.equal(dom.window.document.querySelector("audio")!.hidden, true); }
+      else assert.equal(box.hidden, true);
     } finally {
       dom.window.close();
     }

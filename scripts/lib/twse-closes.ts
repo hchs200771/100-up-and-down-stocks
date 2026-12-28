@@ -9,12 +9,33 @@
  * 這支把抓取獨立出來，讓 backfill-price-history.ts 可以事後補洞，
  * 回測腳本也共用同一份（原本各寫一份）。
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const CACHE_DIR = "data/cache";
 /** 一天的全市場收盤是固定不變的歷史資料，抓過就不用再抓 */
 const cachePath = (root: string, date: string) => resolve(root, CACHE_DIR, `close-${date}.json`);
+/** 進版控的逐日收盤；換一台機器時 data/cache 是空的，靠這份接手 */
+const HISTORY_DIR = "data/price-history";
+
+/** 四碼股票要有 1,500 檔以上才算上市、上櫃都齊（2024-12～2026-05 曾有 240 天只存到半個市場） */
+export const isCompleteDay = (closes: Record<string, number>) => Object.keys(closes).filter((c) => /^\d{4}$/.test(c)).length >= 1500;
+
+/**
+ * 本機已有的某日收盤（YYYYMMDD）；都沒有回傳 null，不連網。
+ * 進版控的 data/price-history 優先，每台電腦才會算出一樣的結果；沒有或只有半個市場時才看快取。
+ */
+export function localCloses(date: string, root = process.cwd()): Record<string, number> | null {
+  const read = (path: string): Record<string, number> | null => existsSync(path) ? JSON.parse(readFileSync(path, "utf-8")) : null;
+  const tracked = read(resolve(root, HISTORY_DIR, `${date.slice(0, 4)}-${date.slice(4, 6)}-${date.slice(6, 8)}.json`));
+  return tracked && isCompleteDay(tracked) ? tracked : read(cachePath(root, date)) ?? tracked;
+}
+
+/** 本機有收盤的日期（YYYYMMDD，由舊到新），快取與 data/price-history 合併 */
+export function localCloseDates(root = process.cwd()): string[] {
+  const names = (dir: string, re: RegExp) => (existsSync(resolve(root, dir)) ? readdirSync(resolve(root, dir)) : []).flatMap((f) => { const m = f.match(re); return m ? [m.slice(1).join("")] : []; });
+  return [...new Set([...names(CACHE_DIR, /^close-(\d{8})\.json$/), ...names(HISTORY_DIR, /^(\d{4})-(\d{2})-(\d{2})\.json$/)])].sort();
+}
 
 const num = (v: unknown): number => {
   const n = Number(String(v ?? "").replace(/,/g, "").replace(/<[^>]*>/g, "").trim());
@@ -43,7 +64,8 @@ async function fetchText(url: string, attempts = 3): Promise<string> {
 export async function closesOn(date: string, root = process.cwd()): Promise<Record<string, number>> {
   mkdirSync(resolve(root, CACHE_DIR), { recursive: true });
   const cache = cachePath(root, date);
-  if (existsSync(cache)) return JSON.parse(readFileSync(cache, "utf-8"));
+  const local = localCloses(date, root);
+  if (local && (existsSync(cache) || isCompleteDay(local))) return local;
 
   const out: Record<string, number> = {};
   let twN = 0;

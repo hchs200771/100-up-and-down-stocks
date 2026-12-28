@@ -61,7 +61,8 @@ function main() {
   const out = path.resolve(process.argv[2] ?? path.join(ROOT, "data/factor-lab.html"));
   const experiments = validate(JSON.parse(fs.readFileSync(path.join(LAB, "experiments.json"), "utf8")));
   const svgs = new Map<string, string>();
-  for (const e of experiments)
+  const visible = experiments.filter(e => e.verdict !== "不成立");
+  for (const e of visible)
     for (const c of [...(e.charts ?? []), ...(e.sections ?? []).flatMap((part) => part.charts ?? [])]) {
       const file = path.join(LAB, "charts", e.id, c.file);
       if (!fs.existsSync(file)) fail(`${e.id}: 找不到圖檔 ${path.relative(ROOT, file)}`);
@@ -70,7 +71,7 @@ function main() {
   const html = renderFactorLabPage(experiments, svgs);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, html);
-  console.log(`[factor-lab] ${experiments.length} 個實驗、${svgs.size} 張圖 → ${path.relative(ROOT, out)} (${(html.length / 1024).toFixed(0)} KB)`);
+  console.log(`[factor-lab] ${visible.length} 個實驗、${svgs.size} 張圖 → ${path.relative(ROOT, out)} (${(html.length / 1024).toFixed(0)} KB)`);
 }
 
 main();

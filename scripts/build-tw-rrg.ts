@@ -12,6 +12,7 @@ import fs from 'fs';
 import path from 'path';
 
 import { twIso, fmtTw } from "./lib/time";
+import { localCloses } from "./lib/twse-closes";
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36';
 const WINDOWS = [120, 60, 20];
 const TAIL_POINTS = 45;
@@ -348,6 +349,12 @@ async function main() {
   // 不補的話：只要有【一檔】成分股在 Yahoo 落檔較慢，全部 25 個族群的最新一天就會一起消失
   // ——實際發生過（寶雅 5904 慢一天，整份 RRG 就停在前一個交易日）。
   const MAX_FFILL = 3;
+  // 官方收盤表當天也沒有這檔＝停牌，不是 Yahoo 落後，就一路沿用停牌前的價格；
+  // 否則一檔長期停牌會讓整份 RRG 永遠停在第 3 天（2026-12 的台揚 2314）。
+  const halted = (code: string, d: string) => {
+    const closes = localCloses(d.replaceAll('-', ''));
+    return closes !== null && closes[code] == null;
+  };
   const filledOn: Record<string, number> = {}; // 日期 -> 有幾檔是補出來的
   {
     const axis = Object.keys(benchPrices).sort();
@@ -359,7 +366,7 @@ async function main() {
         if (p[d] != null) {
           prev = p[d];
           gap = 0;
-        } else if (prev != null && gap < MAX_FFILL) {
+        } else if (prev != null && (gap < MAX_FFILL || halted(code, d))) {
           p[d] = prev;
           gap++;
           filledOn[d] = (filledOn[d] || 0) + 1;

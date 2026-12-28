@@ -130,6 +130,8 @@ timed() {
 # 用空白分隔字串而不是陣列：macOS 內建 bash 3.2 對空陣列 + set -u 會炸。
 AUX_PIDS=""
 RRG_PID=""
+TREND_PID=""
+WIDE_PID=""
 
 
 kill_tree() {
@@ -464,6 +466,9 @@ if stage_enabled fetch; then
   # 不等它）。它每判讀完一場就更新 data/investor-conf.html，publish 當下跑到哪就發佈到哪，剩下的下次補。
   bash "$PROJECT_DIR/scripts/start-investor-conf.sh" | tee -a "$LOG_FILE" \
     || log "[warn] 法說會判讀背景啟動失敗；法說會子頁沿用上次結果"
+  # 合約負債一季抓一次，檔案大、官方伺服器慢，所以在背景抓、不等它
+  bash "$PROJECT_DIR/scripts/start-contract-liabilities.sh" | tee -a "$LOG_FILE" \
+    || log "[warn] 合約負債背景檢查啟動失敗；沿用上一季"
   rm -f "$AUX_DONE_FILE"
   mark_stage_done fetch
 fi
@@ -483,6 +488,7 @@ if stage_enabled fetch || ! aux_done_today; then
   AUX_PIDS="$AUX_PIDS $!"
   timed taiex-trend run_tsx scripts/build-taiex-trend.ts \
     || log "[warn] build-taiex-trend.ts failed; 大盤趨勢區塊略過，不影響其他區塊" &
+  TREND_PID=$!
   AUX_PIDS="$AUX_PIDS $!"
   timed margin-options run_tsx scripts/fetch-margin-options.ts \
     || log "[warn] fetch-margin-options.ts failed; 融資與外資選擇權區塊略過，不影響其他區塊" &
@@ -500,6 +506,7 @@ if stage_enabled fetch || ! aux_done_today; then
   # 原本是一次性快照，停在 2026-09-30 沒人更新。每天增量補，失敗只 warn，隔天自動補齊。
   timed wide-market-daily bash "$PROJECT_DIR/scripts/update-wide-market-daily.sh" \
     || log "[warn] update-wide-market-daily.sh failed; 全市場研究資料今天沒更新，明天會補" &
+  WIDE_PID=$!
   AUX_PIDS="$AUX_PIDS $!"
   # 板塊熱圖：每天都要跑，因為 ETF 淨流量是靠自己累積的股數快照跨日相減算出來的，
   # 漏跑一天就少一筆基準（fetch-sector-flows.ts）。
@@ -514,9 +521,6 @@ if stage_enabled fetch || ! aux_done_today; then
   AUX_PIDS="$AUX_PIDS $!"
   timed credit-spreads run_tsx scripts/fetch-credit-spreads.ts \
     || log "[warn] fetch-credit-spreads.ts failed; 信用利差略過，不影響台股報告" &
-  AUX_PIDS="$AUX_PIDS $!"
-  timed hedge-fund-watch run_tsx scripts/fetch-hedge-fund-watch.ts \
-    || log "[warn] fetch-hedge-fund-watch.ts failed; 避險基金警示沿用上次結果" &
   AUX_PIDS="$AUX_PIDS $!"
   timed theme-radar run_tsx scripts/build-theme-radar.ts \
     || log "[warn] build-theme-radar.ts failed; 題材觀察欄位略過，不影響選股分數" &
@@ -835,6 +839,11 @@ if stage_enabled finalize; then
     log "等待 RRG 族群強弱完成（finalizer 要用）"
     wait "$RRG_PID" 2>/dev/null || log "[warn] RRG 子行程非零結束；資金流向分級可能缺漏"
   fi
+  # 多空名單先算一次給定稿用。等大盤趨勢與除權息更新好才算，否則除息會被當成跌破月線；送出前會再算一次。
+  for _p in "$TREND_PID" "$WIDE_PID"; do
+    [ -z "$_p" ] || wait "$_p" 2>/dev/null || log "[warn] 盤勢輔助資料缺漏"
+  done
+  timed factor-board run_tsx scripts/build-factor-board.ts || log "[warn] build-factor-board.ts failed; 定稿不附多空名單"
   log "進度 3.9/5：組 analysis skeleton"
   if ! timed skeleton run_tsx scripts/build-analysis-skeleton.ts "$TASK_DIR" "$RESULT_DIR"; then
     log "build-analysis-skeleton.ts exited non-zero"
@@ -880,7 +889,7 @@ if stage_enabled finalize; then
   log "進度 4/5：finalizer 已產出 data/analysis-latest.json"
 
   # 弱勢族群不得列為可介入：要在選股池與網站之前改，三處才會一致
-  run_tsx scripts/enforce-sector-tier.ts || log "[warn] enforce-sector-tier.ts failed; 操作建議可能與族群分級矛盾"
+  run_tsx scripts/enforce-sector-tier.ts || log "[warn] enforce-sector-tier.ts failed; 只影響內部比較用的族群分數"
 
   # finalizer 自己寫 analysis-latest.json、不走 assemble，所以這裡再把國際情勢併進 intl 欄位
   run_tsx scripts/attach-intl.ts || log "[warn] attach-intl.ts failed; 報告將沒有國際區塊"
@@ -916,10 +925,12 @@ if stage_enabled send; then
   fi
   run_tsx scripts/attach-kol.ts || log "[warn] attach-kol.ts failed"
 
-  # 選股池吃 analysis + scorecard + RRG + 設質CB，必須排在它們全部產出之後、送信之前。
+  # 首頁與「多空名單」的唯一來源；輔助資料到齊後重算一次
+  timed factor-board run_tsx scripts/build-factor-board.ts || log "[warn] build-factor-board.ts failed; 首頁名單今天沒有資料"
+  # 舊選股池已從網站下架，只繼續記錄，供新舊規則比較
   timed stock-picks run_tsx scripts/build-stock-picks.ts \
-    || log "[warn] build-stock-picks.ts failed; 觀察名單分頁略過，不影響其他區塊"
-  # 選股池前 5 檔深挖（新聞／公告／YouTube／社群）：背景跑、不等它，跑完自己重新發佈
+    || log "[warn] build-stock-picks.ts failed; 舊選股池今天沒記錄"
+  # 做多名單前 5 檔深挖（新聞／公告／YouTube／社群）：背景跑、不等它，跑完自己重新發佈
   bash "$PROJECT_DIR/scripts/start-pick-deepdive.sh" --date "$(market_trading_date)" | tee -a "$LOG_FILE" \
     || log "[warn] pick-deepdive launcher failed"
   # 前 5 名前瞻追蹤（docs/wide-market-scan-conclusion.md）：只更新 data/stock-picks-backtest.json，失敗不影響報告
@@ -931,8 +942,6 @@ if stage_enabled send; then
   # 避免把還沒比對過的報告直接送進信箱與 GitHub Pages。
   # 這裡不能只靠外面 unset GAS_WEBHOOK_URL：上面的 .env.local 是 set -a source，會蓋回來。
   # 2026-09-14 起使用者要求不再寄信，一律只產 HTML 給 publish 用。
-  timed strong-tracking run_tsx scripts/build-strong-tracking.ts \
-    || log "[warn] build-strong-tracking.ts failed; 強勢追蹤沿用上次結果"
   if ! timed send-report run_tsx scripts/send-report.ts data/analysis-latest.json --no-email; then
     log "send-report.ts --no-email exited non-zero"
     notify "每日股市報告 ❌" "報告產出成功，但 HTML 預覽失敗。Log: $LOG_FILE"

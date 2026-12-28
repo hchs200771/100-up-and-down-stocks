@@ -24,17 +24,16 @@ const snapshot = (): DeepdiveSnapshot => ({ date: "2026-11-02", generatedAt: "20
     { pick: { ...pick("2317", 80), side: "short" }, status: "pending", analysis: null, error: "" },
     { pick: { ...pick("2454", 70), side: "long" }, status: "failed", analysis: null, error: "worker timeout (600s)" }] });
 
-test("top five merges long/short by score, preserves side and signals without mutating inputs", () => {
-  const input = { long: [pick("1", 30), pick("2", 95), pick("3", 70)], short: [pick("4", 99), pick("5", 80), pick("6", 60), pick("7", 50)] };
-  const before = structuredClone(input);
-  const selected = selectTopPicks(input);
-  assert.deepEqual(selected.map((p) => [p.code, p.score, p.side]), [["4", 99, "short"], ["2", 95, "long"], ["5", 80, "short"], ["3", 70, "long"], ["6", 60, "short"]]);
-  assert.deepEqual(selected[0].signals, input.short[0].signals);
-  assert.deepEqual(input, before);
-  assert.deepEqual(selectTopPicks({}), []);
-  assert.equal(selectTopPicks({ short: [pick("1", 1)] }).length, 1);
-  assert.deepEqual(selectTopPicks({ long: [pick("1", 1)], short: [pick("2", 1)] }).map((p) => p.code), ["1", "2"]);
-  assert.throws(() => selectTopPicks({ long: [{ ...pick("1", 1), score: NaN }] }), /Invalid pick/);
+test("前五檔依做多名單原順序，保留訊號，不重排", () => {
+  const long = Array.from({length:6},(_,i)=>({code:String(i+1),name:"公司",industry:"電子",close:100,
+    ma20:95,ma60:null,money20:1e8,fromHigh:null,alerts:[],events:[],brokers:[],days:1,futures:null,
+    reasons:[{id:"rev_core",text:"營收成長"}],confirms:i ? ["near_high"] : []}));
+  const selected = selectTopPicks({long});
+  assert.deepEqual(selected.map(p=>p.code),["1","2","3","4","5"]);
+  assert.ok(selected.every(p=>p.side==="long"));
+  assert.match(JSON.stringify(selected[1].signals),/接近一年高點/);
+  assert.deepEqual(selectTopPicks({long:[]}),[]);
+  assert.throws(()=>selectTopPicks({long:[{...long[0],code:"../"}]}),/Invalid pick/);
 });
 
 test("builds the real worker prompt offline with trading date and original signals", () => {
@@ -61,7 +60,7 @@ test("schema validation rejects missing fields, enums, extra keys, malformed URL
 test("renderer includes shared nav, research sections, safe links and partial failure states", () => {
   const html = renderPickDeepdivePage(snapshot());
   assert.ok(html.includes(renderSubpageNav("pick-deepdive.html")));
-  for (const text of ["短期（1–4 週）", "長期（1–4 季）", "已反映", "未反映", "波動帶", "方向與部位態度", "失效條件", "社群／YouTube", "來源涵蓋與限制", "研究中", "研究失敗", "今天沒有完成研究", "完成 1/3", "整理他人觀點與公開資訊，不是投資建議", "prefers-color-scheme:dark"]) assert.ok(html.includes(text), text);
+  for (const text of ["短期（1–4 週）", "長期（1–4 季）", "已反映", "未反映", "波動帶", "方向與部位態度", "失效條件", "社群／YouTube", "來源涵蓋與限制", "研究中", "今天沒有資料", "今天沒有完成研究", "完成 1/3", "整理他人觀點與公開資訊，不是投資建議", "prefers-color-scheme:dark"]) assert.ok(html.includes(text), text);
   assert.ok(!html.includes("worker timeout"), "內部錯誤訊息不可公開");
   assert.ok(html.includes("https://example.com/ir?a=1&amp;b=2"));
   assert.ok(html.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
@@ -69,7 +68,7 @@ test("renderer includes shared nav, research sections, safe links and partial fa
   const unsafe = snapshot();
   unsafe.items[0].analysis!.catalysts[0].url = "javascript:alert(1)";
   assert.ok(!renderPickDeepdivePage(unsafe).includes('href="javascript:'));
-  assert.ok(renderPickDeepdivePage({ ...snapshot(), items: [] }).includes("無候選標的"));
+  assert.ok(renderPickDeepdivePage({ ...snapshot(), items: [] }).includes("今天沒有資料"));
 });
 
 test("fixture snapshot writes latest, dated history and refreshed partial HTML without workers", () => {
