@@ -33,7 +33,7 @@ npm run report    # 自動安裝套件、同步最新資料，再跑完整流程
 
 | 要搬的東西 | 位置 | 沒搬會怎樣 |
 | --- | --- | --- |
-| 環境變數 | `.env.local` | `SITE_PASSWORD` 沒設：交易檢討頁沿用上一版。`GROQ_API_KEY` 沒設：沒有字幕的 Podcast、法說會影音不會轉成文字 |
+| 環境變數 | `.env.local` | `SITE_PASSWORD` 沒設：交易檢討頁沿用上一版。`GROQ_API_KEY` 沒設：沒有字幕的 Podcast、法說會影音不會轉成文字。`KGI_FUT_PDF_PASSWORD` 沒設：讀不到凱基買賣報告書，期貨成交要手動記 |
 | 私人持倉與檢討 | `data/trade-discipline.json`、`data/trade-review-latest.json`、`data/holdings-*-latest.json`、`data/position-analysis.json`、`data/audio-private/` | 交易檢討頁不會更新，其他頁面不受影響 |
 | 代理的個人 skill 與記憶 | `~/.claude/skills/`、`~/.codex/skills/`、`~/.claude/projects/<專案>/memory/`（`<專案>` 是專案路徑把 `/` 換成 `-`，換路徑要改名） | 持股健檢、記帳等對話流程不記得你的規則 |
 | 登入狀態 | Claude Code、Codex、GitHub SSH 金鑰、`gh`、Notion connector、Chrome 的 X 與財報狗 | `npm run doctor` 會檢查前四項 |
