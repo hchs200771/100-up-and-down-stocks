@@ -38,6 +38,17 @@ test("原順序、晚到觸發、前五日與今日，合併同名分點", () =>
   for (const value of ["1234", "5678", "4444", "4321", "5555", "8888", "7777", "9876", "suggestedStop", "close"]) assert.equal(text.includes(value), false, value);
 });
 
+test("已觸發停損排在輸出最前面；技術日期不符的不列", () => {
+  const input = fixture();
+  (input.tech.holdings[0] as any).stopStatus = "已觸發";
+  (input.tech.holdings[1] as any).stopStatus = "未設停損";
+  (input.tech.holdings[2] as any).stopStatus = "已觸發";
+  const result = prepareHoldingsReview(input);
+  assert.deepEqual(Object.keys(result).slice(0, 3), ["date", "mustExit", "noStop"]);
+  assert.deepEqual(result.mustExit, ["2330 2330（多）"]);
+  assert.deepEqual(result.noStop, ["2330 2330（空）"]);
+});
+
 test("缺值、舊日期與未知分點狀態不誤判", () => {
   const input = fixture();
   input.broker.items[0].net = null as any;
