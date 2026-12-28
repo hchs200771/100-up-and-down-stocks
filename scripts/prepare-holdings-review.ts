@@ -90,7 +90,9 @@ export function prepareHoldingsReview(input: Input) {
       institutions: { daily: institution(chipOk ? chip.institutions?.daily : null), fiveDay: institution(chipOk ? chip.institutions?.fiveDay : null) }, brokers,
     };
   });
-  return { date, holdings };
+  const names = (status: string) => holdings.filter((h) => h.stopStatus === status).map((h) => `${h.code} ${h.name}（${h.direction}）`);
+  // 放在最前面：每日功課先回報必須出場的，再看其他檢查。
+  return { date, mustExit: names("已觸發"), noStop: names("未設停損"), holdings };
 }
 
 export function loadHoldingsReview(root = process.cwd()) {

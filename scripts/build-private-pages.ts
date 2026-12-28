@@ -9,6 +9,7 @@ import dotenv from "dotenv";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { renderPrivatePage } from "./lib/private-page";
+import { stopAlertHtml, stopLevel } from "./lib/stop-alert";
 
 dotenv.config({ path: resolve(process.cwd(), ".env.local"), quiet: true });
 
@@ -21,6 +22,8 @@ interface TradeReviewItem {
   stop?: string;
   /** 停損狀態：「已觸發」、「距 3.5%」、「未設」等，由寫檔的人依收盤判定 */
   stopStatus?: string;
+  /** Notion「條件單已掛」：true／false；沒同步就不寫 */
+  stopOrder?: boolean;
   /** 距月線（MA20）%，取自 holdings-tech-check 的 ma20Pct，例如「+3.2%」「−5.8%」；回測顯示月線出場是主要報酬來源 */
   ma20?: string;
   exitWarning?: string;
@@ -75,8 +78,6 @@ function reviewHtml(r: TradeReview | null, d: TradeDiscipline | null): string {
   if (!r || (!r.trades?.length && !r.holdings?.length && !r.summary)) {
     return `${RELOCK}<h1>📒 交易檢討</h1>${pinned}<p class="note">目前沒有檢討資料。</p>`;
   }
-  const stopLevel = (it: TradeReviewItem) =>
-    it.stopStatus?.includes("觸發") ? "hit" : !it.stop || it.stop === "未設" || it.stopStatus?.includes("未設") ? "none" : "ok";
   const stopBadge = (it: TradeReviewItem) =>
     it.stop || it.stopStatus
       ? `<span class="chip">停損 ${esc(it.stop ?? "未設")}${it.stopStatus ? `｜${esc(it.stopStatus)}` : ""}</span>`
@@ -88,7 +89,7 @@ function reviewHtml(r: TradeReview | null, d: TradeDiscipline | null): string {
     const note = para(it.note).replaceAll("距二十日支撐", "距近 20 個交易日最低收盤價").replaceAll("距二十日壓力", "距近 20 個交易日最高收盤價");
     return `<div class="card stopcard-${stopLevel(it)}"><div class="t">${stopBadge(it)}${esc(it.name)}${tags}</div><div class="body">${note}</div></div>`;
   };
-  // 區塊順序：置頂紀律 → 持倉健檢 → 停損一覽 → 摘要 → 本期進出場；停損列依已觸發、未設、其他排序。
+  // 區塊順序：停損警示 → 置頂紀律 → 持倉健檢 → 停損一覽 → 摘要 → 本期進出場；停損列依已觸發、未設、其他排序。
   const order = { hit: 0, none: 1, ok: 2 } as const;
   const stops = (r.holdings ?? []).filter((it) => it.stop || it.stopStatus)
     .sort((a, b) => order[stopLevel(a)] - order[stopLevel(b)]);
@@ -100,6 +101,7 @@ function reviewHtml(r: TradeReview | null, d: TradeDiscipline | null): string {
   const block = (title: string, list?: TradeReviewItem[]) => (list?.length ? `<h2>${title}</h2>${list.map(card).join("")}` : "");
   return `${RELOCK}<h1>📒 交易檢討</h1>
 <p class="sub">${esc(r.date)}</p>
+${stopAlertHtml(r.holdings)}
 ${pinned}
 ${block("持倉健檢", r.holdings)}
 ${stopTable}
