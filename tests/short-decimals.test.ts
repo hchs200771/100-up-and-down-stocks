@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { shortDecimals } from "../scripts/lib/short-decimals.mjs";
@@ -21,12 +21,18 @@ test("指令列只輸出結果，不改原檔", () => {
   assert.equal(readFileSync(file, "utf8"), "x 1.23456789\n");
 });
 
-test("shell 流程每個帶資料的 claude -p 都經過縮小數", () => {
-  for (const [name, count] of [["run-daily-report-codex-parallel", 2], ["run-daily-report-claude", 3],
-    ["run-claude-controller-batches", 1], ["run-claude-group-workers", 1]] as const) {
-    const text = readFileSync(`scripts/${name}.sh`, "utf8");
-    assert.equal(text.split("short-decimals.mjs").length - 1, count, name);
+test("scripts/*.sh 每個讀 prompt 檔的 claude -p 都經過縮小數", () => {
+  let calls = 0;
+  for (const name of readdirSync("scripts").filter((f) => f.endsWith(".sh"))) {
+    // 續行併成一行，再逐一檢查；新增呼叫不用回來改這個測試。
+    const lines = readFileSync(`scripts/${name}`, "utf8").replace(/\\\n\s*/g, " ").split("\n");
+    for (const line of lines) {
+      if (!/^\s*claude -p\b/.test(line)) continue;
+      calls++;
+      assert.match(line, /short-decimals\.mjs/, `${name}: ${line.trim().slice(0, 120)}`);
+    }
   }
+  assert.ok(calls >= 8, `只找到 ${calls} 個呼叫，偵測規則可能失效`);
 });
 
 test("題材標註只送短序號，回來對應原文章 id", async () => {
