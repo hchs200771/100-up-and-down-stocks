@@ -5,6 +5,7 @@ Node/TypeScript automation flow for Taiwan stock-market reports.
 ## Commands
 
 - Type check: `npm run lint`
+- Type check + tests (run before every code commit): `npm run check`
 - Daily report: `npm run report`
 - New machine or broken environment: `npm run doctor` (read-only check of tools, logins and data)
 - Rebuild today's long/avoid lists only: `npm run report:board`
