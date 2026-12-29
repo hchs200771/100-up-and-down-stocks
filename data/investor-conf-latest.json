@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T23:42:04+08:00",
+ "generatedAt": "2026-12-29T08:29:34+08:00",
  "date": "2026-12-28",
  "from": "2026-12-22",
  "model": "claude-opus-5-5",
@@ -415,9 +415,9 @@
    },
    "transcript": {
     "minutes": 0,
-    "chars": 4415,
-    "source": "fugle",
-    "url": "https://blog.fugle.tw/post/earnings-call-2367-2026-12-23"
+    "chars": 16525,
+    "source": "statementdog",
+    "url": "https://statementdog.com/analysis/2367/earnings-calls/686"
    },
    "videoStatus": "ok",
    "deckStatus": "ok",
@@ -477,12 +477,13 @@
     "tone": "轉佳",
     "evidence": "富果整理"
    },
+   "analysisError": "sonnet exit 1: ",
    "analyzedAt": "2026-12-24T23:56:50+08:00",
    "model": "gpt-6.1-terra",
    "analyzedEvidence": 3,
    "firstSeen": "2026-12-24T00:32:38+08:00",
-   "state": "done",
-   "pendingNote": ""
+   "state": "partial",
+   "pendingNote": "財報狗整理待重新判讀"
   },
   {
    "key": "3289-2026-12-23",
@@ -3879,9 +3880,9 @@
    },
    "transcript": {
     "minutes": 0,
-    "chars": 2483,
-    "source": "fugle",
-    "url": "https://blog.fugle.tw/post/earnings-call-2426-2026-12-23"
+    "chars": 3177,
+    "source": "statementdog",
+    "url": "https://statementdog.com/analysis/2426/earnings-calls/681"
    },
    "videoStatus": "ok",
    "deckStatus": "ok",
@@ -3932,12 +3933,13 @@
     "tone": "持平",
     "evidence": "富果整理"
    },
+   "analysisError": "sonnet exit 1: ",
    "analyzedAt": "2026-12-24T23:57:02+08:00",
    "model": "gpt-6.1-terra",
    "analyzedEvidence": 3,
    "firstSeen": "2026-12-24T00:32:38+08:00",
-   "state": "done",
-   "pendingNote": ""
+   "state": "partial",
+   "pendingNote": "財報狗整理待重新判讀"
   },
   {
    "key": "2485-2026-12-23",
@@ -4022,6 +4024,7 @@
     "tone": "轉差",
     "evidence": "富果整理"
    },
+   "analysisError": "sonnet exit 1: ",
    "analyzedAt": "2026-12-24T23:57:04+08:00",
    "model": "gpt-6.1-terra",
    "analyzedEvidence": 2,
@@ -4104,6 +4107,7 @@
     "tone": "持平",
     "evidence": "富果整理"
    },
+   "analysisError": "sonnet exit 1: ",
    "analyzedAt": "2026-12-24T23:57:30+08:00",
    "model": "gpt-6.1-terra",
    "analyzedEvidence": 2,
@@ -4222,9 +4226,9 @@
    },
    "transcript": {
     "minutes": 0,
-    "chars": 3969,
-    "source": "fugle",
-    "url": "https://blog.fugle.tw/post/earnings-call-3694-2026-12-23"
+    "chars": 16799,
+    "source": "statementdog",
+    "url": "https://statementdog.com/analysis/3694/earnings-calls/684"
    },
    "videoStatus": "ok",
    "deckStatus": "ok",
@@ -4281,12 +4285,13 @@
     "tone": "持平",
     "evidence": "富果整理"
    },
+   "analysisError": "sonnet exit 1: ",
    "analyzedAt": "2026-12-24T23:58:18+08:00",
    "model": "gpt-6.1-terra",
    "analyzedEvidence": 2,
    "firstSeen": "2026-12-24T00:32:38+08:00",
-   "state": "done",
-   "pendingNote": ""
+   "state": "partial",
+   "pendingNote": "財報狗整理待重新判讀"
   },
   {
    "key": "4178-2026-12-23",
@@ -5002,7 +5007,7 @@
     "imageHeavy": false
    },
    "transcript": null,
-   "videoStatus": "等待財報狗／富果整理",
+   "videoStatus": "超過執行時間，下次轉",
    "deckStatus": "ok",
    "context": {
     "revenue": "2026-11 月營收 275 百萬元，YoY +94%，MoM -2%，累計 YoY +46%，YoY 94%，連9月YoY成長，同期歷史新高，比前三月加速 8pp",
@@ -5058,7 +5063,7 @@
    "analyzedEvidence": 1,
    "firstSeen": "2026-12-24T00:32:38+08:00",
    "state": "partial",
-   "pendingNote": "等待財報狗／富果整理"
+   "pendingNote": "影音：超過執行時間，下次轉"
   },
   {
    "key": "6177-2026-12-23",
@@ -5080,7 +5085,7 @@
     "imageHeavy": false
    },
    "transcript": null,
-   "videoStatus": "等待財報狗／富果整理",
+   "videoStatus": "超過執行時間，下次轉",
    "deckStatus": "ok",
    "context": {
     "revenue": "2026-11 月營收 312 百萬元，YoY -17%，MoM -25%，累計 YoY +264%",
@@ -6047,7 +6052,7 @@
     "imageHeavy": false
    },
    "transcript": null,
-   "videoStatus": "處理中",
+   "videoStatus": "超過執行時間，下次轉",
    "deckStatus": "ok",
    "context": {
     "revenue": "2026-11 月營收 2,396 百萬元，YoY +313%，MoM -4%，累計 YoY +37%",
@@ -6109,7 +6114,7 @@
    "analyzedEvidence": 1,
    "firstSeen": "2026-12-22T23:19:46+08:00",
    "state": "partial",
-   "pendingNote": "影音轉文字中"
+   "pendingNote": "影音：超過執行時間，下次轉"
   },
   {
    "key": "2753-2026-12-22",
@@ -7489,7 +7494,7 @@
     "imageHeavy": false
    },
    "transcript": null,
-   "videoStatus": "處理中",
+   "videoStatus": "超過執行時間，下次轉",
    "deckStatus": "ok",
    "context": {
     "revenue": "2026-11 月營收 164 百萬元，YoY +285%，MoM +50%，累計 YoY +42%",
@@ -7659,7 +7664,7 @@
     "imageHeavy": false
    },
    "transcript": null,
-   "videoStatus": "處理中",
+   "videoStatus": "超過執行時間，下次轉",
    "deckStatus": "ok",
    "context": {
     "revenue": "2026-11 月營收 157 百萬元，YoY +226%，MoM +41%，累計 YoY +44%，YoY 226%，連4月YoY成長，比前三月加速 180pp",
@@ -7719,7 +7724,7 @@
    "analyzedEvidence": 1,
    "firstSeen": "2026-12-22T23:19:46+08:00",
    "state": "partial",
-   "pendingNote": "影音轉文字中"
+   "pendingNote": "影音：超過執行時間，下次轉"
   },
   {
    "key": "8096-2026-12-22",
@@ -12255,8 +12260,11 @@
     "chars": 5072,
     "imageHeavy": true
    },
-   "transcript": null,
-   "videoStatus": "等待財報狗／富果整理",
+   "transcript": {
+    "minutes": 21,
+    "chars": 4870
+   },
+   "videoStatus": "ok",
    "deckStatus": "ok",
    "context": {
     "revenue": "2026-11 月營收 1,506 百萬元，YoY +206%，MoM -52%，累計 YoY +192%，YoY 206%，連9月YoY成長，同期歷史新高",
@@ -12316,8 +12324,9 @@
    "model": "sonnet",
    "analyzedEvidence": 1,
    "firstSeen": "2026-12-24T00:32:38+08:00",
-   "state": "partial",
-   "pendingNote": "等待財報狗／富果整理"
+   "state": "done",
+   "pendingNote": "",
+   "analysisError": "sonnet exit 1: "
   },
   {
    "key": "2243-2026-12-23",
@@ -12412,7 +12421,7 @@
     "imageHeavy": false
    },
    "transcript": null,
-   "videoStatus": "等待財報狗／富果整理",
+   "videoStatus": "無影片",
    "deckStatus": "ok",
    "context": {
     "revenue": "2026-11 月營收 2,366 百萬元，YoY +30%，MoM +17%，累計 YoY +15%，YoY 30%，連4月YoY成長，比前三月加速 17pp",
@@ -12643,6 +12652,7 @@
     "tone": "持平",
     "evidence": "富果整理"
    },
+   "analysisError": "sonnet exit 1: ",
    "analyzedAt": "2026-12-24T23:57:32+08:00",
    "model": "gpt-6.1-terra",
    "analyzedEvidence": 2,
@@ -12725,6 +12735,7 @@
     "tone": "持平",
     "evidence": "富果整理"
    },
+   "analysisError": "sonnet exit 1: ",
    "analyzedAt": "2026-12-24T23:57:40+08:00",
    "model": "gpt-6.1-terra",
    "analyzedEvidence": 2,
@@ -12806,6 +12817,7 @@
     "tone": "持平",
     "evidence": "富果整理"
    },
+   "analysisError": "sonnet exit 1: ",
    "analyzedAt": "2026-12-24T23:57:50+08:00",
    "model": "gpt-6.1-terra",
    "analyzedEvidence": 2,
@@ -12919,7 +12931,7 @@
     "imageHeavy": false
    },
    "transcript": null,
-   "videoStatus": "等待財報狗／富果整理",
+   "videoStatus": "影音在公司網頁，未轉",
    "deckStatus": "ok",
    "context": {
     "revenue": "2026-11 月營收 159 百萬元，YoY -16%，MoM +3%，累計 YoY +7%",
@@ -13000,8 +13012,13 @@
     "chars": 6081,
     "imageHeavy": false
    },
-   "transcript": null,
-   "videoStatus": "等待財報狗／富果整理",
+   "transcript": {
+    "minutes": 0,
+    "chars": 875,
+    "source": "fugle",
+    "url": "https://blog.fugle.tw/post/earnings-call-3595-2026-12-23"
+   },
+   "videoStatus": "ok",
    "deckStatus": "ok",
    "context": {
     "revenue": null,
@@ -13054,12 +13071,13 @@
     "tone": "持平",
     "evidence": "僅簡報"
    },
+   "analysisError": "sonnet exit 1: ",
    "analyzedAt": "2026-12-24T23:58:34+08:00",
    "model": "gpt-6.1-terra",
    "analyzedEvidence": 1,
    "firstSeen": "2026-12-24T00:32:38+08:00",
-   "state": "partial",
-   "pendingNote": "等待財報狗／富果整理"
+   "state": "done",
+   "pendingNote": ""
   },
   {
    "key": "4747-2026-12-23",
@@ -13348,7 +13366,7 @@
     "imageHeavy": false
    },
    "transcript": null,
-   "videoStatus": "等待財報狗／富果整理",
+   "videoStatus": "超過執行時間，下次轉",
    "deckStatus": "ok",
    "context": {
     "revenue": null,
@@ -13429,7 +13447,7 @@
     "imageHeavy": false
    },
    "transcript": null,
-   "videoStatus": "等待財報狗／富果整理",
+   "videoStatus": "超過執行時間，下次轉",
    "deckStatus": "ok",
    "context": {
     "revenue": null,
@@ -13510,7 +13528,7 @@
     "imageHeavy": false
    },
    "transcript": null,
-   "videoStatus": "等待財報狗／富果整理",
+   "videoStatus": "超過執行時間，下次轉",
    "deckStatus": "ok",
    "context": {
     "revenue": "2026-11 月營收 232 百萬元，YoY +30%，MoM +21%，累計 YoY +21%，YoY 30%，連11月YoY成長，比前三月加速 8pp",
@@ -13771,7 +13789,7 @@
     "imageHeavy": true
    },
    "transcript": null,
-   "videoStatus": "處理中",
+   "videoStatus": "超過執行時間，下次轉",
    "deckStatus": "ok",
    "context": {
     "revenue": "2026-11 月營收 1,103 百萬元，YoY +18%，MoM +1%，累計 YoY -2%",
@@ -13842,7 +13860,7 @@
     "imageHeavy": false
    },
    "transcript": null,
-   "videoStatus": "無影片",
+   "videoStatus": "超過執行時間，下次轉",
    "deckStatus": "ok",
    "context": {
     "revenue": "2026-11 月營收 11,694 百萬元，YoY +98%，MoM +3%，累計 YoY +57%，YoY 98%，連12月YoY成長，MoM連3月正成長，5年新高，比前三月加速 15pp",
@@ -14732,7 +14750,7 @@
     "imageHeavy": false
    },
    "transcript": null,
-   "videoStatus": "無影片",
+   "videoStatus": "超過執行時間，下次轉",
    "deckStatus": "ok",
    "context": {
     "revenue": null,
@@ -14909,7 +14927,7 @@
     "imageHeavy": false
    },
    "transcript": null,
-   "videoStatus": "處理中",
+   "videoStatus": "超過執行時間，下次轉",
    "deckStatus": "ok",
    "context": {
     "revenue": "2026-11 月營收 10 百萬元，YoY +24%，MoM +305%，累計 YoY +13%",
@@ -15080,7 +15098,7 @@
     "imageHeavy": false
    },
    "transcript": null,
-   "videoStatus": "無影片",
+   "videoStatus": "超過執行時間，下次轉",
    "deckStatus": "ok",
    "context": {
     "revenue": "2026-11 月營收 350 百萬元，YoY +18%，MoM +10%，累計 YoY +17%",
@@ -15163,7 +15181,7 @@
     "imageHeavy": false
    },
    "transcript": null,
-   "videoStatus": "處理中",
+   "videoStatus": "超過執行時間，下次轉",
    "deckStatus": "ok",
    "context": {
     "revenue": "2026-11 月營收 70 百萬元，YoY +26%，MoM -15%，累計 YoY +33%",
@@ -15247,7 +15265,7 @@
     "imageHeavy": false
    },
    "transcript": null,
-   "videoStatus": "無影片",
+   "videoStatus": "超過執行時間，下次轉",
    "deckStatus": "ok",
    "context": {
     "revenue": null,
@@ -16268,7 +16286,7 @@
     "imageHeavy": false
    },
    "transcript": null,
-   "videoStatus": "等待財報狗／富果整理",
+   "videoStatus": "無影片",
    "deckStatus": "ok",
    "context": {
     "revenue": null,
@@ -16344,7 +16362,7 @@
     "imageHeavy": true
    },
    "transcript": null,
-   "videoStatus": "等待財報狗／富果整理",
+   "videoStatus": "無影片",
    "deckStatus": "ok",
    "context": {
     "revenue": "2026-11 月營收 186 百萬元，YoY -1%，MoM -3%，累計 YoY -1%",
@@ -16418,7 +16436,7 @@
    "note": "完整財務業務資訊請至公開資訊觀測站之法人說明會一覽表或法說會項目下查閱。",
    "deck": null,
    "transcript": null,
-   "videoStatus": "等待財報狗／富果整理",
+   "videoStatus": "超過執行時間，下次轉",
    "deckStatus": "尚未上傳",
    "context": {
     "revenue": "2026-11 月營收 122 百萬元，YoY +181%，MoM +10%，累計 YoY +164%，YoY 181%，連3月YoY成長，5年新高",
@@ -16466,7 +16484,7 @@
    "analyzedEvidence": 0,
    "firstSeen": "2026-12-24T00:32:38+08:00",
    "state": "partial",
-   "pendingNote": "等待財報狗／富果整理"
+   "pendingNote": "影音：超過執行時間，下次轉"
   },
   {
    "key": "1259-2026-12-22",
@@ -16488,7 +16506,7 @@
     "imageHeavy": false
    },
    "transcript": null,
-   "videoStatus": "處理中",
+   "videoStatus": "超過執行時間，下次轉",
    "deckStatus": "ok",
    "context": {
     "revenue": "2026-11 月營收 528 百萬元，YoY +5%，MoM -2%，累計 YoY +4%",
@@ -16567,7 +16585,7 @@
     "imageHeavy": true
    },
    "transcript": null,
-   "videoStatus": "無影片",
+   "videoStatus": "超過執行時間，下次轉",
    "deckStatus": "ok",
    "context": {
     "revenue": "2026-11 月營收 884 百萬元，YoY +33%，MoM +16%，累計 YoY +28%，YoY 33%，連11月YoY成長，同期歷史新高",
@@ -16804,7 +16822,7 @@
     "imageHeavy": false
    },
    "transcript": null,
-   "videoStatus": "無影片",
+   "videoStatus": "超過執行時間，下次轉",
    "deckStatus": "ok",
    "context": {
     "revenue": "2026-11 月營收 8,617 百萬元，YoY +50%，MoM +5%，累計 YoY +31%，YoY 50%，連12月YoY成長，5年新高，比前三月加速 9pp",
@@ -16919,8 +16937,11 @@
     "chars": 0,
     "imageHeavy": true
    },
-   "transcript": null,
-   "videoStatus": "等待財報狗／富果整理",
+   "transcript": {
+    "minutes": 35,
+    "chars": 7464
+   },
+   "videoStatus": "ok",
    "deckStatus": "ok",
    "context": {
     "revenue": "2026-11 月營收 103 百萬元，YoY -77%，MoM -9%，累計 YoY -68%",
@@ -16949,8 +16970,8 @@
    "model": "gpt-6.1-terra",
    "analyzedEvidence": 1,
    "firstSeen": "2026-12-24T00:32:38+08:00",
-   "state": "partial",
-   "pendingNote": "等待財報狗／富果整理"
+   "state": "done",
+   "pendingNote": ""
   },
   {
    "key": "7986-2026-12-23",
@@ -16972,7 +16993,7 @@
     "imageHeavy": false
    },
    "transcript": null,
-   "videoStatus": "等待財報狗／富果整理",
+   "videoStatus": "超過執行時間，下次轉",
    "deckStatus": "ok",
    "context": {
     "revenue": null,
@@ -17019,7 +17040,7 @@
    "note": "無",
    "deck": null,
    "transcript": null,
-   "videoStatus": "處理中",
+   "videoStatus": "超過執行時間，下次轉",
    "deckStatus": "尚未上傳",
    "context": {
     "revenue": null,
@@ -17122,7 +17143,7 @@
     "imageHeavy": false
    },
    "transcript": null,
-   "videoStatus": "無影片",
+   "videoStatus": "超過執行時間，下次轉",
    "deckStatus": "ok",
    "context": {
     "revenue": null,
