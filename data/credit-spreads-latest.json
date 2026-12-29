@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-28T23:35:59+08:00",
+  "timestamp": "2026-12-29T21:33:03+08:00",
   "source": "FRED (ICE BofA OAS)",
   "series": [
     {
@@ -7,10 +7,10 @@
       "fredId": "BAMLH0A0HYM2",
       "name": "美國高收益債利差",
       "note": "風險偏好溫度計，最先反應",
-      "asOf": "2026-12-23",
-      "bps": 355,
-      "chg1d": -3,
-      "chg1m": -17,
+      "asOf": "2026-12-24",
+      "bps": 353,
+      "chg1d": -2,
+      "chg1m": -24,
       "pctile1y": 92
     },
     {
@@ -18,10 +18,10 @@
       "fredId": "BAMLC0A0CM",
       "name": "投資等級公司債利差",
       "note": "擴散到投等債才算真的信用收縮",
-      "asOf": "2026-12-23",
+      "asOf": "2026-12-24",
       "bps": 96,
-      "chg1d": -1,
-      "chg1m": -2,
+      "chg1d": 0,
+      "chg1m": -3,
       "pctile1y": 94
     },
     {
@@ -29,11 +29,11 @@
       "fredId": "BAMLC0A1CAAA",
       "name": "AAA 級公司債利差",
       "note": "最頂級信用的溢酬，動了代表壓力進到核心",
-      "asOf": "2026-12-23",
-      "bps": 47,
+      "asOf": "2026-12-24",
+      "bps": 46,
       "chg1d": -1,
-      "chg1m": -2,
-      "pctile1y": 91
+      "chg1m": -3,
+      "pctile1y": 88
     }
   ]
 }

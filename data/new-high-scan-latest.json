@@ -1,29 +1,62 @@
 {
-  "generatedAt": "2026-12-28T15:36:10.162Z",
-  "tradingDate": "2026-12-28",
+  "generatedAt": "2026-12-29T13:33:08.531Z",
+  "tradingDate": "2026-12-29",
   "warnings": [
-    "2 檔在 Yahoo 上的歷史不到 251 個交易日，不判斷：7710、7823"
+    "3 檔在 Yahoo 上的歷史不到 251 個交易日，不判斷：7710、7823、7867"
   ],
   "universe": {
-    "candidates": 75,
-    "priced": 73
+    "candidates": 91,
+    "priced": 88
   },
-  "signals": [],
+  "signals": [
+    {
+      "code": "8050",
+      "name": "廣積",
+      "market": "tpex",
+      "close": 78.5,
+      "chg": 7.09,
+      "prevHigh": 75.8,
+      "prevHighDate": "2026-12-22",
+      "gap": 4,
+      "stop": 71.43,
+      "risk": 9.01,
+      "ma20": 60.04,
+      "money20": 541,
+      "limitUp": false,
+      "dup": false
+    }
+  ],
   "others": [
     {
-      "code": "2397",
-      "name": "友通",
-      "market": "twse",
-      "close": 70.4,
-      "chg": 5.23,
-      "prevHigh": 68.1,
-      "prevHighDate": "2026-08-12",
-      "gap": 93,
-      "stop": 67.03,
-      "risk": 4.79,
-      "ma20": 61.57,
-      "money20": 34,
+      "code": "6146",
+      "name": "耕興",
+      "market": "tpex",
+      "close": 221.5,
+      "chg": 7.26,
+      "prevHigh": 219.61,
+      "prevHighDate": "2026-05-04",
+      "gap": 164,
+      "stop": 206.29,
+      "risk": 6.87,
+      "ma20": 206.63,
+      "money20": 69,
       "limitUp": false,
+      "dup": false
+    },
+    {
+      "code": "2033",
+      "name": "佳大",
+      "market": "twse",
+      "close": 85.9,
+      "chg": 9.99,
+      "prevHigh": 83.8,
+      "prevHighDate": "2026-11-16",
+      "gap": 30,
+      "stop": 78.22,
+      "risk": 8.94,
+      "ma20": 70.13,
+      "money20": 57,
+      "limitUp": true,
       "dup": false
     }
   ],
@@ -44,10 +77,10 @@
         "d60": {
           "status": "open"
         },
-        "lastClose": 190.5,
-        "lastDate": "2026-12-28",
-        "ret": 21.52,
-        "held": 42
+        "lastClose": 191,
+        "lastDate": "2026-12-29",
+        "ret": 21.84,
+        "held": 43
       },
       {
         "code": "6782",
@@ -64,10 +97,10 @@
         "d60": {
           "status": "open"
         },
-        "lastClose": 349.5,
-        "lastDate": "2026-12-28",
-        "ret": 11.96,
-        "held": 21
+        "lastClose": 346.5,
+        "lastDate": "2026-12-29",
+        "ret": 10.99,
+        "held": 22
       },
       {
         "code": "6199",
@@ -84,10 +117,10 @@
         "d60": {
           "status": "open"
         },
-        "lastClose": 190.5,
-        "lastDate": "2026-12-28",
-        "ret": 8.57,
-        "held": 18
+        "lastClose": 191,
+        "lastDate": "2026-12-29",
+        "ret": 8.86,
+        "held": 19
       },
       {
         "code": "2254",
@@ -104,10 +137,10 @@
         "d60": {
           "status": "open"
         },
-        "lastClose": 141,
-        "lastDate": "2026-12-28",
-        "ret": 23.08,
-        "held": 15
+        "lastClose": 144,
+        "lastDate": "2026-12-29",
+        "ret": 25.72,
+        "held": 16
       },
       {
         "code": "4105",
@@ -124,10 +157,10 @@
         "d60": {
           "status": "open"
         },
-        "lastClose": 91.9,
-        "lastDate": "2026-12-28",
-        "ret": 7.77,
-        "held": 11
+        "lastClose": 91.3,
+        "lastDate": "2026-12-29",
+        "ret": 7.07,
+        "held": 12
       },
       {
         "code": "8272",
@@ -144,10 +177,10 @@
         "d60": {
           "status": "open"
         },
-        "lastClose": 207.5,
-        "lastDate": "2026-12-28",
-        "ret": 65.4,
-        "held": 11
+        "lastClose": 228,
+        "lastDate": "2026-12-29",
+        "ret": 81.8,
+        "held": 12
       },
       {
         "code": "7765",
@@ -164,10 +197,30 @@
         "d60": {
           "status": "open"
         },
-        "lastClose": 643,
-        "lastDate": "2026-12-28",
-        "ret": 37.98,
-        "held": 8
+        "lastClose": 707,
+        "lastDate": "2026-12-29",
+        "ret": 51.77,
+        "held": 9
+      },
+      {
+        "code": "8050",
+        "name": "廣積",
+        "market": "tpex",
+        "date": "2026-12-29",
+        "entry": 78.5,
+        "stop": 71.43,
+        "risk": 9.01,
+        "gap": 4,
+        "ma20": {
+          "status": "open"
+        },
+        "d60": {
+          "status": "open"
+        },
+        "lastClose": 78.5,
+        "lastDate": "2026-12-29",
+        "ret": -0.6,
+        "held": 0
       }
     ],
     "closed": [
@@ -1012,7 +1065,7 @@
         "held": 6
       }
     ],
-    "total": 35,
+    "total": 36,
     "stats": {
       "ma20": {
         "n": 28,

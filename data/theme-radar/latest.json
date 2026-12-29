@@ -1,8 +1,10 @@
 {
-  "date": "2026-12-28",
-  "generatedAt": "2026-12-28T23:37:46+08:00",
-  "articles": 5238,
-  "warnings": [],
+  "date": "2026-12-29",
+  "generatedAt": "2026-12-29T21:34:06+08:00",
+  "articles": 5326,
+  "warnings": [
+    "題材標註第 1 批失敗，留待下次重試：Error: 題材結果缺少 structured_output.articles"
+  ],
   "signals": [
     {
       "id": "出口管制",
@@ -12,14 +14,22 @@
         "2376",
         "3466"
       ],
-      "recentShare": 0.08524590163934426,
-      "baselineShare": 0.03811540497617787,
-      "ratio": 1.4210526315789473,
+      "recentShare": 0.056962025316455694,
+      "baselineShare": 0.041448058761804824,
+      "ratio": 0.9156626506024096,
       "z": 0,
-      "recentMentions": 26,
-      "priorWeekly": 18,
+      "recentMentions": 18,
+      "priorWeekly": 19.75,
       "status": "持平",
       "sampleArticles": [
+        {
+          "id": "ea0fd7d06cd0e123196e4676c82eb3f2a1fc4fd143f93335ae5be0acffa27821",
+          "source": "Tom's Hardware",
+          "publishedAt": "2026-12-28T17:35:00.000Z",
+          "title": "U.S.-sanctioned Irish Kinahan cartel allegedly bribed senior Nvidia employee for AI chips for Middle Eastern supply chain",
+          "body": "",
+          "url": "https://www.tomshardware.com/tech-industry/big-tech/u-s-sanctioned-irish-kinahan-cartel-allegedly-bribed-senior-nvidia-employee-for-ai-chips-for-middle-eastern-supply-chain-report-cites-usd100-000-cash-payment-perks-and-fixer-photo"
+        },
         {
           "id": "d17de365533d5f7588fe6cb5a6927c1742d247fadc952e4e0c5dc83a0f40732d",
           "source": "Tom's Hardware",
@@ -27,14 +37,44 @@
           "title": "Huawei's patent suggests a sanctions-swerving path to 1.4nm-class chip interconnects without EUV — even dry DUV scanners could theoretically do the job, though overlay limits and yields loom large",
           "body": "",
           "url": "https://www.tomshardware.com/tech-industry/semiconductors/huaweis-patent-suggests-a-sanctions-swerving-path-to-1-4nm-class-chip-interconnects-without-euv-even-dry-duv-scanners-could-theoretically-do-the-job-though-overlay-limits-and-yields-loom-large"
+        }
+      ],
+      "accelerating": false
+    },
+    {
+      "id": "記憶體",
+      "name": "記憶體",
+      "tickers": [
+        "2408",
+        "8299",
+        "2344",
+        "2337",
+        "3006",
+        "3260"
+      ],
+      "recentShare": 0.02531645569620253,
+      "baselineShare": 0.03882476390346275,
+      "ratio": 0.46153846153846156,
+      "z": 0,
+      "recentMentions": 8,
+      "priorWeekly": 18.5,
+      "status": "降溫",
+      "sampleArticles": [
+        {
+          "id": "4f76f38850470df38aa23442041be62d8331937585fa87db479c3498dff99739",
+          "source": "Tom's Hardware",
+          "publishedAt": "2026-12-28T17:15:00.000Z",
+          "title": "US removes ban from China’s premiere memory chip maker to allow more DRAM to flow to federal contractors",
+          "body": "",
+          "url": "https://www.tomshardware.com/pc-components/dram/us-removes-ban-from-chinas-premiere-memory-chip-maker-to-allow-more-dram-to-flow-to-federal-contractors-cxmt-removed-from-list-of-barred-chinese-military-companies"
         },
         {
-          "id": "24def95671c1a59b581b5f1a3c74c8b8357e2cbdb2ba513f2e4d8626c9660cd5",
-          "source": "Tom's Hardware",
-          "publishedAt": "2026-12-28T13:28:14.000Z",
-          "title": "Megaspeed, the embattled former Nvidia customer, charged by Singapore over claimed $162 million in AI server movements",
+          "id": "cdf5c307a3380ce82b23f494b8bac29e06fa69e98d3298b1cbcc4563213028c6",
+          "source": "TechNews",
+          "publishedAt": "2026-12-28T06:30:54.000Z",
+          "title": "記憶體不是不夠用嗎？PC、伺服器業者開始拋售庫存",
           "body": "",
-          "url": "https://www.tomshardware.com/tech-industry/big-tech/singapore-charges-former-nvidia-customer-megaspeed-over-usd162-million-ai-server-smuggling-conspiracy-embattled-firm-faces-fines-up-to-twice-the-alleged-fraud-proceeds"
+          "url": "https://technews.tw/2026/12/28/pc-and-server-vendors-offload-memory-inventory/"
         }
       ],
       "accelerating": false
@@ -45,8 +85,8 @@
       "tickers": [
         "2330"
       ],
-      "recentShare": 0.009836065573770493,
-      "baselineShare": 0.007940709370037057,
+      "recentShare": 0.00949367088607595,
+      "baselineShare": 0.007869884575026232,
       "ratio": 0.8421052631578947,
       "z": 0,
       "recentMentions": 3,
@@ -78,12 +118,12 @@
       "tickers": [
         "2330"
       ],
-      "recentShare": 0.019672131147540985,
-      "baselineShare": 0.0037056643726839597,
-      "ratio": 2.5454545454545454,
+      "recentShare": 0.015822784810126583,
+      "baselineShare": 0.004197271773347324,
+      "ratio": 2,
       "z": 0,
-      "recentMentions": 6,
-      "priorWeekly": 1.75,
+      "recentMentions": 5,
+      "priorWeekly": 2,
       "status": "升溫",
       "sampleArticles": [
         {
@@ -116,12 +156,12 @@
         "5351",
         "6462"
       ],
-      "recentShare": 0.036065573770491806,
-      "baselineShare": 0.02011646373742721,
-      "ratio": 1.1428571428571428,
+      "recentShare": 0.022151898734177215,
+      "baselineShare": 0.021511017838405037,
+      "ratio": 0.7111111111111111,
       "z": 0,
-      "recentMentions": 11,
-      "priorWeekly": 9.5,
+      "recentMentions": 7,
+      "priorWeekly": 10.25,
       "status": "持平",
       "sampleArticles": [
         {
@@ -154,12 +194,12 @@
         "2353",
         "2356"
       ],
-      "recentShare": 0.022950819672131147,
-      "baselineShare": 0.01641079936474325,
-      "ratio": 0.9142857142857143,
+      "recentShare": 0.022151898734177215,
+      "baselineShare": 0.015739769150052464,
+      "ratio": 0.9411764705882353,
       "z": 0,
       "recentMentions": 7,
-      "priorWeekly": 7.75,
+      "priorWeekly": 7.5,
       "status": "持平",
       "sampleArticles": [
         {
@@ -190,8 +230,8 @@
         "6176",
         "8016"
       ],
-      "recentShare": 0.009836065573770493,
-      "baselineShare": 0.0031762837480148226,
+      "recentShare": 0.00949367088607595,
+      "baselineShare": 0.0031479538300104933,
       "ratio": 1.6,
       "z": 0,
       "recentMentions": 3,
@@ -223,8 +263,8 @@
       "tickers": [
         "2330"
       ],
-      "recentShare": 0.006557377049180328,
-      "baselineShare": 0.005823186871360508,
+      "recentShare": 0.006329113924050633,
+      "baselineShare": 0.005771248688352571,
       "ratio": 0.8,
       "z": 0,
       "recentMentions": 2,
@@ -258,12 +298,12 @@
         "2317",
         "2404"
       ],
-      "recentShare": 0.03278688524590164,
-      "baselineShare": 0.026469031233456855,
-      "ratio": 0.8148148148148148,
+      "recentShare": 0.022151898734177215,
+      "baselineShare": 0.026757607555089193,
+      "ratio": 0.5818181818181818,
       "z": 0,
-      "recentMentions": 10,
-      "priorWeekly": 12.5,
+      "recentMentions": 7,
+      "priorWeekly": 12.75,
       "status": "持平",
       "sampleArticles": [
         {
@@ -296,13 +336,13 @@
         "6196",
         "6488"
       ],
-      "recentShare": 0.013114754098360656,
-      "baselineShare": 0.010058231868713605,
-      "ratio": 0.8695652173913043,
+      "recentShare": 0.006329113924050633,
+      "baselineShare": 0.01049317943336831,
+      "ratio": 0.5,
       "z": 0,
-      "recentMentions": 4,
-      "priorWeekly": 4.75,
-      "status": "持平",
+      "recentMentions": 2,
+      "priorWeekly": 5,
+      "status": "降溫",
       "sampleArticles": [
         {
           "id": "f01b493eed454f2b592cbff18e42b0a5777414d7af1de9072e2b2a90dbf32f31",
@@ -329,8 +369,8 @@
       "tickers": [
         "6869"
       ],
-      "recentShare": 0.006557377049180328,
-      "baselineShare": 0.0015881418740074113,
+      "recentShare": 0.006329113924050633,
+      "baselineShare": 0.0015739769150052466,
       "ratio": 1.7142857142857142,
       "z": 0,
       "recentMentions": 2,
@@ -363,8 +403,8 @@
         "3016",
         "6138"
       ],
-      "recentShare": 0.003278688524590164,
-      "baselineShare": 0.0021175224986765486,
+      "recentShare": 0.0031645569620253164,
+      "baselineShare": 0.002098635886673662,
       "ratio": 1,
       "z": 0,
       "recentMentions": 1,
@@ -397,8 +437,8 @@
         "1907",
         "6873"
       ],
-      "recentShare": 0.003278688524590164,
-      "baselineShare": 0.0021175224986765486,
+      "recentShare": 0.0031645569620253164,
+      "baselineShare": 0.002098635886673662,
       "ratio": 1,
       "z": 0,
       "recentMentions": 1,
@@ -425,56 +465,18 @@
       "accelerating": false
     },
     {
-      "id": "記憶體",
-      "name": "記憶體",
-      "tickers": [
-        "2408",
-        "8299",
-        "2344",
-        "2337",
-        "3006",
-        "3260"
-      ],
-      "recentShare": 0.03278688524590164,
-      "baselineShare": 0.03864478560084701,
-      "ratio": 0.5714285714285714,
-      "z": 0,
-      "recentMentions": 10,
-      "priorWeekly": 18.25,
-      "status": "持平",
-      "sampleArticles": [
-        {
-          "id": "cdf5c307a3380ce82b23f494b8bac29e06fa69e98d3298b1cbcc4563213028c6",
-          "source": "TechNews",
-          "publishedAt": "2026-12-28T06:30:54.000Z",
-          "title": "記憶體不是不夠用嗎？PC、伺服器業者開始拋售庫存",
-          "body": "",
-          "url": "https://technews.tw/2026/12/28/pc-and-server-vendors-offload-memory-inventory/"
-        },
-        {
-          "id": "64ecd315639274b2b642497a3ed3b946042371d26edbdb3eb013b9306a307d72",
-          "source": "Tom's Hardware",
-          "publishedAt": "2026-12-24T14:20:00.000Z",
-          "title": "Samsung and SK hynix show two routes beyond today’s DRAM limitations",
-          "body": "",
-          "url": "https://www.tomshardware.com/pc-components/dram/samsung-and-sk-hynix-show-two-routes-beyond-todays-dram-limitations-at-iedm-2026-16-stacked-cells-from-one-a-capacitor-less-cell-from-the-other"
-        }
-      ],
-      "accelerating": false
-    },
-    {
       "id": "矽光子",
       "name": "矽光子",
       "tickers": [
         "7728"
       ],
-      "recentShare": 0.009836065573770493,
-      "baselineShare": 0.0015881418740074113,
-      "ratio": 2.2857142857142856,
+      "recentShare": 0.006329113924050633,
+      "baselineShare": 0.002098635886673662,
+      "ratio": 1.5,
       "z": 0,
-      "recentMentions": 3,
-      "priorWeekly": 0.75,
-      "status": "升溫",
+      "recentMentions": 2,
+      "priorWeekly": 1,
+      "status": "持平",
       "sampleArticles": [
         {
           "id": "94b01d94546db65cabddc455945703ad0b39fc3724401a4f8af8e8eae3ae7416",
@@ -493,7 +495,7 @@
           "url": "https://technews.tw/2026/12/28/the-ai-%e2%80%8b%e2%80%8bera-sparks-a-revolution-in-optical-transmission/"
         }
       ],
-      "accelerating": true
+      "accelerating": false
     },
     {
       "id": "光通訊",
@@ -505,13 +507,13 @@
         "3406",
         "3450"
       ],
-      "recentShare": 0.006557377049180328,
-      "baselineShare": 0.006881948120698782,
-      "ratio": 0.7058823529411765,
+      "recentShare": 0.0031645569620253164,
+      "baselineShare": 0.006820566631689402,
+      "ratio": 0.47058823529411764,
       "z": 0,
-      "recentMentions": 2,
+      "recentMentions": 1,
       "priorWeekly": 3.25,
-      "status": "持平",
+      "status": "降溫",
       "sampleArticles": [
         {
           "id": "3e9af31148720416a4934e0fdb3ac88253e63ce497014a44b01865e2b03bd9e4",
@@ -543,12 +545,12 @@
         "1514",
         "1519"
       ],
-      "recentShare": 0.01639344262295082,
-      "baselineShare": 0.014822657490735839,
-      "ratio": 0.75,
+      "recentShare": 0.015822784810126583,
+      "baselineShare": 0.013641133263378805,
+      "ratio": 0.8,
       "z": 0,
       "recentMentions": 5,
-      "priorWeekly": 7,
+      "priorWeekly": 6.5,
       "status": "持平",
       "sampleArticles": [
         {
@@ -576,13 +578,13 @@
       "tickers": [
         "2317"
       ],
-      "recentShare": 0.006557377049180328,
-      "baselineShare": 0.007940709370037057,
-      "ratio": 0.631578947368421,
+      "recentShare": 0.0031645569620253164,
+      "baselineShare": 0.007345225603357817,
+      "ratio": 0.4444444444444444,
       "z": 0,
-      "recentMentions": 2,
-      "priorWeekly": 3.75,
-      "status": "持平",
+      "recentMentions": 1,
+      "priorWeekly": 3.5,
+      "status": "降溫",
       "sampleArticles": [
         {
           "id": "b644a3372d27082ed5a489556a9aa36a4c14eea767099a9d6f7b9bb2af18c7bb",
@@ -607,12 +609,12 @@
       "id": "摺疊手機",
       "name": "摺疊手機",
       "tickers": [],
-      "recentShare": 0.006557377049180328,
-      "baselineShare": 0.0005293806246691371,
-      "ratio": 2.4,
+      "recentShare": 0.0031645569620253164,
+      "baselineShare": 0.001049317943336831,
+      "ratio": 1.3333333333333333,
       "z": 0,
-      "recentMentions": 2,
-      "priorWeekly": 0.25,
+      "recentMentions": 1,
+      "priorWeekly": 0.5,
       "status": "持平",
       "sampleArticles": [
         {
@@ -644,8 +646,8 @@
         "6274",
         "8046"
       ],
-      "recentShare": 0.003278688524590164,
-      "baselineShare": 0.0015881418740074113,
+      "recentShare": 0.0031645569620253164,
+      "baselineShare": 0.0015739769150052466,
       "ratio": 1.1428571428571428,
       "z": 0,
       "recentMentions": 1,
@@ -681,8 +683,8 @@
         "6213",
         "8046"
       ],
-      "recentShare": 0.003278688524590164,
-      "baselineShare": 0.0005293806246691371,
+      "recentShare": 0.0031645569620253164,
+      "baselineShare": 0.0005246589716684155,
       "ratio": 1.6,
       "z": 0,
       "recentMentions": 1,
@@ -716,8 +718,8 @@
         "2385",
         "3105"
       ],
-      "recentShare": 0.009836065573770493,
-      "baselineShare": 0.013234515616728428,
+      "recentShare": 0.00949367088607595,
+      "baselineShare": 0.013116474291710388,
       "ratio": 0.5517241379310345,
       "z": 0,
       "recentMentions": 3,
@@ -750,8 +752,8 @@
         "3324",
         "3653"
       ],
-      "recentShare": 0.003278688524590164,
-      "baselineShare": 0.0026469031233456856,
+      "recentShare": 0.0031645569620253164,
+      "baselineShare": 0.0026232948583420775,
       "ratio": 0.8888888888888888,
       "z": 0,
       "recentMentions": 1,
@@ -784,12 +786,12 @@
         "2357",
         "3228"
       ],
-      "recentShare": 0.006557377049180328,
-      "baselineShare": 0.0015881418740074113,
-      "ratio": 1.7142857142857142,
+      "recentShare": 0.0031645569620253164,
+      "baselineShare": 0.002098635886673662,
+      "ratio": 1,
       "z": 0,
-      "recentMentions": 2,
-      "priorWeekly": 0.75,
+      "recentMentions": 1,
+      "priorWeekly": 1,
       "status": "持平",
       "sampleArticles": [
         {
@@ -819,8 +821,8 @@
         "3023",
         "3533"
       ],
-      "recentShare": 0.003278688524590164,
-      "baselineShare": 0.0031762837480148226,
+      "recentShare": 0.0031645569620253164,
+      "baselineShare": 0.0031479538300104933,
       "ratio": 0.8,
       "z": 0,
       "recentMentions": 1,
@@ -850,12 +852,12 @@
       "id": "SMR核能",
       "name": "SMR核能",
       "tickers": [],
-      "recentShare": 0.003278688524590164,
-      "baselineShare": 0.0021175224986765486,
-      "ratio": 1,
+      "recentShare": 0,
+      "baselineShare": 0.0026232948583420775,
+      "ratio": 0.4444444444444444,
       "z": 0,
-      "recentMentions": 1,
-      "priorWeekly": 1,
+      "recentMentions": 0,
+      "priorWeekly": 1.25,
       "status": "持平",
       "sampleArticles": [
         {
@@ -888,12 +890,12 @@
         "3289",
         "3563"
       ],
-      "recentShare": 0.003278688524590164,
-      "baselineShare": 0.006881948120698782,
-      "ratio": 0.47058823529411764,
+      "recentShare": 0,
+      "baselineShare": 0.007345225603357817,
+      "ratio": 0.2222222222222222,
       "z": 0,
-      "recentMentions": 1,
-      "priorWeekly": 3.25,
+      "recentMentions": 0,
+      "priorWeekly": 3.5,
       "status": "降溫",
       "sampleArticles": [
         {
@@ -926,12 +928,12 @@
         "2408",
         "2454"
       ],
-      "recentShare": 0.003278688524590164,
-      "baselineShare": 0.010587612493382742,
-      "ratio": 0.3333333333333333,
+      "recentShare": 0,
+      "baselineShare": 0.011017838405036727,
+      "ratio": 0.16,
       "z": 0,
-      "recentMentions": 1,
-      "priorWeekly": 5,
+      "recentMentions": 0,
+      "priorWeekly": 5.25,
       "status": "降溫",
       "sampleArticles": [
         {
@@ -957,12 +959,12 @@
       "id": "AI網路",
       "name": "AI網路",
       "tickers": [],
-      "recentShare": 0.003278688524590164,
-      "baselineShare": 0.0005293806246691371,
-      "ratio": 1.6,
+      "recentShare": 0,
+      "baselineShare": 0.001049317943336831,
+      "ratio": 0.6666666666666666,
       "z": 0,
-      "recentMentions": 1,
-      "priorWeekly": 0.25,
+      "recentMentions": 0,
+      "priorWeekly": 0.5,
       "status": "持平",
       "sampleArticles": [
         {
@@ -989,7 +991,7 @@
       "name": "玻璃基板",
       "tickers": [],
       "recentShare": 0,
-      "baselineShare": 0.0010587612493382743,
+      "baselineShare": 0.001049317943336831,
       "ratio": 0.6666666666666666,
       "z": 0,
       "recentMentions": 0,
@@ -1022,11 +1024,11 @@
         "2330"
       ],
       "recentShare": 0,
-      "baselineShare": 0.006352567496029645,
-      "ratio": 0.25,
+      "baselineShare": 0.005771248688352571,
+      "ratio": 0.26666666666666666,
       "z": 0,
       "recentMentions": 0,
-      "priorWeekly": 3,
+      "priorWeekly": 2.75,
       "status": "降溫",
       "sampleArticles": [
         {
@@ -1053,7 +1055,7 @@
       "name": "量子運算",
       "tickers": [],
       "recentShare": 0,
-      "baselineShare": 0.0010587612493382743,
+      "baselineShare": 0.001049317943336831,
       "ratio": 0.6666666666666666,
       "z": 0,
       "recentMentions": 0,
@@ -1084,7 +1086,7 @@
       "name": "HDD",
       "tickers": [],
       "recentShare": 0,
-      "baselineShare": 0.0021175224986765486,
+      "baselineShare": 0.002098635886673662,
       "ratio": 0.5,
       "z": 0,
       "recentMentions": 0,
@@ -1119,11 +1121,11 @@
         "4915"
       ],
       "recentShare": 0,
-      "baselineShare": 0.0015881418740074113,
-      "ratio": 0.5714285714285714,
+      "baselineShare": 0.001049317943336831,
+      "ratio": 0.6666666666666666,
       "z": 0,
       "recentMentions": 0,
-      "priorWeekly": 0.75,
+      "priorWeekly": 0.5,
       "status": "持平",
       "sampleArticles": [
         {
@@ -1152,7 +1154,7 @@
         "1504"
       ],
       "recentShare": 0,
-      "baselineShare": 0.0031762837480148226,
+      "baselineShare": 0.0031479538300104933,
       "ratio": 0.4,
       "z": 0,
       "recentMentions": 0,
@@ -1179,49 +1181,15 @@
       "accelerating": false
     },
     {
-      "id": "800V直流",
-      "name": "800V直流",
-      "tickers": [
-        "2308",
-        "2413"
-      ],
-      "recentShare": 0,
-      "baselineShare": 0.0010587612493382743,
-      "ratio": 0.6666666666666666,
-      "z": 0,
-      "recentMentions": 0,
-      "priorWeekly": 0.5,
-      "status": "持平",
-      "sampleArticles": [
-        {
-          "id": "5d393512730e26335bdd6d493be30803d3117a45e06dd3f916f3d09105ddf44e",
-          "source": "TechNews",
-          "publishedAt": "2026-12-15T07:51:25.000Z",
-          "title": "環科搶攻 AI 與太空電源商機，800V HVDC 輔助電源拚明年量產",
-          "body": "",
-          "url": "https://technews.tw/2026/12/15/sinotech-ai-space-power-800v-hvdc-mass-production-next-year/"
-        },
-        {
-          "id": "eb861bd0b7aabeb6b79def74815e22396a0ef8fd8ed88be2b8307e17bc4debe2",
-          "source": "TechNews",
-          "publishedAt": "2026-11-24T06:59:56.000Z",
-          "title": "HVDC 放量仍有變數，台達電兩大成長動能受矚目",
-          "body": "",
-          "url": "https://technews.tw/2026/11/24/hvdc-volume-uncertainties-delta-electronics-two-growth-drivers-focus/"
-        }
-      ],
-      "accelerating": false
-    },
-    {
       "id": "AI供應鏈",
       "name": "AI供應鏈",
       "tickers": [],
       "recentShare": 0,
-      "baselineShare": 0.0026469031233456856,
-      "ratio": 0.4444444444444444,
+      "baselineShare": 0.0015739769150052466,
+      "ratio": 0.5714285714285714,
       "z": 0,
       "recentMentions": 0,
-      "priorWeekly": 1.25,
+      "priorWeekly": 0.75,
       "status": "持平",
       "sampleArticles": [
         {
@@ -1252,7 +1220,7 @@
         "8087"
       ],
       "recentShare": 0,
-      "baselineShare": 0.0026469031233456856,
+      "baselineShare": 0.0026232948583420775,
       "ratio": 0.4444444444444444,
       "z": 0,
       "recentMentions": 0,
@@ -1285,7 +1253,7 @@
         "2498"
       ],
       "recentShare": 0,
-      "baselineShare": 0.0015881418740074113,
+      "baselineShare": 0.0015739769150052466,
       "ratio": 0.5714285714285714,
       "z": 0,
       "recentMentions": 0,
@@ -1318,7 +1286,7 @@
         "3680"
       ],
       "recentShare": 0,
-      "baselineShare": 0.0010587612493382743,
+      "baselineShare": 0.001049317943336831,
       "ratio": 0.6666666666666666,
       "z": 0,
       "recentMentions": 0,
@@ -1349,7 +1317,7 @@
       "name": "6G",
       "tickers": [],
       "recentShare": 0,
-      "baselineShare": 0.0010587612493382743,
+      "baselineShare": 0.001049317943336831,
       "ratio": 0.6666666666666666,
       "z": 0,
       "recentMentions": 0,
@@ -1387,12 +1355,12 @@
         "6269"
       ],
       "recentShare": 0,
-      "baselineShare": 0.004235044997353097,
-      "ratio": 0.3333333333333333,
+      "baselineShare": 0.0036726128016789086,
+      "ratio": 0.36363636363636365,
       "z": 0,
       "recentMentions": 0,
-      "priorWeekly": 2,
-      "status": "降溫",
+      "priorWeekly": 1.75,
+      "status": "持平",
       "sampleArticles": [
         {
           "id": "457df5ffde6b183b26ccff5039c912a21585a329b86c22062c55abcabe6f8b7f",
@@ -1421,7 +1389,7 @@
         "3189"
       ],
       "recentShare": 0,
-      "baselineShare": 0.0015881418740074113,
+      "baselineShare": 0.0015739769150052466,
       "ratio": 0.5714285714285714,
       "z": 0,
       "recentMentions": 0,
@@ -1455,7 +1423,7 @@
         "2492"
       ],
       "recentShare": 0,
-      "baselineShare": 0.0021175224986765486,
+      "baselineShare": 0.002098635886673662,
       "ratio": 0.5,
       "z": 0,
       "recentMentions": 0,
@@ -1486,7 +1454,7 @@
       "name": "鋰電池",
       "tickers": [],
       "recentShare": 0,
-      "baselineShare": 0.0010587612493382743,
+      "baselineShare": 0.001049317943336831,
       "ratio": 0.6666666666666666,
       "z": 0,
       "recentMentions": 0,
@@ -1520,7 +1488,7 @@
         "3406"
       ],
       "recentShare": 0,
-      "baselineShare": 0.0010587612493382743,
+      "baselineShare": 0.001049317943336831,
       "ratio": 0.6666666666666666,
       "z": 0,
       "recentMentions": 0,

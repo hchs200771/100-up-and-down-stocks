@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-28T23:36:14+08:00",
- "closeDate": "2026-12-28",
+ "generatedAt": "2026-12-29T21:33:19+08:00",
+ "closeDate": "2026-12-29",
  "gate": 0.2,
  "staleDays": 90,
  "coverage": {
@@ -12,7 +12,6 @@
   "1301": "2026-12-21",
   "1303": "2026-12-21",
   "1326": "2026-12-21",
-  "1519": "2026-12-21",
   "1560": "2026-12-21",
   "1590": "2026-12-21",
   "2002": "2026-12-21",
@@ -21,7 +20,6 @@
   "2303": "2026-12-21",
   "2308": "2026-12-21",
   "2317": "2026-12-21",
-  "2324": "2026-12-21",
   "2327": "2026-12-21",
   "2330": "2026-12-21",
   "2337": "2026-12-21",
@@ -35,24 +33,20 @@
   "2377": "2026-12-21",
   "2382": "2026-12-21",
   "2408": "2026-12-21",
-  "2409": "2026-12-28",
   "2449": "2026-12-21",
   "2454": "2026-12-21",
   "2455": "2026-12-21",
   "2458": "2026-12-21",
   "2610": "2026-12-28",
-  "2637": "2026-12-28",
   "2881": "2026-12-23",
   "2882": "2026-12-21",
   "2884": "2026-12-28",
-  "2885": "2026-12-23",
   "2887": "2026-12-28",
   "2891": "2026-12-21",
   "2892": "2026-12-23",
   "2912": "2026-12-21",
   "3008": "2026-12-21",
   "3037": "2026-12-21",
-  "3105": "2026-12-23",
   "3131": "2026-12-21",
   "3189": "2026-12-21",
   "3231": "2026-12-21",
@@ -102,9 +96,9 @@
   {
    "code": "6873",
    "name": "泓德能源",
-   "close": 36.1,
+   "close": 39.7,
    "target": 238,
-   "upside": 5.592797783933518,
+   "upside": 4.9949622166246845,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -122,11 +116,33 @@
    "isNew": false
   },
   {
+   "code": "9958",
+   "name": "世紀鋼",
+   "close": 61.3,
+   "target": 246,
+   "upside": 3.0130505709624797,
+   "targetHigh": 271,
+   "upsideHigh": 3.4208809135399676,
+   "targetLow": 220,
+   "analysts": 7,
+   "target30d": 246,
+   "lastEvent": {
+    "date": "2025-10-15",
+    "kind": "eps",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6193081"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
    "code": "6274",
    "name": "台燿",
-   "close": 511,
+   "close": 555,
    "target": 2115,
-   "upside": 3.1389432485322892,
+   "upside": 2.810810810810811,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -144,35 +160,13 @@
    "isNew": false
   },
   {
-   "code": "9958",
-   "name": "世紀鋼",
-   "close": 60.1,
-   "target": 246,
-   "upside": 3.093178036605657,
-   "targetHigh": 271,
-   "upsideHigh": 3.5091514143094837,
-   "targetLow": 220,
-   "analysts": 7,
-   "target30d": 246,
-   "lastEvent": {
-    "date": "2025-10-15",
-    "kind": "eps",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6193081"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
    "code": "7769",
    "name": "鴻勁",
-   "close": 2405,
+   "close": 2555,
    "target": 9500,
-   "upside": 2.95010395010395,
+   "upside": 2.7181996086105675,
    "targetHigh": 12500,
-   "upsideHigh": 4.197505197505198,
+   "upsideHigh": 3.8923679060665366,
    "targetLow": 7800,
    "analysts": 17,
    "target30d": 9500,
@@ -188,11 +182,33 @@
    "isNew": false
   },
   {
+   "code": "3376",
+   "name": "新日興",
+   "close": 80,
+   "target": 280,
+   "upside": 2.5,
+   "targetHigh": 300,
+   "upsideHigh": 2.75,
+   "targetLow": 203,
+   "analysts": 6,
+   "target30d": 280,
+   "lastEvent": {
+    "date": "2026-10-23",
+    "kind": "target",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6636528"
+   },
+   "stale": false,
+   "qualified": true,
+   "firstSeen": "2026-12-21",
+   "isNew": false
+  },
+  {
    "code": "8046",
    "name": "南電",
-   "close": 453.5,
+   "close": 498.5,
    "target": 1700,
-   "upside": 2.7486218302094816,
+   "upside": 2.4102306920762286,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -212,9 +228,9 @@
   {
    "code": "3189",
    "name": "景碩",
-   "close": 356,
+   "close": 391.5,
    "target": 1310,
-   "upside": 2.6797752808988764,
+   "upside": 2.34610472541507,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -232,33 +248,11 @@
    "isNew": false
   },
   {
-   "code": "3376",
-   "name": "新日興",
-   "close": 80.3,
-   "target": 280,
-   "upside": 2.4869240348692405,
-   "targetHigh": 300,
-   "upsideHigh": 2.7359900373599007,
-   "targetLow": 203,
-   "analysts": 6,
-   "target30d": 280,
-   "lastEvent": {
-    "date": "2026-10-23",
-    "kind": "target",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6636528"
-   },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-21",
-   "isNew": false
-  },
-  {
    "code": "3131",
    "name": "弘塑",
-   "close": 1085,
+   "close": 1160,
    "target": 3710,
-   "upside": 2.4193548387096775,
+   "upside": 2.1982758620689653,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -278,9 +272,9 @@
   {
    "code": "2360",
    "name": "致茂",
-   "close": 887,
+   "close": 934,
    "target": 2800,
-   "upside": 2.156708004509583,
+   "upside": 1.9978586723768736,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -300,9 +294,9 @@
   {
    "code": "6515",
    "name": "穎崴",
-   "close": 2650,
+   "close": 2750,
    "target": 8100,
-   "upside": 2.056603773584906,
+   "upside": 1.9454545454545453,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -322,11 +316,11 @@
   {
    "code": "6799",
    "name": "來頡",
-   "close": 59.1,
+   "close": 61.9,
    "target": 172,
-   "upside": 1.9103214890016922,
+   "upside": 1.778675282714055,
    "targetHigh": 250,
-   "upsideHigh": 3.230118443316413,
+   "upsideHigh": 3.0387722132471726,
    "targetLow": 163,
    "analysts": 5,
    "target30d": 172,
@@ -344,9 +338,9 @@
   {
    "code": "3665",
    "name": "貿聯-KY",
-   "close": 1130,
+   "close": 1205,
    "target": 3065,
-   "upside": 1.7123893805309733,
+   "upside": 1.5435684647302903,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -366,9 +360,9 @@
   {
    "code": "2368",
    "name": "金像電",
-   "close": 603,
+   "close": 639,
    "target": 1620,
-   "upside": 1.6865671641791047,
+   "upside": 1.535211267605634,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -388,11 +382,11 @@
   {
    "code": "2351",
    "name": "順德",
-   "close": 105.5,
+   "close": 111.5,
    "target": 280,
-   "upside": 1.6540284360189572,
+   "upside": 1.5112107623318387,
    "targetHigh": 410,
-   "upsideHigh": 2.8862559241706163,
+   "upsideHigh": 2.6771300448430493,
    "targetLow": 265,
    "analysts": 5,
    "target30d": 280,
@@ -410,11 +404,11 @@
   {
    "code": "4958",
    "name": "臻鼎-KY",
-   "close": 258.5,
+   "close": 270.5,
    "target": 679,
-   "upside": 1.6266924564796907,
+   "upside": 1.5101663585951939,
    "targetHigh": 1070,
-   "upsideHigh": 3.1392649903288206,
+   "upsideHigh": 2.955637707948244,
    "targetLow": 575,
    "analysts": 7,
    "target30d": 679,
@@ -430,35 +424,13 @@
    "isNew": false
   },
   {
-   "code": "3211",
-   "name": "順達",
-   "close": 152.5,
-   "target": 400,
-   "upside": 1.622950819672131,
-   "targetHigh": 400,
-   "upsideHigh": 1.622950819672131,
-   "targetLow": 320,
-   "analysts": 5,
-   "target30d": 400,
-   "lastEvent": {
-    "date": "2026-04-01",
-    "kind": "target",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6403981"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
    "code": "6412",
    "name": "群電",
-   "close": 53.5,
+   "close": 56.3,
    "target": 140,
-   "upside": 1.616822429906542,
+   "upside": 1.4866785079928952,
    "targetHigh": 168,
-   "upsideHigh": 2.1401869158878504,
+   "upsideHigh": 1.9840142095914746,
    "targetLow": 140,
    "analysts": 5,
    "target30d": 140,
@@ -474,11 +446,33 @@
    "isNew": false
   },
   {
+   "code": "3211",
+   "name": "順達",
+   "close": 162.5,
+   "target": 400,
+   "upside": 1.4615384615384617,
+   "targetHigh": 400,
+   "upsideHigh": 1.4615384615384617,
+   "targetLow": 320,
+   "analysts": 5,
+   "target30d": 400,
+   "lastEvent": {
+    "date": "2026-04-01",
+    "kind": "target",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6403981"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
    "code": "6213",
    "name": "聯茂",
-   "close": 410,
+   "close": 425,
    "target": 1042.5,
-   "upside": 1.542682926829268,
+   "upside": 1.4529411764705884,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -498,11 +492,11 @@
   {
    "code": "2327",
    "name": "國巨",
-   "close": 327,
+   "close": 341,
    "target": 826,
-   "upside": 1.525993883792049,
+   "upside": 1.4222873900293256,
    "targetHigh": 1310,
-   "upsideHigh": 3.00611620795107,
+   "upsideHigh": 2.841642228739003,
    "targetLow": 383,
    "analysts": 14,
    "target30d": 940,
@@ -518,33 +512,11 @@
    "isNew": false
   },
   {
-   "code": "6187",
-   "name": "萬潤",
-   "close": 598,
-   "target": 1500,
-   "upside": 1.508361204013378,
-   "targetHigh": null,
-   "upsideHigh": null,
-   "targetLow": null,
-   "analysts": 7,
-   "target30d": 1500,
-   "lastEvent": {
-    "date": "2026-11-12",
-    "kind": "eps",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6660365"
-   },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-21",
-   "isNew": false
-  },
-  {
    "code": "6510",
    "name": "精測",
-   "close": 1675,
+   "close": 1745,
    "target": 4187.5,
-   "upside": 1.5,
+   "upside": 1.3997134670487106,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -562,21 +534,21 @@
    "isNew": false
   },
   {
-   "code": "3037",
-   "name": "欣興",
-   "close": 553,
-   "target": 1375,
-   "upside": 1.4864376130198913,
-   "targetHigh": 1820,
-   "upsideHigh": 2.2911392405063293,
-   "targetLow": 1175,
-   "analysts": 14,
-   "target30d": 1375,
+   "code": "6187",
+   "name": "萬潤",
+   "close": 639,
+   "target": 1500,
+   "upside": 1.347417840375587,
+   "targetHigh": null,
+   "upsideHigh": null,
+   "targetLow": null,
+   "analysts": 7,
+   "target30d": 1500,
    "lastEvent": {
-    "date": "2026-11-17",
-    "kind": "target",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6665252"
+    "date": "2026-11-12",
+    "kind": "eps",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6660365"
    },
    "stale": false,
    "qualified": true,
@@ -586,11 +558,11 @@
   {
    "code": "6223",
    "name": "旺矽",
-   "close": 2950,
+   "close": 3130,
    "target": 7300,
-   "upside": 1.4745762711864407,
+   "upside": 1.3322683706070286,
    "targetHigh": 9805,
-   "upsideHigh": 2.323728813559322,
+   "upsideHigh": 2.13258785942492,
    "targetLow": 5350,
    "analysts": 13,
    "target30d": 7300,
@@ -606,13 +578,57 @@
    "isNew": false
   },
   {
+   "code": "6768",
+   "name": "志強-KY",
+   "close": 59,
+   "target": 135.5,
+   "upside": 1.2966101694915255,
+   "targetHigh": null,
+   "upsideHigh": null,
+   "targetLow": null,
+   "analysts": 7,
+   "target30d": 135.5,
+   "lastEvent": {
+    "date": "2026-01-29",
+    "kind": "eps",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6325638"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "3037",
+   "name": "欣興",
+   "close": 608,
+   "target": 1375,
+   "upside": 1.2615131578947367,
+   "targetHigh": 1820,
+   "upsideHigh": 1.9934210526315788,
+   "targetLow": 1175,
+   "analysts": 14,
+   "target30d": 1375,
+   "lastEvent": {
+    "date": "2026-11-17",
+    "kind": "target",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6665252"
+   },
+   "stale": false,
+   "qualified": true,
+   "firstSeen": "2026-12-21",
+   "isNew": false
+  },
+  {
    "code": "6147",
    "name": "頎邦",
-   "close": 126,
+   "close": 133,
    "target": 300,
-   "upside": 1.380952380952381,
+   "upside": 1.255639097744361,
    "targetHigh": 365,
-   "upsideHigh": 1.8968253968253967,
+   "upsideHigh": 1.744360902255639,
    "targetLow": 225,
    "analysts": 9,
    "target30d": 285,
@@ -630,11 +646,11 @@
   {
    "code": "2467",
    "name": "志聖",
-   "close": 244,
+   "close": 258.5,
    "target": 580,
-   "upside": 1.377049180327869,
+   "upside": 1.243713733075435,
    "targetHigh": 605,
-   "upsideHigh": 1.4795081967213113,
+   "upsideHigh": 1.3404255319148937,
    "targetLow": 300,
    "analysts": 5,
    "target30d": 580,
@@ -652,11 +668,11 @@
   {
    "code": "2408",
    "name": "南亞科",
-   "close": 270,
+   "close": 287.5,
    "target": 640,
-   "upside": 1.3703703703703702,
+   "upside": 1.2260869565217392,
    "targetHigh": 850,
-   "upsideHigh": 2.1481481481481484,
+   "upsideHigh": 1.9565217391304346,
    "targetLow": 398,
    "analysts": 15,
    "target30d": 681.4,
@@ -672,11 +688,55 @@
    "isNew": false
   },
   {
+   "code": "6643",
+   "name": "M31",
+   "close": 322.5,
+   "target": 690,
+   "upside": 1.13953488372093,
+   "targetHigh": 860,
+   "upsideHigh": 1.6666666666666665,
+   "targetLow": 435,
+   "analysts": 6,
+   "target30d": 690,
+   "lastEvent": {
+    "date": "2026-06-22",
+    "kind": "target",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6506544"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "9938",
+   "name": "百和",
+   "close": 30.35,
+   "target": 64.3,
+   "upside": 1.118616144975288,
+   "targetHigh": null,
+   "upsideHigh": null,
+   "targetLow": null,
+   "analysts": 8,
+   "target30d": 64.3,
+   "lastEvent": {
+    "date": "2025-10-15",
+    "kind": "eps",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6192925"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
    "code": "6805",
    "name": "富世達",
-   "close": 1215,
+   "close": 1335,
    "target": 2820,
-   "upside": 1.3209876543209877,
+   "upside": 1.1123595505617976,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -696,11 +756,11 @@
   {
    "code": "4991",
    "name": "環宇-KY",
-   "close": 206.5,
+   "close": 227,
    "target": 477.5,
-   "upside": 1.3123486682808716,
+   "upside": 1.10352422907489,
    "targetHigh": 710,
-   "upsideHigh": 2.4382566585956416,
+   "upsideHigh": 2.1277533039647576,
    "targetLow": 385,
    "analysts": 6,
    "target30d": 580.5,
@@ -716,123 +776,13 @@
    "isNew": false
   },
   {
-   "code": "6768",
-   "name": "志強-KY",
-   "close": 58.6,
-   "target": 135.5,
-   "upside": 1.3122866894197953,
-   "targetHigh": null,
-   "upsideHigh": null,
-   "targetLow": null,
-   "analysts": 7,
-   "target30d": 135.5,
-   "lastEvent": {
-    "date": "2026-01-29",
-    "kind": "eps",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6325638"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "2059",
-   "name": "川湖",
-   "close": 5870,
-   "target": 13375,
-   "upside": 1.278534923339012,
-   "targetHigh": 16500,
-   "upsideHigh": 1.810902896081772,
-   "targetLow": 11000,
-   "analysts": 7,
-   "target30d": 13375,
-   "lastEvent": {
-    "date": "2026-11-16",
-    "kind": "eps",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6663629"
-   },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-21",
-   "isNew": false
-  },
-  {
-   "code": "6643",
-   "name": "M31",
-   "close": 304,
-   "target": 690,
-   "upside": 1.2697368421052633,
-   "targetHigh": 860,
-   "upsideHigh": 1.8289473684210527,
-   "targetLow": 435,
-   "analysts": 6,
-   "target30d": 690,
-   "lastEvent": {
-    "date": "2026-06-22",
-    "kind": "target",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6506544"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "2383",
-   "name": "台光電",
-   "close": 3185,
-   "target": 7200,
-   "upside": 1.2605965463108322,
-   "targetHigh": 9500,
-   "upsideHigh": 1.9827315541601256,
-   "targetLow": 5100,
-   "analysts": 19,
-   "target30d": 7200,
-   "lastEvent": {
-    "date": "2026-08-12",
-    "kind": "eps",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6574058"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "3324",
-   "name": "雙鴻",
-   "close": 800,
-   "target": 1762.5,
-   "upside": 1.203125,
-   "targetHigh": 2180,
-   "upsideHigh": 1.725,
-   "targetLow": 1353,
-   "analysts": 12,
-   "target30d": 1762.5,
-   "lastEvent": {
-    "date": "2026-11-19",
-    "kind": "eps",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6666860"
-   },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-21",
-   "isNew": false
-  },
-  {
    "code": "3587",
    "name": "閎康",
-   "close": 158.5,
+   "close": 165,
    "target": 347,
-   "upside": 1.189274447949527,
+   "upside": 1.103030303030303,
    "targetHigh": 450,
-   "upsideHigh": 1.8391167192429023,
+   "upsideHigh": 1.727272727272727,
    "targetLow": 250,
    "analysts": 5,
    "target30d": 347,
@@ -848,13 +798,57 @@
    "isNew": false
   },
   {
+   "code": "2383",
+   "name": "台光電",
+   "close": 3465,
+   "target": 7200,
+   "upside": 1.0779220779220777,
+   "targetHigh": 9500,
+   "upsideHigh": 1.7417027417027415,
+   "targetLow": 5100,
+   "analysts": 19,
+   "target30d": 7200,
+   "lastEvent": {
+    "date": "2026-08-12",
+    "kind": "eps",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6574058"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "2059",
+   "name": "川湖",
+   "close": 6455,
+   "target": 13375,
+   "upside": 1.072037180480248,
+   "targetHigh": 16500,
+   "upsideHigh": 1.5561580170410534,
+   "targetLow": 11000,
+   "analysts": 7,
+   "target30d": 13375,
+   "lastEvent": {
+    "date": "2026-11-16",
+    "kind": "eps",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6663629"
+   },
+   "stale": false,
+   "qualified": true,
+   "firstSeen": "2026-12-21",
+   "isNew": false
+  },
+  {
    "code": "6781",
    "name": "AES-KY",
-   "close": 654,
+   "close": 690,
    "target": 1420,
-   "upside": 1.1712538226299696,
+   "upside": 1.0579710144927534,
    "targetHigh": 1660,
-   "upsideHigh": 1.5382262996941898,
+   "upsideHigh": 1.4057971014492754,
    "targetLow": 1330,
    "analysts": 4,
    "target30d": 1420,
@@ -872,9 +866,9 @@
   {
    "code": "1303",
    "name": "南亞",
-   "close": 180.5,
+   "close": 190,
    "target": 390,
-   "upside": 1.1606648199445981,
+   "upside": 1.0526315789473686,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -892,11 +886,33 @@
    "isNew": false
   },
   {
+   "code": "4772",
+   "name": "台特化",
+   "close": 173,
+   "target": 355,
+   "upside": 1.052023121387283,
+   "targetHigh": 420,
+   "upsideHigh": 1.4277456647398843,
+   "targetLow": 280,
+   "analysts": 6,
+   "target30d": 355,
+   "lastEvent": {
+    "date": "2026-05-11",
+    "kind": "target",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6452350"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
    "code": "2308",
    "name": "台達電",
-   "close": 1045,
+   "close": 1100,
    "target": 2227.5,
-   "upside": 1.1315789473684212,
+   "upside": 1.025,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -914,65 +930,21 @@
    "isNew": false
   },
   {
-   "code": "9938",
-   "name": "百和",
-   "close": 30.45,
-   "target": 64.3,
-   "upside": 1.1116584564860426,
-   "targetHigh": null,
-   "upsideHigh": null,
-   "targetLow": null,
-   "analysts": 8,
-   "target30d": 64.3,
+   "code": "3324",
+   "name": "雙鴻",
+   "close": 880,
+   "target": 1762.5,
+   "upside": 1.0028409090909092,
+   "targetHigh": 2180,
+   "upsideHigh": 1.477272727272727,
+   "targetLow": 1353,
+   "analysts": 12,
+   "target30d": 1762.5,
    "lastEvent": {
-    "date": "2025-10-15",
+    "date": "2026-11-19",
     "kind": "eps",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6192925"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "4772",
-   "name": "台特化",
-   "close": 170,
-   "target": 355,
-   "upside": 1.0882352941176472,
-   "targetHigh": 420,
-   "upsideHigh": 1.4705882352941178,
-   "targetLow": 280,
-   "analysts": 6,
-   "target30d": 355,
-   "lastEvent": {
-    "date": "2026-05-11",
-    "kind": "target",
     "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6452350"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "2337",
-   "name": "旺宏",
-   "close": 58.2,
-   "target": 120,
-   "upside": 1.0618556701030926,
-   "targetHigh": 220,
-   "upsideHigh": 2.7800687285223367,
-   "targetLow": 60,
-   "analysts": 5,
-   "target30d": 120,
-   "lastEvent": {
-    "date": "2026-11-11",
-    "kind": "target",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6657961"
+    "url": "https://news.cnyes.com/news/id/6666860"
    },
    "stale": false,
    "qualified": true,
@@ -982,11 +954,11 @@
   {
    "code": "6176",
    "name": "瑞儀",
-   "close": 78.7,
+   "close": 80.7,
    "target": 161.5,
-   "upside": 1.0520965692503177,
+   "upside": 1.0012391573729862,
    "targetHigh": 175,
-   "upsideHigh": 1.2236340533672174,
+   "upsideHigh": 1.168525402726146,
    "targetLow": 144,
    "analysts": 7,
    "target30d": 161.5,
@@ -1002,87 +974,21 @@
    "isNew": false
   },
   {
-   "code": "3008",
-   "name": "大立光",
-   "close": 4060,
-   "target": 8250,
-   "upside": 1.0320197044334973,
-   "targetHigh": null,
-   "upsideHigh": null,
-   "targetLow": null,
-   "analysts": 18,
-   "target30d": 8250,
-   "lastEvent": {
-    "date": "2026-10-21",
-    "kind": "eps",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6634682"
-   },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-21",
-   "isNew": false
-  },
-  {
-   "code": "3481",
-   "name": "群創",
-   "close": 29.9,
-   "target": 60,
-   "upside": 1.0066889632107023,
-   "targetHigh": 90,
-   "upsideHigh": 2.0100334448160537,
-   "targetLow": 26,
-   "analysts": 6,
-   "target30d": 60,
-   "lastEvent": {
-    "date": "2026-10-05",
-    "kind": "target",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6621403"
-   },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-21",
-   "isNew": false
-  },
-  {
-   "code": "6770",
-   "name": "力積電",
-   "close": 46.5,
-   "target": 92.5,
-   "upside": 0.989247311827957,
-   "targetHigh": 111,
-   "upsideHigh": 1.3870967741935485,
-   "targetLow": 77.6,
+   "code": "2337",
+   "name": "旺宏",
+   "close": 60.6,
+   "target": 120,
+   "upside": 0.9801980198019802,
+   "targetHigh": 220,
+   "upsideHigh": 2.6303630363036303,
+   "targetLow": 60,
    "analysts": 5,
-   "target30d": 92.5,
+   "target30d": 120,
    "lastEvent": {
-    "date": "2026-08-05",
+    "date": "2026-11-11",
     "kind": "target",
     "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6561372"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "5274",
-   "name": "信驊",
-   "close": 9605,
-   "target": 19050,
-   "upside": 0.9833420093701197,
-   "targetHigh": null,
-   "upsideHigh": null,
-   "targetLow": null,
-   "analysts": 15,
-   "target30d": 21000,
-   "lastEvent": {
-    "date": "2026-12-28",
-    "kind": "eps",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6706067"
+    "url": "https://news.cnyes.com/news/id/6657961"
    },
    "stale": false,
    "qualified": true,
@@ -1092,9 +998,9 @@
   {
    "code": "5306",
    "name": "桂盟",
-   "close": 83.6,
+   "close": 83.8,
    "target": 165,
-   "upside": 0.9736842105263159,
+   "upside": 0.9689737470167066,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -1114,9 +1020,9 @@
   {
    "code": "9802",
    "name": "鈺齊-KY",
-   "close": 66.8,
+   "close": 65.8,
    "target": 129.5,
-   "upside": 0.938622754491018,
+   "upside": 0.9680851063829787,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -1134,13 +1040,79 @@
    "isNew": false
   },
   {
+   "code": "3008",
+   "name": "大立光",
+   "close": 4255,
+   "target": 8250,
+   "upside": 0.9388954171562867,
+   "targetHigh": null,
+   "upsideHigh": null,
+   "targetLow": null,
+   "analysts": 18,
+   "target30d": 8250,
+   "lastEvent": {
+    "date": "2026-10-21",
+    "kind": "eps",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6634682"
+   },
+   "stale": false,
+   "qualified": true,
+   "firstSeen": "2026-12-21",
+   "isNew": false
+  },
+  {
+   "code": "3481",
+   "name": "群創",
+   "close": 31.05,
+   "target": 60,
+   "upside": 0.932367149758454,
+   "targetHigh": 90,
+   "upsideHigh": 1.8985507246376812,
+   "targetLow": 26,
+   "analysts": 6,
+   "target30d": 60,
+   "lastEvent": {
+    "date": "2026-10-05",
+    "kind": "target",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6621403"
+   },
+   "stale": false,
+   "qualified": true,
+   "firstSeen": "2026-12-21",
+   "isNew": false
+  },
+  {
+   "code": "6770",
+   "name": "力積電",
+   "close": 47.9,
+   "target": 92.5,
+   "upside": 0.931106471816284,
+   "targetHigh": 111,
+   "upsideHigh": 1.3173277661795408,
+   "targetLow": 77.6,
+   "analysts": 5,
+   "target30d": 92.5,
+   "lastEvent": {
+    "date": "2026-08-05",
+    "kind": "target",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6561372"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
    "code": "4915",
    "name": "致伸",
-   "close": 45.95,
+   "close": 46.4,
    "target": 88.9,
-   "upside": 0.9347116430903155,
+   "upside": 0.9159482758620692,
    "targetHigh": 95,
-   "upsideHigh": 1.0674646354733404,
+   "upsideHigh": 1.0474137931034484,
    "targetLow": 75,
    "analysts": 7,
    "target30d": 88.9,
@@ -1156,11 +1128,55 @@
    "isNew": false
   },
   {
+   "code": "2439",
+   "name": "美律",
+   "close": 60.7,
+   "target": 116,
+   "upside": 0.9110378912685337,
+   "targetHigh": 130,
+   "upsideHigh": 1.1416803953871497,
+   "targetLow": 108,
+   "analysts": 5,
+   "target30d": 116,
+   "lastEvent": {
+    "date": "2025-09-10",
+    "kind": "target",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6148428"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "5274",
+   "name": "信驊",
+   "close": 9995,
+   "target": 19050,
+   "upside": 0.9059529764882441,
+   "targetHigh": null,
+   "upsideHigh": null,
+   "targetLow": null,
+   "analysts": 15,
+   "target30d": 21000,
+   "lastEvent": {
+    "date": "2026-12-28",
+    "kind": "eps",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6706067"
+   },
+   "stale": false,
+   "qualified": true,
+   "firstSeen": "2026-12-21",
+   "isNew": false
+  },
+  {
    "code": "2345",
    "name": "智邦",
-   "close": 1635,
+   "close": 1710,
    "target": 3150,
-   "upside": 0.926605504587156,
+   "upside": 0.8421052631578947,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -1178,35 +1194,13 @@
    "isNew": false
   },
   {
-   "code": "2439",
-   "name": "美律",
-   "close": 60.3,
-   "target": 116,
-   "upside": 0.9237147595356552,
-   "targetHigh": 130,
-   "upsideHigh": 1.1558872305140961,
-   "targetLow": 108,
-   "analysts": 5,
-   "target30d": 116,
-   "lastEvent": {
-    "date": "2025-09-10",
-    "kind": "target",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6148428"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
    "code": "3231",
    "name": "緯創",
-   "close": 146.5,
+   "close": 151,
    "target": 275,
-   "upside": 0.8771331058020477,
+   "upside": 0.8211920529801324,
    "targetHigh": 365,
-   "upsideHigh": 1.491467576791809,
+   "upsideHigh": 1.4172185430463577,
    "targetLow": 200,
    "analysts": 14,
    "target30d": 295.5,
@@ -1222,79 +1216,13 @@
    "isNew": false
   },
   {
-   "code": "2303",
-   "name": "聯電",
-   "close": 81.6,
-   "target": 153,
-   "upside": 0.8750000000000002,
-   "targetHigh": 258,
-   "upsideHigh": 2.1617647058823533,
-   "targetLow": 68.2,
-   "analysts": 20,
-   "target30d": 153,
-   "lastEvent": {
-    "date": "2026-10-29",
-    "kind": "eps",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6640442"
-   },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-21",
-   "isNew": false
-  },
-  {
-   "code": "2449",
-   "name": "京元電子",
-   "close": 160.5,
-   "target": 300,
-   "upside": 0.8691588785046729,
-   "targetHigh": 360,
-   "upsideHigh": 1.2429906542056073,
-   "targetLow": 278,
-   "analysts": 15,
-   "target30d": 320,
-   "lastEvent": {
-    "date": "2026-12-24",
-    "kind": "target",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6703739"
-   },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-21",
-   "isNew": false
-  },
-  {
-   "code": "2313",
-   "name": "華通",
-   "close": 175.5,
-   "target": 322.5,
-   "upside": 0.8376068376068375,
-   "targetHigh": null,
-   "upsideHigh": null,
-   "targetLow": null,
-   "analysts": 7,
-   "target30d": 322.5,
-   "lastEvent": {
-    "date": "2026-09-08",
-    "kind": "eps",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6601180"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
    "code": "3592",
    "name": "瑞鼎",
-   "close": 200.5,
+   "close": 202.5,
    "target": 368,
-   "upside": 0.8354114713216958,
+   "upside": 0.817283950617284,
    "targetHigh": 580,
-   "upsideHigh": 1.8927680798004989,
+   "upsideHigh": 1.8641975308641974,
    "targetLow": 340,
    "analysts": 5,
    "target30d": 368,
@@ -1310,43 +1238,21 @@
    "isNew": false
   },
   {
-   "code": "8454",
-   "name": "富邦媒",
-   "close": 203,
-   "target": 364,
-   "upside": 0.7931034482758621,
-   "targetHigh": null,
-   "upsideHigh": null,
-   "targetLow": null,
-   "analysts": 8,
-   "target30d": 364,
+   "code": "2303",
+   "name": "聯電",
+   "close": 84.8,
+   "target": 153,
+   "upside": 0.804245283018868,
+   "targetHigh": 258,
+   "upsideHigh": 2.0424528301886795,
+   "targetLow": 68.2,
+   "analysts": 20,
+   "target30d": 153,
    "lastEvent": {
-    "date": "2025-05-15",
+    "date": "2026-10-29",
     "kind": "eps",
     "direction": "down",
-    "url": "https://news.cnyes.com/news/id/5981144"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "3711",
-   "name": "日月光投控",
-   "close": 498,
-   "target": 890,
-   "upside": 0.7871485943775101,
-   "targetHigh": null,
-   "upsideHigh": null,
-   "targetLow": null,
-   "analysts": 19,
-   "target30d": 890,
-   "lastEvent": {
-    "date": "2026-11-02",
-    "kind": "eps",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6643507"
+    "url": "https://news.cnyes.com/news/id/6640442"
    },
    "stale": false,
    "qualified": true,
@@ -1356,9 +1262,9 @@
   {
    "code": "4129",
    "name": "聯合",
-   "close": 68.6,
+   "close": 67.9,
    "target": 122.5,
-   "upside": 0.7857142857142858,
+   "upside": 0.804123711340206,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -1376,57 +1282,13 @@
    "isNew": false
   },
   {
-   "code": "2455",
-   "name": "全新",
-   "close": 258.5,
-   "target": 460.5,
-   "upside": 0.7814313346228239,
-   "targetHigh": 785,
-   "upsideHigh": 2.0367504835589942,
-   "targetLow": 268,
-   "analysts": 9,
-   "target30d": 552.5,
-   "lastEvent": {
-    "date": "2026-12-17",
-    "kind": "target",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6696740"
-   },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-21",
-   "isNew": false
-  },
-  {
-   "code": "1590",
-   "name": "亞德客-KY",
-   "close": 1015,
-   "target": 1797.5,
-   "upside": 0.770935960591133,
-   "targetHigh": 2080,
-   "upsideHigh": 1.0492610837438425,
-   "targetLow": 1570,
-   "analysts": 18,
-   "target30d": 1797.5,
-   "lastEvent": {
-    "date": "2026-10-30",
-    "kind": "target",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6641421"
-   },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-21",
-   "isNew": false
-  },
-  {
    "code": "3218",
    "name": "大學光",
-   "close": 130,
+   "close": 131,
    "target": 230,
-   "upside": 0.7692307692307692,
+   "upside": 0.7557251908396947,
    "targetHigh": 250,
-   "upsideHigh": 0.9230769230769231,
+   "upsideHigh": 0.9083969465648856,
    "targetLow": 200,
    "analysts": 6,
    "target30d": 230,
@@ -1442,21 +1304,21 @@
    "isNew": false
   },
   {
-   "code": "2344",
-   "name": "華邦電",
-   "close": 96.5,
-   "target": 170,
-   "upside": 0.7616580310880829,
-   "targetHigh": 230,
-   "upsideHigh": 1.383419689119171,
-   "targetLow": 120,
-   "analysts": 6,
-   "target30d": 209,
+   "code": "2449",
+   "name": "京元電子",
+   "close": 171,
+   "target": 300,
+   "upside": 0.7543859649122806,
+   "targetHigh": 360,
+   "upsideHigh": 1.1052631578947367,
+   "targetLow": 278,
+   "analysts": 15,
+   "target30d": 320,
    "lastEvent": {
-    "date": "2026-12-15",
+    "date": "2026-12-24",
     "kind": "target",
     "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6694026"
+    "url": "https://news.cnyes.com/news/id/6703739"
    },
    "stale": false,
    "qualified": true,
@@ -1464,11 +1326,99 @@
    "isNew": false
   },
   {
+   "code": "1590",
+   "name": "亞德客-KY",
+   "close": 1030,
+   "target": 1797.5,
+   "upside": 0.7451456310679612,
+   "targetHigh": 2080,
+   "upsideHigh": 1.0194174757281553,
+   "targetLow": 1570,
+   "analysts": 18,
+   "target30d": 1797.5,
+   "lastEvent": {
+    "date": "2026-10-30",
+    "kind": "target",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6641421"
+   },
+   "stale": false,
+   "qualified": true,
+   "firstSeen": "2026-12-21",
+   "isNew": false
+  },
+  {
+   "code": "3706",
+   "name": "神達",
+   "close": 69.6,
+   "target": 120,
+   "upside": 0.7241379310344829,
+   "targetHigh": 121,
+   "upsideHigh": 0.7385057471264369,
+   "targetLow": 72.73,
+   "analysts": 5,
+   "target30d": 120,
+   "lastEvent": {
+    "date": "2025-09-24",
+    "kind": "target",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6166139"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "3711",
+   "name": "日月光投控",
+   "close": 520,
+   "target": 890,
+   "upside": 0.7115384615384615,
+   "targetHigh": null,
+   "upsideHigh": null,
+   "targetLow": null,
+   "analysts": 19,
+   "target30d": 890,
+   "lastEvent": {
+    "date": "2026-11-02",
+    "kind": "eps",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6643507"
+   },
+   "stale": false,
+   "qualified": true,
+   "firstSeen": "2026-12-21",
+   "isNew": false
+  },
+  {
+   "code": "2313",
+   "name": "華通",
+   "close": 190,
+   "target": 322.5,
+   "upside": 0.6973684210526316,
+   "targetHigh": null,
+   "upsideHigh": null,
+   "targetLow": null,
+   "analysts": 7,
+   "target30d": 322.5,
+   "lastEvent": {
+    "date": "2026-09-08",
+    "kind": "eps",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6601180"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
    "code": "1560",
    "name": "中砂",
-   "close": 570,
+   "close": 595,
    "target": 1000,
-   "upside": 0.7543859649122806,
+   "upside": 0.680672268907563,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -1488,11 +1438,11 @@
   {
    "code": "4551",
    "name": "智伸科",
-   "close": 123,
+   "close": 128.5,
    "target": 215.5,
-   "upside": 0.7520325203252032,
+   "upside": 0.6770428015564203,
    "targetHigh": 306,
-   "upsideHigh": 1.4878048780487805,
+   "upsideHigh": 1.3813229571984436,
    "targetLow": 205,
    "analysts": 8,
    "target30d": 215.5,
@@ -1508,33 +1458,33 @@
    "isNew": false
   },
   {
-   "code": "3706",
-   "name": "神達",
-   "close": 69.3,
-   "target": 120,
-   "upside": 0.7316017316017316,
-   "targetHigh": 121,
-   "upsideHigh": 0.746031746031746,
-   "targetLow": 72.73,
-   "analysts": 5,
-   "target30d": 120,
+   "code": "2344",
+   "name": "華邦電",
+   "close": 101.5,
+   "target": 170,
+   "upside": 0.6748768472906403,
+   "targetHigh": 230,
+   "upsideHigh": 1.2660098522167487,
+   "targetLow": 120,
+   "analysts": 6,
+   "target30d": 209,
    "lastEvent": {
-    "date": "2025-09-24",
+    "date": "2026-12-15",
     "kind": "target",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6166139"
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6694026"
    },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
+   "stale": false,
+   "qualified": true,
+   "firstSeen": "2026-12-21",
    "isNew": false
   },
   {
    "code": "2454",
    "name": "聯發科",
-   "close": 3475,
+   "close": 3675,
    "target": 6000,
-   "upside": 0.7266187050359711,
+   "upside": 0.6326530612244898,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -1552,13 +1502,35 @@
    "isNew": false
   },
   {
+   "code": "8454",
+   "name": "富邦媒",
+   "close": 223,
+   "target": 364,
+   "upside": 0.6322869955156951,
+   "targetHigh": null,
+   "upsideHigh": null,
+   "targetLow": null,
+   "analysts": 8,
+   "target30d": 364,
+   "lastEvent": {
+    "date": "2025-05-15",
+    "kind": "eps",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/5981144"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
    "code": "6239",
    "name": "力成",
-   "close": 185.5,
+   "close": 197,
    "target": 320,
-   "upside": 0.725067385444744,
+   "upside": 0.6243654822335025,
    "targetHigh": 500,
-   "upsideHigh": 1.6954177897574123,
+   "upsideHigh": 1.5380710659898478,
    "targetLow": 280,
    "analysts": 7,
    "target30d": 320,
@@ -1574,21 +1546,21 @@
    "isNew": false
   },
   {
-   "code": "3653",
-   "name": "健策",
-   "close": 5120,
-   "target": 8650,
-   "upside": 0.689453125,
-   "targetHigh": 10000,
-   "upsideHigh": 0.953125,
-   "targetLow": 5000,
-   "analysts": 10,
-   "target30d": 9025,
+   "code": "2455",
+   "name": "全新",
+   "close": 284,
+   "target": 460.5,
+   "upside": 0.6214788732394365,
+   "targetHigh": 785,
+   "upsideHigh": 1.7640845070422535,
+   "targetLow": 268,
+   "analysts": 9,
+   "target30d": 552.5,
    "lastEvent": {
-    "date": "2026-11-30",
+    "date": "2026-12-17",
     "kind": "target",
     "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6675564"
+    "url": "https://news.cnyes.com/news/id/6696740"
    },
    "stale": false,
    "qualified": true,
@@ -1598,11 +1570,11 @@
   {
    "code": "8086",
    "name": "宏捷科",
-   "close": 80.8,
+   "close": 84.5,
    "target": 136,
-   "upside": 0.6831683168316833,
+   "upside": 0.6094674556213018,
    "targetHigh": 160,
-   "upsideHigh": 0.9801980198019802,
+   "upsideHigh": 0.8934911242603549,
    "targetLow": 126,
    "analysts": 5,
    "target30d": 136,
@@ -1618,55 +1590,11 @@
    "isNew": false
   },
   {
-   "code": "2481",
-   "name": "強茂",
-   "close": 84.3,
-   "target": 140.5,
-   "upside": 0.6666666666666667,
-   "targetHigh": 148,
-   "upsideHigh": 0.7556346381969159,
-   "targetLow": 85,
-   "analysts": 6,
-   "target30d": 140.5,
-   "lastEvent": {
-    "date": "2026-05-26",
-    "kind": "target",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6470833"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "5347",
-   "name": "世界",
-   "close": 113,
-   "target": 187,
-   "upside": 0.654867256637168,
-   "targetHigh": 250,
-   "upsideHigh": 1.2123893805309733,
-   "targetLow": 118,
-   "analysts": 17,
-   "target30d": 187,
-   "lastEvent": {
-    "date": "2026-11-09",
-    "kind": "target",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6653052"
-   },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-21",
-   "isNew": false
-  },
-  {
    "code": "3017",
    "name": "奇鋐",
-   "close": 2435,
+   "close": 2510,
    "target": 4000,
-   "upside": 0.6427104722792607,
+   "upside": 0.593625498007968,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -1684,11 +1612,55 @@
    "isNew": false
   },
   {
+   "code": "2723",
+   "name": "美食-KY",
+   "close": 61.3,
+   "target": 97.6,
+   "upside": 0.5921696574225122,
+   "targetHigh": 105,
+   "upsideHigh": 0.7128874388254487,
+   "targetLow": 85,
+   "analysts": 4,
+   "target30d": 97.6,
+   "lastEvent": {
+    "date": "2025-08-22",
+    "kind": "target",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6121375"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "4749",
+   "name": "新應材",
+   "close": 598,
+   "target": 950,
+   "upside": 0.5886287625418061,
+   "targetHigh": 1680,
+   "upsideHigh": 1.8093645484949832,
+   "targetLow": 800,
+   "analysts": 7,
+   "target30d": 917.5,
+   "lastEvent": {
+    "date": "2026-12-10",
+    "kind": "target",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6687627"
+   },
+   "stale": false,
+   "qualified": true,
+   "firstSeen": "2026-12-21",
+   "isNew": false
+  },
+  {
    "code": "6669",
    "name": "緯穎",
-   "close": 1585,
+   "close": 1640,
    "target": 2600,
-   "upside": 0.6403785488958991,
+   "upside": 0.5853658536585367,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -1706,21 +1678,21 @@
    "isNew": false
   },
   {
-   "code": "2723",
-   "name": "美食-KY",
-   "close": 60.7,
-   "target": 97.6,
-   "upside": 0.6079077429983524,
-   "targetHigh": 105,
-   "upsideHigh": 0.729818780889621,
+   "code": "2481",
+   "name": "強茂",
+   "close": 88.7,
+   "target": 140.5,
+   "upside": 0.5839909808342727,
+   "targetHigh": 148,
+   "upsideHigh": 0.6685456595264938,
    "targetLow": 85,
-   "analysts": 4,
-   "target30d": 97.6,
+   "analysts": 6,
+   "target30d": 140.5,
    "lastEvent": {
-    "date": "2025-08-22",
+    "date": "2026-05-26",
     "kind": "target",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6121375"
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6470833"
    },
    "stale": true,
    "qualified": false,
@@ -1728,11 +1700,33 @@
    "isNew": false
   },
   {
+   "code": "3653",
+   "name": "健策",
+   "close": 5515,
+   "target": 8650,
+   "upside": 0.5684496826835903,
+   "targetHigh": 10000,
+   "upsideHigh": 0.813236627379873,
+   "targetLow": 5000,
+   "analysts": 10,
+   "target30d": 9025,
+   "lastEvent": {
+    "date": "2026-11-30",
+    "kind": "target",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6675564"
+   },
+   "stale": false,
+   "qualified": true,
+   "firstSeen": "2026-12-21",
+   "isNew": false
+  },
+  {
    "code": "2317",
    "name": "鴻海",
-   "close": 223,
+   "close": 229,
    "target": 358,
-   "upside": 0.6053811659192825,
+   "upside": 0.5633187772925765,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -1750,21 +1744,43 @@
    "isNew": false
   },
   {
-   "code": "6415",
-   "name": "矽力-KY",
-   "close": 308,
-   "target": 492.75,
-   "upside": 0.5998376623376624,
-   "targetHigh": 800,
-   "upsideHigh": 1.5974025974025974,
-   "targetLow": 325,
-   "analysts": 16,
-   "target30d": 515,
+   "code": "5347",
+   "name": "世界",
+   "close": 120.5,
+   "target": 187,
+   "upside": 0.5518672199170125,
+   "targetHigh": 250,
+   "upsideHigh": 1.074688796680498,
+   "targetLow": 118,
+   "analysts": 17,
+   "target30d": 187,
    "lastEvent": {
-    "date": "2026-12-15",
+    "date": "2026-11-09",
     "kind": "target",
     "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6694655"
+    "url": "https://news.cnyes.com/news/id/6653052"
+   },
+   "stale": false,
+   "qualified": true,
+   "firstSeen": "2026-12-21",
+   "isNew": false
+  },
+  {
+   "code": "2330",
+   "name": "台積電",
+   "close": 2140,
+   "target": 3300,
+   "upside": 0.5420560747663552,
+   "targetHigh": 5000,
+   "upsideHigh": 1.3364485981308412,
+   "targetLow": 2700,
+   "analysts": 33,
+   "target30d": 3300,
+   "lastEvent": {
+    "date": "2026-10-16",
+    "kind": "target",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6632423"
    },
    "stale": false,
    "qualified": true,
@@ -1774,9 +1790,9 @@
   {
    "code": "2376",
    "name": "技嘉",
-   "close": 250.5,
+   "close": 260,
    "target": 400,
-   "upside": 0.5968063872255489,
+   "upside": 0.5384615384615385,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -1794,21 +1810,21 @@
    "isNew": false
   },
   {
-   "code": "3406",
-   "name": "玉晶光",
-   "close": 662,
-   "target": 1050,
-   "upside": 0.5861027190332326,
-   "targetHigh": 1415,
-   "upsideHigh": 1.1374622356495467,
-   "targetLow": 410,
-   "analysts": 7,
-   "target30d": 1050,
+   "code": "6415",
+   "name": "矽力-KY",
+   "close": 321,
+   "target": 492.75,
+   "upside": 0.5350467289719627,
+   "targetHigh": 800,
+   "upsideHigh": 1.4922118380062304,
+   "targetLow": 325,
+   "analysts": 16,
+   "target30d": 515,
    "lastEvent": {
-    "date": "2026-10-13",
+    "date": "2026-12-15",
     "kind": "target",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6629081"
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6694655"
    },
    "stale": false,
    "qualified": true,
@@ -1818,11 +1834,11 @@
   {
    "code": "2385",
    "name": "群光",
-   "close": 98.7,
+   "close": 100.5,
    "target": 154,
-   "upside": 0.5602836879432624,
+   "upside": 0.5323383084577114,
    "targetHigh": 175,
-   "upsideHigh": 0.7730496453900708,
+   "upsideHigh": 0.7412935323383085,
    "targetLow": 135,
    "analysts": 8,
    "target30d": 154,
@@ -1838,33 +1854,33 @@
    "isNew": false
   },
   {
-   "code": "2330",
-   "name": "台積電",
-   "close": 2120,
-   "target": 3300,
-   "upside": 0.5566037735849056,
-   "targetHigh": 5000,
-   "upsideHigh": 1.358490566037736,
-   "targetLow": 2700,
-   "analysts": 33,
-   "target30d": 3300,
+   "code": "4572",
+   "name": "駐龍",
+   "close": 111.5,
+   "target": 170,
+   "upside": 0.5246636771300448,
+   "targetHigh": 240,
+   "upsideHigh": 1.1524663677130045,
+   "targetLow": 170,
+   "analysts": 5,
+   "target30d": 170,
    "lastEvent": {
-    "date": "2026-10-16",
+    "date": "2024-10-11",
     "kind": "target",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6632423"
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/5740131"
    },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-21",
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
    "isNew": false
   },
   {
    "code": "2458",
    "name": "義隆",
-   "close": 97.5,
+   "close": 99.4,
    "target": 150,
-   "upside": 0.5384615384615385,
+   "upside": 0.5090543259557343,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -1882,21 +1898,21 @@
    "isNew": false
   },
   {
-   "code": "4749",
-   "name": "新應材",
-   "close": 618,
-   "target": 950,
-   "upside": 0.5372168284789645,
-   "targetHigh": 1680,
-   "upsideHigh": 1.7184466019417477,
-   "targetLow": 800,
+   "code": "3406",
+   "name": "玉晶光",
+   "close": 702,
+   "target": 1050,
+   "upside": 0.49572649572649574,
+   "targetHigh": 1415,
+   "upsideHigh": 1.0156695156695155,
+   "targetLow": 410,
    "analysts": 7,
-   "target30d": 917.5,
+   "target30d": 1050,
    "lastEvent": {
-    "date": "2026-12-10",
+    "date": "2026-10-13",
     "kind": "target",
     "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6687627"
+    "url": "https://news.cnyes.com/news/id/6629081"
    },
    "stale": false,
    "qualified": true,
@@ -1904,87 +1920,21 @@
    "isNew": false
   },
   {
-   "code": "6505",
-   "name": "台塑化",
-   "close": 73.3,
-   "target": 112.5,
-   "upside": 0.5347885402455663,
-   "targetHigh": 160,
-   "upsideHigh": 1.1828103683492497,
-   "targetLow": 88,
+   "code": "1101",
+   "name": "台泥",
+   "close": 24.2,
+   "target": 36,
+   "upside": 0.4876033057851241,
+   "targetHigh": 41.5,
+   "upsideHigh": 0.7148760330578512,
+   "targetLow": 24,
    "analysts": 6,
-   "target30d": 120,
+   "target30d": 36,
    "lastEvent": {
-    "date": "2026-12-02",
+    "date": "2024-10-28",
     "kind": "target",
     "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6678478"
-   },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-21",
-   "isNew": false
-  },
-  {
-   "code": "6488",
-   "name": "環球晶",
-   "close": 532,
-   "target": 810,
-   "upside": 0.5225563909774436,
-   "targetHigh": 1800,
-   "upsideHigh": 2.3834586466165413,
-   "targetLow": 580,
-   "analysts": 11,
-   "target30d": 865,
-   "lastEvent": {
-    "date": "2026-12-04",
-    "kind": "eps",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6679997"
-   },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-21",
-   "isNew": false
-  },
-  {
-   "code": "4770",
-   "name": "上品",
-   "close": 240,
-   "target": 365,
-   "upside": 0.5208333333333333,
-   "targetHigh": null,
-   "upsideHigh": null,
-   "targetLow": null,
-   "analysts": 7,
-   "target30d": 365,
-   "lastEvent": {
-    "date": "2025-03-25",
-    "kind": "eps",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/5911353"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "4572",
-   "name": "駐龍",
-   "close": 112,
-   "target": 170,
-   "upside": 0.5178571428571428,
-   "targetHigh": 240,
-   "upsideHigh": 1.1428571428571428,
-   "targetLow": 170,
-   "analysts": 5,
-   "target30d": 170,
-   "lastEvent": {
-    "date": "2024-10-11",
-    "kind": "target",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/5740131"
+    "url": "https://news.cnyes.com/news/id/5754306"
    },
    "stale": true,
    "qualified": false,
@@ -1994,11 +1944,11 @@
   {
    "code": "3413",
    "name": "京鼎",
-   "close": 237.5,
+   "close": 242.5,
    "target": 360,
-   "upside": 0.5157894736842106,
+   "upside": 0.48453608247422686,
    "targetHigh": 400,
-   "upsideHigh": 0.6842105263157894,
+   "upsideHigh": 0.6494845360824741,
    "targetLow": 347,
    "analysts": 5,
    "target30d": 360,
@@ -2014,33 +1964,11 @@
    "isNew": false
   },
   {
-   "code": "2645",
-   "name": "長榮航太",
-   "close": 165,
-   "target": 249,
-   "upside": 0.509090909090909,
-   "targetHigh": 260,
-   "upsideHigh": 0.5757575757575757,
-   "targetLow": 195,
-   "analysts": 5,
-   "target30d": 249,
-   "lastEvent": {
-    "date": "2026-09-01",
-    "kind": "target",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6593877"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
    "code": "3661",
    "name": "世芯-KY",
-   "close": 3810,
+   "close": 3855,
    "target": 5702,
-   "upside": 0.4965879265091864,
+   "upside": 0.479118028534371,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -2058,43 +1986,21 @@
    "isNew": false
   },
   {
-   "code": "3443",
-   "name": "創意",
-   "close": 6025,
-   "target": 9000,
-   "upside": 0.49377593360995853,
-   "targetHigh": 12000,
-   "upsideHigh": 0.991701244813278,
-   "targetLow": 4400,
-   "analysts": 16,
-   "target30d": 9000,
+   "code": "2645",
+   "name": "長榮航太",
+   "close": 169,
+   "target": 249,
+   "upside": 0.47337278106508873,
+   "targetHigh": 260,
+   "upsideHigh": 0.5384615384615385,
+   "targetLow": 195,
+   "analysts": 5,
+   "target30d": 249,
    "lastEvent": {
-    "date": "2026-12-15",
-    "kind": "eps",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6694125"
-   },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-21",
-   "isNew": false
-  },
-  {
-   "code": "1101",
-   "name": "台泥",
-   "close": 24.1,
-   "target": 36,
-   "upside": 0.49377593360995853,
-   "targetHigh": 41.5,
-   "upsideHigh": 0.7219917012448132,
-   "targetLow": 24,
-   "analysts": 6,
-   "target30d": 36,
-   "lastEvent": {
-    "date": "2024-10-28",
+    "date": "2026-09-01",
     "kind": "target",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/5754306"
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6593877"
    },
    "stale": true,
    "qualified": false,
@@ -2102,21 +2008,43 @@
    "isNew": false
   },
   {
-   "code": "8210",
-   "name": "勤誠",
-   "close": 427,
-   "target": 630,
-   "upside": 0.47540983606557385,
+   "code": "4770",
+   "name": "上品",
+   "close": 248.5,
+   "target": 365,
+   "upside": 0.46881287726358156,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
-   "analysts": 9,
-   "target30d": 630,
+   "analysts": 7,
+   "target30d": 365,
    "lastEvent": {
-    "date": "2026-11-12",
+    "date": "2025-03-25",
     "kind": "eps",
     "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6660277"
+    "url": "https://news.cnyes.com/news/id/5911353"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "6505",
+   "name": "台塑化",
+   "close": 78,
+   "target": 112.5,
+   "upside": 0.4423076923076923,
+   "targetHigh": 160,
+   "upsideHigh": 1.051282051282051,
+   "targetLow": 88,
+   "analysts": 6,
+   "target30d": 120,
+   "lastEvent": {
+    "date": "2026-12-02",
+    "kind": "target",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6678478"
    },
    "stale": false,
    "qualified": true,
@@ -2126,11 +2054,11 @@
   {
    "code": "4961",
    "name": "天鈺",
-   "close": 184,
+   "close": 188,
    "target": 270,
-   "upside": 0.46739130434782616,
+   "upside": 0.43617021276595747,
    "targetHigh": 330,
-   "upsideHigh": 0.7934782608695652,
+   "upsideHigh": 0.7553191489361701,
    "targetLow": 249,
    "analysts": 5,
    "target30d": 270,
@@ -2146,113 +2074,25 @@
    "isNew": false
   },
   {
-   "code": "6561",
-   "name": "是方",
-   "close": 377,
-   "target": 550,
-   "upside": 0.4588859416445623,
-   "targetHigh": 660,
-   "upsideHigh": 0.7506631299734747,
-   "targetLow": 440,
-   "analysts": 5,
-   "target30d": 550,
-   "lastEvent": {
-    "date": "2025-08-07",
-    "kind": "target",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6097051"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "1301",
-   "name": "台塑",
-   "close": 58.3,
-   "target": 85,
-   "upside": 0.45797598627787317,
-   "targetHigh": 91,
-   "upsideHigh": 0.5608919382504289,
-   "targetLow": 72,
-   "analysts": 6,
-   "target30d": 85,
-   "lastEvent": {
-    "date": "2026-11-16",
-    "kind": "target",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6663622"
-   },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-21",
-   "isNew": false
-  },
-  {
-   "code": "3044",
-   "name": "健鼎",
-   "close": 480.5,
-   "target": 700,
-   "upside": 0.4568158168574401,
+   "code": "6472",
+   "name": "保瑞",
+   "close": 354,
+   "target": 507,
+   "upside": 0.43220338983050843,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
    "analysts": 7,
-   "target30d": 700,
+   "target30d": 507,
    "lastEvent": {
-    "date": "2026-09-16",
+    "date": "2026-10-21",
     "kind": "eps",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6608300"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "6533",
-   "name": "晶心科",
-   "close": 240.5,
-   "target": 346.92,
-   "upside": 0.44249480249480255,
-   "targetHigh": 601.42,
-   "upsideHigh": 1.5007068607068605,
-   "targetLow": 287.44,
-   "analysts": 6,
-   "target30d": 346.92,
-   "lastEvent": {
-    "date": "2025-10-22",
-    "kind": "target",
     "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6200663"
+    "url": "https://news.cnyes.com/news/id/6634681"
    },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "8436",
-   "name": "大江",
-   "close": 94.5,
-   "target": 136,
-   "upside": 0.4391534391534391,
-   "targetHigh": 165,
-   "upsideHigh": 0.746031746031746,
-   "targetLow": 118,
-   "analysts": 5,
-   "target30d": 136,
-   "lastEvent": {
-    "date": "2026-07-01",
-    "kind": "target",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6519353"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
+   "stale": false,
+   "qualified": true,
+   "firstSeen": "2026-12-21",
    "isNew": false
   },
   {
@@ -2278,21 +2118,21 @@
    "isNew": false
   },
   {
-   "code": "2356",
-   "name": "英業達",
-   "close": 40.65,
-   "target": 58,
-   "upside": 0.4268142681426814,
-   "targetHigh": null,
-   "upsideHigh": null,
-   "targetLow": null,
-   "analysts": 8,
-   "target30d": 58,
+   "code": "1301",
+   "name": "台塑",
+   "close": 59.8,
+   "target": 85,
+   "upside": 0.42140468227424766,
+   "targetHigh": 91,
+   "upsideHigh": 0.5217391304347827,
+   "targetLow": 72,
+   "analysts": 6,
+   "target30d": 85,
    "lastEvent": {
-    "date": "2026-11-23",
-    "kind": "eps",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6669917"
+    "date": "2026-11-16",
+    "kind": "target",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6663622"
    },
    "stale": false,
    "qualified": true,
@@ -2300,33 +2140,55 @@
    "isNew": false
   },
   {
-   "code": "1326",
-   "name": "台化",
-   "close": 59.6,
-   "target": 84.5,
-   "upside": 0.41778523489932873,
-   "targetHigh": 90,
-   "upsideHigh": 0.5100671140939597,
-   "targetLow": 73,
-   "analysts": 5,
-   "target30d": 84,
+   "code": "1795",
+   "name": "美時",
+   "close": 159,
+   "target": 225,
+   "upside": 0.4150943396226414,
+   "targetHigh": 376,
+   "upsideHigh": 1.3647798742138364,
+   "targetLow": 193,
+   "analysts": 6,
+   "target30d": 225,
    "lastEvent": {
-    "date": "2026-12-21",
+    "date": "2026-07-17",
+    "kind": "target",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6537921"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "8436",
+   "name": "大江",
+   "close": 96.3,
+   "target": 136,
+   "upside": 0.4122533748701973,
+   "targetHigh": 165,
+   "upsideHigh": 0.7133956386292835,
+   "targetLow": 118,
+   "analysts": 5,
+   "target30d": 136,
+   "lastEvent": {
+    "date": "2026-07-01",
     "kind": "target",
     "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6700586"
+    "url": "https://news.cnyes.com/news/id/6519353"
    },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-21",
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
    "isNew": false
   },
   {
    "code": "9914",
    "name": "美利達",
-   "close": 64.2,
+   "close": 64.5,
    "target": 91,
-   "upside": 0.41744548286604366,
+   "upside": 0.41085271317829464,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -2344,21 +2206,21 @@
    "isNew": false
   },
   {
-   "code": "2891",
-   "name": "中信金",
-   "close": 55.7,
-   "target": 78.1,
-   "upside": 0.40215439856373414,
+   "code": "8210",
+   "name": "勤誠",
+   "close": 448,
+   "target": 630,
+   "upside": 0.40625,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
-   "analysts": 10,
-   "target30d": 74,
+   "analysts": 9,
+   "target30d": 630,
    "lastEvent": {
-    "date": "2026-12-10",
+    "date": "2026-11-12",
     "kind": "eps",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6688556"
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6660277"
    },
    "stale": false,
    "qualified": true,
@@ -2366,131 +2228,21 @@
    "isNew": false
   },
   {
-   "code": "4966",
-   "name": "譜瑞-KY",
-   "close": 378.5,
-   "target": 530,
-   "upside": 0.4002642007926023,
-   "targetHigh": 700,
-   "upsideHigh": 0.8494055482166447,
-   "targetLow": 420,
-   "analysts": 15,
-   "target30d": 530,
-   "lastEvent": {
-    "date": "2026-11-02",
-    "kind": "eps",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6643508"
-   },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-21",
-   "isNew": false
-  },
-  {
-   "code": "1513",
-   "name": "中興電",
-   "close": 141,
-   "target": 195,
-   "upside": 0.38297872340425543,
-   "targetHigh": 214,
-   "upsideHigh": 0.5177304964539007,
-   "targetLow": 166,
-   "analysts": 5,
-   "target30d": 195,
-   "lastEvent": {
-    "date": "2026-08-13",
-    "kind": "target",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6574443"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "1319",
-   "name": "東陽",
-   "close": 74.3,
-   "target": 102.5,
-   "upside": 0.3795423956931361,
-   "targetHigh": 135,
-   "upsideHigh": 0.8169582772543742,
-   "targetLow": 88,
-   "analysts": 8,
-   "target30d": 102.5,
-   "lastEvent": {
-    "date": "2026-08-28",
-    "kind": "eps",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6589978"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "2352",
-   "name": "佳世達",
-   "close": 27.25,
-   "target": 37.5,
-   "upside": 0.37614678899082565,
-   "targetHigh": 48,
-   "upsideHigh": 0.761467889908257,
-   "targetLow": 33,
-   "analysts": 6,
-   "target30d": 37.5,
-   "lastEvent": {
-    "date": "2024-08-26",
-    "kind": "target",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/5696513"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "6472",
-   "name": "保瑞",
-   "close": 372,
-   "target": 507,
-   "upside": 0.3629032258064515,
+   "code": "3044",
+   "name": "健鼎",
+   "close": 499,
+   "target": 700,
+   "upside": 0.40280561122244496,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
    "analysts": 7,
-   "target30d": 507,
+   "target30d": 700,
    "lastEvent": {
-    "date": "2026-10-21",
+    "date": "2026-09-16",
     "kind": "eps",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6634681"
-   },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-21",
-   "isNew": false
-  },
-  {
-   "code": "5269",
-   "name": "祥碩",
-   "close": 1215,
-   "target": 1650,
-   "upside": 0.3580246913580247,
-   "targetHigh": 2780,
-   "upsideHigh": 1.288065843621399,
-   "targetLow": 1200,
-   "analysts": 10,
-   "target30d": 1650,
-   "lastEvent": {
-    "date": "2026-05-13",
-    "kind": "target",
     "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6456456"
+    "url": "https://news.cnyes.com/news/id/6608300"
    },
    "stale": true,
    "qualified": false,
@@ -2498,21 +2250,21 @@
    "isNew": false
   },
   {
-   "code": "6890",
-   "name": "來億-KY",
-   "close": 121.5,
-   "target": 165,
-   "upside": 0.3580246913580247,
-   "targetHigh": null,
-   "upsideHigh": null,
-   "targetLow": null,
-   "analysts": 8,
-   "target30d": 175,
+   "code": "6488",
+   "name": "環球晶",
+   "close": 578,
+   "target": 810,
+   "upside": 0.40138408304498263,
+   "targetHigh": 1800,
+   "upsideHigh": 2.114186851211073,
+   "targetLow": 580,
+   "analysts": 11,
+   "target30d": 865,
    "lastEvent": {
-    "date": "2026-12-28",
+    "date": "2026-12-04",
     "kind": "eps",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6706362"
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6679997"
    },
    "stale": false,
    "qualified": true,
@@ -2520,21 +2272,43 @@
    "isNew": false
   },
   {
-   "code": "2301",
-   "name": "光寶科",
-   "close": 215.5,
-   "target": 292.5,
-   "upside": 0.35730858468677495,
+   "code": "6561",
+   "name": "是方",
+   "close": 392.5,
+   "target": 550,
+   "upside": 0.4012738853503184,
+   "targetHigh": 660,
+   "upsideHigh": 0.6815286624203822,
+   "targetLow": 440,
+   "analysts": 5,
+   "target30d": 550,
+   "lastEvent": {
+    "date": "2025-08-07",
+    "kind": "target",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6097051"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "2356",
+   "name": "英業達",
+   "close": 41.5,
+   "target": 58,
+   "upside": 0.3975903614457832,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
-   "analysts": 13,
-   "target30d": 292.5,
+   "analysts": 8,
+   "target30d": 58,
    "lastEvent": {
-    "date": "2026-11-04",
+    "date": "2026-11-23",
     "kind": "eps",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6645873"
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6669917"
    },
    "stale": false,
    "qualified": true,
@@ -2544,9 +2318,9 @@
   {
    "code": "2382",
    "name": "廣達",
-   "close": 295.5,
+   "close": 292,
    "target": 400,
-   "upside": 0.3536379018612521,
+   "upside": 0.36986301369863006,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -2564,11 +2338,165 @@
    "isNew": false
   },
   {
+   "code": "1319",
+   "name": "東陽",
+   "close": 75.1,
+   "target": 102.5,
+   "upside": 0.3648468708388817,
+   "targetHigh": 135,
+   "upsideHigh": 0.7976031957390148,
+   "targetLow": 88,
+   "analysts": 8,
+   "target30d": 102.5,
+   "lastEvent": {
+    "date": "2026-08-28",
+    "kind": "eps",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6589978"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "5269",
+   "name": "祥碩",
+   "close": 1210,
+   "target": 1650,
+   "upside": 0.36363636363636354,
+   "targetHigh": 2780,
+   "upsideHigh": 1.2975206611570247,
+   "targetLow": 1200,
+   "analysts": 10,
+   "target30d": 1650,
+   "lastEvent": {
+    "date": "2026-05-13",
+    "kind": "target",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6456456"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "2352",
+   "name": "佳世達",
+   "close": 27.5,
+   "target": 37.5,
+   "upside": 0.36363636363636354,
+   "targetHigh": 48,
+   "upsideHigh": 0.7454545454545454,
+   "targetLow": 33,
+   "analysts": 6,
+   "target30d": 37.5,
+   "lastEvent": {
+    "date": "2024-08-26",
+    "kind": "target",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/5696513"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "2891",
+   "name": "中信金",
+   "close": 57.4,
+   "target": 78.1,
+   "upside": 0.36062717770034847,
+   "targetHigh": null,
+   "upsideHigh": null,
+   "targetLow": null,
+   "analysts": 10,
+   "target30d": 74,
+   "lastEvent": {
+    "date": "2026-12-10",
+    "kind": "eps",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6688556"
+   },
+   "stale": false,
+   "qualified": true,
+   "firstSeen": "2026-12-21",
+   "isNew": false
+  },
+  {
+   "code": "3443",
+   "name": "創意",
+   "close": 6625,
+   "target": 9000,
+   "upside": 0.35849056603773577,
+   "targetHigh": 12000,
+   "upsideHigh": 0.8113207547169812,
+   "targetLow": 4400,
+   "analysts": 16,
+   "target30d": 9000,
+   "lastEvent": {
+    "date": "2026-12-15",
+    "kind": "eps",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6694125"
+   },
+   "stale": false,
+   "qualified": true,
+   "firstSeen": "2026-12-21",
+   "isNew": false
+  },
+  {
+   "code": "1102",
+   "name": "亞泥",
+   "close": 31.75,
+   "target": 43,
+   "upside": 0.35433070866141736,
+   "targetHigh": 52,
+   "upsideHigh": 0.6377952755905512,
+   "targetLow": 32.9,
+   "analysts": 6,
+   "target30d": 43,
+   "lastEvent": {
+    "date": "2025-08-27",
+    "kind": "target",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6127599"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "4966",
+   "name": "譜瑞-KY",
+   "close": 393,
+   "target": 530,
+   "upside": 0.34860050890585237,
+   "targetHigh": 700,
+   "upsideHigh": 0.7811704834605597,
+   "targetLow": 420,
+   "analysts": 15,
+   "target30d": 530,
+   "lastEvent": {
+    "date": "2026-11-02",
+    "kind": "eps",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6643508"
+   },
+   "stale": false,
+   "qualified": true,
+   "firstSeen": "2026-12-21",
+   "isNew": false
+  },
+  {
    "code": "3533",
    "name": "嘉澤",
-   "close": 1725,
+   "close": 1735,
    "target": 2335,
-   "upside": 0.3536231884057972,
+   "upside": 0.34582132564841506,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -2586,21 +2514,21 @@
    "isNew": false
   },
   {
-   "code": "1102",
-   "name": "亞泥",
-   "close": 31.85,
-   "target": 43,
-   "upside": 0.35007849293563575,
-   "targetHigh": 52,
-   "upsideHigh": 0.6326530612244898,
-   "targetLow": 32.9,
+   "code": "6533",
+   "name": "晶心科",
+   "close": 258,
+   "target": 346.92,
+   "upside": 0.34465116279069763,
+   "targetHigh": 601.42,
+   "upsideHigh": 1.3310852713178294,
+   "targetLow": 287.44,
    "analysts": 6,
-   "target30d": 43,
+   "target30d": 346.92,
    "lastEvent": {
-    "date": "2025-08-27",
+    "date": "2025-10-22",
     "kind": "target",
     "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6127599"
+    "url": "https://news.cnyes.com/news/id/6200663"
    },
    "stale": true,
    "qualified": false,
@@ -2608,21 +2536,21 @@
    "isNew": false
   },
   {
-   "code": "1795",
-   "name": "美時",
-   "close": 168,
-   "target": 225,
-   "upside": 0.3392857142857142,
-   "targetHigh": 376,
-   "upsideHigh": 1.2380952380952381,
-   "targetLow": 193,
-   "analysts": 6,
-   "target30d": 225,
+   "code": "1513",
+   "name": "中興電",
+   "close": 145.5,
+   "target": 195,
+   "upside": 0.3402061855670102,
+   "targetHigh": 214,
+   "upsideHigh": 0.47079037800687296,
+   "targetLow": 166,
+   "analysts": 5,
+   "target30d": 195,
    "lastEvent": {
-    "date": "2026-07-17",
+    "date": "2026-08-13",
     "kind": "target",
     "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6537921"
+    "url": "https://news.cnyes.com/news/id/6574443"
    },
    "stale": true,
    "qualified": false,
@@ -2630,21 +2558,21 @@
    "isNew": false
   },
   {
-   "code": "5871",
-   "name": "中租-KY",
-   "close": 93.5,
-   "target": 125,
-   "upside": 0.33689839572192515,
-   "targetHigh": 152,
-   "upsideHigh": 0.625668449197861,
-   "targetLow": 109.8,
-   "analysts": 8,
-   "target30d": 130,
+   "code": "1326",
+   "name": "台化",
+   "close": 63.3,
+   "target": 84.5,
+   "upside": 0.334913112164297,
+   "targetHigh": 90,
+   "upsideHigh": 0.4218009478672986,
+   "targetLow": 73,
+   "analysts": 5,
+   "target30d": 84,
    "lastEvent": {
-    "date": "2026-12-04",
+    "date": "2026-12-21",
     "kind": "target",
     "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6680245"
+    "url": "https://news.cnyes.com/news/id/6700586"
    },
    "stale": false,
    "qualified": true,
@@ -2652,99 +2580,11 @@
    "isNew": false
   },
   {
-   "code": "6279",
-   "name": "胡連",
-   "close": 99.3,
-   "target": 132.5,
-   "upside": 0.3343403826787512,
-   "targetHigh": 147,
-   "upsideHigh": 0.48036253776435056,
-   "targetLow": 125,
-   "analysts": 6,
-   "target30d": 132.5,
-   "lastEvent": {
-    "date": "2026-03-31",
-    "kind": "target",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6402176"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "3680",
-   "name": "家登",
-   "close": 418,
-   "target": 550,
-   "upside": 0.3157894736842106,
-   "targetHigh": 750,
-   "upsideHigh": 0.7942583732057416,
-   "targetLow": 462,
-   "analysts": 5,
-   "target30d": 550,
-   "lastEvent": {
-    "date": "2025-05-15",
-    "kind": "target",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/5980576"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "1504",
-   "name": "東元",
-   "close": 59.7,
-   "target": 78.5,
-   "upside": 0.3149078726968173,
-   "targetHigh": null,
-   "upsideHigh": null,
-   "targetLow": null,
-   "analysts": 7,
-   "target30d": 78.5,
-   "lastEvent": {
-    "date": "2026-06-20",
-    "kind": "eps",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6505997"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "2421",
-   "name": "建準",
-   "close": 121,
-   "target": 159,
-   "upside": 0.31404958677685957,
-   "targetHigh": 168,
-   "upsideHigh": 0.38842975206611574,
-   "targetLow": 132,
-   "analysts": 6,
-   "target30d": 159,
-   "lastEvent": {
-    "date": "2025-11-07",
-    "kind": "target",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6223400"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
    "code": "3491",
    "name": "昇達科",
-   "close": 1505,
+   "close": 1490,
    "target": 1977.5,
-   "upside": 0.3139534883720929,
+   "upside": 0.32718120805369133,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -2762,11 +2602,55 @@
    "isNew": false
   },
   {
+   "code": "3680",
+   "name": "家登",
+   "close": 416,
+   "target": 550,
+   "upside": 0.3221153846153846,
+   "targetHigh": 750,
+   "upsideHigh": 0.8028846153846154,
+   "targetLow": 462,
+   "analysts": 5,
+   "target30d": 550,
+   "lastEvent": {
+    "date": "2025-05-15",
+    "kind": "target",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/5980576"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "5871",
+   "name": "中租-KY",
+   "close": 95.2,
+   "target": 125,
+   "upside": 0.3130252100840336,
+   "targetHigh": 152,
+   "upsideHigh": 0.5966386554621848,
+   "targetLow": 109.8,
+   "analysts": 8,
+   "target30d": 130,
+   "lastEvent": {
+    "date": "2026-12-04",
+    "kind": "target",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6680245"
+   },
+   "stale": false,
+   "qualified": true,
+   "firstSeen": "2026-12-21",
+   "isNew": false
+  },
+  {
    "code": "2882",
    "name": "國泰金",
-   "close": 92.9,
+   "close": 94.3,
    "target": 122,
-   "upside": 0.31324004305705055,
+   "upside": 0.29374337221633096,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -2784,55 +2668,11 @@
    "isNew": false
   },
   {
-   "code": "6269",
-   "name": "台郡",
-   "close": 51.1,
-   "target": 67,
-   "upside": 0.31115459882583174,
-   "targetHigh": 80,
-   "upsideHigh": 0.5655577299412915,
-   "targetLow": 54,
-   "analysts": 6,
-   "target30d": 67,
-   "lastEvent": {
-    "date": "2025-09-01",
-    "kind": "target",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6134028"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "8299",
-   "name": "群聯",
-   "close": 1650,
-   "target": 2150,
-   "upside": 0.303030303030303,
-   "targetHigh": null,
-   "upsideHigh": null,
-   "targetLow": null,
-   "analysts": 10,
-   "target30d": 2150,
-   "lastEvent": {
-    "date": "2026-11-23",
-    "kind": "eps",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6669914"
-   },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-21",
-   "isNew": false
-  },
-  {
    "code": "8464",
    "name": "億豐",
-   "close": 350,
+   "close": 352.5,
    "target": 456,
-   "upside": 0.30285714285714294,
+   "upside": 0.29361702127659584,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -2850,55 +2690,77 @@
    "isNew": false
   },
   {
-   "code": "3105",
-   "name": "穩懋",
-   "close": 525,
-   "target": 675,
-   "upside": 0.2857142857142858,
-   "targetHigh": 800,
-   "upsideHigh": 0.5238095238095237,
-   "targetLow": 162,
-   "analysts": 12,
-   "target30d": 700,
+   "code": "6279",
+   "name": "胡連",
+   "close": 102.5,
+   "target": 132.5,
+   "upside": 0.29268292682926833,
+   "targetHigh": 147,
+   "upsideHigh": 0.4341463414634146,
+   "targetLow": 125,
+   "analysts": 6,
+   "target30d": 132.5,
    "lastEvent": {
-    "date": "2026-12-16",
-    "kind": "eps",
+    "date": "2026-03-31",
+    "kind": "target",
     "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6695155"
+    "url": "https://news.cnyes.com/news/id/6402176"
    },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-23",
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
    "isNew": false
   },
   {
-   "code": "2377",
-   "name": "微星",
-   "close": 124.5,
-   "target": 160,
-   "upside": 0.285140562248996,
-   "targetHigh": 190,
-   "upsideHigh": 0.5261044176706828,
-   "targetLow": 145,
-   "analysts": 5,
-   "target30d": 160,
+   "code": "1504",
+   "name": "東元",
+   "close": 61,
+   "target": 78.5,
+   "upside": 0.28688524590163933,
+   "targetHigh": null,
+   "upsideHigh": null,
+   "targetLow": null,
+   "analysts": 7,
+   "target30d": 78.5,
    "lastEvent": {
-    "date": "2026-11-09",
-    "kind": "target",
+    "date": "2026-06-20",
+    "kind": "eps",
     "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6653312"
+    "url": "https://news.cnyes.com/news/id/6505997"
    },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-21",
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "6269",
+   "name": "台郡",
+   "close": 52.5,
+   "target": 67,
+   "upside": 0.2761904761904761,
+   "targetHigh": 80,
+   "upsideHigh": 0.5238095238095237,
+   "targetLow": 54,
+   "analysts": 6,
+   "target30d": 67,
+   "lastEvent": {
+    "date": "2025-09-01",
+    "kind": "target",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6134028"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
    "isNew": false
   },
   {
    "code": "9921",
    "name": "巨大",
-   "close": 92.2,
+   "close": 92.7,
    "target": 118,
-   "upside": 0.27982646420824286,
+   "upside": 0.27292340884573885,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -2916,21 +2778,43 @@
    "isNew": false
   },
   {
-   "code": "1519",
-   "name": "華城",
-   "close": 610,
-   "target": 780,
-   "upside": 0.278688524590164,
-   "targetHigh": 918.54,
-   "upsideHigh": 0.5058032786885245,
-   "targetLow": 620,
-   "analysts": 7,
-   "target30d": 863.64,
+   "code": "2301",
+   "name": "光寶科",
+   "close": 230,
+   "target": 292.5,
+   "upside": 0.2717391304347827,
+   "targetHigh": null,
+   "upsideHigh": null,
+   "targetLow": null,
+   "analysts": 13,
+   "target30d": 292.5,
    "lastEvent": {
-    "date": "2026-12-17",
-    "kind": "target",
+    "date": "2026-11-04",
+    "kind": "eps",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6645873"
+   },
+   "stale": false,
+   "qualified": true,
+   "firstSeen": "2026-12-21",
+   "isNew": false
+  },
+  {
+   "code": "6890",
+   "name": "來億-KY",
+   "close": 130,
+   "target": 165,
+   "upside": 0.26923076923076916,
+   "targetHigh": null,
+   "upsideHigh": null,
+   "targetLow": null,
+   "analysts": 8,
+   "target30d": 175,
+   "lastEvent": {
+    "date": "2026-12-28",
+    "kind": "eps",
     "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6696138"
+    "url": "https://news.cnyes.com/news/id/6706362"
    },
    "stale": false,
    "qualified": true,
@@ -2940,11 +2824,11 @@
   {
    "code": "2912",
    "name": "統一超",
-   "close": 200.5,
+   "close": 202,
    "target": 255,
-   "upside": 0.27182044887780554,
+   "upside": 0.2623762376237624,
    "targetHigh": 305,
-   "upsideHigh": 0.5211970074812968,
+   "upsideHigh": 0.5099009900990099,
    "targetLow": 200,
    "analysts": 6,
    "target30d": 255,
@@ -2960,21 +2844,43 @@
    "isNew": false
   },
   {
-   "code": "2357",
-   "name": "華碩",
-   "close": 779,
-   "target": 980,
-   "upside": 0.258023106546855,
-   "targetHigh": null,
-   "upsideHigh": null,
-   "targetLow": null,
-   "analysts": 12,
-   "target30d": 980,
+   "code": "2421",
+   "name": "建準",
+   "close": 126,
+   "target": 159,
+   "upside": 0.26190476190476186,
+   "targetHigh": 168,
+   "upsideHigh": 0.33333333333333326,
+   "targetLow": 132,
+   "analysts": 6,
+   "target30d": 159,
    "lastEvent": {
-    "date": "2026-11-23",
-    "kind": "eps",
+    "date": "2025-11-07",
+    "kind": "target",
     "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6669916"
+    "url": "https://news.cnyes.com/news/id/6223400"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "2377",
+   "name": "微星",
+   "close": 127.5,
+   "target": 160,
+   "upside": 0.2549019607843137,
+   "targetHigh": 190,
+   "upsideHigh": 0.4901960784313726,
+   "targetLow": 145,
+   "analysts": 5,
+   "target30d": 160,
+   "lastEvent": {
+    "date": "2026-11-09",
+    "kind": "target",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6653312"
    },
    "stale": false,
    "qualified": true,
@@ -2984,9 +2890,9 @@
   {
    "code": "2002",
    "name": "中鋼",
-   "close": 17.15,
+   "close": 17.3,
    "target": 21.5,
-   "upside": 0.2536443148688048,
+   "upside": 0.24277456647398843,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -3001,50 +2907,6 @@
    "stale": false,
    "qualified": true,
    "firstSeen": "2026-12-21",
-   "isNew": false
-  },
-  {
-   "code": "6719",
-   "name": "力智",
-   "close": 174,
-   "target": 218,
-   "upside": 0.2528735632183907,
-   "targetHigh": 250,
-   "upsideHigh": 0.4367816091954022,
-   "targetLow": 170,
-   "analysts": 6,
-   "target30d": 218,
-   "lastEvent": {
-    "date": "2025-08-14",
-    "kind": "target",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6110482"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "2881",
-   "name": "富邦金",
-   "close": 122.5,
-   "target": 152.85,
-   "upside": 0.2477551020408162,
-   "targetHigh": null,
-   "upsideHigh": null,
-   "targetLow": null,
-   "analysts": 9,
-   "target30d": 155.3,
-   "lastEvent": {
-    "date": "2026-12-07",
-    "kind": "eps",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6682729"
-   },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-23",
    "isNew": false
   },
   {
@@ -3070,65 +2932,21 @@
    "isNew": false
   },
   {
-   "code": "6491",
-   "name": "晶碩",
-   "close": 368,
-   "target": 455,
-   "upside": 0.23641304347826098,
-   "targetHigh": 525,
-   "upsideHigh": 0.42663043478260865,
-   "targetLow": 360,
-   "analysts": 7,
-   "target30d": 455,
+   "code": "6719",
+   "name": "力智",
+   "close": 175.5,
+   "target": 218,
+   "upside": 0.24216524216524227,
+   "targetHigh": 250,
+   "upsideHigh": 0.4245014245014245,
+   "targetLow": 170,
+   "analysts": 6,
+   "target30d": 218,
    "lastEvent": {
-    "date": "2026-11-02",
-    "kind": "eps",
+    "date": "2025-08-14",
+    "kind": "target",
     "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6643510"
-   },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-28",
-   "isNew": true
-  },
-  {
-   "code": "2324",
-   "name": "仁寶",
-   "close": 25.9,
-   "target": 32,
-   "upside": 0.2355212355212355,
-   "targetHigh": null,
-   "upsideHigh": null,
-   "targetLow": null,
-   "analysts": 9,
-   "target30d": 32,
-   "lastEvent": {
-    "date": "2026-11-16",
-    "kind": "eps",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6663895"
-   },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-21",
-   "isNew": false
-  },
-  {
-   "code": "3034",
-   "name": "聯詠",
-   "close": 433,
-   "target": 530,
-   "upside": 0.22401847575057743,
-   "targetHigh": 620,
-   "upsideHigh": 0.43187066974595845,
-   "targetLow": 414,
-   "analysts": 17,
-   "target30d": 530,
-   "lastEvent": {
-    "date": "2026-08-07",
-    "kind": "eps",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6563614"
+    "url": "https://news.cnyes.com/news/id/6110482"
    },
    "stale": true,
    "qualified": false,
@@ -3136,57 +2954,13 @@
    "isNew": false
   },
   {
-   "code": "2887",
-   "name": "台新新光金",
-   "close": 31.35,
-   "target": 38.3,
-   "upside": 0.2216905901116426,
-   "targetHigh": 48,
-   "upsideHigh": 0.5311004784688995,
-   "targetLow": 23.9,
-   "analysts": 6,
-   "target30d": 38.3,
-   "lastEvent": {
-    "date": "2026-11-06",
-    "kind": "target",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6649956"
-   },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-28",
-   "isNew": true
-  },
-  {
-   "code": "2885",
-   "name": "元大金",
-   "close": 57.4,
-   "target": 70,
-   "upside": 0.2195121951219512,
-   "targetHigh": 82,
-   "upsideHigh": 0.4285714285714286,
-   "targetLow": 54.5,
-   "analysts": 5,
-   "target30d": 70,
-   "lastEvent": {
-    "date": "2026-11-28",
-    "kind": "target",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6674322"
-   },
-   "stale": false,
-   "qualified": true,
-   "firstSeen": "2026-12-23",
-   "isNew": false
-  },
-  {
    "code": "6409",
    "name": "旭隼",
-   "close": 777,
+   "close": 770,
    "target": 945,
-   "upside": 0.21621621621621623,
+   "upside": 0.2272727272727273,
    "targetHigh": 1600,
-   "upsideHigh": 1.0592020592020592,
+   "upsideHigh": 1.0779220779220777,
    "targetLow": 810,
    "analysts": 7,
    "target30d": 1000,
@@ -3199,6 +2973,28 @@
    "stale": false,
    "qualified": true,
    "firstSeen": "2026-12-24",
+   "isNew": false
+  },
+  {
+   "code": "6491",
+   "name": "晶碩",
+   "close": 374,
+   "target": 455,
+   "upside": 0.21657754010695185,
+   "targetHigh": 525,
+   "upsideHigh": 0.40374331550802145,
+   "targetLow": 360,
+   "analysts": 7,
+   "target30d": 455,
+   "lastEvent": {
+    "date": "2026-11-02",
+    "kind": "eps",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6643510"
+   },
+   "stale": false,
+   "qualified": true,
+   "firstSeen": "2026-12-28",
    "isNew": false
   },
   {
@@ -3221,36 +3017,36 @@
    "stale": false,
    "qualified": true,
    "firstSeen": "2026-12-28",
-   "isNew": true
+   "isNew": false
   },
   {
-   "code": "2409",
-   "name": "友達",
-   "close": 20.7,
-   "target": 25,
-   "upside": 0.20772946859903385,
-   "targetHigh": 33.6,
-   "upsideHigh": 0.6231884057971016,
-   "targetLow": 23.4,
-   "analysts": 5,
-   "target30d": 25,
+   "code": "2357",
+   "name": "華碩",
+   "close": 808,
+   "target": 980,
+   "upside": 0.21287128712871284,
+   "targetHigh": null,
+   "upsideHigh": null,
+   "targetLow": null,
+   "analysts": 12,
+   "target30d": 980,
    "lastEvent": {
-    "date": "2026-10-30",
-    "kind": "target",
+    "date": "2026-11-23",
+    "kind": "eps",
     "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6641906"
+    "url": "https://news.cnyes.com/news/id/6669916"
    },
    "stale": false,
    "qualified": true,
-   "firstSeen": "2026-12-28",
-   "isNew": true
+   "firstSeen": "2026-12-21",
+   "isNew": false
   },
   {
    "code": "2610",
    "name": "華航",
-   "close": 20.75,
+   "close": 20.65,
    "target": 25,
-   "upside": 0.20481927710843384,
+   "upside": 0.21065375302663436,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -3265,46 +3061,90 @@
    "stale": false,
    "qualified": true,
    "firstSeen": "2026-12-28",
-   "isNew": true
+   "isNew": false
   },
   {
-   "code": "2637",
-   "name": "慧洋-KY",
-   "close": 86.9,
-   "target": 104.5,
-   "upside": 0.20253164556962022,
-   "targetHigh": null,
-   "upsideHigh": null,
-   "targetLow": null,
-   "analysts": 7,
-   "target30d": 104.5,
+   "code": "2887",
+   "name": "台新新光金",
+   "close": 31.65,
+   "target": 38.3,
+   "upside": 0.21011058451816744,
+   "targetHigh": 48,
+   "upsideHigh": 0.5165876777251186,
+   "targetLow": 23.9,
+   "analysts": 6,
+   "target30d": 38.3,
    "lastEvent": {
-    "date": "2026-10-09",
-    "kind": "eps",
+    "date": "2026-11-06",
+    "kind": "target",
     "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6626607"
+    "url": "https://news.cnyes.com/news/id/6649956"
    },
    "stale": false,
    "qualified": true,
    "firstSeen": "2026-12-28",
-   "isNew": true
+   "isNew": false
   },
   {
-   "code": "8069",
-   "name": "元太",
-   "close": 147.5,
-   "target": 177,
-   "upside": 0.19999999999999996,
-   "targetHigh": 240,
-   "upsideHigh": 0.6271186440677967,
-   "targetLow": 140,
-   "analysts": 12,
-   "target30d": 177,
+   "code": "2881",
+   "name": "富邦金",
+   "close": 126.5,
+   "target": 152.85,
+   "upside": 0.2083003952569169,
+   "targetHigh": null,
+   "upsideHigh": null,
+   "targetLow": null,
+   "analysts": 9,
+   "target30d": 155.3,
+   "lastEvent": {
+    "date": "2026-12-07",
+    "kind": "eps",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6682729"
+   },
+   "stale": false,
+   "qualified": true,
+   "firstSeen": "2026-12-23",
+   "isNew": false
+  },
+  {
+   "code": "8299",
+   "name": "群聯",
+   "close": 1785,
+   "target": 2150,
+   "upside": 0.20448179271708677,
+   "targetHigh": null,
+   "upsideHigh": null,
+   "targetLow": null,
+   "analysts": 10,
+   "target30d": 2150,
    "lastEvent": {
     "date": "2026-11-23",
-    "kind": "target",
+    "kind": "eps",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6669914"
+   },
+   "stale": false,
+   "qualified": true,
+   "firstSeen": "2026-12-21",
+   "isNew": false
+  },
+  {
+   "code": "2324",
+   "name": "仁寶",
+   "close": 26.75,
+   "target": 32,
+   "upside": 0.19626168224299056,
+   "targetHigh": null,
+   "upsideHigh": null,
+   "targetLow": null,
+   "analysts": 9,
+   "target30d": 32,
+   "lastEvent": {
+    "date": "2026-11-16",
+    "kind": "eps",
     "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6670089"
+    "url": "https://news.cnyes.com/news/id/6663895"
    },
    "stale": false,
    "qualified": false,
@@ -3312,21 +3152,21 @@
    "isNew": false
   },
   {
-   "code": "2027",
-   "name": "大成鋼",
-   "close": 46.15,
-   "target": 55,
-   "upside": 0.1917659804983749,
-   "targetHigh": 62,
-   "upsideHigh": 0.3434452871072591,
-   "targetLow": 55,
+   "code": "2885",
+   "name": "元大金",
+   "close": 58.8,
+   "target": 70,
+   "upside": 0.19047619047619047,
+   "targetHigh": 82,
+   "upsideHigh": 0.3945578231292517,
+   "targetLow": 54.5,
    "analysts": 5,
-   "target30d": 55,
+   "target30d": 70,
    "lastEvent": {
-    "date": "2026-11-19",
+    "date": "2026-11-28",
     "kind": "target",
     "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6667520"
+    "url": "https://news.cnyes.com/news/id/6674322"
    },
    "stale": false,
    "qualified": false,
@@ -3336,11 +3176,11 @@
   {
    "code": "2605",
    "name": "新興",
-   "close": 31.9,
+   "close": 31.95,
    "target": 38,
-   "upside": 0.19122257053291536,
+   "upside": 0.18935837245696407,
    "targetHigh": 50,
-   "upsideHigh": 0.567398119122257,
+   "upsideHigh": 0.5649452269170578,
    "targetLow": 35,
    "analysts": 5,
    "target30d": 38,
@@ -3356,33 +3196,11 @@
    "isNew": false
   },
   {
-   "code": "2886",
-   "name": "兆豐金",
-   "close": 42.3,
-   "target": 50.2,
-   "upside": 0.18676122931442096,
-   "targetHigh": 62,
-   "upsideHigh": 0.4657210401891254,
-   "targetLow": 40.5,
-   "analysts": 8,
-   "target30d": 49,
-   "lastEvent": {
-    "date": "2026-12-23",
-    "kind": "target",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6702162"
-   },
-   "stale": false,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
    "code": "1476",
    "name": "儒鴻",
-   "close": 379,
+   "close": 376,
    "target": 446,
-   "upside": 0.17678100263852237,
+   "upside": 0.18617021276595747,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -3400,13 +3218,189 @@
    "isNew": false
   },
   {
+   "code": "2637",
+   "name": "慧洋-KY",
+   "close": 88.2,
+   "target": 104.5,
+   "upside": 0.1848072562358276,
+   "targetHigh": null,
+   "upsideHigh": null,
+   "targetLow": null,
+   "analysts": 7,
+   "target30d": 104.5,
+   "lastEvent": {
+    "date": "2026-10-09",
+    "kind": "eps",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6626607"
+   },
+   "stale": false,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "3034",
+   "name": "聯詠",
+   "close": 448,
+   "target": 530,
+   "upside": 0.1830357142857142,
+   "targetHigh": 620,
+   "upsideHigh": 0.3839285714285714,
+   "targetLow": 414,
+   "analysts": 17,
+   "target30d": 530,
+   "lastEvent": {
+    "date": "2026-08-07",
+    "kind": "eps",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6563614"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "8069",
+   "name": "元太",
+   "close": 150,
+   "target": 177,
+   "upside": 0.17999999999999994,
+   "targetHigh": 240,
+   "upsideHigh": 0.6000000000000001,
+   "targetLow": 140,
+   "analysts": 12,
+   "target30d": 177,
+   "lastEvent": {
+    "date": "2026-11-23",
+    "kind": "target",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6670089"
+   },
+   "stale": false,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "2027",
+   "name": "大成鋼",
+   "close": 46.65,
+   "target": 55,
+   "upside": 0.17899249732047173,
+   "targetHigh": 62,
+   "upsideHigh": 0.32904608788853174,
+   "targetLow": 55,
+   "analysts": 5,
+   "target30d": 55,
+   "lastEvent": {
+    "date": "2026-11-19",
+    "kind": "target",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6667520"
+   },
+   "stale": false,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "2886",
+   "name": "兆豐金",
+   "close": 42.6,
+   "target": 50.2,
+   "upside": 0.17840375586854473,
+   "targetHigh": 62,
+   "upsideHigh": 0.45539906103286376,
+   "targetLow": 40.5,
+   "analysts": 8,
+   "target30d": 49,
+   "lastEvent": {
+    "date": "2026-12-23",
+    "kind": "target",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6702162"
+   },
+   "stale": false,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "2409",
+   "name": "友達",
+   "close": 21.35,
+   "target": 25,
+   "upside": 0.17096018735362994,
+   "targetHigh": 33.6,
+   "upsideHigh": 0.5737704918032787,
+   "targetLow": 23.4,
+   "analysts": 5,
+   "target30d": 25,
+   "lastEvent": {
+    "date": "2026-10-30",
+    "kind": "target",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6641906"
+   },
+   "stale": false,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "3105",
+   "name": "穩懋",
+   "close": 577,
+   "target": 675,
+   "upside": 0.16984402079722694,
+   "targetHigh": 800,
+   "upsideHigh": 0.3864818024263432,
+   "targetLow": 162,
+   "analysts": 12,
+   "target30d": 700,
+   "lastEvent": {
+    "date": "2026-12-16",
+    "kind": "eps",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6695155"
+   },
+   "stale": false,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "1519",
+   "name": "華城",
+   "close": 671,
+   "target": 780,
+   "upside": 0.1624441132637855,
+   "targetHigh": 918.54,
+   "upsideHigh": 0.36891207153502226,
+   "targetLow": 620,
+   "analysts": 7,
+   "target30d": 863.64,
+   "lastEvent": {
+    "date": "2026-12-17",
+    "kind": "target",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6696138"
+   },
+   "stale": false,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
    "code": "6285",
    "name": "啟碁",
-   "close": 262,
+   "close": 265,
    "target": 307,
-   "upside": 0.1717557251908397,
+   "upside": 0.1584905660377358,
    "targetHigh": 380,
-   "upsideHigh": 0.45038167938931295,
+   "upsideHigh": 0.4339622641509433,
    "targetLow": 290,
    "analysts": 5,
    "target30d": 307,
@@ -3422,55 +3416,11 @@
    "isNew": false
   },
   {
-   "code": "2634",
-   "name": "漢翔",
-   "close": 54.9,
-   "target": 63,
-   "upside": 0.14754098360655732,
-   "targetHigh": 75,
-   "upsideHigh": 0.36612021857923494,
-   "targetLow": 55,
-   "analysts": 5,
-   "target30d": 63,
-   "lastEvent": {
-    "date": "2026-07-23",
-    "kind": "target",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6543646"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "3035",
-   "name": "智原",
-   "close": 180,
-   "target": 205.25,
-   "upside": 0.14027777777777772,
-   "targetHigh": null,
-   "upsideHigh": null,
-   "targetLow": null,
-   "analysts": 11,
-   "target30d": 200,
-   "lastEvent": {
-    "date": "2026-12-04",
-    "kind": "eps",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6680000"
-   },
-   "stale": false,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
    "code": "2606",
    "name": "裕民",
-   "close": 67,
+   "close": 67.1,
    "target": 76.1,
-   "upside": 0.13582089552238807,
+   "upside": 0.13412816691505225,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -3488,67 +3438,23 @@
    "isNew": false
   },
   {
-   "code": "2609",
-   "name": "陽明",
-   "close": 59.9,
-   "target": 68,
-   "upside": 0.13522537562604353,
-   "targetHigh": 69,
-   "upsideHigh": 0.15191986644407351,
+   "code": "2634",
+   "name": "漢翔",
+   "close": 56,
+   "target": 63,
+   "upside": 0.125,
+   "targetHigh": 75,
+   "upsideHigh": 0.3392857142857142,
    "targetLow": 55,
    "analysts": 5,
-   "target30d": 68,
+   "target30d": 63,
    "lastEvent": {
-    "date": "2026-06-23",
+    "date": "2026-07-23",
     "kind": "target",
     "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6509291"
+    "url": "https://news.cnyes.com/news/id/6543646"
    },
    "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "3023",
-   "name": "信邦",
-   "close": 309,
-   "target": 350,
-   "upside": 0.1326860841423949,
-   "targetHigh": null,
-   "upsideHigh": null,
-   "targetLow": null,
-   "analysts": 7,
-   "target30d": 375,
-   "lastEvent": {
-    "date": "2026-12-21",
-    "kind": "eps",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6699946"
-   },
-   "stale": false,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "2049",
-   "name": "上銀",
-   "close": 384.5,
-   "target": 431,
-   "upside": 0.12093628088426533,
-   "targetHigh": null,
-   "upsideHigh": null,
-   "targetLow": null,
-   "analysts": 16,
-   "target30d": 431,
-   "lastEvent": {
-    "date": "2026-11-11",
-    "kind": "eps",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6658336"
-   },
-   "stale": false,
    "qualified": false,
    "firstSeen": null,
    "isNew": false
@@ -3576,23 +3482,23 @@
    "isNew": false
   },
   {
-   "code": "4938",
-   "name": "和碩",
-   "close": 89.2,
-   "target": 99,
-   "upside": 0.10986547085201792,
-   "targetHigh": null,
-   "upsideHigh": null,
-   "targetLow": null,
-   "analysts": 9,
-   "target30d": 99,
+   "code": "2609",
+   "name": "陽明",
+   "close": 61,
+   "target": 68,
+   "upside": 0.11475409836065564,
+   "targetHigh": 69,
+   "upsideHigh": 0.13114754098360648,
+   "targetLow": 55,
+   "analysts": 5,
+   "target30d": 68,
    "lastEvent": {
-    "date": "2026-12-14",
-    "kind": "eps",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6693296"
+    "date": "2026-06-23",
+    "kind": "target",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6509291"
    },
-   "stale": false,
+   "stale": true,
    "qualified": false,
    "firstSeen": null,
    "isNew": false
@@ -3600,9 +3506,9 @@
   {
    "code": "6446",
    "name": "藥華藥",
-   "close": 1445,
+   "close": 1460,
    "target": 1600,
-   "upside": 0.10726643598615926,
+   "upside": 0.09589041095890405,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -3620,11 +3526,187 @@
    "isNew": false
   },
   {
+   "code": "2049",
+   "name": "上銀",
+   "close": 398,
+   "target": 431,
+   "upside": 0.08291457286432169,
+   "targetHigh": null,
+   "upsideHigh": null,
+   "targetLow": null,
+   "analysts": 16,
+   "target30d": 431,
+   "lastEvent": {
+    "date": "2026-11-11",
+    "kind": "eps",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6658336"
+   },
+   "stale": false,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "3023",
+   "name": "信邦",
+   "close": 323.5,
+   "target": 350,
+   "upside": 0.08191653786707875,
+   "targetHigh": null,
+   "upsideHigh": null,
+   "targetLow": null,
+   "analysts": 7,
+   "target30d": 375,
+   "lastEvent": {
+    "date": "2026-12-21",
+    "kind": "eps",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6699946"
+   },
+   "stale": false,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "3035",
+   "name": "智原",
+   "close": 190,
+   "target": 205.25,
+   "upside": 0.08026315789473681,
+   "targetHigh": null,
+   "upsideHigh": null,
+   "targetLow": null,
+   "analysts": 11,
+   "target30d": 200,
+   "lastEvent": {
+    "date": "2026-12-04",
+    "kind": "eps",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6680000"
+   },
+   "stale": false,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "2347",
+   "name": "聯強",
+   "close": 74.1,
+   "target": 80,
+   "upside": 0.07962213225371118,
+   "targetHigh": 83.1,
+   "upsideHigh": 0.12145748987854255,
+   "targetLow": 67,
+   "analysts": 5,
+   "target30d": 80,
+   "lastEvent": {
+    "date": "2024-11-08",
+    "kind": "target",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/5772715"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "2603",
+   "name": "長榮",
+   "close": 261,
+   "target": 280.5,
+   "upside": 0.07471264367816088,
+   "targetHigh": 380,
+   "upsideHigh": 0.45593869731800774,
+   "targetLow": 190,
+   "analysts": 10,
+   "target30d": 271.5,
+   "lastEvent": {
+    "date": "2026-12-28",
+    "kind": "eps",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6706363"
+   },
+   "stale": false,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "8081",
+   "name": "致新",
+   "close": 224.5,
+   "target": 240,
+   "upside": 0.069042316258352,
+   "targetHigh": 303,
+   "upsideHigh": 0.34966592427616927,
+   "targetLow": 216,
+   "analysts": 5,
+   "target30d": 240,
+   "lastEvent": {
+    "date": "2025-05-12",
+    "kind": "target",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/5973563"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "4938",
+   "name": "和碩",
+   "close": 93.2,
+   "target": 99,
+   "upside": 0.0622317596566524,
+   "targetHigh": null,
+   "upsideHigh": null,
+   "targetLow": null,
+   "analysts": 9,
+   "target30d": 99,
+   "lastEvent": {
+    "date": "2026-12-14",
+    "kind": "eps",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6693296"
+   },
+   "stale": false,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "3036",
+   "name": "文曄",
+   "close": 217.5,
+   "target": 230,
+   "upside": 0.05747126436781613,
+   "targetHigh": 266,
+   "upsideHigh": 0.22298850574712636,
+   "targetLow": 174,
+   "analysts": 6,
+   "target30d": 248,
+   "lastEvent": {
+    "date": "2026-12-24",
+    "kind": "target",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6703948"
+   },
+   "stale": false,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
    "code": "6271",
    "name": "同欣電",
-   "close": 196,
+   "close": 207,
    "target": 217,
-   "upside": 0.1071428571428572,
+   "upside": 0.048309178743961345,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -3642,77 +3724,11 @@
    "isNew": false
   },
   {
-   "code": "2603",
-   "name": "長榮",
-   "close": 255.5,
-   "target": 280.5,
-   "upside": 0.09784735812133083,
-   "targetHigh": 380,
-   "upsideHigh": 0.4872798434442269,
-   "targetLow": 190,
-   "analysts": 10,
-   "target30d": 271.5,
-   "lastEvent": {
-    "date": "2026-12-28",
-    "kind": "eps",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6706363"
-   },
-   "stale": false,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "2347",
-   "name": "聯強",
-   "close": 73.3,
-   "target": 80,
-   "upside": 0.09140518417462484,
-   "targetHigh": 83.1,
-   "upsideHigh": 0.13369713506139158,
-   "targetLow": 67,
-   "analysts": 5,
-   "target30d": 80,
-   "lastEvent": {
-    "date": "2024-11-08",
-    "kind": "target",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/5772715"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "8081",
-   "name": "致新",
-   "close": 224,
-   "target": 240,
-   "upside": 0.0714285714285714,
-   "targetHigh": 303,
-   "upsideHigh": 0.3526785714285714,
-   "targetLow": 216,
-   "analysts": 5,
-   "target30d": 240,
-   "lastEvent": {
-    "date": "2025-05-12",
-    "kind": "target",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/5973563"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
    "code": "2618",
    "name": "長榮航",
-   "close": 45.9,
+   "close": 46,
    "target": 47.5,
-   "upside": 0.034858387799564294,
+   "upside": 0.032608695652173836,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -3730,101 +3746,13 @@
    "isNew": false
   },
   {
-   "code": "2353",
-   "name": " 宏碁",
-   "close": 29.2,
-   "target": 30,
-   "upside": 0.027397260273972712,
-   "targetHigh": 35,
-   "upsideHigh": 0.1986301369863015,
-   "targetLow": 20,
-   "analysts": 6,
-   "target30d": 30,
-   "lastEvent": {
-    "date": "2026-03-09",
-    "kind": "target",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6372574"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "3036",
-   "name": "文曄",
-   "close": 224,
-   "target": 230,
-   "upside": 0.02678571428571419,
-   "targetHigh": 266,
-   "upsideHigh": 0.1875,
-   "targetLow": 174,
-   "analysts": 6,
-   "target30d": 248,
-   "lastEvent": {
-    "date": "2026-12-24",
-    "kind": "target",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6703948"
-   },
-   "stale": false,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "6526",
-   "name": "達發",
-   "close": 878,
-   "target": 900,
-   "upside": 0.02505694760820054,
-   "targetHigh": 920,
-   "upsideHigh": 0.04783599088838275,
-   "targetLow": 630,
-   "analysts": 6,
-   "target30d": 900,
-   "lastEvent": {
-    "date": "2026-11-12",
-    "kind": "target",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6660275"
-   },
-   "stale": false,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "6414",
-   "name": "樺漢",
-   "close": 362.5,
-   "target": 368,
-   "upside": 0.015172413793103523,
-   "targetHigh": 435,
-   "upsideHigh": 0.19999999999999996,
-   "targetLow": 330,
-   "analysts": 5,
-   "target30d": 368,
-   "lastEvent": {
-    "date": "2026-05-19",
-    "kind": "target",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6462810"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
    "code": "2615",
    "name": "萬海",
-   "close": 103.5,
+   "close": 105.5,
    "target": 105,
-   "upside": 0.01449275362318847,
+   "upside": -0.004739336492891044,
    "targetHigh": 141,
-   "upsideHigh": 0.3623188405797102,
+   "upsideHigh": 0.3364928909952607,
    "targetLow": 80,
    "analysts": 6,
    "target30d": 105,
@@ -3840,35 +3768,13 @@
    "isNew": false
   },
   {
-   "code": "9910",
-   "name": "豐泰",
-   "close": 54.3,
-   "target": 54.8,
-   "upside": 0.009208103130755152,
-   "targetHigh": null,
-   "upsideHigh": null,
-   "targetLow": null,
-   "analysts": 7,
-   "target30d": 60,
-   "lastEvent": {
-    "date": "2026-12-14",
-    "kind": "eps",
-    "direction": "down",
-    "url": "https://news.cnyes.com/news/id/6692635"
-   },
-   "stale": false,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
    "code": "3045",
    "name": "台灣大",
-   "close": 124,
+   "close": 126,
    "target": 125,
-   "upside": 0.008064516129032251,
+   "upside": -0.007936507936507908,
    "targetHigh": 137,
-   "upsideHigh": 0.10483870967741926,
+   "upsideHigh": 0.08730158730158721,
    "targetLow": 115,
    "analysts": 6,
    "target30d": 125,
@@ -3886,11 +3792,11 @@
   {
    "code": "1477",
    "name": "聚陽",
-   "close": 289,
+   "close": 283,
    "target": 279.5,
-   "upside": -0.03287197231833905,
+   "upside": -0.012367491166077715,
    "targetHigh": 333,
-   "upsideHigh": 0.15224913494809678,
+   "upsideHigh": 0.1766784452296819,
    "targetLow": 210,
    "analysts": 12,
    "target30d": 250,
@@ -3906,21 +3812,65 @@
    "isNew": false
   },
   {
-   "code": "9933",
-   "name": "中鼎",
-   "close": 57.6,
-   "target": 55,
-   "upside": -0.04513888888888895,
-   "targetHigh": 60,
-   "upsideHigh": 0.04166666666666674,
-   "targetLow": 48.8,
+   "code": "6526",
+   "name": "達發",
+   "close": 916,
+   "target": 900,
+   "upside": -0.017467248908296984,
+   "targetHigh": 920,
+   "upsideHigh": 0.004366812227074135,
+   "targetLow": 630,
    "analysts": 6,
-   "target30d": 55,
+   "target30d": 900,
    "lastEvent": {
-    "date": "2024-07-22",
+    "date": "2026-11-12",
     "kind": "target",
     "direction": "up",
-    "url": "https://news.cnyes.com/news/id/5646348"
+    "url": "https://news.cnyes.com/news/id/6660275"
+   },
+   "stale": false,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "6414",
+   "name": "樺漢",
+   "close": 375.5,
+   "target": 368,
+   "upside": -0.01997336884154466,
+   "targetHigh": 435,
+   "upsideHigh": 0.15845539280958731,
+   "targetLow": 330,
+   "analysts": 5,
+   "target30d": 368,
+   "lastEvent": {
+    "date": "2026-05-19",
+    "kind": "target",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6462810"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "2353",
+   "name": " 宏碁",
+   "close": 31.1,
+   "target": 30,
+   "upside": -0.03536977491961424,
+   "targetHigh": 35,
+   "upsideHigh": 0.12540192926045002,
+   "targetLow": 20,
+   "analysts": 6,
+   "target30d": 30,
+   "lastEvent": {
+    "date": "2026-03-09",
+    "kind": "target",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6372574"
    },
    "stale": true,
    "qualified": false,
@@ -3930,11 +3880,11 @@
   {
    "code": "3596",
    "name": "智易",
-   "close": 214.5,
+   "close": 210,
    "target": 200,
-   "upside": -0.06759906759906764,
+   "upside": -0.04761904761904767,
    "targetHigh": 253,
-   "upsideHigh": 0.17948717948717952,
+   "upsideHigh": 0.2047619047619047,
    "targetLow": 195,
    "analysts": 5,
    "target30d": 200,
@@ -3950,11 +3900,99 @@
    "isNew": false
   },
   {
+   "code": "9910",
+   "name": "豐泰",
+   "close": 57.8,
+   "target": 54.8,
+   "upside": -0.05190311418685123,
+   "targetHigh": null,
+   "upsideHigh": null,
+   "targetLow": null,
+   "analysts": 7,
+   "target30d": 60,
+   "lastEvent": {
+    "date": "2026-12-14",
+    "kind": "eps",
+    "direction": "down",
+    "url": "https://news.cnyes.com/news/id/6692635"
+   },
+   "stale": false,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "9933",
+   "name": "中鼎",
+   "close": 58.2,
+   "target": 55,
+   "upside": -0.054982817869415834,
+   "targetHigh": 60,
+   "upsideHigh": 0.030927835051546282,
+   "targetLow": 48.8,
+   "analysts": 6,
+   "target30d": 55,
+   "lastEvent": {
+    "date": "2024-07-22",
+    "kind": "target",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/5646348"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "6782",
+   "name": "視陽",
+   "close": 346.5,
+   "target": 324,
+   "upside": -0.06493506493506496,
+   "targetHigh": 331,
+   "upsideHigh": -0.044733044733044736,
+   "targetLow": 280,
+   "analysts": 5,
+   "target30d": 324,
+   "lastEvent": {
+    "date": "2026-11-19",
+    "kind": "target",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6667371"
+   },
+   "stale": false,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
+   "code": "5388",
+   "name": "中磊",
+   "close": 113,
+   "target": 102.5,
+   "upside": -0.09292035398230092,
+   "targetHigh": 115,
+   "upsideHigh": 0.017699115044247815,
+   "targetLow": 95,
+   "analysts": 6,
+   "target30d": 102.5,
+   "lastEvent": {
+    "date": "2026-06-02",
+    "kind": "target",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6480035"
+   },
+   "stale": true,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
    "code": "2395",
    "name": "研華",
-   "close": 806,
+   "close": 838,
    "target": 750,
-   "upside": -0.0694789081885856,
+   "upside": -0.1050119331742243,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -3972,77 +4010,11 @@
    "isNew": false
   },
   {
-   "code": "6782",
-   "name": "視陽",
-   "close": 349.5,
-   "target": 324,
-   "upside": -0.07296137339055797,
-   "targetHigh": 331,
-   "upsideHigh": -0.05293276108726752,
-   "targetLow": 280,
-   "analysts": 5,
-   "target30d": 324,
-   "lastEvent": {
-    "date": "2026-11-19",
-    "kind": "target",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6667371"
-   },
-   "stale": false,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "3529",
-   "name": "力旺",
-   "close": 3825,
-   "target": 3492.5,
-   "upside": -0.08692810457516342,
-   "targetHigh": 5100,
-   "upsideHigh": 0.33333333333333326,
-   "targetLow": 3000,
-   "analysts": 7,
-   "target30d": 3492.5,
-   "lastEvent": {
-    "date": "2026-11-26",
-    "kind": "target",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6672067"
-   },
-   "stale": false,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
-   "code": "5388",
-   "name": "中磊",
-   "close": 112.5,
-   "target": 102.5,
-   "upside": -0.0888888888888889,
-   "targetHigh": 115,
-   "upsideHigh": 0.022222222222222143,
-   "targetLow": 95,
-   "analysts": 6,
-   "target30d": 102.5,
-   "lastEvent": {
-    "date": "2026-06-02",
-    "kind": "target",
-    "direction": "up",
-    "url": "https://news.cnyes.com/news/id/6480035"
-   },
-   "stale": true,
-   "qualified": false,
-   "firstSeen": null,
-   "isNew": false
-  },
-  {
    "code": "2379",
    "name": "瑞昱",
-   "close": 890,
+   "close": 910,
    "target": 800,
-   "upside": -0.101123595505618,
+   "upside": -0.1208791208791209,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -4060,13 +4032,35 @@
    "isNew": false
   },
   {
+   "code": "3529",
+   "name": "力旺",
+   "close": 3985,
+   "target": 3492.5,
+   "upside": -0.12358845671267249,
+   "targetHigh": 5100,
+   "upsideHigh": 0.2797992471769135,
+   "targetLow": 3000,
+   "analysts": 7,
+   "target30d": 3492.5,
+   "lastEvent": {
+    "date": "2026-11-26",
+    "kind": "target",
+    "direction": "up",
+    "url": "https://news.cnyes.com/news/id/6672067"
+   },
+   "stale": false,
+   "qualified": false,
+   "firstSeen": null,
+   "isNew": false
+  },
+  {
    "code": "8996",
    "name": "高力",
-   "close": 1135,
+   "close": 1245,
    "target": 900,
-   "upside": -0.2070484581497798,
+   "upside": -0.27710843373493976,
    "targetHigh": 1234,
-   "upsideHigh": 0.08722466960352415,
+   "upsideHigh": -0.008835341365461824,
    "targetLow": 658,
    "analysts": 5,
    "target30d": 900,
@@ -4084,11 +4078,11 @@
   {
    "code": "3042",
    "name": "晶技",
-   "close": 119.5,
+   "close": 125,
    "target": 90,
-   "upside": -0.2468619246861925,
+   "upside": -0.28,
    "targetHigh": 115,
-   "upsideHigh": -0.03765690376569042,
+   "upsideHigh": -0.07999999999999996,
    "targetLow": 90,
    "analysts": 5,
    "target30d": 90,
@@ -4106,9 +4100,9 @@
   {
    "code": "2412",
    "name": "中華電",
-   "close": 169,
+   "close": 172,
    "target": 122,
-   "upside": -0.2781065088757396,
+   "upside": -0.2906976744186046,
    "targetHigh": null,
    "upsideHigh": null,
    "targetLow": null,
@@ -4128,11 +4122,11 @@
   {
    "code": "8150",
    "name": "南茂",
-   "close": 58.2,
+   "close": 62,
    "target": 35.5,
-   "upside": -0.39003436426116844,
+   "upside": -0.42741935483870963,
    "targetHigh": 39,
-   "upsideHigh": -0.3298969072164949,
+   "upsideHigh": -0.3709677419354839,
    "targetLow": 29,
    "analysts": 2,
    "target30d": 35.5,
@@ -4150,11 +4144,11 @@
   {
    "code": "3081",
    "name": "聯亞",
-   "close": 1320,
+   "close": 1390,
    "target": 683.5,
-   "upside": -0.4821969696969697,
+   "upside": -0.508273381294964,
    "targetHigh": 867,
-   "upsideHigh": -0.34318181818181814,
+   "upsideHigh": -0.37625899280575537,
    "targetLow": 260,
    "analysts": 9,
    "target30d": 683.5,
@@ -4194,6 +4188,43 @@
  ],
  "brokerCalls": [
   {
+   "code": "2059",
+   "name": "川湖",
+   "brokers": [
+    "高盛"
+   ],
+   "target": 10730,
+   "prevTarget": null,
+   "direction": "up",
+   "date": "2026-12-29",
+   "title": "2026.12.29 川湖（2059）｜外資高盛｜獲利上修36%，為何目標價反降至10,730元？",
+   "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFA4ZDFwV3NONGlpV0poRUdnV054V1FIZTd5M2hfM09CRmg1VEx6VFVVQlF3Zmo1MlRjUGJiYVUwX2RhbTNaUFhNR0IwTnByMjBRU0gxZTd6LXVZeV85d2fSAWNBVV95cUxPaUU0Q0RoRGQ5YzJaRzVBYXpmNlV4WHRYc25LNllWWDQ4UFpvanU1OThvVzRvUnNYLTJUZTlkNmZhc2hQMERnVFFFcWNWVkJYdU5oR0ZTeVVybl9SQ21nemlDcGM?oc=5",
+   "sources": [
+    "vocus",
+    "工商時報"
+   ],
+   "close": 6455,
+   "upside": 0.662277304415182
+  },
+  {
+   "code": "2492",
+   "name": "華新科",
+   "brokers": [
+    "投顧"
+   ],
+   "target": 253,
+   "prevTarget": null,
+   "direction": null,
+   "date": "2026-12-29",
+   "title": "華新科搶攻「NVIDIA、AMD、Google」商機！明年產能擴增1成 投顧喊目標價253元",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFA1Ulpxckx0a1FZb2x2ejVaUENmVTNHMG9VRXAtMldQVWNYbFRSeDlPbmdQb1B5S0prNTZlUHNKRkxBY09kbGY5ci1zWQ?oc=5",
+   "sources": [
+    "FTNN 新聞網"
+   ],
+   "close": 224.5,
+   "upside": 0.12694877505567925
+  },
+  {
    "code": "2330",
    "name": "台積電",
    "brokers": [
@@ -4209,8 +4240,8 @@
     "Yahoo股市",
     "ETtoday財經雲"
    ],
-   "close": 2120,
-   "upside": 0.6509433962264151
+   "close": 2140,
+   "upside": 0.6355140186915889
   },
   {
    "code": "5274",
@@ -4225,10 +4256,12 @@
    "title": "2026.12.28 信驊（5274）｜外資摩根士丹利｜2027年營收估增72%，目標價14,417元為何仍維持中立？",
    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9kRTd5UkhkWWZFWjdJYlU5Y1d3bVBBRGdLNTJ5YXJkejJxZE1Bb1BxUTh3Z0NENlpuX3d0SkxZTTQ3aXBFYnJjSnd2NzZHajZ3aEdSUVpGWmVLYmt0X3fSAWNBVV95cUxQSzlHQWh0MVJid1habmdPekFfM3VDdXFZNHBiNUFVTlRFZ2dUN2d5YkxKQ2JfOS1pRVVJZlhwRnAtd2wyNUN1c1NFZWRydkxzUndwa1dWbVlDN2RHV1l4MjJwWjg?oc=5",
    "sources": [
-    "vocus.cc"
+    "vocus.cc",
+    "中時新聞網",
+    "TechNews 科技新報"
    ],
-   "close": 9605,
-   "upside": 0.5009890681936491
+   "close": 9995,
+   "upside": 0.4424212106053027
   },
   {
    "code": "2412",
@@ -4243,28 +4276,30 @@
    "title": "【即時新聞】中華電獲本土法人看好營運穩健，目標價喊上193元創話題",
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQcERsZlJXTHptY1BkMzJaVm1maEwzNjFIWDhTM1l5QzkxaFV3QzM4eG11cVEwSUNlUU80OU8waXE2MEQ5c0FySkNmMThsYmI4QWhZZHR6V2pna3ZyeDF6VklSNExoMTRZa0ZaVEVpbWVCaHh0TUtDOU1od0tXZ0hqYUpWb2h2bjZOT2JVb0g2R1E?oc=5",
    "sources": [
-    "CMoney投資網誌"
+    "CMoney投資網誌",
+    "經濟日報"
    ],
-   "close": 169,
-   "upside": 0.1420118343195267
+   "close": 172,
+   "upside": 0.12209302325581395
   },
   {
-   "code": "1519",
-   "name": "華城",
+   "code": "6488",
+   "name": "環球晶",
    "brokers": [
-    "法人"
+    "高盛"
    ],
-   "target": 620,
+   "target": 637,
    "prevTarget": null,
    "direction": null,
    "date": "2026-12-28",
-   "title": "華城明年EPS估19.35元 法人目標價620元",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9td0FBbzI1M3pLckFoYW9PS0xQS3FRWXVTNjc0SDRmaXg2WHhOWERWQ1o5bnpTZHZvd0NmUHUyam9ETGFnU2gtX0t3UmZ2WDhabUpveW9VNHlDVVhq?oc=5",
+   "title": "高盛估環球晶 2027 年營收看增三成，力挺目標價 637 元",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONnFnbE51Z2w1RnlXczJHcXlldzJSMFhiYllTS1Q1dkFfN1k4RVMyOVYxd3ZCLTZCUm8zWjZWbjM0dVd5T1BPQ0xNNndIREI5dkJCX0UzTERjUE05cjZiMnkwR2tpWVZ5MWhSSFNEckRFZ3dyWmhLUUhxOUJ2R2xLckFvYXpPWlNnRi1sREVobThxQVNpeTZ4Vk01cVdiRW56RzNEUkVFdkQtMkViZFE?oc=5",
    "sources": [
-    "鏡週刊Mirror Media"
+    "TechNews 科技新報",
+    "風傳媒"
    ],
-   "close": 610,
-   "upside": 0.016393442622950838
+   "close": 578,
+   "upside": 0.10207612456747395
   },
   {
    "code": "3481",
@@ -4281,8 +4316,26 @@
    "sources": [
     "Yahoo股市"
    ],
-   "close": 29.9,
-   "upside": 0.0033444816053511683
+   "close": 31.05,
+   "upside": -0.033816425120772986
+  },
+  {
+   "code": "1519",
+   "name": "華城",
+   "brokers": [
+    "法人"
+   ],
+   "target": 620,
+   "prevTarget": null,
+   "direction": null,
+   "date": "2026-12-28",
+   "title": "華城明年EPS估19.35元 法人目標價620元",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9td0FBbzI1M3pLckFoYW9PS0xQS3FRWXVTNjc0SDRmaXg2WHhOWERWQ1o5bnpTZHZvd0NmUHUyam9ETGFnU2gtX0t3UmZ2WDhabUpveW9VNHlDVVhq?oc=5",
+   "sources": [
+    "鏡週刊Mirror Media"
+   ],
+   "close": 671,
+   "upside": -0.07600596125186287
   },
   {
    "code": "5274",
@@ -4299,8 +4352,8 @@
    "sources": [
     "FTNN 新聞網"
    ],
-   "close": 9605,
-   "upside": -0.43779281624154087
+   "close": 9995,
+   "upside": -0.45972986493246626
   },
   {
    "code": "2317",
@@ -4317,8 +4370,8 @@
    "sources": [
     "vocus.cc"
    ],
-   "close": 223,
-   "upside": 0.7937219730941705
+   "close": 229,
+   "upside": 0.7467248908296944
   },
   {
    "code": "2330",
@@ -4333,8 +4386,8 @@
    "sources": [
     "Yahoo股市"
    ],
-   "close": 2120,
-   "upside": 0.4150943396226414
+   "close": 2140,
+   "upside": 0.4018691588785046
   },
   {
    "code": "3715",
@@ -4349,8 +4402,8 @@
    "sources": [
     "CMoney"
    ],
-   "close": 149,
-   "upside": 0.27516778523489926
+   "close": 154.5,
+   "upside": 0.22977346278317157
   },
   {
    "code": "5274",
@@ -4365,8 +4418,8 @@
    "sources": [
     "Yahoo股市"
    ],
-   "close": 9605,
-   "upside": 0.7334721499219157
+   "close": 9995,
+   "upside": 0.6658329164582291
   },
   {
    "code": "5274",
@@ -4384,8 +4437,8 @@
    "sources": [
     "CMoney投資網誌"
    ],
-   "close": 9605,
-   "upside": 0.967725143154607
+   "close": 9995,
+   "upside": 0.8909454727363681
   },
   {
    "code": "5274",
@@ -4403,8 +4456,8 @@
     "vocus.cc",
     "經濟日報"
    ],
-   "close": 9605,
-   "upside": 0.967725143154607
+   "close": 9995,
+   "upside": 0.8909454727363681
   },
   {
    "code": "4105",
@@ -4419,8 +4472,8 @@
    "sources": [
     "鏡週刊Mirror Media"
    ],
-   "close": 91.9,
-   "upside": 0.08813928182807396
+   "close": 91.3,
+   "upside": 0.095290251916758
   },
   {
    "code": "5388",
@@ -4437,8 +4490,8 @@
    "sources": [
     "JUKSY 街星"
    ],
-   "close": 112.5,
-   "upside": 0.06666666666666665
+   "close": 113,
+   "upside": 0.06194690265486735
   },
   {
    "code": "5274",
@@ -4455,8 +4508,8 @@
    "sources": [
     "vocus.cc"
    ],
-   "close": 9605,
-   "upside": 0.041124414367516904
+   "close": 9995,
+   "upside": 0.0005002501250626068
   },
   {
    "code": "5274",
@@ -4475,8 +4528,8 @@
     "ETtoday財經雲",
     "BigGo 財經"
    ],
-   "close": 9605,
-   "upside": -0.0733992712129099
+   "close": 9995,
+   "upside": -0.10955477738869435
   },
   {
    "code": "3189",
@@ -4493,8 +4546,8 @@
    "sources": [
     "CMoney投資網誌"
    ],
-   "close": 356,
-   "upside": 1.2471910112359552
+   "close": 391.5,
+   "upside": 1.0434227330779056
   },
   {
    "code": "2347",
@@ -4511,8 +4564,8 @@
    "sources": [
     "FTNN 新聞網"
    ],
-   "close": 73.3,
-   "upside": 0.2687585266030015
+   "close": 74.1,
+   "upside": 0.25506072874493935
   },
   {
    "code": "2467",
@@ -4527,8 +4580,8 @@
    "sources": [
     "鏡週刊Mirror Media"
    ],
-   "close": 244,
-   "upside": 0.2295081967213115
+   "close": 258.5,
+   "upside": 0.16054158607350089
   },
   {
    "code": "9910",
@@ -4545,8 +4598,8 @@
    "sources": [
     "vocus.cc"
    ],
-   "close": 54.3,
-   "upside": -0.1270718232044199
+   "close": 57.8,
+   "upside": -0.17993079584775085
   },
   {
    "code": "3105",
@@ -4561,8 +4614,8 @@
    "sources": [
     "鏡週刊Mirror Media"
    ],
-   "close": 525,
-   "upside": 0.3904761904761904
+   "close": 577,
+   "upside": 0.2651646447140381
   },
   {
    "code": "6446",
@@ -4579,8 +4632,8 @@
    "sources": [
     "FTNN 新聞網"
    ],
-   "close": 1445,
-   "upside": 0.18823529411764706
+   "close": 1460,
+   "upside": 0.17602739726027394
   },
   {
    "code": "3163",
@@ -4595,8 +4648,8 @@
    "sources": [
     "鏡週刊Mirror Media"
    ],
-   "close": 323,
-   "upside": 0.7027863777089782
+   "close": 355,
+   "upside": 0.5492957746478873
   },
   {
    "code": "3691",
@@ -4613,8 +4666,8 @@
    "sources": [
     "自由時報"
    ],
-   "close": 116.5,
-   "upside": 0.4763948497854078
+   "close": 128,
+   "upside": 0.34375
   },
   {
    "code": "1303",
@@ -4631,8 +4684,8 @@
    "sources": [
     "自由財經"
    ],
-   "close": 180.5,
-   "upside": 0.3850415512465375
+   "close": 190,
+   "upside": 0.3157894736842106
   },
   {
    "code": "1519",
@@ -4649,8 +4702,8 @@
    "sources": [
     "Yahoo股市"
    ],
-   "close": 610,
-   "upside": 0.278688524590164
+   "close": 671,
+   "upside": 0.1624441132637855
   },
   {
    "code": "2330",
@@ -4667,8 +4720,8 @@
    "sources": [
     "經濟日報"
    ],
-   "close": 2120,
-   "upside": 0.5566037735849056
+   "close": 2140,
+   "upside": 0.5420560747663552
   },
   {
    "code": "2303",
@@ -4685,26 +4738,8 @@
    "sources": [
     "工商時報"
    ],
-   "close": 81.6,
-   "upside": -0.1789215686274509
-  },
-  {
-   "code": "2059",
-   "name": "川湖",
-   "brokers": [
-    "外資"
-   ],
-   "target": 11000,
-   "prevTarget": null,
-   "direction": null,
-   "date": "2026-12-18",
-   "title": "​單季狂賺12個股本也難擋賣壓！「史上第三檔萬元股」川湖跌破6千元 外資仍喊目標價1.1萬",
-   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9UT3p4YWlra0xFdUN0ZlRwRE1xY0dlNzdadVhRdkNRQ2tpSmNOc0hFMGNGZ1QxdTZWMG14UURNajBlelc3aHNpUlNyNA?oc=5",
-   "sources": [
-    "FTNN 新聞網"
-   ],
-   "close": 5870,
-   "upside": 0.8739352640545144
+   "close": 84.8,
+   "upside": -0.20990566037735847
   },
   {
    "code": "2317",
@@ -4721,8 +4756,26 @@
    "sources": [
     "Yahoo股市"
    ],
-   "close": 223,
-   "upside": 0.7937219730941705
+   "close": 229,
+   "upside": 0.7467248908296944
+  },
+  {
+   "code": "2059",
+   "name": "川湖",
+   "brokers": [
+    "外資"
+   ],
+   "target": 11000,
+   "prevTarget": null,
+   "direction": null,
+   "date": "2026-12-18",
+   "title": "​單季狂賺12個股本也難擋賣壓！「史上第三檔萬元股」川湖跌破6千元 外資仍喊目標價1.1萬",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9UT3p4YWlra0xFdUN0ZlRwRE1xY0dlNzdadVhRdkNRQ2tpSmNOc0hFMGNGZ1QxdTZWMG14UURNajBlelc3aHNpUlNyNA?oc=5",
+   "sources": [
+    "FTNN 新聞網"
+   ],
+   "close": 6455,
+   "upside": 0.7041053446940357
   },
   {
    "code": "3529",
@@ -4742,8 +4795,8 @@
     "CMoney投資網誌",
     "非凡新聞台"
    ],
-   "close": 3825,
-   "upside": 0.07189542483660127
+   "close": 3985,
+   "upside": 0.028858218318695172
   },
   {
    "code": "2330",
@@ -4760,8 +4813,8 @@
    "sources": [
     "中時新聞網"
    ],
-   "close": 2120,
-   "upside": 1.358490566037736
+   "close": 2140,
+   "upside": 1.3364485981308412
   },
   {
    "code": "2330",
@@ -4778,8 +4831,8 @@
    "sources": [
     "聚財網"
    ],
-   "close": 2120,
-   "upside": 0.7452830188679245
+   "close": 2140,
+   "upside": 0.7289719626168225
   },
   {
    "code": "3163",
@@ -4794,8 +4847,8 @@
    "sources": [
     "鏡週刊Mirror Media"
    ],
-   "close": 323,
-   "upside": 0.7337461300309598
+   "close": 355,
+   "upside": 0.5774647887323943
   },
   {
    "code": "1519",
@@ -4813,8 +4866,8 @@
     "CMoney投資網誌",
     "UDN"
    ],
-   "close": 610,
-   "upside": 0.278688524590164
+   "close": 671,
+   "upside": 0.1624441132637855
   },
   {
    "code": "2330",
@@ -4836,8 +4889,8 @@
     "經濟日報",
     "BigGo 財經"
    ],
-   "close": 2120,
-   "upside": 0.6509433962264151
+   "close": 2140,
+   "upside": 0.6355140186915889
   },
   {
    "code": "2395",
@@ -4852,8 +4905,8 @@
    "sources": [
     "鏡週刊Mirror Media"
    ],
-   "close": 806,
-   "upside": -0.15880893300248144
+   "close": 838,
+   "upside": -0.19093078758949877
   },
   {
    "code": "6510",
@@ -4868,8 +4921,8 @@
    "sources": [
     "鏡週刊Mirror Media"
    ],
-   "close": 1675,
-   "upside": 1.6865671641791047
+   "close": 1745,
+   "upside": 1.5787965616045847
   },
   {
    "code": "2330",
@@ -4886,8 +4939,8 @@
    "sources": [
     "UDN"
    ],
-   "close": 2120,
-   "upside": 1.0801886792452828
+   "close": 2140,
+   "upside": 1.060747663551402
   },
   {
    "code": "2454",
@@ -4904,8 +4957,8 @@
    "sources": [
     "JUKSY 街星"
    ],
-   "close": 3475,
-   "upside": 1.0431654676258995
+   "close": 3675,
+   "upside": 0.9319727891156462
   },
   {
    "code": "6669",
@@ -4922,83 +4975,101 @@
    "sources": [
     "JUKSY 街星"
    ],
-   "close": 1585,
-   "upside": 0.6403785488958991
-  },
-  {
-   "code": "3443",
-   "name": "創意",
-   "brokers": [],
-   "target": 8000,
-   "prevTarget": null,
-   "direction": null,
-   "date": "2026-12-14",
-   "title": "創意目標價上看8000元 明年EPS估160.4元",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5jclMtUWx2NmVHeGNUOGVCd1hsczhyWW9FWjNzYjNGcDM2bVRTMzg3RnNqbEZ0aFBfRkNiUk1aMmJnaHg5T0E0dlNZN0FPSFMxRWkzcVdmMWpEWWZa?oc=5",
-   "sources": [
-    "鏡週刊Mirror Media"
-   ],
-   "close": 6025,
-   "upside": 0.3278008298755186
-  },
-  {
-   "code": "2303",
-   "name": "聯電",
-   "brokers": [
-    "高盛"
-   ],
-   "target": 99,
-   "prevTarget": null,
-   "direction": null,
-   "date": "2026-12-14",
-   "title": "聯電 11 月營收維持高檔，高盛微調目標價至 99 元",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNZ1FtdUhHcWZBVXRSV0I1eFVHdEw0QU5HS0ZhMmFXd1dQUmJmemVDUVFCU0JGY1lyQXh4dkZaaVQyb0ZoaVM1YlZmUEF1Um55SWVvVU5BSGg5dDljNTZQSmFhTFgxMk5vWGFlbDU2Q1RKd0xBWlp2Y0ZXZWg1cjNuZmt1dHdJRk9vOW8tYTZR?oc=5",
-   "sources": [
-    "TechNews 科技新報"
-   ],
-   "close": 81.6,
-   "upside": 0.2132352941176472
-  },
-  {
-   "code": "5347",
-   "name": "世界",
-   "brokers": [
-    "高盛"
-   ],
-   "target": 127,
-   "prevTarget": null,
-   "direction": null,
-   "date": "2026-12-14",
-   "title": "產能利用率持高檔、12 吋晶圓助攻！高盛評級世界中立，目標價 127 元",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBFZDIyNktBVC1UdlRRY0YxTFJnTjZWaGtuN3lKTDQ5Z2ZhV3hyakx0dTVvRVl1cHZmV2YweDl3T2hFd2ZUYUw2MnZTZVRiTDdQTjlsWVJFaVJwUGs1TjlOT2lJR09oSEFjaEs1cXBfdw?oc=5",
-   "sources": [
-    "TechNews 科技新報"
-   ],
-   "close": 113,
-   "upside": 0.12389380530973448
-  },
-  {
-   "code": "2376",
-   "name": "技嘉",
-   "brokers": [
-    "花旗"
-   ],
-   "target": 230,
-   "prevTarget": null,
-   "direction": "down",
-   "date": "2026-12-14",
-   "title": "《電週邊》美系外資降評技嘉至「中立」 目標價下調為230元",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOTFpMRlhCM0pJTHpvWXBHUGUwRGFOMFRzcFZJZEpac3lGSEx6TGNsTE1lZEhPUzZyXy0yWEhXQXdJR2JGUkYxemtYWlAwQ1FRdW1iV1hhSHVDRHJvTTRqUkgwQ3Z4UU42RE5WT1RaZGJHaE9LRUtWWVk5eXkxamhmR1E2b1pHTHFf?oc=5",
-   "sources": [
-    "富聯網",
-    "CMoney投資網誌",
-    "UDN"
-   ],
-   "close": 250.5,
-   "upside": -0.08183632734530943
+   "close": 1640,
+   "upside": 0.5853658536585367
   }
  ],
  "relatedNews": [
+  {
+   "id": "g:10l50l0",
+   "date": "2026-12-29",
+   "title": "別只盯欣興漲停！外資連掃「這檔電子材料股」11萬張 目標價喊250元",
+   "source": "三立新聞",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE44NnJMWmVBQzRtM20wMVdfNk5lOUg2N3hBOVJjY3JleEpoc1JTXzF6Q3VHTmFvV19vNXd5MC1YY1E5dWF0VDFmSEg5Zw?oc=5",
+   "code": "3037",
+   "name": "欣興"
+  },
+  {
+   "id": "g:1uignlq",
+   "date": "2026-12-29",
+   "title": "川湖攻漲停外資「砍了個寂寞」？目標價狠砍1270元獲利預估反暴增36％、估賺逾32個股本- 上市櫃",
+   "source": "旺得富理財網",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE51YUQ0NUduQVNFSEZSTGNmY0pKVjd2MVNtb0Z4ai13Mk9ybzNDZXAtUjRoN2dqVDZQRHVXMXNBcjFQMGFnU21zWUpkNWloOFVaMHhNN3lKc2dibTkxMk9xTTh2MDRwWWUzaUE?oc=5",
+   "code": "2059",
+   "name": "川湖"
+  },
+  {
+   "id": "g:18lobtv",
+   "date": "2026-12-29",
+   "title": "川湖CB申請展延；外資續喊買、維持萬元目標價 - 頭條新聞 - 新聞",
+   "source": "MoneyDJ理財網",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOelV4TTF2UzFUSjZ5eFh6Uzk5Q3VsX1pPUFZUUlVPUmtuUmVFNzBJRHF6TGcxbXR4U3dJUDBZN0M4Q3IxQjR0VW1WZjNZbVpvUXoyVWFwMDREa09hVWIydHFNOTEtS2tQcU9yMDJlblY1Wk9NbWE0VWpGY1dmYm1QVWZBVmlIclhVXzBuM1JGYUE4QQ?oc=5",
+   "code": "2059",
+   "name": "川湖"
+  },
+  {
+   "id": "g:wx8qlp",
+   "date": "2026-12-29",
+   "title": "別只盯欣興漲停重返6字頭！日廠缺貨掀轉單潮外資連掃11萬張「這檔材料股」目標價看250元 - 上市櫃",
+   "source": "旺得富理財網",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5nVFlmNWNQT0RTRXpmaWNmUUd0N2V5WkUtcUFXaHl4RXZiMmJhdFFZQ0NXbzhtTnlzUVNiY2tPSnZmcEtHTHFqSVFSTUF6d2kxOVFOWlhOTk5wV0RfNUtES18zMHhjSnBSR1E?oc=5",
+   "code": "3037",
+   "name": "欣興"
+  },
+  {
+   "id": "g:1f76erf",
+   "date": "2026-12-29",
+   "title": "川湖CB申請展延；外資續喊買、維持萬元目標價",
+   "source": "台視全球資訊網",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOam5aY09saFpMVC1NR3lrS1V2azNIVlZOWEZVejR3Z2JBcTlOUnd1bUZsZVlSYWNHb1cxRTdlOGxuazJJV2NxZ09QRUxHSjlkQ090M214eXlVRHlZR0tBbWloLU1STWgwV3ZnM1F5X0tWbm9KYnZ4azJqN09qbV93NlFNRGwxc0ZsY2M2MlRWX3ozNnhpcS03eF9NcXQ?oc=5",
+   "code": "2059",
+   "name": "川湖"
+  },
+  {
+   "id": "g:8u0549",
+   "date": "2026-12-29",
+   "title": "迎CCL漲價利多！南亞獲法人喊210元目標價 00929大換血納入「這檔」湧343億成交額居冠",
+   "source": "FTNN 新聞網",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5BUFlZa1BhRVpqZGdoYmZ6emlRMTJlVTVaM3hqWm1pOVE1UkRyNW9wZWJvY0wwWWdjTDdqWkk5cTdqUVgxT2hVZE1pNA?oc=5",
+   "code": "1303",
+   "name": "南亞"
+  },
+  {
+   "id": "g:spgfct",
+   "date": "2026-12-29",
+   "title": "韓國三星電子目標價27萬韓元對69萬韓元 券商看法兩極",
+   "source": "BigGo 財經",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1oM28ycDNIaUlYYzhqam9rc0otbDZPVFRLcVI2RjVTNjNhbmtaMzRkblE1SnhuanRzQmVBazVBSThheXgxT2x2TFllajd4TU53YmxuX193MklwM2hVZlUzMUstakg4bFhzdUFhLUo2S0lyM2dNczRIWmp3?oc=5",
+   "code": "5007",
+   "name": "三星"
+  },
+  {
+   "id": "g:h7r3s2",
+   "date": "2026-12-29",
+   "title": "國票剛剛發布了一份中信金(2891)的券商報告，目標價為77.00，多空評等為看多",
+   "source": "CMoney",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9xeUgxWE9vUHFrT2xzSlZhUXllZk1pMWc1R1N4VFZqS2F2MEhFRjRBZkNKV1RITjB4MVhESnhfVGxHTGJLNy1lU1liMG1Vb3pRc28yOXhEdDQ?oc=5",
+   "code": "2891",
+   "name": "中信金"
+  },
+  {
+   "id": "g:uzvgvo",
+   "date": "2026-12-29",
+   "title": "中國信託綜合證券剛剛發布了一份玉山金(2884)的券商報告，目標價為38.00，多空評等為中立",
+   "source": "CMoney",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9WSU1IMEFqOUNFSVoyQlg3WG0xbGNDSzR6OG9rWTBOTnJ2WTM2ZWlzeXVJSGFfM2dCdTU4bDYxZU80UGNYUF9LMjBrSmJ3R00ydGNrQXM5Mk4?oc=5",
+   "code": "2884",
+   "name": "玉山金"
+  },
+  {
+   "id": "g:1mo7nst",
+   "date": "2026-12-29",
+   "title": "Shinhan Securities上調韓國三星E&A目標價至8.5萬韓元，看好接單與股東回報擴大",
+   "source": "BigGo 財經",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5wMWdfWHpNeHZaTHowVjNtRVVJREhOUG1MUjQ2eC1zLWU2Qm5MNVMxaHdMUnVkTGVMUG4zZXZJcjBHYmE1Z1F0a0FqNERKeXFmRWFaSDlUVlVNRmUxYzlnQW1wOWhtQndlVjZQVEdxX2tDbG9kVHducnFn?oc=5",
+   "code": "5007",
+   "name": "三星"
+  },
   {
    "id": "g:1f08kfa",
    "date": "2026-12-28",
@@ -5223,15 +5294,6 @@
    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNV1gyZzlkc2hYQjlLU2NFRGZDdEtyeFZaeTRDekNjSnBkOURvR0xKYlE1N3Vfc1NMZU41THVXNFMwZURLVWxfblNTRWp5NWlhVkp0ZExReDdfMkRRUHZFUlp1X05PQ0NvTXBmR0Z1WkZPQXE1dW1LNUEzMml5QW5seWJleWMzS25jaVFHUGtxNUY?oc=5",
    "code": "8046",
    "name": "南電"
-  },
-  {
-   "id": "g:kdr9u3",
-   "date": "2026-12-23",
-   "title": "外資下修AI股目標價聚焦台積財測- 財經要聞- 工商時報",
-   "source": "中時新聞網",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE04RVdvOHpCbVAzbkp3a1dqb3Z5aVhEZzhDQjR4Y0Zoc1FwVVdOQzdTNnVXT0xmYXpnMVFQRHl3UDFEaTNDTlpXdDJoQi1mYWlpSVlUY2h1VkpVMnRMbUFNUWpldmt3UVVOUHJN?oc=5",
-   "code": "8923",
-   "name": "時報"
   },
   {
    "id": "g:1ywz360",
@@ -5700,123 +5762,6 @@
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBEZFl6cGlyRnNpV1ByYXhVbWllbHRYWU5NNWdnQ0FNcmtXSFo1ajBZbTU0dkN6WllzWmZVenhacDJ2NjFoSzl4dUdacGhWaUp5QXNyY20zNTcyVE3SAWBBVV95cUxQYUd0dlJ4bDZxSUprOG9iakFoN0xWN1A1QXdieG9aVG9kdkkwQ2tXX0F2RWV2cElFTWZsVGMwdTdLbHRjNE54alIxeUFQS3FDcmVkMEpfVEZ1c19LUkpkVzc?oc=5",
    "code": "3105",
    "name": "穩懋"
-  },
-  {
-   "id": "g:m8mecy",
-   "date": "2026-12-14",
-   "title": "6大外資送暖！台積電樂觀目標價上看4字頭 股民狂酸：召喚接盤俠的咒語？",
-   "source": "Yahoo股市",
-   "url": "https://news.google.com/rss/articles/CBMivgNBVV95cUxNakEydS1GN2NLNWRYRktEcWQ2RXVkYmgtejdPWTh0MlAxZUlwdFRmUG1ZQThZTGpUUUpCWGFMR25kQTdVdVlseXdTMm95RWhwU2VxVWdCQ2RrTVNzVE55ZEZFRFVxdFVZUnNobXVTM2N6dURRX2loQVhZajk2eW9QckFsNlhuY3B4eEI4N2plNzhucFhCUVFDc2VKdk9vX2dxQm11bU80ZldVcGFmT00wa0xqNFFsUGJucHR1ajZxWENoejU2eDdLUU0ycFVLbHA1ZUZRcGJVc3UxbWU2dUJZa1BsZ29oa2hHQ3dWMjlaLXhuMzRtRUxUdk1ocTQxZFNCQTZIYnMyWVRZSTlTM2V6RlMwZVBTQ1NpNnZzTnd6VkczQVVkSk5yVWxPX3VYeFpRR3J6Ym1Td2hfLUNFUXRXeVJwYW9SZy1nNmZvRTR2ZmRxRVhGdnR4bzhERWJzM0VSVmdieGFxU2RvMmlwZ0xSNkV5cGNwWnZpWGdzQld1bWtaSFFoTDE3Y3VxLWpHZ0htdWFkREtDNm8yaHk5UGFKVTFsRHdCR05vVDZZdG01U2FQY2VELTljelZvTEtmQQ?oc=5",
-   "code": "2330",
-   "name": "台積電"
-  },
-  {
-   "id": "g:1w32nfu",
-   "date": "2026-12-14",
-   "title": "萬潤啖先進封裝、CPO雙商機外資目標價喊上千金- 日報",
-   "source": "工商時報",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8zTU1HT2wyWVM4eVN6a21DbEtDckIwVHpkbm4ycl9CMmh2bWE5eUxzYlIwUXU2VkpJa1RmbTNkOHdWbGFjblpqMXpsR0JGTmlaNUJBVm5yaXp5VlBzS2Jv?oc=5",
-   "code": "6187",
-   "name": "萬潤"
-  },
-  {
-   "id": "g:b1c2jo",
-   "date": "2026-12-14",
-   "title": "技嘉2字頭難保？捲輝達晶片偷賣風暴花旗環球開第1槍：目標價暴砍4成原因曝- 上市櫃",
-   "source": "旺得富理財網",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE92WFJLY2xlSXJjUE1kZ3YyYmVrQUdOdFZ3ZnFiNkhlbFVrbXVxSGY2MVA0Sjh6VWM3Yzg0bEQ1TE9uM2Y0WDNTMU1rTG10c3kwUXJEZDNiWUVfekZwdTlKeHpsTy04QnlUVlE?oc=5",
-   "code": "2376",
-   "name": "技嘉"
-  },
-  {
-   "id": "g:142axkn",
-   "date": "2026-12-14",
-   "title": "台積電驚人目標價出爐！小摩、大摩、花旗、高盛等6大外資逆勢大盤送暖喊2027首季營收季增3%",
-   "source": "FTNN 新聞網",
-   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFB3cEVsZFhIczNLczE2cE5GUGtxblRKcUJsTGdQWk92b2M4Q3Q3THljZnY2NWdyclNwX2NISG5sTTltMlF0MzJQdWlobw?oc=5",
-   "code": "2330",
-   "name": "台積電"
-  },
-  {
-   "id": "g:13pqp89",
-   "date": "2026-12-14",
-   "title": "兼具淡季不淡及高殖利率題材 法人調升陽明獲利預估值及目標價",
-   "source": "經濟日報",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFAtZ202Q2tDbkt6WXhfZXljOW5tOTNGQmh5MmxNdldmMEd6QzdsakpJb0diTjNZNDREUU5RS2MwWmNjQ2RzVVF2WDdaZzY3R2FBNWRmLWptR2trQdIBX0FVX3lxTFBKeVBURmo5WnBhdDlzdnFVVXF5ZUM5Wll4dFpaQ0RiSnEzZndfQWhPdkZOcERXVEdlbm41VmpoX0RibXZmMzNsbWktSjJkdE9PQkY4blNEbDUyQ2h5cGtB?oc=5",
-   "code": "2609",
-   "name": "陽明"
-  },
-  {
-   "id": "g:3wzbs6",
-   "date": "2026-12-14",
-   "title": "焦點股／技嘉遭花旗降評、目標價砍4成！股價挫逾8% 寫9個月來新低| 產經",
-   "source": "非凡新聞台",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9YX3pZcjBuTXRJT1lPYThvM2FsV3VtdjNKRXFMVnZTV25TQ0FITmJqdzRTNHZNTlczWG5ubkxQSzI5djV6VHZkQjhWdE9pSTlKbnRhOE5reDFLbk9mdmI0?oc=5",
-   "code": "2376",
-   "name": "技嘉"
-  },
-  {
-   "id": "g:wjywq4",
-   "date": "2026-12-14",
-   "title": "「南亞科」目標價被砍47%！記憶體熱度降溫，法人仍給加碼",
-   "source": "TEEPR 亮新聞",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBHVXFfUXItaEdJZ3ktUVRESmJULS1QWUJQU2lvdnRSQUlNeWpraWM2cWtaaVo5aEZqYm1CazNiWjJHalM3TE1vQVRYcFowZGh2cFVDQlhRSDZ1ZGxlR1hfZkp3UjBEdkpUZWxCOWFjV0ZEQQ?oc=5",
-   "code": "2408",
-   "name": "南亞科"
-  },
-  {
-   "id": "g:q95lz",
-   "date": "2026-12-14",
-   "title": "記憶體價格恐提前轉跌 韓券商下修三星目標價 - 新聞",
-   "source": "MoneyDJ",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPV2dXdjlHTmMyeFZUQTlqM2JPck9oeXhDU3o4RFhLb3FOQi1KTmpGYllVMWxZejNhcGZZYTZkV0NRWWxoTnJVS096SGV1WngwSXhVbjhyd3g1enJoRmNLaUxiSHBxb1RQRGZ5ZlRjMS1ORzNHRnhodEJDMFFfd0xMV0wtUUJjQ3lWSjhNOVN1SlkwUQ?oc=5",
-   "code": "5007",
-   "name": "三星"
-  },
-  {
-   "id": "g:e3vvqp",
-   "date": "2026-12-14",
-   "title": "聯電要翻身了？高盛看好「2大新技術」最新目標價曝光",
-   "source": "東森電視",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBVWllSWVlHUUlJUGhYeUgzQm1mbHFRUVY4TFJMV0w3bm9WX2ZRLUJYbHJrQmVDRGc2dTRZeVFaTElxTFBRenMtWGkzSHR3RlR2NUJZeVpB?oc=5",
-   "code": "2303",
-   "name": "聯電"
-  },
-  {
-   "id": "g:1esd5wm",
-   "date": "2026-12-14",
-   "title": "目標價8000元！「這檔」持Google CPU題材獲估EPS 160.4元台積電股價反攻2080元湧302成交額奪成交王",
-   "source": "FTNN 新聞網",
-   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9TVzJMdDBCX2NnM2UyNmgyRWxXR2k4ZjJxajlWTTZlSDV0cFZzS2VoeVQ1bW1tdlU3LWl4V1YySHlJRlJhQ0c5Rl9Wdw?oc=5",
-   "code": "2330",
-   "name": "台積電"
-  },
-  {
-   "id": "g:1oaugq2",
-   "date": "2026-12-14",
-   "title": "技嘉捲入輝達風暴！外資降評 目標價一口氣下修40％",
-   "source": "中時新聞網",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1zLUZONzdWT1FHM0tpWFFGOEpxWVFFZmdJVEh2YkYweWhVeTF0ZkV6NlhfcWNyTmkxaDRQLUZ4Y3RBMms4WkJhYmp3RnlLMi1lZ2dCVHJUMGhXOTFseTRsWUJiZjhrdFN4aVUwWTlR?oc=5",
-   "code": "2376",
-   "name": "技嘉"
-  },
-  {
-   "id": "g:v9ryob",
-   "date": "2026-12-14",
-   "title": "記憶體價格恐提前轉跌韓券商下修三星目標價- 新聞",
-   "source": "MoneyDJ",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNdko5YUl3Qi1yM25CZm9LR3lmS0xuX0NiLTVpQ1JRajZsMW9Zcks3ZnJ3V0VxVHlwc2tkQ1pfclJaQ04xQWpGckg5NmFhc3k2c1BwUS13VEQ1WnAxU0Q2X2F0VFNCbkVDQkdaa1pWOW1yeTZXbXVrYlJ4b2dSMTV1RHdhS3pIWGNMY3hqNTJLOG92S09wQ2c?oc=5",
-   "code": "5007",
-   "name": "三星"
-  },
-  {
-   "id": "g:17ib0kp",
-   "date": "2026-12-14",
-   "title": "康和證券剛剛發布了一份貿聯-KY(3665)的券商報告，目標價為2105.00，多空評等為看多",
-   "source": "CMoney",
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5BZ3FXeWNkSG5lWHhMUnotaTc0MFJZLWo4WVh6VE85Sm1rT29mUjFNYmFtcFNrSDdLcC1XZlMtOUFrcGRsYTRnc1BNVTdWWU5Zd3BkdXBMRk0?oc=5",
-   "code": "3665",
-   "name": "貿聯-KY"
   }
  ]
 }

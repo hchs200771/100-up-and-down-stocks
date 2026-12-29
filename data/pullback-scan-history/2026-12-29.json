@@ -1,0 +1,36 @@
+{
+ "tradingDate": "2026-12-29",
+ "regime": {
+  "close": 38774.44140625,
+  "ema50": 40627.8,
+  "ok": false
+ },
+ "universe": {
+  "listed": 249,
+  "liquid": 198,
+  "minFutVolume": 50,
+  "priced": 197
+ },
+ "signals": [],
+ "watch": [
+  {
+   "code": "6285",
+   "name": "啟碁",
+   "market": "twse",
+   "close": 265,
+   "futVol": 3736,
+   "margin": "20.25%",
+   "small": false,
+   "adr": 7.7,
+   "mom": 32,
+   "pullback": 6,
+   "near": [
+    {
+     "name": "EMA9",
+     "price": 259.71,
+     "dist": 2
+    }
+   ]
+  }
+ ]
+}
