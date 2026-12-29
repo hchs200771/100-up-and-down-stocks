@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-29T08:33:20+08:00",
-  "pickFiles": 70,
-  "priceDates": 540,
+  "generatedAt": "2026-12-29T21:40:40+08:00",
+  "pickFiles": 71,
+  "priceDates": 541,
   "entryLagDays": 1,
   "methodology": "訊號後下一交易日收盤進場的固定持有基準，不等同報告中的條件式進場；全市場等權為相對基準",
   "implementationCostPct": 0.7849999999999999,
@@ -9,293 +9,293 @@
   "minimumRecommendedEntryDates": 20,
   "byHorizon": {
     "long:T+1": {
-      "n": 630,
-      "entryDates": 65,
-      "avgReturnPct": 0.16,
-      "avgNetReturnPct": -0.62,
-      "avgExcessPct": 0.24,
-      "winRatePct": 47.78,
-      "netWinRatePct": 40,
-      "excessWinRatePct": 47.78
+      "n": 640,
+      "entryDates": 66,
+      "avgReturnPct": 0.25,
+      "avgNetReturnPct": -0.54,
+      "avgExcessPct": 0.3,
+      "winRatePct": 48.59,
+      "netWinRatePct": 40.94,
+      "excessWinRatePct": 48.28
     },
     "long:T+5": {
-      "n": 590,
-      "entryDates": 61,
-      "avgReturnPct": -0.95,
-      "avgNetReturnPct": -1.74,
+      "n": 600,
+      "entryDates": 62,
+      "avgReturnPct": -0.94,
+      "avgNetReturnPct": -1.72,
       "avgExcessPct": -0.22,
-      "winRatePct": 43.22,
-      "netWinRatePct": 39.66,
-      "excessWinRatePct": 45.42
+      "winRatePct": 43.17,
+      "netWinRatePct": 39.67,
+      "excessWinRatePct": 45.33
     },
     "long:T+20": {
-      "n": 462,
-      "entryDates": 47,
-      "avgReturnPct": -8,
-      "avgNetReturnPct": -8.79,
-      "avgExcessPct": -3.72,
-      "winRatePct": 27.92,
-      "netWinRatePct": 26.19,
-      "excessWinRatePct": 35.28
+      "n": 472,
+      "entryDates": 48,
+      "avgReturnPct": -7.86,
+      "avgNetReturnPct": -8.64,
+      "avgExcessPct": -3.7,
+      "winRatePct": 28.39,
+      "netWinRatePct": 26.69,
+      "excessWinRatePct": 35.38
     },
     "short:T+1": {
-      "n": 679,
-      "entryDates": 68,
-      "avgReturnPct": -0.06,
-      "avgNetReturnPct": -0.84,
+      "n": 689,
+      "entryDates": 69,
+      "avgReturnPct": -0.03,
+      "avgNetReturnPct": -0.81,
       "avgExcessPct": 0.06,
-      "winRatePct": 45.51,
-      "netWinRatePct": 36.97,
-      "excessWinRatePct": 48.16
+      "winRatePct": 45.86,
+      "netWinRatePct": 37.3,
+      "excessWinRatePct": 48.04
     },
     "short:T+5": {
-      "n": 638,
-      "entryDates": 64,
-      "avgReturnPct": -0.7,
-      "avgNetReturnPct": -1.48,
-      "avgExcessPct": 0.11,
-      "winRatePct": 42.95,
-      "netWinRatePct": 38.24,
-      "excessWinRatePct": 43.73
+      "n": 648,
+      "entryDates": 65,
+      "avgReturnPct": -0.61,
+      "avgNetReturnPct": -1.4,
+      "avgExcessPct": 0.18,
+      "winRatePct": 43.21,
+      "netWinRatePct": 38.43,
+      "excessWinRatePct": 43.98
     },
     "short:T+20": {
-      "n": 485,
-      "entryDates": 49,
-      "avgReturnPct": -6.7,
-      "avgNetReturnPct": -7.48,
-      "avgExcessPct": -2.15,
-      "winRatePct": 32.99,
-      "netWinRatePct": 31.13,
-      "excessWinRatePct": 41.44
+      "n": 495,
+      "entryDates": 50,
+      "avgReturnPct": -6.4,
+      "avgNetReturnPct": -7.18,
+      "avgExcessPct": -1.98,
+      "winRatePct": 34.14,
+      "netWinRatePct": 32.32,
+      "excessWinRatePct": 42.02
     }
   },
   "topFiveTracking": {
     "long:T+1": {
       "top5": {
-        "n": 321,
-        "entryDates": 65,
-        "avgReturnPct": 0.17,
-        "avgNetReturnPct": -0.62,
-        "avgExcessPct": 0.27,
-        "winRatePct": 50.47,
-        "netWinRatePct": 40.5,
-        "excessWinRatePct": 50.78
+        "n": 326,
+        "entryDates": 66,
+        "avgReturnPct": 0.27,
+        "avgNetReturnPct": -0.51,
+        "avgExcessPct": 0.35,
+        "winRatePct": 51.23,
+        "netWinRatePct": 41.41,
+        "excessWinRatePct": 51.53
       },
       "rank6to10": {
-        "n": 309,
-        "entryDates": 62,
-        "avgReturnPct": 0.16,
-        "avgNetReturnPct": -0.63,
-        "avgExcessPct": 0.22,
-        "winRatePct": 44.98,
-        "netWinRatePct": 39.48,
-        "excessWinRatePct": 44.66
+        "n": 314,
+        "entryDates": 63,
+        "avgReturnPct": 0.22,
+        "avgNetReturnPct": -0.56,
+        "avgExcessPct": 0.25,
+        "winRatePct": 45.86,
+        "netWinRatePct": 40.45,
+        "excessWinRatePct": 44.9
       },
       "top10": {
-        "n": 630,
-        "entryDates": 65,
-        "avgReturnPct": 0.16,
-        "avgNetReturnPct": -0.62,
-        "avgExcessPct": 0.24,
-        "winRatePct": 47.78,
-        "netWinRatePct": 40,
-        "excessWinRatePct": 47.78
+        "n": 640,
+        "entryDates": 66,
+        "avgReturnPct": 0.25,
+        "avgNetReturnPct": -0.54,
+        "avgExcessPct": 0.3,
+        "winRatePct": 48.59,
+        "netWinRatePct": 40.94,
+        "excessWinRatePct": 48.28
       },
-      "pairedDates": 62,
-      "avgDateExcessDiffPct": 0.08,
-      "top5BeatsRestDates": 32
+      "pairedDates": 63,
+      "avgDateExcessDiffPct": 0.13,
+      "top5BeatsRestDates": 33
     },
     "long:T+5": {
       "top5": {
-        "n": 301,
-        "entryDates": 61,
-        "avgReturnPct": -0.92,
-        "avgNetReturnPct": -1.71,
-        "avgExcessPct": -0.17,
-        "winRatePct": 46.18,
-        "netWinRatePct": 41.86,
-        "excessWinRatePct": 46.84
+        "n": 306,
+        "entryDates": 62,
+        "avgReturnPct": -0.86,
+        "avgNetReturnPct": -1.65,
+        "avgExcessPct": -0.12,
+        "winRatePct": 46.41,
+        "netWinRatePct": 42.16,
+        "excessWinRatePct": 47.06
       },
       "rank6to10": {
-        "n": 289,
-        "entryDates": 58,
-        "avgReturnPct": -0.98,
-        "avgNetReturnPct": -1.77,
-        "avgExcessPct": -0.27,
-        "winRatePct": 40.14,
-        "netWinRatePct": 37.37,
-        "excessWinRatePct": 43.94
+        "n": 294,
+        "entryDates": 59,
+        "avgReturnPct": -1.01,
+        "avgNetReturnPct": -1.8,
+        "avgExcessPct": -0.32,
+        "winRatePct": 39.8,
+        "netWinRatePct": 37.07,
+        "excessWinRatePct": 43.54
       },
       "top10": {
-        "n": 590,
-        "entryDates": 61,
-        "avgReturnPct": -0.95,
-        "avgNetReturnPct": -1.74,
+        "n": 600,
+        "entryDates": 62,
+        "avgReturnPct": -0.94,
+        "avgNetReturnPct": -1.72,
         "avgExcessPct": -0.22,
-        "winRatePct": 43.22,
-        "netWinRatePct": 39.66,
-        "excessWinRatePct": 45.42
+        "winRatePct": 43.17,
+        "netWinRatePct": 39.67,
+        "excessWinRatePct": 45.33
       },
-      "pairedDates": 58,
-      "avgDateExcessDiffPct": 0.14,
-      "top5BeatsRestDates": 32
+      "pairedDates": 59,
+      "avgDateExcessDiffPct": 0.23,
+      "top5BeatsRestDates": 33
     },
     "long:T+20": {
       "top5": {
-        "n": 234,
-        "entryDates": 47,
-        "avgReturnPct": -8.54,
-        "avgNetReturnPct": -9.33,
-        "avgExcessPct": -4.21,
-        "winRatePct": 24.79,
-        "netWinRatePct": 22.65,
-        "excessWinRatePct": 31.62
+        "n": 239,
+        "entryDates": 48,
+        "avgReturnPct": -8.39,
+        "avgNetReturnPct": -9.18,
+        "avgExcessPct": -4.19,
+        "winRatePct": 25.1,
+        "netWinRatePct": 23.01,
+        "excessWinRatePct": 31.8
       },
       "rank6to10": {
-        "n": 228,
-        "entryDates": 46,
-        "avgReturnPct": -7.45,
-        "avgNetReturnPct": -8.23,
-        "avgExcessPct": -3.21,
-        "winRatePct": 31.14,
-        "netWinRatePct": 29.82,
-        "excessWinRatePct": 39.04
+        "n": 233,
+        "entryDates": 47,
+        "avgReturnPct": -7.31,
+        "avgNetReturnPct": -8.09,
+        "avgExcessPct": -3.2,
+        "winRatePct": 31.76,
+        "netWinRatePct": 30.47,
+        "excessWinRatePct": 39.06
       },
       "top10": {
-        "n": 462,
-        "entryDates": 47,
-        "avgReturnPct": -8,
-        "avgNetReturnPct": -8.79,
-        "avgExcessPct": -3.72,
-        "winRatePct": 27.92,
-        "netWinRatePct": 26.19,
-        "excessWinRatePct": 35.28
+        "n": 472,
+        "entryDates": 48,
+        "avgReturnPct": -7.86,
+        "avgNetReturnPct": -8.64,
+        "avgExcessPct": -3.7,
+        "winRatePct": 28.39,
+        "netWinRatePct": 26.69,
+        "excessWinRatePct": 35.38
       },
-      "pairedDates": 46,
-      "avgDateExcessDiffPct": -0.83,
+      "pairedDates": 47,
+      "avgDateExcessDiffPct": -0.82,
       "top5BeatsRestDates": 22
     },
     "short:T+1": {
       "top5": {
-        "n": 339,
-        "entryDates": 68,
-        "avgReturnPct": 0.06,
-        "avgNetReturnPct": -0.73,
-        "avgExcessPct": 0.18,
-        "winRatePct": 49.26,
-        "netWinRatePct": 39.53,
-        "excessWinRatePct": 49.85
+        "n": 344,
+        "entryDates": 69,
+        "avgReturnPct": 0.1,
+        "avgNetReturnPct": -0.68,
+        "avgExcessPct": 0.19,
+        "winRatePct": 49.71,
+        "netWinRatePct": 39.83,
+        "excessWinRatePct": 49.71
       },
       "rank6to10": {
-        "n": 340,
-        "entryDates": 68,
-        "avgReturnPct": -0.17,
+        "n": 345,
+        "entryDates": 69,
+        "avgReturnPct": -0.16,
         "avgNetReturnPct": -0.95,
-        "avgExcessPct": -0.06,
-        "winRatePct": 41.76,
-        "netWinRatePct": 34.41,
-        "excessWinRatePct": 46.47
+        "avgExcessPct": -0.08,
+        "winRatePct": 42.03,
+        "netWinRatePct": 34.78,
+        "excessWinRatePct": 46.38
       },
       "top10": {
-        "n": 679,
-        "entryDates": 68,
-        "avgReturnPct": -0.06,
-        "avgNetReturnPct": -0.84,
+        "n": 689,
+        "entryDates": 69,
+        "avgReturnPct": -0.03,
+        "avgNetReturnPct": -0.81,
         "avgExcessPct": 0.06,
-        "winRatePct": 45.51,
-        "netWinRatePct": 36.97,
-        "excessWinRatePct": 48.16
+        "winRatePct": 45.86,
+        "netWinRatePct": 37.3,
+        "excessWinRatePct": 48.04
       },
-      "pairedDates": 68,
-      "avgDateExcessDiffPct": 0.24,
-      "top5BeatsRestDates": 39
+      "pairedDates": 69,
+      "avgDateExcessDiffPct": 0.28,
+      "top5BeatsRestDates": 40
     },
     "short:T+5": {
       "top5": {
-        "n": 318,
-        "entryDates": 64,
-        "avgReturnPct": -0.87,
-        "avgNetReturnPct": -1.65,
-        "avgExcessPct": -0.05,
-        "winRatePct": 43.4,
-        "netWinRatePct": 39.31,
-        "excessWinRatePct": 45.91
+        "n": 323,
+        "entryDates": 65,
+        "avgReturnPct": -0.76,
+        "avgNetReturnPct": -1.55,
+        "avgExcessPct": 0.04,
+        "winRatePct": 43.65,
+        "netWinRatePct": 39.32,
+        "excessWinRatePct": 46.13
       },
       "rank6to10": {
-        "n": 320,
-        "entryDates": 64,
-        "avgReturnPct": -0.53,
-        "avgNetReturnPct": -1.31,
-        "avgExcessPct": 0.27,
-        "winRatePct": 42.5,
-        "netWinRatePct": 37.19,
-        "excessWinRatePct": 41.56
+        "n": 325,
+        "entryDates": 65,
+        "avgReturnPct": -0.46,
+        "avgNetReturnPct": -1.25,
+        "avgExcessPct": 0.32,
+        "winRatePct": 42.77,
+        "netWinRatePct": 37.54,
+        "excessWinRatePct": 41.85
       },
       "top10": {
-        "n": 638,
-        "entryDates": 64,
-        "avgReturnPct": -0.7,
-        "avgNetReturnPct": -1.48,
-        "avgExcessPct": 0.11,
-        "winRatePct": 42.95,
-        "netWinRatePct": 38.24,
-        "excessWinRatePct": 43.73
+        "n": 648,
+        "entryDates": 65,
+        "avgReturnPct": -0.61,
+        "avgNetReturnPct": -1.4,
+        "avgExcessPct": 0.18,
+        "winRatePct": 43.21,
+        "netWinRatePct": 38.43,
+        "excessWinRatePct": 43.98
       },
-      "pairedDates": 64,
-      "avgDateExcessDiffPct": -0.32,
-      "top5BeatsRestDates": 34
+      "pairedDates": 65,
+      "avgDateExcessDiffPct": -0.28,
+      "top5BeatsRestDates": 35
     },
     "short:T+20": {
       "top5": {
-        "n": 243,
-        "entryDates": 49,
-        "avgReturnPct": -7.33,
-        "avgNetReturnPct": -8.11,
-        "avgExcessPct": -2.78,
-        "winRatePct": 31.28,
-        "netWinRatePct": 30.04,
-        "excessWinRatePct": 41.98
+        "n": 248,
+        "entryDates": 50,
+        "avgReturnPct": -6.94,
+        "avgNetReturnPct": -7.73,
+        "avgExcessPct": -2.52,
+        "winRatePct": 32.66,
+        "netWinRatePct": 31.45,
+        "excessWinRatePct": 42.74
       },
       "rank6to10": {
-        "n": 242,
-        "entryDates": 49,
-        "avgReturnPct": -6.06,
-        "avgNetReturnPct": -6.85,
-        "avgExcessPct": -1.52,
-        "winRatePct": 34.71,
-        "netWinRatePct": 32.23,
-        "excessWinRatePct": 40.91
+        "n": 247,
+        "entryDates": 50,
+        "avgReturnPct": -5.85,
+        "avgNetReturnPct": -6.64,
+        "avgExcessPct": -1.44,
+        "winRatePct": 35.63,
+        "netWinRatePct": 33.2,
+        "excessWinRatePct": 41.3
       },
       "top10": {
-        "n": 485,
-        "entryDates": 49,
-        "avgReturnPct": -6.7,
-        "avgNetReturnPct": -7.48,
-        "avgExcessPct": -2.15,
-        "winRatePct": 32.99,
-        "netWinRatePct": 31.13,
-        "excessWinRatePct": 41.44
+        "n": 495,
+        "entryDates": 50,
+        "avgReturnPct": -6.4,
+        "avgNetReturnPct": -7.18,
+        "avgExcessPct": -1.98,
+        "winRatePct": 34.14,
+        "netWinRatePct": 32.32,
+        "excessWinRatePct": 42.02
       },
-      "pairedDates": 49,
-      "avgDateExcessDiffPct": -1.25,
-      "top5BeatsRestDates": 24
+      "pairedDates": 50,
+      "avgDateExcessDiffPct": -1.08,
+      "top5BeatsRestDates": 25
     }
   },
   "v2Tracking": {
     "minimumEntryDates": 60,
     "T+1": {
-      "entryDates": 3,
-      "v1AvgExcessPct": 0.02,
-      "v2AvgExcessPct": 0.1,
-      "v2NetExcessPct": -0.68,
+      "entryDates": 4,
+      "v1AvgExcessPct": 0.96,
+      "v2AvgExcessPct": -0.07,
+      "v2NetExcessPct": -0.86,
       "v2WinDates": 2
     },
     "T+5": {
-      "entryDates": 0,
-      "v1AvgExcessPct": null,
-      "v2AvgExcessPct": null,
-      "v2NetExcessPct": null,
-      "v2WinDates": 0
+      "entryDates": 1,
+      "v1AvgExcessPct": -0.05,
+      "v2AvgExcessPct": 1.61,
+      "v2NetExcessPct": 0.82,
+      "v2WinDates": 1
     },
     "T+20": {
       "entryDates": 0,
@@ -308,24 +308,24 @@
   "topFiveTrackingNote": "前 5 名 vs 第 6–10 名；avgDateExcessDiffPct 為同進場日兩組平均超額之差（前 5 減後 5）的日平均，正值代表前 5 名較好",
   "t5ByScore": {
     "<60": {
-      "n": 926,
-      "entryDates": 64,
-      "avgReturnPct": -1.03,
-      "avgNetReturnPct": -1.81,
-      "avgExcessPct": -0.2,
-      "winRatePct": 42.55,
-      "netWinRatePct": 38.66,
-      "excessWinRatePct": 44.49
+      "n": 941,
+      "entryDates": 65,
+      "avgReturnPct": -0.99,
+      "avgNetReturnPct": -1.77,
+      "avgExcessPct": -0.18,
+      "winRatePct": 42.61,
+      "netWinRatePct": 38.79,
+      "excessWinRatePct": 44.53
     },
     "60-69": {
-      "n": 232,
-      "entryDates": 55,
-      "avgReturnPct": 0.37,
-      "avgNetReturnPct": -0.42,
-      "avgExcessPct": 0.84,
-      "winRatePct": 46.55,
-      "netWinRatePct": 40.95,
-      "excessWinRatePct": 44.4
+      "n": 237,
+      "entryDates": 56,
+      "avgReturnPct": 0.49,
+      "avgNetReturnPct": -0.3,
+      "avgExcessPct": 0.95,
+      "winRatePct": 46.84,
+      "netWinRatePct": 40.93,
+      "excessWinRatePct": 44.73
     },
     "70-79": {
       "n": 61,
@@ -390,24 +390,24 @@
       "excessWinRatePct": 40.35
     },
     "今日漲停": {
-      "n": 123,
-      "entryDates": 41,
-      "avgReturnPct": -3.05,
-      "avgNetReturnPct": -3.84,
-      "avgExcessPct": -1.38,
-      "winRatePct": 36.59,
-      "netWinRatePct": 34.15,
-      "excessWinRatePct": 37.4
+      "n": 125,
+      "entryDates": 42,
+      "avgReturnPct": -2.89,
+      "avgNetReturnPct": -3.68,
+      "avgExcessPct": -1.25,
+      "winRatePct": 37.6,
+      "netWinRatePct": 34.4,
+      "excessWinRatePct": 38.4
     },
     "動能強": {
-      "n": 592,
-      "entryDates": 64,
-      "avgReturnPct": -0.66,
-      "avgNetReturnPct": -1.44,
-      "avgExcessPct": 0.16,
-      "winRatePct": 43.24,
-      "netWinRatePct": 38.85,
-      "excessWinRatePct": 44.43
+      "n": 602,
+      "entryDates": 65,
+      "avgReturnPct": -0.56,
+      "avgNetReturnPct": -1.35,
+      "avgExcessPct": 0.24,
+      "winRatePct": 43.52,
+      "netWinRatePct": 39.04,
+      "excessWinRatePct": 44.68
     },
     "外投同買": {
       "n": 23,
@@ -420,14 +420,14 @@
       "excessWinRatePct": 52.17
     },
     "外資連買": {
-      "n": 465,
-      "entryDates": 56,
-      "avgReturnPct": -0.71,
-      "avgNetReturnPct": -1.49,
-      "avgExcessPct": 0.3,
-      "winRatePct": 44.73,
-      "netWinRatePct": 41.08,
-      "excessWinRatePct": 50.54
+      "n": 480,
+      "entryDates": 57,
+      "avgReturnPct": -0.57,
+      "avgNetReturnPct": -1.35,
+      "avgExcessPct": 0.41,
+      "winRatePct": 45,
+      "netWinRatePct": 41.25,
+      "excessWinRatePct": 50.63
     },
     "外資顯著買超": {
       "n": 138,
@@ -460,14 +460,14 @@
       "excessWinRatePct": 45.24
     },
     "投信顯著買超": {
-      "n": 72,
-      "entryDates": 30,
-      "avgReturnPct": -2.09,
-      "avgNetReturnPct": -2.87,
-      "avgExcessPct": -1.42,
-      "winRatePct": 33.33,
-      "netWinRatePct": 23.61,
-      "excessWinRatePct": 27.78
+      "n": 73,
+      "entryDates": 31,
+      "avgReturnPct": -2.06,
+      "avgNetReturnPct": -2.85,
+      "avgExcessPct": -1.4,
+      "winRatePct": 32.88,
+      "netWinRatePct": 23.29,
+      "excessWinRatePct": 27.4
     },
     "族群啟動": {
       "n": 20,
@@ -480,14 +480,14 @@
       "excessWinRatePct": 40
     },
     "族群趨勢": {
-      "n": 322,
-      "entryDates": 53,
-      "avgReturnPct": -0.86,
-      "avgNetReturnPct": -1.65,
-      "avgExcessPct": 0.17,
-      "winRatePct": 40.06,
-      "netWinRatePct": 36.02,
-      "excessWinRatePct": 45.34
+      "n": 327,
+      "entryDates": 54,
+      "avgReturnPct": -0.7,
+      "avgNetReturnPct": -1.48,
+      "avgExcessPct": 0.32,
+      "winRatePct": 40.67,
+      "netWinRatePct": 36.39,
+      "excessWinRatePct": 45.87
     },
     "族群降級": {
       "n": 7,
@@ -500,14 +500,14 @@
       "excessWinRatePct": 28.57
     },
     "法人合計顯著買超": {
-      "n": 141,
-      "entryDates": 45,
-      "avgReturnPct": -5.02,
-      "avgNetReturnPct": -5.81,
-      "avgExcessPct": -2.48,
-      "winRatePct": 29.08,
-      "netWinRatePct": 27.66,
-      "excessWinRatePct": 35.46
+      "n": 144,
+      "entryDates": 46,
+      "avgReturnPct": -4.73,
+      "avgNetReturnPct": -5.51,
+      "avgExcessPct": -2.24,
+      "winRatePct": 29.17,
+      "netWinRatePct": 27.78,
+      "excessWinRatePct": 35.42
     },
     "法人進駐": {
       "n": 117,
@@ -550,24 +550,24 @@
       "excessWinRatePct": 16.67
     },
     "營收動能": {
-      "n": 34,
-      "entryDates": 27,
-      "avgReturnPct": 2.08,
-      "avgNetReturnPct": 1.29,
-      "avgExcessPct": 3.58,
-      "winRatePct": 47.06,
-      "netWinRatePct": 47.06,
-      "excessWinRatePct": 44.12
+      "n": 36,
+      "entryDates": 28,
+      "avgReturnPct": 2.05,
+      "avgNetReturnPct": 1.26,
+      "avgExcessPct": 3.47,
+      "winRatePct": 47.22,
+      "netWinRatePct": 47.22,
+      "excessWinRatePct": 44.44
     },
     "營收核心": {
-      "n": 127,
-      "entryDates": 53,
+      "n": 131,
+      "entryDates": 54,
       "avgReturnPct": -0.99,
-      "avgNetReturnPct": -1.78,
-      "avgExcessPct": 0.17,
-      "winRatePct": 40.94,
-      "netWinRatePct": 33.86,
-      "excessWinRatePct": 42.52
+      "avgNetReturnPct": -1.77,
+      "avgExcessPct": 0.14,
+      "winRatePct": 41.22,
+      "netWinRatePct": 33.59,
+      "excessWinRatePct": 42.75
     },
     "營收核心·動能": {
       "n": 251,
@@ -590,34 +590,34 @@
       "excessWinRatePct": 50
     },
     "營運核心": {
-      "n": 105,
-      "entryDates": 48,
-      "avgReturnPct": 0.73,
-      "avgNetReturnPct": -0.06,
-      "avgExcessPct": 2.12,
-      "winRatePct": 45.71,
-      "netWinRatePct": 41.9,
-      "excessWinRatePct": 60
+      "n": 110,
+      "entryDates": 49,
+      "avgReturnPct": 0.78,
+      "avgNetReturnPct": 0,
+      "avgExcessPct": 2.11,
+      "winRatePct": 45.45,
+      "netWinRatePct": 41.82,
+      "excessWinRatePct": 59.09
     },
     "營運核心·動能": {
-      "n": 389,
-      "entryDates": 52,
-      "avgReturnPct": -1.66,
+      "n": 394,
+      "entryDates": 53,
+      "avgReturnPct": -1.67,
       "avgNetReturnPct": -2.45,
-      "avgExcessPct": -0.85,
-      "winRatePct": 41.13,
-      "netWinRatePct": 38.05,
-      "excessWinRatePct": 41.9
+      "avgExcessPct": -0.87,
+      "winRatePct": 41.12,
+      "netWinRatePct": 38.07,
+      "excessWinRatePct": 41.88
     },
     "產業趨勢確認": {
-      "n": 372,
-      "entryDates": 51,
-      "avgReturnPct": -1.26,
-      "avgNetReturnPct": -2.05,
-      "avgExcessPct": -0.44,
-      "winRatePct": 41.94,
-      "netWinRatePct": 38.44,
-      "excessWinRatePct": 44.62
+      "n": 378,
+      "entryDates": 52,
+      "avgReturnPct": -1.22,
+      "avgNetReturnPct": -2.01,
+      "avgExcessPct": -0.41,
+      "winRatePct": 42.06,
+      "netWinRatePct": 38.62,
+      "excessWinRatePct": 44.71
     },
     "當沖偏高": {
       "n": 147,
@@ -640,14 +640,14 @@
       "excessWinRatePct": 34.78
     },
     "處置股": {
-      "n": 9,
-      "entryDates": 8,
-      "avgReturnPct": 0.21,
-      "avgNetReturnPct": -0.57,
-      "avgExcessPct": 0.81,
-      "winRatePct": 44.44,
-      "netWinRatePct": 44.44,
-      "excessWinRatePct": 55.56
+      "n": 10,
+      "entryDates": 9,
+      "avgReturnPct": -0.02,
+      "avgNetReturnPct": -0.8,
+      "avgExcessPct": 0.52,
+      "winRatePct": 40,
+      "netWinRatePct": 40,
+      "excessWinRatePct": 50
     },
     "集保同向觀察": {
       "n": 37,
@@ -660,24 +660,24 @@
       "excessWinRatePct": 40.54
     },
     "集保背離觀察": {
-      "n": 26,
-      "entryDates": 20,
-      "avgReturnPct": -2.58,
-      "avgNetReturnPct": -3.36,
-      "avgExcessPct": -2.08,
-      "winRatePct": 46.15,
-      "netWinRatePct": 46.15,
-      "excessWinRatePct": 38.46
+      "n": 29,
+      "entryDates": 21,
+      "avgReturnPct": -2.72,
+      "avgNetReturnPct": -3.5,
+      "avgExcessPct": -2.28,
+      "winRatePct": 44.83,
+      "netWinRatePct": 44.83,
+      "excessWinRatePct": 37.93
     },
     "集保觀察": {
-      "n": 193,
-      "entryDates": 52,
-      "avgReturnPct": -0.34,
-      "avgNetReturnPct": -1.13,
-      "avgExcessPct": 0.62,
-      "winRatePct": 46.11,
-      "netWinRatePct": 44.56,
-      "excessWinRatePct": 52.85
+      "n": 197,
+      "entryDates": 53,
+      "avgReturnPct": -0.26,
+      "avgNetReturnPct": -1.05,
+      "avgExcessPct": 0.68,
+      "winRatePct": 46.7,
+      "netWinRatePct": 44.67,
+      "excessWinRatePct": 53.3
     }
   },
   "themeRadarComparison": {

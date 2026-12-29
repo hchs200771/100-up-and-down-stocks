@@ -466,8 +466,9 @@
         "chips": 13,
         "risk": 0
       },
-      "entryAction": "標準持有",
-      "entryRationale": "封測單檔剛啟動，中期封測仍弱，留意持續性"
+      "entryAction": "觀察不追",
+      "entryRationale": "中期分級弱勢，轉強前只觀察。封測單檔剛啟動，中期封測仍弱，留意持續性",
+      "aiEntryAction": "標準持有"
     },
     {
       "category": "半導體檢測/驗證與分選設備",
@@ -1486,7 +1487,970 @@
       "confidence": "low"
     }
   ],
-  "marketSummary": "加權大漲904.1點收38774.44點，櫃買漲4.1%，上漲1681家、下跌405家、72檔漲停；三大法人買超381.1億元。站上60日線比例回升至23.8%、脫離極端低檔。方向中性偏震盪、下降趨勢未改：加權僅略站回下彎的月線，位於近20日區間45%，抱股水位由1/4升為2/4。國際綠燈，美國HY利差12/24為353bps、月減24bps。月線轉揚才算偏多；月線季線續彎且跌勢擴大則偏空延續。",
-  "summary": "中期相對強弱以工業電腦、網通、生技醫材、車用電子、工具機為主流，分別連15、20、13、12、15日強於大盤。電源、AI伺服器、散熱、化合物半導體、光通訊CPO轉強中。塑化、連接器、PCB載板、半導體設備、封測最弱，半導體供應鏈中期相對落後。\n\n今天漲點近半來自半導體，台積電一檔約貢獻158點，集中度高。光通訊12檔受矽光子國家隊與CPO出貨催化，散熱由川湖獲利上修領軍，兩者屬轉強中的主線延續；矽晶圓、載板中期仍弱，屬漲價與缺貨消息帶動的反彈，景碩、南電在不要買名單。資安三組回榜、偉康轉弱，屬換手。網通、生技同時現身兩側，屬分化；營建7檔回吐，中期仍是主流。機器人三檔轉入跌幅榜，有反轉跡象。",
-  "longTermStrategy": "第一條是AI光互連。資料中心頻寬升級讓銅線傳輸逼近極限，共封裝光學把光引擎移到晶片旁。已確認的是經濟部12/28組成20家矽光子國家隊，目標2029年12.8Tbps模組，報導並引述輝達首批共封裝產品已出貨；上詮、波若威、華星光與光纖連接、光源較直接。台廠接單量仍未見於營收，下一個驗證點是1月上旬公布的12月營收與各家高速產品認證；若2027年上半年仍無量產營收，代表這條線還在概念期。\n\n第二條是AI機櫃零組件。川湖11月營收年增約175%、雙鴻約71%、高力約159%，滑軌與液冷有營收支撐；但高盛對明後年獲利預估大致不變，平台設計調整與拉貨遞延是反證。驗證點是新平台出貨時程與毛利率，若營收年增在第一季明顯收斂即代表高估。\n\nABF載板有日廠產能售罄的說法，但台廠轉單與報價尚未見於財報，還不能下結論。資安、網通、工業電腦、工具機、低軌衛星、綠能雖連續強於大盤15日以上，證據多為單月營收或專案驗收，缺跨季訂單與毛利；航運、航空、鋼鐵、紡織、營建、消費通路受運價、鋼價、品牌庫存與房貸政策循環左右，均先不列主線。"
+  "marketSummary": "加權大漲904.1點收38774.44點，上漲1681家、下跌405家，72檔漲停，三大法人合計買超381.1億元，反彈力道明確。指數回到近20日區間45%位置，站上60日線比例由19.9%回升至23.8%，脫離極端低檔。方向轉為中性偏震盪，抱股水位由1/4升至2/4。但加權僅高於月線0.08%，月線仍下彎，櫃買尚未站回月線，下降趨勢未扭轉，反彈尚不足以確認翻多。",
+  "summary": "中期相對強弱以工業電腦、網通、生技醫材、車用電子、工具機為主流，分別連15、20、13、12、15日強於大盤。電源、AI伺服器、散熱及光通訊轉強中。塑化、連接器、PCB載板、半導體設備及封測最弱。\n\n光通訊12檔入榜，矽光子國家隊與產品出貨催化新主線。散熱由弱轉強，川湖續強、高力由跌轉漲，主線延續。資安仍屬中期主流，中華資安重返強勢榜，系統整合仍有分化。矽晶圓與載板中期偏弱，分別受漲價及缺貨消息帶動補漲。網通康全電訊轉強、智易走弱，屬換手。生技訊聯、基米由強轉弱，營建也同登漲跌榜，中期主流出現分化警訊。",
+  "longTermStrategy": "第一條是AI光互連。資料中心頻寬升級讓銅線傳輸逼近極限，共封裝光學把光引擎移到晶片旁。已確認的是經濟部12/28組成20家矽光子國家隊，目標2029年12.8Tbps模組，報導並引述輝達首批共封裝產品已出貨；上詮、波若威、華星光與光纖連接、光源較直接。台廠接單量仍未見於營收，下一個驗證點是1月上旬公布的12月營收與各家高速產品認證；若2027年上半年仍無量產營收，代表這條線還在概念期。\n\n第二條是AI機櫃零組件。川湖11月營收年增約175%、雙鴻約71%、高力約159%，滑軌與液冷有營收支撐；但高盛對明後年獲利預估大致不變，平台設計調整與拉貨遞延是反證。驗證點是新平台出貨時程與毛利率，若營收年增在第一季明顯收斂即代表高估。\n\nABF載板有日廠產能售罄的說法，但台廠轉單與報價尚未見於財報，還不能下結論。資安、網通、工業電腦、工具機、低軌衛星、綠能雖連續強於大盤15日以上，證據多為單月營收或專案驗收，缺跨季訂單與毛利；航運、航空、鋼鐵、紡織、營建、消費通路受運價、鋼價、品牌庫存與房貸政策循環左右，均先不列主線。",
+  "intl": {
+    "summary": "隔夜美股小跌，那指跌0.38%，費半逆勢漲0.84%；亞股反彈，台股漲2.39%、櫃買漲4.11%，韓股、日股走高。\n\n晶片出口管制偏向傷基本面的中期風險，影響鏈為中國銷售受限、訂單能見度下降、估值收斂，仍待細則確認；古巴衝突暫屬訊息面，未擴大前影響有限。壓力主要在利率：美10年債殖利率5.04%，已越過4.5%紅線，1月續升息機率約85%，高估值股反彈空間受限。\n\n對台股而言，費半與裝置股偏順風，AI伺服器股走弱、台積電ADR持平偏中性。今日較像急跌後修復，加權僅略站回月線且月線下彎，櫃買仍在月線下，宜看量能與會議紀要再確認。",
+    "window": "12/28 13:30 → 12/29 21:33（台北時間）",
+    "events": [
+      {
+        "when": "12/29 13:30",
+        "cat": "科技",
+        "title": "台股反彈904點、漲2.39%，外資買超224億元",
+        "impact": "利多",
+        "level": "高",
+        "chain": "利空消化→外資回補→電子權值止穩，仍須量能確認"
+      },
+      {
+        "when": "12/29 08:00",
+        "cat": "地緣",
+        "title": "美軍打擊古巴未遭報復，亞股反彈、日經漲1.35%",
+        "impact": "利多",
+        "level": "中",
+        "chain": "衝突未升級→避險情緒降溫→亞股風險偏好回升"
+      },
+      {
+        "when": "12/29 05:00",
+        "cat": "科技",
+        "title": "美股收黑、那指跌0.38%，費半逆勢漲0.84%",
+        "impact": "中性",
+        "level": "高",
+        "chain": "晶片股分化→裝置股強、AI伺服器弱→台股選股分歧"
+      },
+      {
+        "when": "12/28 22:30",
+        "cat": "地緣",
+        "title": "美軍空襲古巴後美股開週承壓",
+        "impact": "利空",
+        "level": "中",
+        "chain": "地緣升溫→風險趨避→科技股估值受壓"
+      },
+      {
+        "when": "12/28 22:30",
+        "cat": "關稅",
+        "title": "川普表示不簽晶片出口管制法案，法案仍將生效",
+        "impact": "利空",
+        "level": "高",
+        "chain": "對中AI晶片管制趨嚴→供應鏈訂單不確定→估值受壓"
+      },
+      {
+        "when": "12/28 22:30",
+        "cat": "科技",
+        "title": "美超微擬提高授權股數至17.5億股，引發稀釋疑慮",
+        "impact": "利空",
+        "level": "中",
+        "chain": "籌資稀釋疑慮→AI伺服器評價下修→台廠情緒受累"
+      }
+    ],
+    "calendar": [
+      {
+        "date": "2026-12-30",
+        "time": "22:45",
+        "region": "美國",
+        "cat": "數據",
+        "title": "12 月芝加哥 PMI",
+        "level": "中",
+        "note": "前值57.4／預期56.1"
+      },
+      {
+        "date": "2026-12-31",
+        "time": "03:00",
+        "region": "美國",
+        "cat": "央行",
+        "title": "FOMC 12 月會議紀要",
+        "level": "高",
+        "note": "觀察1月是否續升息的線索"
+      },
+      {
+        "date": "2026-12-31",
+        "time": "09:30",
+        "region": "中國",
+        "cat": "數據",
+        "title": "12 月官方製造業與非製造業 PMI",
+        "level": "中",
+        "note": "檢視中國景氣動能"
+      },
+      {
+        "date": "2026-12-31",
+        "time": "21:30",
+        "region": "美國",
+        "cat": "數據",
+        "title": "初領失業金人數",
+        "level": "中",
+        "note": "就業降溫與否影響升息預期"
+      },
+      {
+        "date": "2027-01-01",
+        "time": "",
+        "region": "美國",
+        "cat": "休市",
+        "title": "元旦，NYSE 休市",
+        "level": "高",
+        "note": ""
+      }
+    ],
+    "fedwatch": "01/27 FOMC：升息 1 碼機率約 85%（CME FedWatch，12/22–25 報導值）",
+    "indices": [
+      {
+        "key": "taiex",
+        "name": "加權指數",
+        "region": "台股",
+        "close": 38774.44,
+        "change": 904.1,
+        "pct": 2.39,
+        "asOfEpoch": 1798522395,
+        "ma20": 38741.748,
+        "aboveMa20": true,
+        "ma20GapPct": 0.08,
+        "ma20Slope": "down"
+      },
+      {
+        "key": "tpex",
+        "name": "櫃買指數",
+        "region": "台股",
+        "close": 300.75,
+        "change": 11.88,
+        "pct": 4.11,
+        "asOfEpoch": null,
+        "ma20": 300.993,
+        "aboveMa20": false,
+        "ma20GapPct": -0.08,
+        "ma20Slope": "up"
+      },
+      {
+        "key": "sp500",
+        "name": "標普500",
+        "region": "美股",
+        "close": 7418.97,
+        "change": -11.96,
+        "pct": -0.16,
+        "asOfEpoch": 1798493812,
+        "ma20": 7247.4645,
+        "aboveMa20": true,
+        "ma20GapPct": 2.37,
+        "ma20Slope": "up"
+      },
+      {
+        "key": "dji",
+        "name": "道瓊工業",
+        "region": "美股",
+        "close": 50481.92,
+        "change": -57.23,
+        "pct": -0.11,
+        "asOfEpoch": 1798493815,
+        "ma20": 49917.8791,
+        "aboveMa20": true,
+        "ma20GapPct": 1.13,
+        "ma20Slope": "up"
+      },
+      {
+        "key": "nasdaq",
+        "name": "那斯達克",
+        "region": "美股",
+        "close": 25090.63,
+        "change": -96.52,
+        "pct": -0.38,
+        "asOfEpoch": 1798496159,
+        "ma20": 24300.3971,
+        "aboveMa20": true,
+        "ma20GapPct": 3.25,
+        "ma20Slope": "up"
+      },
+      {
+        "key": "sox",
+        "name": "費城半導體",
+        "region": "美股",
+        "close": 9825.07,
+        "change": 81.82,
+        "pct": 0.84,
+        "asOfEpoch": 1798496159,
+        "ma20": 9504.428,
+        "aboveMa20": true,
+        "ma20GapPct": 3.37,
+        "ma20Slope": "up"
+      },
+      {
+        "key": "sse",
+        "name": "上證指數",
+        "region": "中國",
+        "close": 3562.5,
+        "change": 8.83,
+        "pct": 0.25,
+        "asOfEpoch": 1798527624,
+        "ma20": 3614.4603,
+        "aboveMa20": false,
+        "ma20GapPct": -1.44,
+        "ma20Slope": "down"
+      },
+      {
+        "key": "csi300",
+        "name": "滬深300",
+        "region": "中國",
+        "close": 3912.01,
+        "change": 12.05,
+        "pct": 0.31,
+        "asOfEpoch": 1798527624
+      },
+      {
+        "key": "china_adr",
+        "name": "中概股(金龍PGJ)",
+        "region": "中國",
+        "close": 20.94,
+        "change": -0.63,
+        "pct": -2.92,
+        "asOfEpoch": 1798491600,
+        "ma20": 20.8215,
+        "aboveMa20": true,
+        "ma20GapPct": 0.57,
+        "ma20Slope": "up"
+      },
+      {
+        "key": "hsi",
+        "name": "恒生指數",
+        "region": "中國",
+        "close": 22496.09,
+        "change": 112.54,
+        "pct": 0.5,
+        "asOfEpoch": 1798531708,
+        "ma20": 22359.2009,
+        "aboveMa20": true,
+        "ma20GapPct": 0.61,
+        "ma20Slope": "up"
+      },
+      {
+        "key": "nikkei",
+        "name": "日經225",
+        "region": "日韓",
+        "close": 60755.81,
+        "change": 808.54,
+        "pct": 1.35,
+        "asOfEpoch": 1798526702,
+        "ma20": 59896.6188,
+        "aboveMa20": true,
+        "ma20GapPct": 1.43,
+        "ma20Slope": "up"
+      },
+      {
+        "key": "kospi",
+        "name": "韓國KOSPI",
+        "region": "日韓",
+        "close": 5238.44,
+        "change": 99.35,
+        "pct": 1.93,
+        "asOfEpoch": 1798542340,
+        "ma20": 5220.908,
+        "aboveMa20": true,
+        "ma20GapPct": 0.34,
+        "ma20Slope": "up"
+      },
+      {
+        "key": "wti",
+        "name": "西德州原油",
+        "region": "原物料/利率",
+        "close": 79.89,
+        "change": -1.04,
+        "pct": -1.29,
+        "asOfEpoch": null,
+        "ma20": 81.57,
+        "aboveMa20": false,
+        "ma20GapPct": -2.06,
+        "ma20Slope": "down"
+      },
+      {
+        "key": "gold",
+        "name": "黃金",
+        "region": "原物料/利率",
+        "close": 3603.1,
+        "change": -43.6,
+        "pct": -1.2,
+        "asOfEpoch": null,
+        "ma20": 3699.55,
+        "aboveMa20": false,
+        "ma20GapPct": -2.61,
+        "ma20Slope": "up"
+      },
+      {
+        "key": "btc",
+        "name": "比特幣",
+        "region": "原物料/利率",
+        "close": 48965,
+        "change": -272,
+        "pct": -0.55,
+        "asOfEpoch": null,
+        "ma20": 47188.6529,
+        "aboveMa20": true,
+        "ma20GapPct": 3.76,
+        "ma20Slope": "up"
+      },
+      {
+        "key": "dxy",
+        "name": "美元指數",
+        "region": "原物料/利率",
+        "close": 106.4,
+        "change": 0.13,
+        "pct": 0.12,
+        "asOfEpoch": null,
+        "ma20": 105.6342,
+        "aboveMa20": true,
+        "ma20GapPct": 0.72,
+        "ma20Slope": "up"
+      },
+      {
+        "key": "us10y",
+        "name": "美10年期殖利率",
+        "region": "原物料/利率",
+        "close": 5.04,
+        "change": 0.01,
+        "pct": 0.16,
+        "asOfEpoch": null,
+        "ma20": 4.9782,
+        "aboveMa20": true,
+        "ma20GapPct": 1.16,
+        "ma20Slope": "up"
+      },
+      {
+        "key": "scfi",
+        "name": "SCFI運價(週)",
+        "region": "原物料/利率",
+        "close": 3881.2,
+        "change": 68.29,
+        "pct": 1.79,
+        "asOfEpoch": 1798182000
+      },
+      {
+        "key": "usdtwd",
+        "name": "美元/台幣",
+        "region": "匯率",
+        "close": 33.025,
+        "change": -0.006,
+        "pct": -0.02,
+        "asOfEpoch": null
+      }
+    ],
+    "regime": {
+      "score": 76.43,
+      "signal": "green",
+      "conclusion": "綠燈，市場環境偏多；",
+      "reasons": [
+        "加權指數在月線上，偏離 0.08%，月線下彎",
+        "櫃買指數在月線下，偏離 -0.08%，月線上彎",
+        "標普500在月線上，偏離 2.37%，月線上彎",
+        "那斯達克在月線上，偏離 3.25%，月線上彎",
+        "道瓊工業在月線上，偏離 1.13%，月線上彎",
+        "費城半導體在月線上，偏離 3.37%，月線上彎",
+        "美10年期殖利率在月線上，偏離 1.16%，月線上彎",
+        "西德州原油在月線下，偏離 -2.06%，月線下彎",
+        "美元指數在月線上，偏離 0.72%，月線上彎",
+        "日經225在月線上，偏離 1.43%，月線上彎",
+        "韓國KOSPI在月線上，偏離 0.34%，月線上彎",
+        "恒生指數在月線上，偏離 0.61%，月線上彎",
+        "中概股(金龍PGJ)在月線上，偏離 0.57%，月線上彎"
+      ],
+      "missing": [],
+      "breakdown": [
+        {
+          "key": "taiex",
+          "weightPct": 22.2,
+          "direction": 1,
+          "points": 11.11
+        },
+        {
+          "key": "tpex",
+          "weightPct": 22.2,
+          "direction": -1,
+          "points": -11.11
+        },
+        {
+          "key": "sp500",
+          "weightPct": 9.5,
+          "direction": 1,
+          "points": 4.76
+        },
+        {
+          "key": "nasdaq",
+          "weightPct": 9.5,
+          "direction": 1,
+          "points": 4.76
+        },
+        {
+          "key": "dji",
+          "weightPct": 9.5,
+          "direction": 1,
+          "points": 4.76
+        },
+        {
+          "key": "sox",
+          "weightPct": 9.5,
+          "direction": 1,
+          "points": 4.76
+        },
+        {
+          "key": "us10y",
+          "weightPct": 4.8,
+          "direction": -1,
+          "points": -2.38
+        },
+        {
+          "key": "wti",
+          "weightPct": 4.8,
+          "direction": 1,
+          "points": 2.38
+        },
+        {
+          "key": "dxy",
+          "weightPct": 1.6,
+          "direction": -1,
+          "points": -0.79
+        },
+        {
+          "key": "nikkei",
+          "weightPct": 1.6,
+          "direction": 1,
+          "points": 0.79
+        },
+        {
+          "key": "kospi",
+          "weightPct": 1.6,
+          "direction": 1,
+          "points": 0.79
+        },
+        {
+          "key": "hsi",
+          "weightPct": 1.6,
+          "direction": 1,
+          "points": 0.79
+        },
+        {
+          "key": "china_adr",
+          "weightPct": 1.6,
+          "direction": 1,
+          "points": 0.79
+        }
+      ],
+      "base": 50,
+      "itemTotal": 21.43,
+      "bonus": 5,
+      "capped": false
+    },
+    "credit": [
+      {
+        "key": "hyOas",
+        "fredId": "BAMLH0A0HYM2",
+        "name": "美國高收益債利差",
+        "note": "風險偏好溫度計，最先反應",
+        "asOf": "2026-12-24",
+        "bps": 353,
+        "chg1d": -2,
+        "chg1m": -24,
+        "pctile1y": 92
+      },
+      {
+        "key": "igOas",
+        "fredId": "BAMLC0A0CM",
+        "name": "投資等級公司債利差",
+        "note": "擴散到投等債才算真的信用收縮",
+        "asOf": "2026-12-24",
+        "bps": 96,
+        "chg1d": 0,
+        "chg1m": -3,
+        "pctile1y": 94
+      },
+      {
+        "key": "aaaOas",
+        "fredId": "BAMLC0A1CAAA",
+        "name": "AAA 級公司債利差",
+        "note": "最頂級信用的溢酬，動了代表壓力進到核心",
+        "asOf": "2026-12-24",
+        "bps": 46,
+        "chg1d": -1,
+        "chg1m": -3,
+        "pctile1y": 88
+      }
+    ],
+    "movers": [
+      {
+        "symbol": "ASML",
+        "name": "艾司摩爾",
+        "tag": "半導體設備",
+        "close": 1402.11,
+        "change": 57.57,
+        "pct": 4.28,
+        "why": "出口管制法案內容被解讀對裝置商未如預期不利，裝置股反彈",
+        "tw": "帆宣、家登"
+      },
+      {
+        "symbol": "INTC",
+        "name": "英特爾",
+        "tag": "IDM",
+        "close": 58.44,
+        "change": 1.37,
+        "pct": 2.4
+      },
+      {
+        "symbol": "AMAT",
+        "name": "應用材料",
+        "tag": "半導體設備",
+        "close": 303.99,
+        "change": 6.47,
+        "pct": 2.17,
+        "why": "半導體裝置股在前波賣壓後同步反彈",
+        "tw": "京鼎、帆宣"
+      },
+      {
+        "symbol": "AVGO",
+        "name": "博通",
+        "tag": "AI晶片",
+        "close": 404.12,
+        "change": 5.74,
+        "pct": 1.44
+      },
+      {
+        "symbol": "ARM",
+        "name": "安謀",
+        "tag": "IP",
+        "close": 187.12,
+        "change": 2.33,
+        "pct": 1.26
+      },
+      {
+        "symbol": "AMD",
+        "name": "超微",
+        "tag": "AI晶片",
+        "close": 484.13,
+        "change": 3.03,
+        "pct": 0.63
+      },
+      {
+        "symbol": "NVDA",
+        "name": "輝達",
+        "tag": "AI晶片",
+        "close": 141.85,
+        "change": 0.02,
+        "pct": 0.01
+      },
+      {
+        "symbol": "TSM",
+        "name": "台積電ADR",
+        "tag": "晶圓代工",
+        "close": 348.03,
+        "change": -0.08,
+        "pct": -0.02
+      },
+      {
+        "symbol": "AMZN",
+        "name": "亞馬遜",
+        "tag": "雲端資本支出",
+        "close": 274.04,
+        "change": -0.17,
+        "pct": -0.06
+      },
+      {
+        "symbol": "QCOM",
+        "name": "高通",
+        "tag": "手機/消費",
+        "close": 164.41,
+        "change": -0.45,
+        "pct": -0.27
+      },
+      {
+        "symbol": "AAPL",
+        "name": "蘋果",
+        "tag": "手機/消費",
+        "close": 343.76,
+        "change": -1.91,
+        "pct": -0.55
+      },
+      {
+        "symbol": "MSFT",
+        "name": "微軟",
+        "tag": "雲端資本支出",
+        "close": 463.73,
+        "change": -2.9,
+        "pct": -0.62
+      },
+      {
+        "symbol": "GOOGL",
+        "name": "Alphabet",
+        "tag": "雲端資本支出",
+        "close": 290.16,
+        "change": -2.75,
+        "pct": -0.94
+      },
+      {
+        "symbol": "META",
+        "name": "Meta",
+        "tag": "雲端資本支出",
+        "close": 729.11,
+        "change": -7.78,
+        "pct": -1.06
+      },
+      {
+        "symbol": "MU",
+        "name": "美光",
+        "tag": "記憶體",
+        "close": 746.26,
+        "change": -13.93,
+        "pct": -1.83
+      },
+      {
+        "symbol": "TSLA",
+        "name": "特斯拉",
+        "tag": "電動車",
+        "close": 385.83,
+        "change": -7.69,
+        "pct": -1.95
+      },
+      {
+        "symbol": "DELL",
+        "name": "戴爾",
+        "tag": "AI伺服器",
+        "close": 357.63,
+        "change": -12.08,
+        "pct": -3.27
+      },
+      {
+        "symbol": "SMCI",
+        "name": "美超微",
+        "tag": "AI伺服器",
+        "close": 26.73,
+        "change": -0.95,
+        "pct": -3.43,
+        "why": "股東會資料擬將授權股數由10億股提高至17.5億股，稀釋疑慮升溫",
+        "tw": ""
+      }
+    ],
+    "sectors": [
+      {
+        "symbol": "SMH",
+        "name": "半導體",
+        "close": 451.88,
+        "pct": 0.72,
+        "ret1w": -3.98,
+        "ret4w": 2.69,
+        "rsi14": 49.55,
+        "pe": null,
+        "aum": null,
+        "shares": null,
+        "nav": null,
+        "flow1w": null,
+        "flow4w": null,
+        "flowDays1w": null,
+        "flowDays4w": null
+      },
+      {
+        "symbol": "XLK",
+        "name": "科技",
+        "close": 167.34,
+        "pct": -0.13,
+        "ret1w": -0.55,
+        "ret4w": 4.49,
+        "rsi14": 53.67,
+        "pe": null,
+        "aum": null,
+        "shares": null,
+        "nav": null,
+        "flow1w": null,
+        "flow4w": null,
+        "flowDays1w": null,
+        "flowDays4w": null
+      },
+      {
+        "symbol": "XLC",
+        "name": "通訊服務",
+        "close": 117,
+        "pct": -0.87,
+        "ret1w": 2.64,
+        "ret4w": 8.86,
+        "rsi14": 65.9,
+        "pe": null,
+        "aum": null,
+        "shares": null,
+        "nav": null,
+        "flow1w": null,
+        "flow4w": null,
+        "flowDays1w": null,
+        "flowDays4w": null
+      },
+      {
+        "symbol": "XLY",
+        "name": "非必需消費",
+        "close": 118.51,
+        "pct": -0.42,
+        "ret1w": 0.71,
+        "ret4w": -1.22,
+        "rsi14": 54.41,
+        "pe": null,
+        "aum": null,
+        "shares": null,
+        "nav": null,
+        "flow1w": null,
+        "flow4w": null,
+        "flowDays1w": null,
+        "flowDays4w": null
+      },
+      {
+        "symbol": "XLF",
+        "name": "金融",
+        "close": 55.98,
+        "pct": -0.21,
+        "ret1w": 1.95,
+        "ret4w": -2.06,
+        "rsi14": 53.32,
+        "pe": null,
+        "aum": null,
+        "shares": null,
+        "nav": null,
+        "flow1w": null,
+        "flow4w": null,
+        "flowDays1w": null,
+        "flowDays4w": null
+      },
+      {
+        "symbol": "XLI",
+        "name": "工業",
+        "close": 169.66,
+        "pct": 0,
+        "ret1w": 2.22,
+        "ret4w": 2.48,
+        "rsi14": 57.28,
+        "pe": null,
+        "aum": null,
+        "shares": null,
+        "nav": null,
+        "flow1w": null,
+        "flow4w": null,
+        "flowDays1w": null,
+        "flowDays4w": null
+      },
+      {
+        "symbol": "XLV",
+        "name": "醫療保健",
+        "close": 181.35,
+        "pct": -0.07,
+        "ret1w": 1.86,
+        "ret4w": -1.55,
+        "rsi14": 52.29,
+        "pe": null,
+        "aum": null,
+        "shares": null,
+        "nav": null,
+        "flow1w": null,
+        "flow4w": null,
+        "flowDays1w": null,
+        "flowDays4w": null
+      },
+      {
+        "symbol": "XLE",
+        "name": "能源",
+        "close": 62.3,
+        "pct": 0.35,
+        "ret1w": 3.75,
+        "ret4w": 1.02,
+        "rsi14": 54.53,
+        "pe": null,
+        "aum": null,
+        "shares": null,
+        "nav": null,
+        "flow1w": null,
+        "flow4w": null,
+        "flowDays1w": null,
+        "flowDays4w": null
+      },
+      {
+        "symbol": "XLB",
+        "name": "原物料",
+        "close": 49.87,
+        "pct": 0.28,
+        "ret1w": 1.86,
+        "ret4w": -4.37,
+        "rsi14": 48.42,
+        "pe": null,
+        "aum": null,
+        "shares": null,
+        "nav": null,
+        "flow1w": null,
+        "flow4w": null,
+        "flowDays1w": null,
+        "flowDays4w": null
+      },
+      {
+        "symbol": "XLP",
+        "name": "必需消費",
+        "close": 89.29,
+        "pct": 0.31,
+        "ret1w": 0.17,
+        "ret4w": -3.66,
+        "rsi14": 49.04,
+        "pe": null,
+        "aum": null,
+        "shares": null,
+        "nav": null,
+        "flow1w": null,
+        "flow4w": null,
+        "flowDays1w": null,
+        "flowDays4w": null
+      },
+      {
+        "symbol": "XLU",
+        "name": "公用事業",
+        "close": 43.63,
+        "pct": -0.14,
+        "ret1w": 1.54,
+        "ret4w": -0.23,
+        "rsi14": 55.74,
+        "pe": null,
+        "aum": null,
+        "shares": null,
+        "nav": null,
+        "flow1w": null,
+        "flow4w": null,
+        "flowDays1w": null,
+        "flowDays4w": null
+      },
+      {
+        "symbol": "XLRE",
+        "name": "房地產",
+        "close": 45.18,
+        "pct": 0.02,
+        "ret1w": 1.99,
+        "ret4w": 2.36,
+        "rsi14": 65.13,
+        "pe": null,
+        "aum": null,
+        "shares": null,
+        "nav": null,
+        "flow1w": null,
+        "flow4w": null,
+        "flowDays1w": null,
+        "flowDays4w": null
+      }
+    ]
+  },
+  "kol": {
+    "date": "2026-12-29",
+    "overview": "光模組、裝置與川湖等 AI 硬體題材被多人看好，今天眾達、亞泰、川湖、上詮、華星光都在漲幅前 100 強勢榜；但 Evercore 與財經M平方都提醒 2027 年上半年有庫存或空窗風險。",
+    "items": [
+      {
+        "source": "股癌 Telegram",
+        "platform": "telegram",
+        "title": "3 則新貼文（12/29–12/29）",
+        "url": "https://t.me/Gooaye",
+        "publishedAt": "2026-12-29",
+        "basis": "posts",
+        "insight": "他認為光模組漲價訊息很亂：陸媒稱 800G 漲 10%、1.6T 漲 25% 至 30%，但也有人士表示並非普遍現象，渠道急單與不同客戶價格不同。他說股價不是沒跌，2028 年的預期下修已有反應，問題是反應到什麼程度。",
+        "tickers": [
+          "光模組族群"
+        ],
+        "stance": "中性",
+        "opportunity": {
+          "verdict": "觀察",
+          "comment": "漲價數字來自陸媒轉述，節目未給具體標的。上詮、華星光今天分別為漲幅第 40、53 名，題材可能已部分反映，無法判斷剩餘空間。"
+        }
+      },
+      {
+        "source": "駿哥（X）",
+        "platform": "x",
+        "title": "40 則新貼文（12/28–12/29）",
+        "url": "https://x.com/QQ_Timmy",
+        "publishedAt": "2026-12-29",
+        "basis": "posts",
+        "insight": "①眾達-KY法說：前三季 EPS 3.53 元，64G/128G 光收發模組受惠儲存網路升級，收購品固切入 AI 伺服器機構件，馬來西亞新廠 2027 年上半年才逐月認證。②亞泰金屬法說：前三季 EPS 10.11 元已超過 2025 全年 6.80 元，合約負債年增 258%，接單能見度 2 至 3 年。③Evercore ISI：半導體進入週期後段，雲端資本支出年增由 2026 年 113% 降至 2027 年 46%，2027 年底供給可能追上需求。④上海證券報轉述：800G 光模組均價漲 10%、1.6T 漲 25% 至 30%，Serenity 認為上游雷射短缺是多年瓶頸。",
+        "tickers": [
+          "4977 眾達-KY",
+          "6727 亞泰金屬",
+          "2059 川湖",
+          "2330 台積電",
+          "3665 貿聯-KY",
+          "光模組族群",
+          "ARM Arm",
+          "INTC 英特爾"
+        ],
+        "stance": "中性",
+        "opportunity": {
+          "verdict": "觀察",
+          "comment": "眾達、亞泰有具體獲利數字，但催化多在 2027 年上半年以後；兩檔分別為第 86、54 名強勢股，川湖第 15 名，已反映多少無法判斷。台積電漲價僅為傳聞，台積電不予評論。"
+        }
+      },
+      {
+        "source": "財經M平方",
+        "platform": "youtube",
+        "title": "1 分鐘掌握 2027 高度關注三關鍵與底部訊號！",
+        "url": "https://www.youtube.com/watch?v=bikp_7HAA-c",
+        "publishedAt": "2026-12-29",
+        "basis": "transcript",
+        "insight": "他認為模型廠營收進入空窗：OpenAI 營收約 500 億、連三個月未成長；Anthropic 成長率由 140 幾%降到 40 幾%，而需成長 20% 以上才撐得住約 9,000 億的算力支出，Token 金額持平是因價格戰。他認為 2027 年第四季到第一季較緊張，下半年才可能有新應用成長。",
+        "stance": "中性",
+        "opportunity": {
+          "verdict": "觀察",
+          "comment": "節目給的是時間框架（2027 上半年較緊、下半年才可能有新應用）與總體觀察，沒有具體標的與催化日期；可當背景，待 Token 金額與模型廠成長率的後續數字再判斷。"
+        }
+      }
+    ]
+  },
+  "tradeFocus": {
+    "date": "2026-12-29",
+    "reason": "多方優先評估營收與毛利率同步改善且股價走強者，空方僅供避險，突破未確認可空手。",
+    "items": [
+      {
+        "code": "2049",
+        "name": "上銀",
+        "side": "多",
+        "pct": 3.51,
+        "close": 398,
+        "net": 475,
+        "futures": {
+          "level": "級距3",
+          "margin": "20.25%",
+          "small": true
+        },
+        "dayTrade": 64.12246841367507,
+        "basis": "11 月營收年增 33%，近 24 個月最高；11 月營收年增 33%，連續 3 個月比上月多；接近一年高點；毛利率上升；營收兩項都中",
+        "canPrioritize": true,
+        "level": "優先評估",
+        "support": "11月營收年增33%，創近24個月新高，連3個月成長，毛利率上升。",
+        "risk": "當沖占64.1225%，接近一年高點，短線換手壓力大。",
+        "confirm": "已上漲3.51%收398元，股價逼近一年高點，營收與毛利率同步改善。"
+      },
+      {
+        "code": "2379",
+        "name": "瑞昱",
+        "side": "多",
+        "pct": 2.25,
+        "close": 910,
+        "net": 570,
+        "futures": {
+          "level": "級距2",
+          "margin": "16.20%",
+          "small": true
+        },
+        "dayTrade": 48.2024772437014,
+        "basis": "11 月營收年增 55%，近 24 個月最高；接近一年高點；毛利率上升",
+        "canPrioritize": true,
+        "level": "優先評估",
+        "support": "11月營收年增55%，創近24個月新高，毛利率同步上升。",
+        "risk": "接近一年高點，當沖占48.2025%，仍有前高賣壓。",
+        "confirm": "已上漲2.25%收910元，股價接近一年高點，營運與價格同向。"
+      },
+      {
+        "code": "2006",
+        "name": "東和鋼鐵",
+        "side": "多",
+        "pct": -1,
+        "close": 89,
+        "net": 59,
+        "futures": {
+          "level": "級距1",
+          "margin": "13.50%"
+        },
+        "dayTrade": 21.691013722886233,
+        "basis": "11 月營收年增 34%，近 24 個月最高；11 月營收年增 34%，連續 3 個月比上月多；接近一年高點；毛利率上升；營收兩項都中",
+        "canPrioritize": true,
+        "level": "等待確認",
+        "support": "11月營收年增34%，創近24個月新高，連3個月成長，毛利率上升。",
+        "risk": "大盤強彈仍跌1%收89元，接近一年高點卻未見價格跟進。",
+        "confirm": "觀察能否站回89元之上並突破一年高點，確認營運改善獲股價呼應。"
+      }
+    ]
+  }
 }
