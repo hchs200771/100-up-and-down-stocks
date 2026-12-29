@@ -146,6 +146,10 @@ run_tsx() {
   node --import tsx "$@" >> "$LOG_FILE" 2>&1
 }
 
+run_broker_watch() {
+  bash scripts/run-broker-watch.sh --from-report >> "$LOG_FILE" 2>&1
+}
+
 # 國際情勢 worker：只讀國際數字與信用利差，不讀分類，所以與分類平行跑。
 # 等這兩份資料最多 120 秒（平常約 5 秒），資料源卡住也不拖住 worker。
 run_intl_brief() {
@@ -695,13 +699,9 @@ if stage_enabled fetch || ! aux_done_today; then
 
   # 贏家分點：名單在 Notion「分點追蹤名單」（讀不到就用 data/broker-watch-config.json），
   # 資料來自富邦 e01，約 45 日滾動窗，每天累積進 data/broker-watch-history/。
-  # 同一個背景子行程內依序跑：A 級今日動作先寫 winner-actions-latest.json，broker-watch 渲染時併入。
-  {
-    timed winner-actions run_tsx scripts/scan-winner-actions.ts \
-      || log "[warn] scan-winner-actions.ts failed; A 級今日動作略過"
-    timed broker-watch run_tsx scripts/fetch-broker-watch.ts \
-      || log "[warn] fetch-broker-watch.ts failed; 贏家分點區塊略過"
-  } &
+  # 流程（A 級名單掃描 → 分點頁）寫在 run-broker-watch.sh，單獨更新分點時也用同一支。
+  timed broker-watch run_broker_watch \
+    || log "[warn] run-broker-watch.sh failed; 贏家分點區塊略過" &
   AUX_PIDS="$AUX_PIDS $!"
 
   # 法人目標價：鉅亨 FactSet 共識速報＋個別券商新聞，算跟收盤的空間，每天累積進

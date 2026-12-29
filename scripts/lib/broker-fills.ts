@@ -1,5 +1,5 @@
 /**
- * 贏家分點頁的價格面：近 10 日 K 棒、當日均價，以及分點自己的買賣均價。
+ * 贏家分點頁的價格面：近 10 日股價、當日均價，以及分點自己的買賣均價。
  * 分點均價 = e01 分點日榜的買賣金額（千元，只列買賣超金額前 50 名）÷ 個股分點明細的買賣張數；沒進榜就沒有均價，不推估。
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -46,7 +46,11 @@ export function rangePosition(price: number, lots: number, bar: DayBar): number 
   return Math.round(Math.max(0, Math.min(1, (price - bar.low) / range)) * 100);
 }
 
-/** 全市場寬表（update-wide-market-daily.sh 產出）；沒有當天檔案就回傳空的，圖上那天不畫 K 棒。 */
+/** 上市或上櫃任一邊沒有行情檔的日期。 */
+export const missingBarDates = (dates: string[], dir = resolve("data/backtest/wide/daily")): string[] =>
+  dates.filter((date) => ["twse", "tpex"].some((market) => !existsSync(resolve(dir, market, `${date}.json.gz`))));
+
+/** 全市場寬表（update-wide-market-daily.sh 產出）；沒有當天檔案就回傳空的，圖上那天不畫股價。 */
 export function loadBars(date: string, codes: Set<string>, dir = resolve("data/backtest/wide/daily")): Record<string, DayBar> {
   const out: Record<string, DayBar> = {};
   for (const market of ["twse", "tpex"]) {

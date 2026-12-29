@@ -21,7 +21,7 @@ Read this in full before every `npm run report`. Standing rules (privacy, holdin
   - OTC and TAIEX 1-minute closes from MIS: a missed day is lost, so report it.
   - Full-market daily data (`scripts/update-wide-market-daily.sh`): missed days are filled in on the next run.
   - Contract liabilities (`scripts/start-contract-liabilities.sh`): nothing to do by hand.
-- A 級贏家分點 scan (`scripts/scan-winner-actions.ts`, run by fetch before `fetch-broker-watch.ts`) covers both lists every run; a failure only warns. If a day is missing, backfill with `--date YYYY-MM-DD`, then rerun the scan for the trading date.
+- A 級贏家分點 scan (`scripts/scan-winner-actions.ts`, run by `scripts/run-broker-watch.sh` before `fetch-broker-watch.ts`) covers both lists every run; a failure only warns. If a day is missing, backfill with `--date YYYY-MM-DD`, then rerun the scan for the trading date.
 - KOL fetch/transcription runs detached with a pid lock; after finalize, snapshot ready items for the brief worker without stopping the fetch, mark only snapshot items seen, and fall back to the latest dated history brief when needed.
 - The investor-conference subpage (`scripts/fetch-investor-conferences.ts`, started by `scripts/start-investor-conf.sh`) runs detached in the background and is never waited on; whatever it finished by `publish` goes out, and when it finishes it re-runs `scripts/publish-github-pages.sh` itself so the rest goes out the same day (unfinished sessions are picked up next run; 7-day window, `data/investor-conf-history/`). Report its status from the newest `data/logs/investor-conf-*.log` but do not wait for it.
 

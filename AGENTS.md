@@ -9,6 +9,7 @@ Node/TypeScript automation flow for Taiwan stock-market reports.
 - Daily report: `npm run report`
 - New machine or broken environment: `npm run doctor` (read-only check of tools, logins and data)
 - Rebuild today's long/avoid lists only: `npm run report:board`
+- Winner-broker page only (「先看分點」, without the daily report): `npm run broker:watch`, plus `-- --publish` when the user wants it online. Never run `fetch-broker-watch.ts` or `scan-winner-actions.ts` on their own for this, and do not commit its files by hand: skipping the scan drops every A 級名單 hit from the page.
 
 ## Factor board (long / avoid lists)
 

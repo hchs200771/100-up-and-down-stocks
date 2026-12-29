@@ -15,6 +15,7 @@
  */
 import "dotenv/config";
 import dotenv from "dotenv";
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -24,7 +25,7 @@ import { closesOn, isTradingDay, localCloses } from "./lib/twse-closes";
 import { fetchStockFuturesMap, type StockFutures } from "./lib/stock-futures";
 import { isHeadOfficeOrForeign } from "./lib/broker-geo";
 import { p1UiSnippet } from "./lib/p1-ui";
-import { branchAmounts, loadBars, loadShares, parseDailyLots, rangePosition, toFill, vwap, type DayBar, type DayFill } from "./lib/broker-fills";
+import { branchAmounts, loadBars, loadShares, missingBarDates, parseDailyLots, rangePosition, toFill, vwap, type DayBar, type DayFill } from "./lib/broker-fills";
 import type { WinnerActionsReport } from "./scan-winner-actions";
 
 dotenv.config({ path: resolve(process.cwd(), ".env.local"), override: true, quiet: true });
@@ -282,7 +283,7 @@ export type ReportItem = WatchItem & {
 
 export type BrokerReport = {
   tradingDate: string; notion: boolean; items: ReportItem[];
-  /** 觸發股票近 10 日行情：股票 → 日期 → K 棒 */
+  /** 觸發股票近 10 日行情：股票 → 日期 → 當日開高低收與量 */
   bars?: Record<string, Record<string, DayBar>>;
   /** 觸發分點近 10 日買賣張數與均價：「股票-分點」→ 日期 */
   fills?: Record<string, Record<string, DayFill>>;
@@ -401,15 +402,22 @@ export async function withFutures(report: BrokerReport, lookup: () => Promise<Re
   }
 }
 
-/** 觸發分點補上近 10 日 K 棒、買賣均價與股本；任何一塊抓不到只警告，頁面照常產生。 */
+/** 觸發分點補上近 10 日股價、買賣均價與股本；任何一塊抓不到只警告，頁面照常產生。 */
 export async function withPrices(report: BrokerReport): Promise<BrokerReport> {
   const pairs = triggeredPairs(report.items);
   const codes = new Set(pairs.map((i) => i.stockCode));
   const dates = [...new Set(pairs.flatMap((i) => (i.recent10 ?? []).map((d) => d.date)))].sort();
+  // 別台電腦沒有全市場行情快取，缺的日子先補抓，否則股價線會消失
+  const absent = missingBarDates(dates);
+  if (absent.length) {
+    console.log(`[broker-watch] 補抓 ${absent.join("、")} 的全市場行情`);
+    const { status, stderr, error } = spawnSync("python3", ["scripts/fetch-wide-market-history.py", "--delay", "0.5", "--dates", absent.join(",")], { encoding: "utf8", timeout: 180_000 });
+    if (status !== 0) console.warn(`[broker-watch] [warn] 行情補抓不完整：${(error?.message ?? stderr ?? "").trim()}`);
+  }
   const bars: NonNullable<BrokerReport["bars"]> = {};
   for (const date of dates) for (const [code, bar] of Object.entries(loadBars(date, codes))) (bars[code] ??= {})[date] = bar;
   const missing = dates.filter((date) => !Object.values(bars).some((days) => days[date]));
-  if (missing.length) console.warn(`[broker-watch] [warn] 缺 ${missing.join("、")} 的全市場行情，這幾天不畫 K 棒`);
+  if (missing.length) console.warn(`[broker-watch] [warn] 缺 ${missing.join("、")} 的全市場行情，這幾天不畫股價`);
 
   // 元大站沒有分點日榜頁（一律 404），只用其他站
   const hosts = E01_HOSTS.map((_, n) => n).filter((n) => !E01_HOSTS[n].includes("yuanta"));
@@ -473,7 +481,7 @@ function fillText(side: "買" | "賣", avg: number | null, lots: number, bar: Da
   return `${side} ${lots.toLocaleString()} 張，均價 ${price(avg)}（${gap ? `比當日均價${gap > 0 ? "高" : "低"} ${Math.abs(gap)}%` : "等於當日均價"}，在當日${positionLabel(position)}）`;
 }
 
-/** 上半是近 10 日 K 棒與分點買賣均價，下半是買賣超長條；兩者共用日期軸。沒有行情時只畫下半。 */
+/** 長條是買賣超張數（左軸），折線是每日收盤價（右軸，上下緣為近 10 日最高與最低價）。沒有行情時只畫長條。 */
 function renderBars(i: ReportItem, bars: Record<string, DayBar> = {}, fills: Record<string, DayFill> = {}): string {
   const days = i.recent10 ?? i.recent5 ?? [];
   const thresholds = i.threshold > 0
@@ -484,41 +492,30 @@ function renderBars(i: ReportItem, bars: Record<string, DayBar> = {}, fills: Rec
   const magnitude = 10 ** Math.floor(Math.log10(extent));
   const limit = Math.ceil(extent / magnitude) * magnitude;
   const candles = days.flatMap((d) => bars[d.date] ? [bars[d.date]] : []);
-  const priceTop = 14, priceBottom = 104;
-  const shift = candles.length ? 108 : 0;
-  const left = 43, right = left + 33 * Math.max(5, days.length), top = 12 + shift, bottom = 82 + shift;
+  const last = candles.at(-1);
+  const left = 43, right = left + 33 * Math.max(5, days.length), top = 12, bottom = last ? 122 : 82;
+  const width = right + (last ? 42 : 2);
   const y = (net: number) => bottom - (net + limit) / (2 * limit) * (bottom - top);
   const step = (right - left) / Math.max(1, days.length);
   const ticks = [-limit, 0, limit];
   const high = Math.max(...candles.map((b) => b.high)), low = Math.min(...candles.map((b) => b.low));
-  const py = (p: number) => high === low ? (priceTop + priceBottom) / 2 : priceBottom - (p - low) / (high - low) * (priceBottom - priceTop);
-  const average = vwap(candles);
-  const candle = (d: { date: string }, n: number) => {
-    const b = bars[d.date];
-    if (!b) return "";
-    const x = left + step * (n + .5) - 3;
-    const color = `var(${b.close >= b.open ? "--up" : "--down"})`;
-    const mark = (p: number | null, cls: string) => p == null ? "" : `<path d="M${x + 8} ${py(p)}l7 -4v8z" class="${cls}"/>`;
-    const fill = fills[d.date];
-    return `<g class="candle"><line x1="${x}" x2="${x}" y1="${py(b.high)}" y2="${py(b.low)}" stroke="${color}"/><rect x="${x - 5}" y="${Math.min(py(b.open), py(b.close))}" width="10" height="${Math.max(1, Math.abs(py(b.open) - py(b.close)))}" fill="${color}"/><line x1="${x - 8}" x2="${x + 8}" y1="${py(vwap([b])!)}" y2="${py(vwap([b])!)}" class="day-avg"/>${mark(fill?.sellAvg ?? null, "fill-sell")}${mark(fill?.buyAvg ?? null, "fill-buy")}</g>`;
-  };
+  const py = (p: number) => high === low ? (top + bottom) / 2 : bottom - (p - low) / (high - low) * (bottom - top);
+  // 最新收盤標籤避開上下刻度；中間刻度太近就不印
+  const tagY = last ? Math.max(top + 11, Math.min(bottom - 11, py(last.close))) : 0;
+  const priceTicks = [...new Set([low, (low + high) / 2, high])].filter((p) => p === low || p === high || Math.abs(py(p) - tagY) > 10);
+  const points = days.flatMap((d, n) => bars[d.date] ? [`${left + step * (n + .5)},${py(bars[d.date].close)}`] : []);
   const tipFor = (d: { date: string; net: number }) => {
     const b = bars[d.date], f = fills[d.date];
+    const avg = d.net > 0 ? f?.buyAvg : d.net < 0 ? f?.sellAvg : null;
     return [
-      `${d.date.slice(5).replace("-", "/")} ${d.net > 0 ? "買超 " : d.net < 0 ? "賣超 " : ""}${signed(d.net)} 張`,
-      d.net && i.threshold > 0 ? `門檻的 ${(Math.abs(d.net) / i.threshold).toFixed(1)} 倍` : "",
+      `${d.date.slice(5).replace("-", "/")} ${d.net ? `${d.net > 0 ? "買超" : "賣超"} ${Math.abs(d.net).toLocaleString()} 張` : "無買賣超"}`,
       d.net && b ? `佔當日成交 ${share(Math.abs(d.net) * 1000 / b.volume)}` : "",
-      b ? `當日均價 ${price(vwap([b])!)}、高低 ${price(b.low)}–${price(b.high)}` : "",
-      f ? fillText("買", f.buyAvg, f.buy, b) : "", f ? fillText("賣", f.sellAvg, f.sell, b) : "",
-    ].filter(Boolean).join("｜");
+      avg != null ? `分點${d.net > 0 ? "買進" : "賣出"}均價 ${price(avg)}` : "",
+      b ? `收盤 ${price(b.close)}` : "",
+    ].filter(Boolean).join("\n");
   };
-  return `<svg class="bars" viewBox="0 0 ${right + 2} ${106 + shift}" width="100%" role="img" aria-label="${esc(i.stockName)} ${esc(i.broker)} 近 ${days.length} 日${candles.length ? " K 棒與" : ""}買賣超（張）">
-<title>${esc(days.map((d) => `${d.date}：${signed(d.net)} 張`).join("；"))}</title>
-${candles.length ? `<text x="2" y="9" class="axis-label">元</text>
-${[...new Set([low, high])].map((p) => `<line x1="${left}" x2="${right}" y1="${py(p)}" y2="${py(p)}" class="grid"/><text x="${left - 4}" y="${py(p) + 3}" text-anchor="end" class="axis-label">${price(p)}</text>`).join("")}
-<line x1="${left}" x2="${right}" y1="${py(average!)}" y2="${py(average!)}" class="ten-avg"/>
-${days.map(candle).join("")}` : ""}
-<text x="2" y="${9 + shift}" class="axis-label">張</text>
+  return `<svg class="bars" viewBox="0 0 ${width} ${bottom + 24}" width="100%" role="img" aria-label="${esc(i.stockName)} ${esc(i.broker)} 近 ${days.length} 日${last ? "股價與" : ""}買賣超（張）">
+<text x="2" y="9" class="axis-label">張</text>
 ${ticks.map((n) => `<line x1="${left}" x2="${right}" y1="${y(n)}" y2="${y(n)}" class="${n === 0 ? "zero" : "grid"}"/><text x="${left - 4}" y="${y(n) + 3}" text-anchor="end" class="axis-label">${signed(n)}</text>`).join("")}
 <line x1="${left}" x2="${left}" y1="${top}" y2="${bottom}" class="zero"/>
 ${days.map((d, n) => {
@@ -528,10 +525,14 @@ ${days.map((d, n) => {
 <text x="${x}" y="${bottom + 14}" text-anchor="middle" class="axis-label">${d.date.slice(5).replace("-", "/")}</text>`;
   }).join("")}
 ${thresholds.map((n) => `<line x1="${left}" x2="${right}" y1="${y(n)}" y2="${y(n)}" class="threshold"><title>門檻 ${signed(n)} 張</title></line>`).join("")}
+${last ? `<text x="${width}" y="9" text-anchor="end" class="axis-label">元</text>
+${priceTicks.map((p) => `<text x="${right + 4}" y="${py(p) + 3}" class="axis-label">${price(p)}</text>`).join("")}
+<line x1="${right}" x2="${right}" y1="${top}" y2="${bottom}" class="zero"/>
+<polyline points="${points.join(" ")}" class="price-line"/>
+<g class="price-tag"><title>最新收盤 ${price(last.close)} 元</title><circle cx="${points.at(-1)!.split(",")[0]}" cy="${py(last.close)}" r="2.5"/><path d="M${right} ${py(last.close)}L${right + 4} ${tagY - 6}H${width}V${tagY + 6}H${right + 4}z"/><text x="${right + 6}" y="${tagY + 3}">${price(last.close)}</text></g>` : ""}
 ${days.map((d, n) => {
     const tip = tipFor(d);
-    const from = candles.length ? priceTop : top;
-    return `<rect x="${left + step * n}" y="${from}" width="${step}" height="${bottom - from}" fill="transparent" pointer-events="all" data-tip="${esc(tip)}"><title>${esc(tip)}</title></rect>`;
+    return `<rect x="${left + step * n}" y="${top}" width="${step}" height="${bottom - top}" fill="transparent" pointer-events="all" data-tip="${esc(tip)}" aria-label="${esc(tip)}"/>`;
   }).join("")}
 </svg>`;
 }
@@ -622,7 +623,10 @@ export function wireBrokerCode(display: string): string {
  * 它們沿用同一套多方／空方分區、期貨標籤與 20 日線篩選，等級顯示「A 級名單」。
  */
 export function withWinnerActions(report: BrokerReport, winners: WinnerActionsReport | null = loadWinnerActions()): BrokerReport {
-  if (!winners || winners.tradingDate !== report.tradingDate) return report;
+  if (!winners || winners.tradingDate !== report.tradingDate) {
+    console.warn(`[broker-watch] [warn] A 級名單掃描是 ${winners?.tradingDate ?? "無資料"}，不是 ${report.tradingDate}，這次不併入；先跑 scan-winner-actions.ts --date ${report.tradingDate}`);
+    return report;
+  }
   const key = (stock: string, code: string) => `${stock}/${displayBrokerCode(code)}`;
   const seen = new Set(report.items.map((i) => key(i.stockCode, i.brokerCode)));
   const added: ReportItem[] = [];
@@ -683,7 +687,8 @@ export function renderHtml(report: BrokerReport, futures?: Set<string>): string 
         ? `<span class="chip geo-badge${i.geo === "地緣" ? " geo-local" : ""}" title="${esc(i.geoReason ?? "")}">${i.geo}</span>` : "";
       const bars = report.bars?.[i.stockCode] ?? {}, fills = report.fills?.[`${i.stockCode}-${i.brokerCode}`] ?? {};
       const bar = bars[hit.date], fill = fills[hit.date], shares = report.shares?.[i.stockCode];
-      const average = vwap((i.recent10 ?? []).flatMap((d) => bars[d.date] ? [bars[d.date]] : []));
+      const recentBars = (i.recent10 ?? []).flatMap((d) => bars[d.date] ? [bars[d.date]] : []);
+      const average = vwap(recentBars);
       const power = [
         i.threshold > 0 ? `門檻的 <b>${(Math.abs(hit.net) / i.threshold).toFixed(1)} 倍</b>` : "",
         bar?.volume ? `佔當日成交 <b>${share(strength(i))}</b>` : "",
@@ -691,6 +696,9 @@ export function renderHtml(report: BrokerReport, futures?: Set<string>): string 
       ].filter(Boolean).join(" · ");
       const fillLine = fill ? (hit.net > 0 ? [fillText("買", fill.buyAvg, fill.buy, bar), fillText("賣", fill.sellAvg, fill.sell, bar)]
         : [fillText("賣", fill.sellAvg, fill.sell, bar), fillText("買", fill.buyAvg, fill.buy, bar)]).filter(Boolean).join("；") : "";
+      const last = recentBars.at(-1), low = Math.min(...recentBars.map((b) => b.low)), high = Math.max(...recentBars.map((b) => b.high));
+      const position = last && high > low ? Math.round((last.close - low) / (high - low) * 100) : null;
+      const range = position == null ? "" : `近 10 日股價 ${price(low)}–${price(high)}，最新收盤 ${price(last!.close)} 在區間 <b>${position}%</b>（${positionLabel(position)}）`;
       const prices = [bar ? `當日均價 ${price(vwap([bar])!)}` : "", average ? `近 10 日均價 ${price(average)}` : ""].filter(Boolean).join(" · ");
       return `<div class="watch-row">
 <div class="broker"><a href="${esc(detailUrl(i))}" target="_blank" rel="noopener">${esc(i.broker)}</a> <span class="broker-type muted">${brokerType(i)}</span></div>
@@ -698,7 +706,7 @@ export function renderHtml(report: BrokerReport, futures?: Set<string>): string 
 <div class="meta">${geoBadge} <span class="chip">等級：${esc(i.grade || "未分級")}</span> <span>門檻 ${i.threshold.toLocaleString()} 張${i.direction === "雙向" ? "" : ` · ${esc(i.direction)}`}</span></div>
 <div class="latest-trigger">最近觸發：${hit.date.slice(5).replace("-", "/")} ${netCell(hit.net, true)} 張 · 近20日 ${net20Cell(i)}</div>
 <div class="power">${power}</div>
-${fillLine || prices ? `<div class="fills">${[fillLine && `${hit.date.slice(5).replace("-", "/")} ${fillLine}`, prices].filter(Boolean).join("<br>")}</div>` : ""}
+${fillLine || prices || range ? `<div class="fills">${[fillLine && `${hit.date.slice(5).replace("-", "/")} ${fillLine}`, prices, range].filter(Boolean).join("<br>")}</div>` : ""}
 </div>
 <p class="row-note" title="${esc(i.note || "—")}">備註：${esc(i.note || "—")}</p>
 ${renderBars(i, bars, fills)}
@@ -760,7 +768,7 @@ ${brokerRows}
 .stock-header h2{font-size:16px;margin:0;overflow-wrap:anywhere}
 .side-pos .stock-header h2 a{color:var(--up)}.side-neg .stock-header h2 a{color:var(--down)}
 .ext-link{color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 8px;font-size:11px;white-space:nowrap}.ext-link:hover{color:var(--fg)}
-.watch-row{display:grid;grid-template-columns:minmax(0,1fr) 375px;grid-template-rows:auto auto 1fr;gap:4px 16px;align-items:start;padding:5px 12px;border-top:1px solid var(--line);min-width:0}
+.watch-row{display:grid;grid-template-columns:minmax(0,1fr) 415px;grid-template-rows:auto auto 1fr;gap:4px 16px;align-items:start;padding:5px 12px;border-top:1px solid var(--line);min-width:0}
 .watch-row>.broker,.row-main,.row-note{grid-column:1}
 .row-main{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;min-width:0}
 .broker{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
@@ -768,12 +776,11 @@ ${brokerRows}
 .meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;font-size:12px;min-width:0}
 .latest-trigger{font-size:12px;white-space:nowrap}
 .power,.fills{font-size:12px;flex-basis:100%;overflow-wrap:anywhere}.fills{color:var(--muted)}
-.day-avg{stroke:var(--fg);stroke-width:1.5}.ten-avg{stroke:var(--muted);stroke-dasharray:2 3}
-.fill-buy{fill:var(--up);stroke:var(--card);stroke-width:.8}.fill-sell{fill:var(--down);stroke:var(--card);stroke-width:.8}
+.price-line{fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linejoin:round}.price-tag path,.price-tag circle{fill:var(--fg)}.price-tag text{fill:var(--card);font-size:8.5px;font-weight:700}
 .row-note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap;color:var(--muted);font-size:12px;margin:0 0 3px}
-.bars{display:block;grid-column:2;grid-row:1 / -1;align-self:start;width:375px;max-width:100%;height:auto;font-family:inherit}
+.bars{display:block;grid-column:2;grid-row:1 / -1;align-self:start;width:415px;max-width:100%;height:auto;font-family:inherit}
 .axis-label{fill:var(--muted);font-size:8px}.grid{stroke:var(--line)}.zero{stroke:var(--muted)}
-.bar-tooltip{position:absolute;z-index:10;pointer-events:none;max-width:calc(100vw - 16px);padding:4px 8px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:5px;box-shadow:0 2px 8px #0002;font-size:12px}
+.bar-tooltip{position:absolute;white-space:pre-line;z-index:10;pointer-events:none;max-width:calc(100vw - 16px);padding:4px 8px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:5px;box-shadow:0 2px 8px #0002;font-size:12px}
 @media(max-width:640px){html body{padding:10px}.watch-row{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:5px}.row-main{gap:5px 10px}.meta{flex-basis:100%;overflow-wrap:anywhere}.latest-trigger{white-space:normal;min-width:0}.bars{grid-column:1;grid-row:auto}.stock-header{gap:2px 10px}}
 .threshold{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 4}
 details.others>summary{cursor:pointer;padding:12px 0;font-weight:600}
@@ -819,7 +826,7 @@ ${renderSubpageNav("broker-watch.html")}
 <li>名單維護在 Notion「投資 / 台股 / 贏家分點 / 分點追蹤名單」，每列一組「股票 × 分點」，取消「啟用」即停止追蹤。</li>
 <li>近 20 日累計 = 該分點近 20 個交易日買賣超加總，用來判斷分點目前偏多（仍在場上）或偏空（已出貨）；單日觸發看動作，累計看態度。</li>
 <li>觸發條件：截至報告交易日（含當日）的最近 5 個交易日，任一天買超／賣超依方向達到門檻；雙向採絕對值。未設門檻不觸發，無交易日補零。觸發分點依最近一次觸發方向分成多方（買超）、空方（賣超）兩區，區內依股票分組，每個分點一列；最近觸發日期越新排越前面，同一天再依力道（買賣超張數 ÷ 該股當日成交張數）由大到小排。</li>
-<li>圖的上半是近 10 日 K 棒（紅漲綠跌）：白色（淺色模式為黑色）短橫線是當日均價（成交金額 ÷ 成交股數），灰色虛線是近 10 日均價，K 棒右邊的紅色三角形是這個分點當天的買進均價、綠色三角形是賣出均價。下半是買賣超張數，藍色虛線是門檻。</li>
+<li>圖：紅綠長條是買賣超張數（看左邊刻度），藍色虛線是門檻；折線是每日收盤價（看右邊刻度，最上緣是近 10 日最高價、最下緣是最低價），右邊反白的數字是最新收盤。滑過或點一下每天的位置可看張數、佔當日成交比例、分點均價與收盤價。</li>
 <li>分點均價 = 該分點當天買（賣）這檔股票的金額 ÷ 張數。低檔、中段、高檔是指均價落在當日最低到最高價的下、中、上三分之一。來源只列每個分點當天買賣超金額前 50 名的股票，沒進榜就標「均價查無」；張數很少時四捨五入誤差大，只寫「約」。</li>
 <li>資料來源：富邦 e01 券商分點進出（約 45 個交易日滾動），每天累積存檔，時間越久歷史越長。</li>
 <li>10 日線 = 近 10 個交易日收盤平均（未還原），報告日收盤在其上為「線上」。</li>
@@ -831,7 +838,7 @@ ${renderSubpageNav("broker-watch.html")}
 ${hits ? `<div class="watch-lists">
 <div class="filters"><label class="ma-toggle"><input type="checkbox" id="show-all-groups"> 顯示全部分點（關閉時只看：多方且收盤在 20 日線上、空方且收盤在 20 日線下）</label>
 <label class="ma-toggle"><input type="checkbox" id="futures-only"> 只看有個股期貨</label><label class="ma-toggle"><input type="checkbox" id="small-only"> 只看有小型期貨</label></div>
-${report.bars ? '<p class="sub">圖例：短橫線＝當日均價，灰虛線＝近 10 日均價，<span class="pos">◀</span> 分點買進均價，<span class="neg">◀</span> 分點賣出均價，藍虛線＝門檻｜最近觸發日相同時，佔當日成交比例大的排前面</p>' : ""}
+${report.bars ? '<p class="sub">圖例：<span class="pos">紅</span>／<span class="neg">綠</span>長條＝買超／賣超張數（左軸），折線＝收盤價（右軸，上下緣為近 10 日最高／最低），藍虛線＝門檻｜最近觸發日相同時，佔當日成交比例大的排前面</p>' : ""}
 ${section("多方：最近觸發為買超", "pos", longs)}
 ${section("空方：最近觸發為賣超", "neg", shorts)}
 </div>` :'<p class="muted">近 5 個交易日沒有達門檻的分點。</p>'}
@@ -923,7 +930,9 @@ async function main() {
     console.log(`[broker-watch] render-only ${report.tradingDate}：追蹤 ${report.items.length} 組，近 5 日觸發 ${triggeredPairs(report.items).length} 組（無網路抓取）`);
     return;
   }
-  const date = tradingDate();
+  const at = process.argv.indexOf("--date"); // 日報還沒跑、只更新分點頁時指定交易日
+  const date = at >= 0 ? process.argv[at + 1] ?? "" : tradingDate();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("--date 需為 YYYY-MM-DD");
   const configPath = resolve(process.cwd(), "data/broker-watch-config.json");
   const dataSourceId = process.env.NOTION_BROKER_WATCH_DATA_SOURCE_ID || DEFAULT_DATA_SOURCE_ID;
 

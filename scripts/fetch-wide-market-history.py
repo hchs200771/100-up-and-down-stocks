@@ -8,6 +8,7 @@ import gzip
 import html
 import http.client
 import json
+import os
 import re
 import sys
 import threading
@@ -247,8 +248,11 @@ def write_cache(source: str, date: str, rows: list[dict[str, Any]]) -> None:
     path = cache_path(source, date)
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {"parserVersion": PARSER_VERSION, "source": source, "requestedDate": date, "url": source_url(source, date), "fetchedAt": dt.datetime.now(dt.timezone.utc).isoformat(), "rows": rows}
-    with gzip.open(path, "wt", encoding="utf-8") as stream:
+    # 先寫暫存檔再換名：日報會同時有別的程式在讀這個檔
+    temporary = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    with gzip.open(temporary, "wt", encoding="utf-8") as stream:
         json.dump(payload, stream, ensure_ascii=False, separators=(",", ":"))
+    temporary.replace(path)
 
 
 def request_json(url: str) -> dict[str, Any]:
@@ -324,6 +328,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--start", help="inclusive YYYY-MM-DD")
     parser.add_argument("--end", help="inclusive YYYY-MM-DD")
+    parser.add_argument("--dates", help="comma list of YYYY-MM-DD; fetch only these days, without the benchmark calendar or manifest")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--sources", default="twse,tpex", help="comma list; run twse and tpex as separate processes to respect each site's own rate limit")
     parser.add_argument("--delay", type=float, default=0.0, help="seconds to wait before each request (TWSE throttles long backfills)")
@@ -333,6 +338,15 @@ def main() -> int:
     REQUEST_DELAY = args.delay
     if args.workers < 1 or args.workers > 16:
         parser.error("--workers must be between 1 and 16")
+    if args.dates:
+        failed = 0
+        for date in args.dates.replace("-", "").split(","):
+            for source in ("twse", "tpex"):
+                rows, result, _ = fetch_source(source, date)
+                if rows is None:
+                    failed += 1
+                    print(f"{source} {date}: {result}", file=sys.stderr)
+        return 1 if failed else 0
     dates = load_calendar(args.input)
     if args.start:
         dates = [d for d in dates if d >= args.start.replace("-", "")]

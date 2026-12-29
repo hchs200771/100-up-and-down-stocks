@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 import { JSDOM } from "jsdom";
-import { parseBranchAmounts, parseDailyLots, rangePosition, toFill, vwap } from "../scripts/lib/broker-fills.ts";
+import { missingBarDates, parseBranchAmounts, parseDailyLots, rangePosition, toFill, vwap } from "../scripts/lib/broker-fills.ts";
 import { renderHtml, type ReportItem } from "../scripts/fetch-broker-watch.ts";
 
 const bar = { open: 100, high: 110, low: 90, close: 105, volume: 1_000_000, money: 101_000_000 };
@@ -23,7 +26,7 @@ test("均價位置：0 為最低、100 為最高；張數太少不判斷", () =>
   assert.equal(rangePosition(95, 5, bar), null);
 });
 
-test("同一天觸發時，佔當日成交比例大的排前面，並畫出 K 棒與倍數", () => {
+test("同一天觸發時，佔當日成交比例大的排前面，並畫出股價線與倍數", () => {
   const item = (code: string, net: number): ReportItem => ({
     pageId: code, title: code, stockCode: code, stockName: code, broker: "測試-分點", brokerCode: "1234", brokerHq: "1000",
     threshold: 100, direction: "雙向", grade: "", note: "", lastTriggerDate: "", lastTriggerNet: null, status: "ok", net, triggered5: true,
@@ -38,6 +41,18 @@ test("同一天觸發時，佔當日成交比例大的排前面，並畫出 K �
   assert.match(groups[0].querySelector("h2")!.textContent!, /strong/); // 20% 排在 1% 前面，雖然張數較少
   assert.match(groups[0].querySelector(".power")!.textContent!, /門檻的 2\.0 倍 · 佔當日成交 20%/);
   assert.match(groups[0].querySelector(".fills")!.textContent!, /買 200 張，均價 95（比當日均價低 5\.9%，在當日低檔）/);
-  assert.equal(groups[0].querySelectorAll(".candle").length, 1);
-  assert.equal(groups[0].querySelectorAll(".fill-buy").length, 1);
+  assert.equal(groups[0].querySelectorAll(".price-line").length, 1);
+  assert.equal(groups[0].querySelectorAll(".candle, .day-avg, .fill-buy, .fill-sell").length, 0);
+  assert.equal(groups[0].querySelector("[data-tip]")!.getAttribute("data-tip"), "12/28 買超 200 張\n佔當日成交 20%\n分點買進均價 95\n收盤 105");
+  assert.equal(groups[0].querySelector(".price-tag text")!.textContent, "105"); // 右側股價軸標出最新收盤
+  assert.match(groups[0].querySelector(".fills")!.textContent!, /近 10 日股價 90–110，最新收盤 105 在區間 75%（高檔）/);
+});
+
+test("上市櫃任一邊缺行情檔就列為要補抓", () => {
+  const dir = mkdtempSync(join(tmpdir(), "bars-"));
+  try {
+    for (const market of ["twse", "tpex"]) mkdirSync(join(dir, market));
+    for (const path of ["twse/2026-12-28", "tpex/2026-12-28", "twse/2026-12-29"]) writeFileSync(join(dir, `${path}.json.gz`), "");
+    assert.deepEqual(missingBarDates(["2026-12-28", "2026-12-29"], dir), ["2026-12-29"]);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
