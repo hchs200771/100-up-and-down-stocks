@@ -74080,8 +74080,11 @@
    "chars": 3778,
    "imageHeavy": false
   },
-  "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "transcript": {
+   "minutes": 63,
+   "chars": 18113
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 2 百萬元，YoY -97%，MoM +4791%，累計 YoY -36%",
@@ -74140,8 +74143,8 @@
   "model": "gpt-6.1-terra",
   "analyzedEvidence": 1,
   "firstSeen": "2026-12-24T23:50:13+08:00",
-  "state": "partial",
-  "pendingNote": "等待財報狗／富果整理"
+  "state": "done",
+  "pendingNote": ""
  },
  "8034-2026-12-24": {
   "key": "8034-2026-12-24",
