@@ -32,6 +32,7 @@ export const SUBPAGES: { file: string; label: string }[] = [
   { file: "target-price.html", label: "🎯 目標價" },
   { file: "investor-conf.html", label: "🎤 法說會" },
   { file: "earnings-scan.html", label: "🧾 財報選股" },
+  { file: "focus.html", label: "重點關注個股" },
   { file: "pick-deepdive.html", label: "🔬 選股深挖" },
   // 私人頁：內容加密（scripts/build-private-pages.ts），要密碼才看得到
   { file: "review.html", label: "🔒 交易檢討" },
@@ -88,6 +89,7 @@ export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
     title: "個股",
     items: [
       { tab: "🧭 多空名單" },
+      { file: "focus.html" },
       { file: "pick-deepdive.html" },
       { file: "broker-watch.html" },
       { file: "target-price.html" },
