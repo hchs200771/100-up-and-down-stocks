@@ -90,7 +90,7 @@ description: 用頂尖波段交易員（Minervini、O'Neil、Qullamaggie、Rasch
 依 AGENTS.md 的每日功課規定，不寫在對話裡：
 
 1. **Notion 完整版**：當月持股健檢頁的「交易檢討與持倉健檢」，新增日期段落，插在上一天段落之前（新→舊）。含數量、價格、R、損益、成本。段落順序：本月主要問題 → 當日流程評分表（標的／型態／評分／錯誤標籤／R）→ 持倉管理 → 滾動統計 → 組合層級 → 做對的事 → 隔天 if-then 與本週目標。段尾一行 `錯誤標籤：…` 方便月底計數。
-2. **網站版** `data/trade-review-latest.json`：維持既有 schema（`date`、`summary`、`trades[]`、`holdings[]`，每項 `name`/`kind`/`side`/`status`/`note`；`holdings[]` 每項另加 `stop` 停損價（沒設寫「未設」）與 `stopStatus`，如「已觸發」「盤中跌破，收在停損價」「距 3.5%」「未設停損」，網站會放在停損一覽）、`stopOrder`（Notion「條件單已掛」，true／false；頁首警示會列出已觸發、沒掛條件單與沒設停損的持倉），以及 `ma20` 距月線百分比（取 `data/holdings-tech-latest.json` 的 `ma20Pct`，寫成「+3.2%」「−5.8%」，期貨／無日線寫「—」）。逐檔檢討也要寫出距月線多遠：2026-11-13 停損回測顯示新高突破的報酬主要來自「收盤跌破月線出場」。`summary` 放本月主要問題與一個改進目標；`note` 可寫評分等級與錯誤標籤，**除停損價外不寫數量、價格、成本、損益、R 金額**。Notion 持倉的數字欄「停損價」要和「停損／失效條件」一致。
+2. **網站版** `data/trade-review-latest.json`：維持既有 schema（`date`、`summary`、`trades[]`、`holdings[]`，每項 `name`/`kind`/`side`/`status`/`note`；`holdings[]` 每項另加 `stop` 停損價（沒設寫「未設」）與 `stopStatus`，如「已觸發」「盤中跌破，收在停損價」「距 3.5%」「未設停損」，網站會放在持倉表的停損欄）、`stopOrder`（Notion「條件單已掛」，true／false；頁首警示會列出已觸發、沒掛條件單與沒設停損的持倉），以及 `ma20` 距月線百分比（取 `data/holdings-tech-latest.json` 的 `ma20Pct`，寫成「+3.2%」「−5.8%」，期貨／無日線寫「—」）。逐檔檢討也要寫出距月線多遠：2026-11-13 停損回測顯示新高突破的報酬主要來自「收盤跌破月線出場」。`summary` 放本月主要問題與一個改進目標；`note` 可寫評分等級與錯誤標籤，**文字欄位除停損價外不寫數量、價格、成本、損益、R 金額**；`holdings[]` 另填數字欄 `code`、`reason`、`qty`、`unit`、`multiplier`、`avgPrice`、`price`（每天更新為最新收盤）、`fx`，網站據此算損益，規則見 `docs/daily-report.md`。Notion 持倉的數字欄「停損價」要和「停損／失效條件」一致。
 
 對話只回一兩句：檢討了幾筆、主要問題標籤、寫入位置。
 

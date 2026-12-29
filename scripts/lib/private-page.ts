@@ -36,7 +36,7 @@ export const PRIVATE_CSS = `
 @media (prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#171e2e;--fg:#e5eaf3;--muted:#8b98ad;--line:#28334a;--accent:#7aa2ff;--up:#f87171;--down:#4ade80;--chip:#222c42}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 -apple-system,"PingFang TC","Noto Sans TC",sans-serif;padding:16px}
-.wrap{max-width:960px;margin:0 auto}
+.wrap{max-width:1440px;margin:0 auto}
 h1{font-size:20px;margin:4px 0 2px}
 h2{font-size:16px;margin:22px 0 8px}
 .sub,.note{color:var(--muted);font-size:13px;margin:2px 0}
@@ -51,8 +51,14 @@ h2{font-size:16px;margin:22px 0 8px}
 .stop{display:inline-block;font-size:13px;font-weight:800;border-radius:6px;padding:1px 8px;margin-right:8px;background:var(--chip);color:var(--fg)}
 .stop-hit{background:var(--up);color:#fff}.stop-none{background:#f59e0b;color:#fff}
 .stopcard-hit{border:2px solid var(--up)}
-table.stops{min-width:0;font-size:15px}table.stops td,table.stops th{text-align:left}
-.stop-row-hit td{color:var(--up);font-weight:700}.stop-row-none td{color:#d97706}
+table.holdings{min-width:0;font-size:14px}table.holdings th,table.holdings td{text-align:left;vertical-align:top;padding:10px}
+table.holdings a{color:var(--accent);font-weight:700;font-size:15px;text-decoration:none}table.holdings small{display:block;color:var(--muted);font-size:12px}
+table.holdings .n{text-align:right;font-variant-numeric:tabular-nums}table.holdings small.pos{color:var(--up)}table.holdings small.neg{color:var(--down)}table.holdings .n.pos small{color:var(--up)}table.holdings .n.neg small{color:var(--down)}.total{margin:4px 0 8px}.total b{font-size:18px}
+table.holdings .why{white-space:normal;width:32%;min-width:200px}table.holdings .now{white-space:normal;width:68%;min-width:300px}.st{display:inline-block;border-radius:5px;padding:0 7px;margin-right:6px;background:var(--chip)}.st-warn{background:#f59e0b;color:#1a202c}.st-out{background:var(--up);color:#fff}
+table.holdings .nm{position:sticky;left:0;background:var(--card)}table.holdings tr:last-child td{border-bottom:0}.muted{color:var(--muted)}
+.hgroup{margin-bottom:10px}.hgroup>summary{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}.hgroup[open]>summary{margin-bottom:6px}.hgroup>summary .muted{margin-left:8px;font-size:13px}.hgroup .gp{float:right}
+.stop-hit-cell b,.stop-hit-cell small{color:var(--up)!important}.stop-none-cell b{color:#d97706}
+@media(max-width:560px){table.holdings th,table.holdings td{padding:8px 6px}table.holdings{font-size:13px}}
 .tablebox{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
 th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
