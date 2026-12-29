@@ -91,6 +91,8 @@ fi
 [ -f "$PROJECT_DIR/data/podcast.xml" ] && cp "$PROJECT_DIR/data/podcast.xml" "$SITE_DIR/podcast.xml"
 # 贏家分點子頁（scripts/fetch-broker-watch.ts 產出，每日更新）
 [ -f "$PROJECT_DIR/data/broker-watch.html" ] && cp "$PROJECT_DIR/data/broker-watch.html" "$SITE_DIR/broker-watch.html"
+# 人工研究快照，導覽由下方 sync-site-nav.ts 統一產生。
+cp "$PROJECT_DIR/research/focus.html" "$SITE_DIR/focus.html"
 # 因子驗證子頁：scripts/build-factor-lab.ts 從 research/factor-lab/ 重產，不是每日更新
 node --import tsx "$SCRIPT_DIR/build-factor-lab.ts" "$SITE_DIR/factor-lab.html" || echo "[publish] build-factor-lab failed — factor-lab.html skipped." >&2
 # 私人子頁（交易檢討）：內容用 .env.local 的 SITE_PASSWORD 加密後才放進網站；
