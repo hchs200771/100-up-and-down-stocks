@@ -1,4 +1,5 @@
 import { FACTORS, PLAN, factorById, type BoardRow, type FactorBoard } from "./factor-registry";
+import { yahooUrl } from "./stock-links";
 
 type Index = { close: number; change: number };
 interface Context {
@@ -16,6 +17,7 @@ interface Context {
 
 const esc = (s: string) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
   .replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+const stockLink = (code: string, text: string) => `<a href="${esc(yahooUrl(code))}" target="_blank" rel="noopener">${esc(text)}</a>`;
 const signed = (n: number) => (n > 0 ? "+" : "") + n;
 const missing = "今天沒有名單資料";
 const style = `<style>
@@ -76,7 +78,7 @@ function row(r: BoardRow, long = false, capped = false) {
   const shortTags = tags.split(" · ").slice(0, 3).join(" · ");
   const brokers = r.brokers.map(x => `${x.date} ${x.broker}${x.side} ${Math.abs(x.net)} 張`);
   return `<details class="fb-row" data-stock="${esc(r.code + " " + r.name)}">
-    <summary><b>${esc(r.name)}</b> ${esc(r.code)} · ${esc(r.industry)} · 收 ${r.close}
+    <summary><b>${stockLink(r.code, r.name)}</b> ${esc(r.code)} · ${esc(r.industry)} · 收 ${r.close}
     ${r.futures ? '<span class="fb-mark">個股期</span>' : ""}
     <span class="fb-tags"><span>${esc(shortTags)}</span>${long ? `<strong>停損 ${stopPrice(r.close)}</strong>` : ""}</span>
     ${capped ? `<strong>同產業已有 ${PLAN.perIndustry} 檔，先不加</strong>` : ""}</summary>
@@ -103,7 +105,7 @@ function changes(b: FactorBoard, limit = Infinity) {
   return `<section class="fb-card"><h3>跟昨天比</h3>${!b.prevDate ? "今天沒有資料" :
     (Object.keys(labels) as (keyof typeof labels)[]).map(k => {
       const rows = b.changes[k];
-      return `<p><b>${labels[k]}</b>　${rows.slice(0, limit).map(r => esc(`${r.name} ${r.code}（${r.why}）`)).join("、") || "無"}
+      return `<p><b>${labels[k]}</b>　${rows.slice(0, limit).map(r => stockLink(r.code, `${r.name} ${r.code}`) + esc(`（${r.why}）`)).join("、") || "無"}
       ${rows.length > limit ? `另有 ${rows.length-limit} 檔` : ""}</p>`;
     }).join("") + "<p>移出代表不再新買，不是賣出訊號。手上有的照原本的停損與出場規則。</p>"}</section>`;
 }
@@ -111,7 +113,7 @@ function changes(b: FactorBoard, limit = Infinity) {
 function shorts(b: FactorBoard, full = false) {
   return `<section class="fb-card"><h3>放空</h3>
     ${b.eventShort.length ? `<p>${factorById("short_earn5")!.rule}</p>` + b.eventShort.map(r =>
-      `<p>${esc(r.name)} ${esc(r.code)} · 第 ${r.day} 天 · 回補 ${esc(r.exit)} · ${esc(r.reasons.map(x => x.text).join("、"))}</p>`).join("") : "現在沒有財報短空標的"}
+      `<p>${stockLink(r.code, `${r.name} ${r.code}`)} · 第 ${r.day} 天 · 回補 ${esc(r.exit)} · ${esc(r.reasons.map(x => x.text).join("、"))}</p>`).join("") : "現在沒有財報短空標的"}
     <p>長期放空「不要買」名單歷史上是賠錢的，只能搭配多單避險。</p>
     ${full ? `<p>單獨放空這些股票，扣成本後平均賠 1.8%（20 日）、4.1%（60 日）。以下股票有個股期，且跌破月線與季線。</p>
     <details><summary>可避險名單 · ${b.hedge.length} 檔</summary>${b.avoid.filter(r => b.hedge.includes(r.code)).map(r => row(r)).join("") || "無"}</details>` : ""}</section>`;

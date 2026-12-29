@@ -61,6 +61,8 @@ test("renderer includes shared nav, research sections, safe links and partial fa
   const html = renderPickDeepdivePage(snapshot());
   assert.ok(html.includes(renderSubpageNav("pick-deepdive.html")));
   for (const text of ["短期（1–4 週）", "長期（1–4 季）", "已反映", "未反映", "波動帶", "方向與部位態度", "失效條件", "社群／YouTube", "來源涵蓋與限制", "研究中", "今天沒有資料", "今天沒有完成研究", "完成 1/3", "整理他人觀點與公開資訊，不是投資建議", "prefers-color-scheme:dark"]) assert.ok(html.includes(text), text);
+  assert.ok(html.includes('<details class="pick"><summary>'), "個股預設收合");
+  assert.match(html, /<h2><a href="https:\/\/tw\.stock\.yahoo\.com\/quote\/2330\.TW"/);
   assert.ok(!html.includes("worker timeout"), "內部錯誤訊息不可公開");
   assert.ok(html.includes("https://example.com/ir?a=1&amp;b=2"));
   assert.ok(html.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));

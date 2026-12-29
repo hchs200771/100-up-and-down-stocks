@@ -41,6 +41,7 @@ test("第三檔提醒、逸出內容與搜尋",()=>{
   for(const html of [renderToday(board,{date}),renderBoardPage(board)]){
     assert.equal(html.match(/同產業已有 2 檔，先不加/g)?.length,1);
     assert.match(html,/上銀&lt;script&gt;&quot;/);
+    assert.match(html,/<summary><b><a href="https:\/\/tw\.stock\.yahoo\.com\/quote\/2049\.TW"/);
     assert.doesNotMatch(html,/上銀<script>|private error|near_high/);
   }
   const dom = new JSDOM(renderBoardPage(board),{runScripts:"dangerously"});

@@ -26,6 +26,11 @@ const MARKET: Record<string, string> = { sii: "上市", otc: "上櫃", rotc: "�
 const WEEKDAY = "日一二三四五六";
 const mmdd = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}（${WEEKDAY[new Date(`${d}T00:00:00Z`).getUTCDay()]}）`;
 const stockLink = (code: string, text: string) => `<a href="${yahooUrl(code)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+/** 產業總覽的公司是「2367 燿華」這種字串；開頭不是代號就只顯示文字。 */
+const companyLink = (text: string) => {
+  const code = text.match(/^\d{4,6}[A-Z]?(?=\s)/)?.[0];
+  return code ? stockLink(code, text) : esc(text);
+};
 const list = (title: string, xs: string[], cls = "") =>
   xs.length ? `<div class="blk ${cls}"><div class="bt">${title}</div><ul>${xs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
 
@@ -98,13 +103,13 @@ export function renderInvestorConfPage(r: InvestorConfLatest): string {
   const overviewDates = [...new Map(overviews.map((x) => [x.date, x])).values()].sort((a, b) => b.date.localeCompare(a.date));
   const overviewHtml = overviewDates.map((o, i) => `<div class="overview-day" data-date="${esc(o.date)}"${i ? " hidden" : ""}>
 <p class="conclusion">${esc(o.conclusion)}</p><p class="note">${esc(o.from)} ～ ${esc(o.date)} · ${esc(fmtTw(o.generatedAt))}</p>
-<div class="tablebox"><table><thead><tr><th>產業</th><th>看法</th><th>公司</th><th>產業觀察</th></tr></thead><tbody>${o.industries.map((x) => `<tr><td class="nw">${esc(x.industry)}</td><td class="nw ${x.view === "轉強" ? "tone-轉佳" : x.view === "轉弱" ? "tone-轉差" : ""}">${esc(x.view)}</td><td>${x.companies.map(esc).join("、")}</td><td>${esc(x.insight)}</td></tr>`).join("")}</tbody></table></div></div>`).join("");
+<div class="tablebox"><table><thead><tr><th>產業</th><th>看法</th><th>公司</th><th>產業觀察</th></tr></thead><tbody>${o.industries.map((x) => `<tr><td class="nw">${esc(x.industry)}</td><td class="nw ${x.view === "轉強" ? "tone-轉佳" : x.view === "轉弱" ? "tone-轉差" : ""}">${esc(x.view)}</td><td>${x.companies.map(companyLink).join("、")}</td><td>${esc(x.insight)}</td></tr>`).join("")}</tbody></table></div></div>`).join("");
   const entry = (x: ConfResult) => {
     const signal = confSignal(x);
     const attrs = `class="entry" data-s="${x.analysis?.score ?? 0}" data-m="${x.market}" data-d="${esc(x.date)}" data-tone="${esc(x.analysis?.tone ?? "")}" data-signal="${signal}" data-industry="${esc(industryGroup(x))}" data-search="${esc(`${x.code} ${x.name}`.toLowerCase())}"`;
     const content = card(x, newSet.has(x.key));
     return ["優先研究", "利多留意", "利空警訊"].includes(signal) ? `<div ${attrs}>${content}</div>` :
-      `<details ${attrs}><summary class="compact"><span class="chip">${x.analysis?.score ?? "–"} 分</span><span class="tone-${esc(x.analysis?.tone ?? "")}">${esc(x.analysis?.tone ?? "待判讀")}</span><b>${esc(x.code)} ${esc(x.name)}</b><span class="chip">${esc(industryLabel(x))}</span><span class="compact-hl">${esc(x.analysis?.headline || publicNote(x.pendingNote || "") || "尚未判讀")}</span></summary>${content}</details>`;
+      `<details ${attrs}><summary class="compact"><span class="chip">${x.analysis?.score ?? "–"} 分</span><span class="tone-${esc(x.analysis?.tone ?? "")}">${esc(x.analysis?.tone ?? "待判讀")}</span><b>${stockLink(x.code, `${x.code} ${x.name}`)}</b><span class="chip">${esc(industryLabel(x))}</span><span class="compact-hl">${esc(x.analysis?.headline || publicNote(x.pendingNote || "") || "尚未判讀")}</span></summary>${content}</details>`;
   };
   const hot = items.filter((x) => ["優先研究", "利多留意", "利空警訊"].includes(confSignal(x)));
   const other = items.filter((x) => !hot.includes(x));
