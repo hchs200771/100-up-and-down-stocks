@@ -159,7 +159,7 @@ test("triggered stock groups: compact rows, collapsed table, SVG axes, links, to
   const tooltip = doc.querySelector<HTMLElement>(".bar-tooltip")!;
   bars[4].dispatchEvent(new dom.window.MouseEvent("pointerenter", { clientX: 100, clientY: 100 }));
   assert.equal(tooltip.hidden, false);
-  assert.equal(tooltip.textContent, "01/04 買超 +200 張");
+  assert.equal(tooltip.textContent, "01/04 買超 +200 張｜門檻的 2.0 倍");
   bars[4].dispatchEvent(new dom.window.MouseEvent("pointermove", { bubbles: true, clientX: 120, clientY: 110 }));
   assert.equal(tooltip.style.left, "130px");
   bars[4].dispatchEvent(new dom.window.MouseEvent("pointerleave"));
@@ -194,7 +194,7 @@ test("triggered stock groups: compact rows, collapsed table, SVG axes, links, to
   assert.equal(groups[3].querySelector(".broker-type")!.textContent, "總公司");
   assert.match(groups[3].querySelector(".meta")!.textContent!, /賣超/);
   assert.equal(groups[3].querySelectorAll(".threshold").length, 1);
-  assert.equal(groups[3].querySelector('[data-tip="01/04 賣超 -200 張"]')?.querySelector("title")!.textContent, "01/04 賣超 -200 張");
+  assert.equal(groups[3].querySelector('[data-tip="01/04 賣超 -200 張｜門檻的 2.0 倍"]')?.querySelector("title")!.textContent, "01/04 賣超 -200 張｜門檻的 2.0 倍");
   assert.deepEqual([...grouped.querySelectorAll("details.others .broker-type")].map((n) => n.textContent), ["分點", "總公司"]);
   assert.match(grouped.querySelector("details.others td:nth-child(6)")!.textContent!, /買超/);
 });
