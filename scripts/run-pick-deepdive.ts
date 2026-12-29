@@ -9,7 +9,8 @@ export interface Pick {
   code: string;
   name: string;
   score: number;
-  side: "long" | "short";
+  /** long＝做多名單、bear＝偏空；short 是 12/24 以前舊資料的「短線清單」（做多），不是放空 */
+  side: "long" | "short" | "bear";
   signals: unknown[];
   [key: string]: unknown;
 }
@@ -37,9 +38,37 @@ export interface DeepdiveSnapshot { date: string; generatedAt: string; items: De
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SCHEMA = resolve(ROOT, "scripts/schemas/pick-deepdive.schema.json");
 
+const checkRow = (row: { code: string; name: string }) => {
+  if (!/^[a-zA-Z0-9]+$/.test(row.code) || !row.name) throw new Error("Invalid pick");
+};
+
+/** 偏空 5 檔：財報短空優先，不足用可避險名單（有個股期、跌破月線與季線）補滿。 */
+export function selectBearPicks(input: { avoid: FactorBoard["avoid"]; hedge: string[]; eventShort: FactorBoard["eventShort"] }): Pick[] {
+  const event = new Set(input.eventShort.map((r) => r.code));
+  const hedge = input.avoid.filter((r) => input.hedge.includes(r.code) && !event.has(r.code));
+  return [...input.eventShort, ...hedge].slice(0, 5).map((row) => {
+    checkRow(row);
+    const signals = [
+      ...row.reasons.map((r) => ({ label: factorById(r.id)?.name, detail: r.text, tone: "neg" })),
+      ...row.alerts.map((detail) => ({ label: "提醒", detail, tone: "neg" })),
+    ];
+    return { code: row.code, name: row.name, side: "bear", bearType: event.has(row.code) ? "財報短空" : "避險",
+      close: row.close, ma20: row.ma20, ma60: row.ma60, industry: row.industry, score: row.reasons.length, signals };
+  });
+}
+
+/** 同一交易日已完成的研究直接沿用，重跑只補沒完成的。 */
+export function reuseCompleted(picks: Pick[], previous: DeepdiveSnapshot | null, date: string): DeepdiveItem[] {
+  return picks.map((pick) => {
+    const old = previous?.date === date
+      ? previous.items.find((x) => x.status === "complete" && x.pick.code === pick.code && x.pick.side === pick.side) : undefined;
+    return old ? { ...old, pick } : { pick, status: "pending", analysis: null, error: "" };
+  });
+}
+
 export function selectTopPicks(input: { long: FactorBoard["long"] }): Pick[] {
   return input.long.slice(0, 5).map(row => {
-    if (!/^[a-zA-Z0-9]+$/.test(row.code) || !row.name) throw new Error("Invalid pick");
+    checkRow(row);
     const signals = [
       ...row.reasons.map(r => ({ label: factorById(r.id)?.name, detail: r.text, tone: "pos" })),
       ...row.confirms.map(id => ({ label: factorById(id)?.name, detail: factorById(id)?.rule, tone: "pos" })),
@@ -181,13 +210,17 @@ export async function main(): Promise<void> {
     const requestedDate = process.argv.indexOf("--date");
     if (requestedDate >= 0 && process.argv[requestedDate + 1] !== date) throw new Error("Board does not match requested trading date");
     const template = readFileSync(resolve(ROOT, "scripts/prompts/pick-deepdive-worker.md"), "utf8");
+    let previous: DeepdiveSnapshot | null = null;
+    try { previous = JSON.parse(readFileSync(resolve(dataDir, "pick-deepdive-latest.json"), "utf8")); } catch { /* 沒有上一份就全部重跑 */ }
     const snapshot: DeepdiveSnapshot = { date, generatedAt: new Date().toISOString(),
-      items: selectTopPicks(input).map((pick) => ({ pick, status: "pending", analysis: null, error: "" })) };
+      items: reuseCompleted([...selectTopPicks(input), ...selectBearPicks(input)], previous, date) };
     const save = () => { snapshot.generatedAt = new Date().toISOString(); saveSnapshot(snapshot, dataDir); };
     save();
     console.log(`[pick-deepdive] ${date} 開始 ${snapshot.items.length} 檔，模型 ${pickModel}`);
     heartbeat = setInterval(() => console.log(`[pick-deepdive] ${snapshot.items.filter((i) => i.status !== "pending").length}/${snapshot.items.length} 已結束`), 60_000);
-    const outcomes = await Promise.allSettled(snapshot.items.map(async (item, index) => {
+    // 做多在前、偏空在後，同時最多 5 檔
+    const queue = snapshot.items.map((item, index) => ({ item, index })).filter(({ item }) => item.status === "pending");
+    const runOne = async ({ item, index }: (typeof queue)[number]) => {
       const base = resolve(workDir, `${date}-${index + 1}-${item.pick.side}-${item.pick.code}`);
       console.log(`[pick-deepdive] ${item.pick.code} 開始`);
       try {
@@ -206,6 +239,9 @@ export async function main(): Promise<void> {
       }
       save();
       console.log(`[pick-deepdive] ${item.pick.code} ${item.status}，已更新部分頁面`);
+    };
+    const outcomes = await Promise.allSettled(Array.from({ length: 5 }, async () => {
+      for (let next = queue.shift(); next; next = queue.shift()) await runOne(next);
     }));
     const failedSave = outcomes.find((outcome) => outcome.status === "rejected");
     if (failedSave?.status === "rejected") throw failedSave.reason;

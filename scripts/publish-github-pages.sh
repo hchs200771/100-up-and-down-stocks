@@ -83,7 +83,7 @@ fi
 [ -f "$PROJECT_DIR/data/investor-conf.html" ] && cp "$PROJECT_DIR/data/investor-conf.html" "$SITE_DIR/investor-conf.html"
 # 財報選股子頁（scripts/build-earnings-scan.ts 產出，財報季每天更新）
 [ -f "$PROJECT_DIR/data/earnings-scan.html" ] && cp "$PROJECT_DIR/data/earnings-scan.html" "$SITE_DIR/earnings-scan.html"
-# 做多名單前 5 檔深挖子頁（scripts/start-pick-deepdive.sh 背景產出，跑到哪發佈到哪）
+# 多空名單做多、偏空各前 5 檔深挖子頁（scripts/start-pick-deepdive.sh 背景產出，跑到哪發佈到哪）
 [ -f "$PROJECT_DIR/data/pick-deepdive.html" ] && cp "$PROJECT_DIR/data/pick-deepdive.html" "$SITE_DIR/pick-deepdive.html"
 # 背景語音完成後更新播放器來源與 Podcast 訂閱（音訊放 GitHub Release）。
 [ -f "$PROJECT_DIR/data/audio-latest.json" ] && cp "$PROJECT_DIR/data/audio-latest.json" "$SITE_DIR/audio-latest.json"

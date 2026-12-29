@@ -35,7 +35,7 @@ const style = `<style>
 .fb-numbers>div{background:#f5f7fa;padding:7px 9px;border-radius:9px;font-size:12px}
 .fb-numbers b{display:block;font-size:16px}.fb-up{color:#bc2537}.fb-down{color:#08704d}
 .fb-row{border-top:1px solid #e5ebf0}.fb-row summary{line-height:1.45;font-size:13px;padding:6px 0}
-.fb-row b{font-size:15px}.fb-row small,.fb-numbers small{font-size:12px}
+.fb-row b{font-size:15px}.fb-row summary a{display:inline-block;padding:5px 8px 5px 2px}.fb-row small,.fb-numbers small{font-size:12px}
 .fb-mark{background:#e9f1fa;border-radius:5px;padding:2px 4px;font-size:12px;color:#24527a}
 .fb-tags{display:flex;gap:5px;justify-content:space-between;font-size:12px;color:#52667c}
 .fb-tags span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -78,7 +78,7 @@ function row(r: BoardRow, long = false, capped = false) {
   const shortTags = tags.split(" · ").slice(0, 3).join(" · ");
   const brokers = r.brokers.map(x => `${x.date} ${x.broker}${x.side} ${Math.abs(x.net)} 張`);
   return `<details class="fb-row" data-stock="${esc(r.code + " " + r.name)}">
-    <summary><b>${stockLink(r.code, r.name)}</b> ${esc(r.code)} · ${esc(r.industry)} · 收 ${r.close}
+    <summary><b>${stockLink(r.code, `${r.name} ${r.code}`)}</b> · ${esc(r.industry)} · 收 ${r.close}
     ${r.futures ? '<span class="fb-mark">個股期</span>' : ""}
     <span class="fb-tags"><span>${esc(shortTags)}</span>${long ? `<strong>停損 ${stopPrice(r.close)}</strong>` : ""}</span>
     ${capped ? `<strong>同產業已有 ${PLAN.perIndustry} 檔，先不加</strong>` : ""}</summary>

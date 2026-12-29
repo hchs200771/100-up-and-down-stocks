@@ -1023,7 +1023,7 @@ if stage_enabled send; then
     fi
     rm -f "$SUMMARY_PROMPT"
   fi
-  # 做多名單前 5 檔深挖（新聞／公告／YouTube／社群）：背景跑、不等它，跑完自己重新發佈
+  # 多空名單做多、偏空各前 5 檔深挖（新聞／公告／YouTube／社群）：背景跑、不等它，跑完自己重新發佈
   bash "$PROJECT_DIR/scripts/start-pick-deepdive.sh" --date "$(market_trading_date)" | tee -a "$LOG_FILE" \
     || log "[warn] pick-deepdive launcher failed"
   # 前 5 名前瞻追蹤（docs/wide-market-scan-conclusion.md）：只更新 data/stock-picks-backtest.json，失敗不影響報告

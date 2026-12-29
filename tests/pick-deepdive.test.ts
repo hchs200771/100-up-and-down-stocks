@@ -3,7 +3,7 @@ import test from "node:test";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
-import { buildPickPrompt, saveSnapshot, selectTopPicks, validateAnalysis, type DeepdiveAnalysis, type DeepdiveSnapshot } from "../scripts/run-pick-deepdive.ts";
+import { buildPickPrompt, reuseCompleted, saveSnapshot, selectBearPicks, selectTopPicks, validateAnalysis, type DeepdiveAnalysis, type DeepdiveSnapshot } from "../scripts/run-pick-deepdive.ts";
 import { renderPickDeepdivePage } from "../scripts/lib/pick-deepdive-page.ts";
 import { renderSubpageNav } from "../scripts/lib/nav.ts";
 
@@ -34,6 +34,31 @@ test("前五檔依做多名單原順序，保留訊號，不重排", () => {
   assert.match(JSON.stringify(selected[1].signals),/接近一年高點/);
   assert.deepEqual(selectTopPicks({long:[]}),[]);
   assert.throws(()=>selectTopPicks({long:[{...long[0],code:"../"}]}),/Invalid pick/);
+});
+
+test("偏空五檔：財報短空優先、可避險名單補滿，不選空不到的", () => {
+  const r = (code: string) => ({ code, name: `公司${code}`, industry: "電子", close: 100, ma20: 105, ma60: 110, money20: 1e8,
+    fromHigh: null, alerts: [], events: [], brokers: [], days: 1, futures: null, reasons: [{ id: "rev_drop", text: "營收衰退" }], confirms: [] });
+  const avoid = ["1", "2", "3", "4", "5", "6", "7"].map(r);
+  const picks = selectBearPicks({ avoid, hedge: ["7", "6", "4", "3", "2"], eventShort: [{ ...r("4"), day: 1, exit: "2026-11-09" }] });
+  assert.deepEqual(picks.map((p) => p.code), ["4", "2", "3", "6", "7"]);
+  assert.deepEqual(picks.map((p) => p.bearType), ["財報短空", "避險", "避險", "避險", "避險"]);
+  assert.ok(picks.every((p) => p.side === "bear"));
+  assert.deepEqual(selectBearPicks({ avoid, hedge: [], eventShort: [] }), []);
+
+  const data = snapshot();
+  data.items.push({ pick: picks[1], status: "complete", analysis: structuredClone(analysis), error: "" });
+  const html = renderPickDeepdivePage(data);
+  assert.ok(html.indexOf("做多 3 檔") < html.indexOf("偏空 1 檔"));
+  assert.match(html, /偏空 1 檔[\s\S]*只適合搭配多單避險[\s\S]*公司2/);
+  assert.ok(!renderPickDeepdivePage(snapshot()).includes("偏空 "), "舊資料的短線清單不可標成偏空");
+});
+
+test("同一交易日已完成的沿用，其他重跑", () => {
+  const old = snapshot(), picks = old.items.map((x) => x.pick);
+  assert.deepEqual(reuseCompleted(picks, old, old.date).map((x) => x.status), ["complete", "pending", "pending"]);
+  assert.ok(reuseCompleted(picks, old, "2026-11-03").every((x) => x.status === "pending"));
+  assert.equal(reuseCompleted([{ ...picks[0], side: "bear" }], old, old.date)[0].status, "pending");
 });
 
 test("builds the real worker prompt offline with trading date and original signals", () => {
