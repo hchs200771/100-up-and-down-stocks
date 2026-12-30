@@ -78431,8 +78431,11 @@
    "chars": 5444,
    "imageHeavy": false
   },
-  "transcript": null,
-  "videoStatus": "等待財報狗／富果整理",
+  "transcript": {
+   "minutes": 38,
+   "chars": 11114
+  },
+  "videoStatus": "ok",
   "deckStatus": "ok",
   "context": {
    "revenue": "2026-11 月營收 296 百萬元，YoY +38%，MoM -4%，累計 YoY +21%，YoY 38%，連3月YoY成長，同期歷史新高，比前三月加速 16pp",
@@ -78489,12 +78492,13 @@
    "subIndustry": "燙金箔",
    "direction": "利多"
   },
+  "analysisError": "sonnet exit 1: ",
   "analyzedAt": "2026-12-29T21:34:51+08:00",
   "model": "sonnet",
   "analyzedEvidence": 1,
   "firstSeen": "2026-12-29T21:32:59+08:00",
-  "state": "partial",
-  "pendingNote": "等待財報狗／富果整理"
+  "state": "done",
+  "pendingNote": ""
  },
  "3311-2026-12-29": {
   "key": "3311-2026-12-29",
