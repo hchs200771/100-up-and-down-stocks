@@ -1,61 +1,61 @@
 {
-  "generatedAt": "2026-12-29T21:33:04+08:00",
-  "tradingDate": "2026-12-29",
+  "generatedAt": "2026-12-31T00:19:19+08:00",
+  "tradingDate": "2026-12-30",
   "margin": {
-    "twseLots": 8497933,
-    "twseAmount": 4185.2,
-    "twsePrevAmount": 4177.3,
-    "dAmount": 7.9,
-    "twseShortLots": 217803,
-    "tpexLots": 1931350,
-    "maintenance": 147.6,
+    "twseLots": 8533190,
+    "twseAmount": 4202.7,
+    "twsePrevAmount": 4185.2,
+    "dAmount": 17.5,
+    "twseShortLots": 211361,
+    "tpexLots": 1948785,
+    "maintenance": 147.9,
     "maintenanceCoverage": {
-      "stocks": 1008,
-      "collateral": 6178
+      "stocks": 1003,
+      "collateral": 6216
     }
   },
   "options": {
-    "dataDate": "2026-12-29",
-    "prevDate": "2026-12-28",
+    "dataDate": "2026-12-30",
+    "prevDate": "2026-12-29",
     "call": {
       "buy": {
-        "lots": 33072,
-        "amount": 14.1,
-        "dLots": 6243,
-        "dAmount": 6.5
+        "lots": 30622,
+        "amount": 13.8,
+        "dLots": -2450,
+        "dAmount": -0.3
       },
       "sell": {
-        "lots": 21355,
-        "amount": 6.1,
-        "dLots": 4275,
-        "dAmount": 2.7
+        "lots": 17226,
+        "amount": 5,
+        "dLots": -4129,
+        "dAmount": -1.1
       }
     },
     "put": {
       "buy": {
-        "lots": 15444,
-        "amount": 4.4,
-        "dLots": 7935,
-        "dAmount": -0.7
+        "lots": 10383,
+        "amount": 4,
+        "dLots": -5061,
+        "dAmount": -0.4
       },
       "sell": {
-        "lots": 14952,
-        "amount": 3.9,
-        "dLots": 7418,
-        "dAmount": -1
+        "lots": 9936,
+        "amount": 3.4,
+        "dLots": -5016,
+        "dAmount": -0.6
       }
     },
     "bull": {
-      "lots": 48024,
-      "dLots": 13661,
-      "amount": 18,
-      "dAmount": 5.5
+      "lots": 40558,
+      "dLots": -7466,
+      "amount": 17.2,
+      "dAmount": -0.9
     },
     "bear": {
-      "lots": 36799,
-      "dLots": 12210,
-      "amount": 10.5,
-      "dAmount": 2
+      "lots": 27609,
+      "dLots": -9190,
+      "amount": 9,
+      "dAmount": -1.5
     }
   }
 }

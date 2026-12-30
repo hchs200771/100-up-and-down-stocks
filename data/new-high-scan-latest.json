@@ -1,65 +1,15 @@
 {
-  "generatedAt": "2026-12-29T13:33:08.531Z",
-  "tradingDate": "2026-12-29",
+  "generatedAt": "2026-12-30T16:19:22.610Z",
+  "tradingDate": "2026-12-30",
   "warnings": [
-    "3 檔在 Yahoo 上的歷史不到 251 個交易日，不判斷：7710、7823、7867"
+    "92 檔的 Yahoo 日線沒有今天或收盤對不上，今天不判斷：1216、2006、2027、2033、2049、2207、2254、2379、2395、2397 等"
   ],
   "universe": {
-    "candidates": 91,
-    "priced": 88
+    "candidates": 93,
+    "priced": 1
   },
-  "signals": [
-    {
-      "code": "8050",
-      "name": "廣積",
-      "market": "tpex",
-      "close": 78.5,
-      "chg": 7.09,
-      "prevHigh": 75.8,
-      "prevHighDate": "2026-12-22",
-      "gap": 4,
-      "stop": 71.43,
-      "risk": 9.01,
-      "ma20": 60.04,
-      "money20": 541,
-      "limitUp": false,
-      "dup": false
-    }
-  ],
-  "others": [
-    {
-      "code": "6146",
-      "name": "耕興",
-      "market": "tpex",
-      "close": 221.5,
-      "chg": 7.26,
-      "prevHigh": 219.61,
-      "prevHighDate": "2026-05-04",
-      "gap": 164,
-      "stop": 206.29,
-      "risk": 6.87,
-      "ma20": 206.63,
-      "money20": 69,
-      "limitUp": false,
-      "dup": false
-    },
-    {
-      "code": "2033",
-      "name": "佳大",
-      "market": "twse",
-      "close": 85.9,
-      "chg": 9.99,
-      "prevHigh": 83.8,
-      "prevHighDate": "2026-11-16",
-      "gap": 30,
-      "stop": 78.22,
-      "risk": 8.94,
-      "ma20": 70.13,
-      "money20": 57,
-      "limitUp": true,
-      "dup": false
-    }
-  ],
+  "signals": [],
+  "others": [],
   "positions": {
     "open": [
       {

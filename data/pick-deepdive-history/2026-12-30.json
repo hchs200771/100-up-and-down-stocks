@@ -1,0 +1,316 @@
+{
+  "date": "2026-12-30",
+  "generatedAt": "2026-12-30T16:27:18.611Z",
+  "items": [
+    {
+      "pick": {
+        "code": "2006",
+        "name": "東和鋼鐵",
+        "side": "long",
+        "close": 91.3,
+        "industry": "鋼鐵工業",
+        "score": 5,
+        "signals": [
+          {
+            "label": "營收核心",
+            "detail": "11 月營收年增 34%，近 24 個月最高",
+            "tone": "pos"
+          },
+          {
+            "label": "營收連三月增",
+            "detail": "11 月營收年增 34%，連續 3 個月比上月多",
+            "tone": "pos"
+          },
+          {
+            "label": "接近一年高點",
+            "detail": "收盤價在近一年最高收盤價的 95% 以上（已還原除權息）。",
+            "tone": "pos"
+          },
+          {
+            "label": "毛利率上升",
+            "detail": "最新一季毛利率高於前一季。",
+            "tone": "pos"
+          },
+          {
+            "label": "營收兩項都中",
+            "detail": "同時符合「營收核心」與「營收連三月增」。",
+            "tone": "pos"
+          }
+        ]
+      },
+      "status": "pending",
+      "analysis": null,
+      "error": ""
+    },
+    {
+      "pick": {
+        "code": "2379",
+        "name": "瑞昱",
+        "side": "long",
+        "close": 917,
+        "industry": "半導體業",
+        "score": 3,
+        "signals": [
+          {
+            "label": "營收核心",
+            "detail": "11 月營收年增 55%，近 24 個月最高",
+            "tone": "pos"
+          },
+          {
+            "label": "接近一年高點",
+            "detail": "收盤價在近一年最高收盤價的 95% 以上（已還原除權息）。",
+            "tone": "pos"
+          },
+          {
+            "label": "毛利率上升",
+            "detail": "最新一季毛利率高於前一季。",
+            "tone": "pos"
+          }
+        ]
+      },
+      "status": "pending",
+      "analysis": null,
+      "error": ""
+    },
+    {
+      "pick": {
+        "code": "4576",
+        "name": "大銀微系統",
+        "side": "long",
+        "close": 303,
+        "industry": "電機機械",
+        "score": 3,
+        "signals": [
+          {
+            "label": "營收核心",
+            "detail": "11 月營收年增 84%，近 24 個月最高",
+            "tone": "pos"
+          },
+          {
+            "label": "接近一年高點",
+            "detail": "收盤價在近一年最高收盤價的 95% 以上（已還原除權息）。",
+            "tone": "pos"
+          },
+          {
+            "label": "毛利率上升",
+            "detail": "最新一季毛利率高於前一季。",
+            "tone": "pos"
+          }
+        ]
+      },
+      "status": "pending",
+      "analysis": null,
+      "error": ""
+    },
+    {
+      "pick": {
+        "code": "5490",
+        "name": "同亨",
+        "side": "long",
+        "close": 57,
+        "industry": "電腦及週邊設備業",
+        "score": 3,
+        "signals": [
+          {
+            "label": "營收連三月增",
+            "detail": "11 月營收年增 57%，連續 3 個月比上月多",
+            "tone": "pos"
+          },
+          {
+            "label": "接近一年高點",
+            "detail": "收盤價在近一年最高收盤價的 95% 以上（已還原除權息）。",
+            "tone": "pos"
+          },
+          {
+            "label": "毛利率上升",
+            "detail": "最新一季毛利率高於前一季。",
+            "tone": "pos"
+          },
+          {
+            "label": "提醒",
+            "detail": "注意股",
+            "tone": "neg"
+          }
+        ]
+      },
+      "status": "pending",
+      "analysis": null,
+      "error": ""
+    },
+    {
+      "pick": {
+        "code": "6782",
+        "name": "視陽",
+        "side": "long",
+        "close": 348,
+        "industry": "生技醫療業",
+        "score": 4,
+        "signals": [
+          {
+            "label": "營收核心",
+            "detail": "11 月營收年增 56%，近 24 個月最高",
+            "tone": "pos"
+          },
+          {
+            "label": "營收連三月增",
+            "detail": "11 月營收年增 56%，連續 3 個月比上月多",
+            "tone": "pos"
+          },
+          {
+            "label": "接近一年高點",
+            "detail": "收盤價在近一年最高收盤價的 95% 以上（已還原除權息）。",
+            "tone": "pos"
+          },
+          {
+            "label": "營收兩項都中",
+            "detail": "同時符合「營收核心」與「營收連三月增」。",
+            "tone": "pos"
+          }
+        ]
+      },
+      "status": "pending",
+      "analysis": null,
+      "error": ""
+    },
+    {
+      "pick": {
+        "code": "5269",
+        "name": "祥碩",
+        "side": "bear",
+        "bearType": "避險",
+        "close": 1180,
+        "ma20": 1185.75,
+        "ma60": 1270.4166666667,
+        "industry": "半導體業",
+        "score": 2,
+        "signals": [
+          {
+            "label": "營收大減",
+            "detail": "11 月營收年減 44%",
+            "tone": "neg"
+          },
+          {
+            "label": "預收訂單大減",
+            "detail": "第三季預收訂單減少幅度排在最多 20%",
+            "tone": "neg"
+          }
+        ]
+      },
+      "status": "pending",
+      "analysis": null,
+      "error": ""
+    },
+    {
+      "pick": {
+        "code": "2458",
+        "name": "義隆",
+        "side": "bear",
+        "bearType": "避險",
+        "close": 95.5,
+        "ma20": 104.795,
+        "ma60": 116.40666666667,
+        "industry": "半導體業",
+        "score": 2,
+        "signals": [
+          {
+            "label": "營收大減",
+            "detail": "11 月營收年減 55%",
+            "tone": "neg"
+          },
+          {
+            "label": "財報墊底",
+            "detail": "第三季獲利退步幅度排在最差 20%",
+            "tone": "neg"
+          }
+        ]
+      },
+      "status": "pending",
+      "analysis": null,
+      "error": ""
+    },
+    {
+      "pick": {
+        "code": "2498",
+        "name": "宏達電",
+        "side": "bear",
+        "bearType": "避險",
+        "close": 32.15,
+        "ma20": 32.63,
+        "ma60": 35.689166666667,
+        "industry": "通信網路業",
+        "score": 2,
+        "signals": [
+          {
+            "label": "營收大減",
+            "detail": "11 月營收年減 24%",
+            "tone": "neg"
+          },
+          {
+            "label": "財報墊底",
+            "detail": "第三季獲利退步幅度排在最差 20%",
+            "tone": "neg"
+          }
+        ]
+      },
+      "status": "pending",
+      "analysis": null,
+      "error": ""
+    },
+    {
+      "pick": {
+        "code": "2915",
+        "name": "潤泰全",
+        "side": "bear",
+        "bearType": "避險",
+        "close": 48.85,
+        "ma20": 49.2625,
+        "ma60": 53.489166666667,
+        "industry": "貿易百貨",
+        "score": 2,
+        "signals": [
+          {
+            "label": "營收大減",
+            "detail": "11 月營收年減 37%",
+            "tone": "neg"
+          },
+          {
+            "label": "預收訂單大減",
+            "detail": "第三季預收訂單減少幅度排在最多 20%",
+            "tone": "neg"
+          }
+        ]
+      },
+      "status": "pending",
+      "analysis": null,
+      "error": ""
+    },
+    {
+      "pick": {
+        "code": "1722",
+        "name": "台肥",
+        "side": "bear",
+        "bearType": "避險",
+        "close": 35.15,
+        "ma20": 35.915,
+        "ma60": 38.61,
+        "industry": "化學工業",
+        "score": 2,
+        "signals": [
+          {
+            "label": "財報墊底",
+            "detail": "第三季獲利退步幅度排在最差 20%",
+            "tone": "neg"
+          },
+          {
+            "label": "預收訂單大減",
+            "detail": "第三季預收訂單減少幅度排在最多 20%",
+            "tone": "neg"
+          }
+        ]
+      },
+      "status": "pending",
+      "analysis": null,
+      "error": ""
+    }
+  ]
+}
