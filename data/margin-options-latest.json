@@ -1,61 +1,18 @@
 {
-  "generatedAt": "2026-12-31T00:19:19+08:00",
-  "tradingDate": "2026-12-30",
+  "generatedAt": "2027-01-01T07:30:35+08:00",
+  "tradingDate": "2026-12-31",
   "margin": {
-    "twseLots": 8533190,
-    "twseAmount": 4202.7,
-    "twsePrevAmount": 4185.2,
-    "dAmount": 17.5,
-    "twseShortLots": 211361,
-    "tpexLots": 1948785,
-    "maintenance": 147.9,
+    "twseLots": 8546814,
+    "twseAmount": 4218.8,
+    "twsePrevAmount": 4202.7,
+    "dAmount": 16.1,
+    "twseShortLots": 211291,
+    "tpexLots": 1953891,
+    "maintenance": 148,
     "maintenanceCoverage": {
-      "stocks": 1003,
-      "collateral": 6216
+      "stocks": 1006,
+      "collateral": 6244
     }
   },
-  "options": {
-    "dataDate": "2026-12-30",
-    "prevDate": "2026-12-29",
-    "call": {
-      "buy": {
-        "lots": 30622,
-        "amount": 13.8,
-        "dLots": -2450,
-        "dAmount": -0.3
-      },
-      "sell": {
-        "lots": 17226,
-        "amount": 5,
-        "dLots": -4129,
-        "dAmount": -1.1
-      }
-    },
-    "put": {
-      "buy": {
-        "lots": 10383,
-        "amount": 4,
-        "dLots": -5061,
-        "dAmount": -0.4
-      },
-      "sell": {
-        "lots": 9936,
-        "amount": 3.4,
-        "dLots": -5016,
-        "dAmount": -0.6
-      }
-    },
-    "bull": {
-      "lots": 40558,
-      "dLots": -7466,
-      "amount": 17.2,
-      "dAmount": -0.9
-    },
-    "bear": {
-      "lots": 27609,
-      "dLots": -9190,
-      "amount": 9,
-      "dAmount": -1.5
-    }
-  }
+  "options": null
 }

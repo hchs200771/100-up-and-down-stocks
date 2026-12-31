@@ -1,20 +1,60 @@
 {
-  "generatedAt": "2026-12-30T16:19:28.298Z",
-  "tradingDate": "2026-12-30",
+  "generatedAt": "2026-12-31T23:29:59.895Z",
+  "tradingDate": "2026-12-31",
   "regime": null,
   "warnings": [
+    "期貨標的清單抓取失敗，沿用 2026-12-30 的版本",
+    "期貨成交量抓取失敗（futDataDown HTTP 403），沿用上次結果",
     "Yahoo 加權指數沒有今天的資料，盤勢濾網無法判斷，今天的訊號不列入紙上部位",
-    "1 檔上市（或在 Yahoo 上的歷史）不到 130 個交易日，不判斷：3718",
-    "196 檔的 Yahoo 日線沒有今天或收盤對不上，今天不判斷：1101、1102、1216、1301、1303、1312、1314、1326、1402、1477 等"
+    "1 檔上市（或在 Yahoo 上的歷史）不到 130 個交易日，不判斷：3718"
   ],
   "universe": {
     "listed": 249,
     "liquid": 197,
     "minFutVolume": 50,
-    "priced": 0
+    "priced": 196
   },
-  "signals": [],
-  "watch": [],
+  "signals": [
+    {
+      "code": "1477",
+      "name": "聚陽",
+      "market": "twse",
+      "close": 285.5,
+      "futVol": 624,
+      "margin": "13.50%",
+      "small": true,
+      "adr": 4.6,
+      "stop": 277.11,
+      "risk": 2.94,
+      "riskPerContract": 16780,
+      "mom": 49,
+      "supports": [
+        "EMA9"
+      ],
+      "dup": false
+    }
+  ],
+  "watch": [
+    {
+      "code": "2395",
+      "name": "研華",
+      "market": "twse",
+      "close": 801,
+      "futVol": 110,
+      "margin": "13.50%",
+      "small": false,
+      "adr": 6.2,
+      "mom": 66,
+      "pullback": 6.1,
+      "near": [
+        {
+          "name": "EMA9",
+          "price": 792.36,
+          "dist": 1.1
+        }
+      ]
+    }
+  ],
   "positions": {
     "open": [],
     "closed": [

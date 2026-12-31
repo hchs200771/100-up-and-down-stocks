@@ -1,13 +1,53 @@
 {
-  "date": "2026-12-30",
-  "generatedAt": "2026-12-30T17:09:23.485Z",
+  "date": "2026-12-31",
+  "generatedAt": "2026-12-31T23:36:54.452Z",
   "items": [
+    {
+      "pick": {
+        "code": "2049",
+        "name": "上銀",
+        "side": "long",
+        "close": 396.5,
+        "industry": "電機機械",
+        "score": 5,
+        "signals": [
+          {
+            "label": "營收核心",
+            "detail": "11 月營收年增 33%，近 24 個月最高",
+            "tone": "pos"
+          },
+          {
+            "label": "營收連三月增",
+            "detail": "11 月營收年增 33%，連續 3 個月比上月多",
+            "tone": "pos"
+          },
+          {
+            "label": "接近一年高點",
+            "detail": "收盤價在近一年最高收盤價的 95% 以上（已還原除權息）。",
+            "tone": "pos"
+          },
+          {
+            "label": "毛利率上升",
+            "detail": "最新一季毛利率高於前一季。",
+            "tone": "pos"
+          },
+          {
+            "label": "營收兩項都中",
+            "detail": "同時符合「營收核心」與「營收連三月增」。",
+            "tone": "pos"
+          }
+        ]
+      },
+      "status": "pending",
+      "analysis": null,
+      "error": ""
+    },
     {
       "pick": {
         "code": "2006",
         "name": "東和鋼鐵",
         "side": "long",
-        "close": 91.3,
+        "close": 90.9,
         "industry": "鋼鐵工業",
         "score": 5,
         "signals": [
@@ -38,111 +78,8 @@
           }
         ]
       },
-      "status": "complete",
-      "analysis": {
-        "catalysts": [
-          {
-            "date": "2026-10-30",
-            "event": "公司董事會通過 2026 年第三季合併財務報告。",
-            "sourceType": "公告",
-            "source": "東和鋼鐵董事會決議",
-            "url": "https://www.tunghosteel.com/investors/resolution"
-          },
-          {
-            "date": "2026-12-08",
-            "event": "媒體轉述公司法說：前 11 月型鋼接單量年增 21.6%，但鋼筋接單量年減約 14%，價格較難反映成本。",
-            "sourceType": "新聞",
-            "source": "MoneyDJ 理財網",
-            "url": "https://tw.stock.yahoo.com/news/ai-%E5%8D%8A%E5%B0%8E%E9%AB%94%E9%9C%80%E6%B1%82%E5%BB%B6%E7%BA%8C-%E6%9D%B1%E9%8B%BC%E7%9C%8B%E5%A5%BD%E6%9C%AA%E4%BE%861-2%E5%AD%A3%E9%8B%BC%E6%A7%8B%E8%A1%A8%E7%8F%BE-082900504.html"
-          },
-          {
-            "date": "2026-12-22",
-            "event": "媒體報導型鋼接單成長與鋼筋需求疲弱並存，並引述產業人士認為中國鋼材出口仍對國際市場造成價格競爭壓力。",
-            "sourceType": "新聞",
-            "source": "民報",
-            "url": "https://www.peoplenews.tw/articles/economic-news/74424"
-          },
-          {
-            "date": "2026-12-29",
-            "event": "媒體報導 2027 年 1 月上半月 H 型鋼每噸調漲 500 元，為連續第七次漲盤；獲利延續仍須觀察廢鋼成本與進口競爭。",
-            "sourceType": "新聞",
-            "source": "CMoney 權知道",
-            "url": "https://cmnews.com.tw/article/newsyoudeservetoknow-0de47640-0310-11f2-9c4c-9493447d932e"
-          },
-          {
-            "date": "2026-12-28",
-            "event": "影片標題與摘要討論 H 型鋼漲價及鋼材競爭；搜尋顯示發布日為 12 月 28 日，但標題標示 20261229。未觀看影片或取得逐字稿。",
-            "sourceType": "YouTube",
-            "source": "USTV 非凡電視",
-            "url": "https://www.youtube.com/watch?v=gjPkzz8XHwo"
-          }
-        ],
-        "shortTerm": "1–4 週重點是已報導的 2027 年 1 月上半月 H 型鋼漲價能否順利反映在訂單與出貨。若漲價落實且廢鋼成本受控，價差可能支撐市場預期；這是推論，並非已實現的獲利。反向證據是鋼筋接單年減、成本轉嫁困難，加上中國鋼材出口競爭，營收增長不代表所有產品同步改善。來源：https://cmnews.com.tw/article/newsyoudeservetoknow-0de47640-0310-11f2-9c4c-9493447d932e 、https://www.peoplenews.tw/articles/economic-news/74424",
-        "longTerm": "1–4 季觀察科技廠房建設能否持續轉為型鋼及鋼構訂單、出貨與獲利。型鋼前 11 月接單年增 21.6% 有利延續，但鋼筋接單同期年減約 14% 是與整體營收強勢相反的具體證據；房市疲弱、進口競爭或原料成本上升均可能抵銷產品組合改善。營收並不等於獲利，第三季毛利率較前季上升的輸入訊號，本次未完成兩季原始數字交叉核對。來源：https://tw.stock.yahoo.com/news/ai-%E5%8D%8A%E5%B0%8E%E9%AB%94%E9%9C%80%E6%B1%82%E5%BB%B6%E7%BA%8C-%E6%9D%B1%E9%8B%BC%E7%9C%8B%E5%A5%BD%E6%9C%AA%E4%BE%861-2%E5%AD%A3%E9%8B%BC%E6%A7%8B%E8%A1%A8%E7%8F%BE-082900504.html 、https://www.tunghosteel.com/investors/resolution",
-        "expectedRange": {
-          "band": "約 -7.9% 至 +7.9%",
-          "basis": "以 Investing.com 東和鋼鐵 2026-11-30 至 2026-12-30 的 22 個調整後收盤價計算 21 筆逐日簡單報酬，樣本標準差約 1.765%，乘以 √20 約為 7.9%。該期間頁面調整後收盤與收盤相同；使用調整後價格處理除權息及分割。此為以截至日收盤價為基準的約 20 交易日歷史 ±1σ 波動尺度，不是保證、機率承諾或目標價；樣本短，未來波動及報價可能不同。",
-          "urls": [
-            "https://hk.investing.com/equities/tung-ho-steel-historical-data"
-          ]
-        },
-        "pricedIn": [
-          "可觀察事實：股價由 2026-12-01 收盤 85 元升至 12-30 的 91.3 元，約上漲 7.4%；推論市場可能已反映部分營收與型鋼利多，但無法量化反映程度。https://hk.investing.com/equities/tung-ho-steel-historical-data",
-          "可觀察事實：媒體報導 2026-12-28 三大法人合計買超 1,532 張；這只能證明當日買賣方向，不能證明後續買盤或所有利多已反映。https://cmnews.com.tw/article/newsyoudeservetoknow-0de47640-0310-11f2-9c4c-9493447d932e"
-        ],
-        "notPricedIn": [
-          "2026-12-29 媒體已報導 2027 年 1 月上半月型鋼漲價；實際接單、出貨及利差尚待後續揭露，沒有足夠證據判定這些結果是否尚未反映。https://cmnews.com.tw/article/newsyoudeservetoknow-0de47640-0310-11f2-9c4c-9493447d932e",
-          "2026-12-22 報導已指出鋼筋需求疲弱及中國出口競爭；其後續對毛利的影響尚不確定，也無法判定風險已反映多少。https://www.peoplenews.tw/articles/economic-news/74424"
-        ],
-        "horizonFit": {
-          "kind": "兩者",
-          "reason": "短線有已報導的型鋼漲價，未來數季有科技廠房訂單支撐，但均須持續驗證出貨、成本與鋼筋需求。"
-        },
-        "positioning": "偏多觀察，等待漲價落實與後續營收、毛利驗證；近期股價已有漲幅，且鋼筋需求弱於型鋼，入選 5 項條件僅反映歷史群體表現，不保證個股上漲。非個人化投資建議。",
-        "invalidation": [
-          "後續收盤跌破 85.9 元，即 2026-12-16 收盤價，顯示近期自該價位上升的走勢轉弱；這是觀察條件，不保證支撐有效。https://hk.investing.com/equities/tung-ho-steel-historical-data",
-          "2027 年 1 月上半月若公司或可靠報導證實原先報導的 H 型鋼漲價未能實施或被撤回，將削弱短線漲價論點。https://cmnews.com.tw/article/newsyoudeservetoknow-0de47640-0310-11f2-9c4c-9493447d932e",
-          "2027 年第一季結束後可查得的公司公告或法說若顯示型鋼接單轉弱、鋼筋需求惡化未獲型鋼及鋼構抵銷，或毛利率持續下滑，應重新評估多方論點。https://www.tunghosteel.com/investors/resolution"
-        ],
-        "sentiment": "搜尋樣本有限：近期 YouTube 摘要偏向型鋼漲價題材，較早的 PTT 財報討論有正面評價，也有質疑；不足以判定整體市場熱度或方向，影片未觀看且未取得逐字稿。",
-        "sourceCoverage": [
-          {
-            "sourceType": "公告",
-            "status": "找到",
-            "note": "查詢「東和鋼鐵 2006 2026 12 法說 公告 營收」及公司 IR，找到公司 2026-10-30 董事會通過第三季財報的原文；未取得可核實的近期月營收公告原文。"
-          },
-          {
-            "sourceType": "新聞",
-            "status": "找到",
-            "note": "查詢「東和鋼鐵 2006 2026 12 新聞 鋼鐵」，找到 12 月法說轉述、產業競爭與漲價報導；媒體分析和公司原始揭露分開使用。"
-          },
-          {
-            "sourceType": "YouTube",
-            "status": "找到",
-            "note": "查詢「東和鋼鐵 2026 12月 site:youtube.com 股票」，找到非凡電視近期影片；僅取得標題及摘要，未觀看或取得逐字稿，搜尋發布日期與標題日期不一致。"
-          },
-          {
-            "sourceType": "Threads",
-            "status": "查無結果",
-            "note": "查詢「site:threads.com 東和鋼鐵 2006」，未取得可核實的相關公開貼文；不代表平台沒有討論。"
-          },
-          {
-            "sourceType": "PTT",
-            "status": "找到",
-            "note": "查詢「site:ptt.cc 東和鋼鐵 2006 2026」，搜尋摘要找到 10 月第三季財報討論及 12 月指數候補資訊；部分原頁無法開啟，僅依搜尋摘要描述。"
-          },
-          {
-            "sourceType": "Dcard",
-            "status": "查無結果",
-            "note": "查詢「site:dcard.tw 東和鋼鐵 股票 2026」，未取得可核實的相關公開結果；不代表沒有討論。"
-          },
-          {
-            "sourceType": "Mobile01",
-            "status": "找到",
-            "note": "查詢「site:mobile01.com 東和鋼鐵 股票」，找到較早的個股及 ETF 成分股相關貼文，但未找到足以判斷近期個股情緒的樣本。"
-          }
-        ]
-      },
+      "status": "pending",
+      "analysis": null,
       "error": ""
     },
     {
@@ -150,7 +87,7 @@
         "code": "2379",
         "name": "瑞昱",
         "side": "long",
-        "close": 917,
+        "close": 959,
         "industry": "半導體業",
         "score": 3,
         "signals": [
@@ -171,111 +108,8 @@
           }
         ]
       },
-      "status": "complete",
-      "analysis": {
-        "catalysts": [
-          {
-            "date": "2026-11",
-            "event": "公司公布11月營收137.81億元，年增55.15%；前11月累計營收年增20.19%。公司頁面列示營收月份，未列本筆資料的發布日。",
-            "sourceType": "公告",
-            "source": "瑞昱投資人關係",
-            "url": "https://www.realtek.com/InvestorRelations/MonthlyRevenues?lang=en-US&menu_id=459"
-          },
-          {
-            "date": "2026-10-29",
-            "event": "法說整理顯示第三季毛利率47.4%，較第二季上升0.4個百分點，但較去年同期下降約2.3個百分點；存貨週轉天數由107天升至136天。管理層表示備貨與供應鏈不確定性有關。",
-            "sourceType": "新聞",
-            "source": "財報狗，瑞昱法說會整理",
-            "url": "https://statementdog.com/analysis/2379/earnings-calls/364"
-          },
-          {
-            "date": "2026-12-30",
-            "event": "媒體報導法人預期2027年第一季營收季增逾一成，並引述FactSet調查的分析師目標價中位數為840元；這些是市場預期，並非公司財測。",
-            "sourceType": "新聞",
-            "source": "FTNN新聞網",
-            "url": "https://tw.stock.yahoo.com/news/%E7%9B%AE%E6%A8%99%E5%83%B9%E6%9C%80%E9%AB%98%E5%96%8A%E5%88%B01-010%E5%85%83-%E7%B6%B2%E9%80%9Aic%E5%A4%A7%E5%BB%A0-%E6%98%8E%E5%B9%B4q1%E7%87%9F%E6%94%B6%E4%BC%B0%E5%AD%A3%E5%A2%9E%E9%80%BE1%E6%88%90-%E7%8D%B2%E5%88%A9%E5%90%8C%E6%AD%A5%E6%88%90%E9%95%B7-152000897.html"
-          },
-          {
-            "date": "2026-12-28",
-            "event": "媒體報導瑞昱當日收盤890元、上漲7.23%，並將買盤與網通規格升級等題材連結；題材對買盤的影響屬媒體解讀。",
-            "sourceType": "新聞",
-            "source": "產業大帝國",
-            "url": "https://www.industry-web.com/news/detail?id=b4bc759047144ee49b2c331f49770cfd"
-          },
-          {
-            "date": "2026-12-30",
-            "event": "PTT盤中閒聊有使用者對瑞昱表達看漲至1,000元的看法，屬個人意見。",
-            "sourceType": "社群",
-            "source": "PTT Stock板",
-            "url": "https://www.ptt.cc/bbs/Stock/M.1798590603.A.6E9.html"
-          }
-        ],
-        "shortTerm": "未來1–4週，重點是12月營收能否延續成長：11月年增55.15%提供動能，但單月增幅可能受基期與出貨時點影響，不能直接外推。若營收低於市場期待，近期快速上漲後可能面臨獲利了結；若持續強勁則可能支撐信心，兩者均為推論。公司營收資料：https://www.realtek.com/InvestorRelations/MonthlyRevenues?lang=en-US&menu_id=459",
-        "longTerm": "未來1–4季，Wi-Fi與高速乙太網路規格升級可能提高產品單價，帶動營收與產品組合；但PC需求疲弱、供應鏈成本及存貨去化可能抵銷效益，實際貢獻仍待財報驗證。第三季毛利率雖季升，卻低於去年同期，與單看季增的多頭解讀相反：https://statementdog.com/analysis/2379/earnings-calls/364",
-        "expectedRange": {
-          "band": "資料不足，無法估算",
-          "basis": "雖找到截至2026-12-30的收盤價及52週高低，但本次未取得可核對的至少21筆連續每日收盤價，無法計算至少20筆日報酬及其標準差，也無法可靠處理2026-09-08除息後的還原序列。因此不以高低價或其他股票波動冒充約20交易日的統計預期。",
-          "urls": [
-            "https://finance.whoops.com.tw/quote/2379.TW",
-            "https://twmarketdata.com/zh-TW/stock/2379"
-          ]
-        },
-        "pricedIn": [
-          "可觀察事實：2026-12-28收890元，12-30收917元，兩個交易日上漲約3.0%；12-28當日已漲7.23%。推論：市場可能已反映部分成長題材，但無法量化反映程度。https://www.industry-web.com/news/detail?id=b4bc759047144ee49b2c331f49770cfd https://finance.whoops.com.tw/quote/2379.TW",
-          "可觀察事實：12-30收盤917元，高於媒體報導的FactSet分析師目標價中位數840元。這顯示股價已超過該項市場預估，但不代表股價一定高估或所有利多均已反映。https://tw.stock.yahoo.com/news/%E7%9B%AE%E6%A8%99%E5%83%B9%E6%9C%80%E9%AB%98%E5%96%8A%E5%88%B01-010%E5%85%83-%E7%B6%B2%E9%80%9Aic%E5%A4%A7%E5%BB%A0-%E6%98%8E%E5%B9%B4q1%E7%87%9F%E6%94%B6%E4%BC%B0%E5%AD%A3%E5%A2%9E%E9%80%BE1%E6%88%90-%E7%8D%B2%E5%88%A9%E5%90%8C%E6%AD%A5%E6%88%90%E9%95%B7-152000897.html"
-        ],
-        "notPricedIn": [
-          "2027年第一季營收季增逾一成已有媒體報導法人預期；實際結果及其與市場共識的差距尚未知，無法判定股價是否充分反映。https://tw.stock.yahoo.com/news/%E7%9B%AE%E6%A8%99%E5%83%B9%E6%9C%80%E9%AB%98%E5%96%8A%E5%88%B01-010%E5%85%83-%E7%B6%B2%E9%80%9Aic%E5%A4%A7%E5%BB%A0-%E6%98%8E%E5%B9%B4q1%E7%87%9F%E6%94%B6%E4%BC%B0%E5%AD%A3%E5%A2%9E%E9%80%BE1%E6%88%90-%E7%8D%B2%E5%88%A9%E5%90%8C%E6%AD%A5%E6%88%90%E9%95%B7-152000897.html",
-          "第三季存貨週轉天數升至136天與毛利率年減是已公開的風險；後續是否惡化及市場反映程度均無法確定。https://statementdog.com/analysis/2379/earnings-calls/364"
-        ],
-        "horizonFit": {
-          "kind": "長線",
-          "reason": "產品升級需數季財報驗證，短線股價已快速上漲且對營收預期敏感。"
-        },
-        "positioning": "中立觀察：營收動能與產品升級值得追蹤，但近期漲幅、毛利率年減及存貨增加使追價風險提高；等待後續營收與獲利驗證。非個人化投資建議。",
-        "invalidation": [
-          "後續公布2026年12月營收時，若營收低於約101億元，將低於2026-12-29市場資料所估達成第四季營收共識所需的單月金額，削弱近期成長論點；該門檻是分析師共識推算，並非公司財測。https://toalpha.tw/stock/2379/revenue/forecast",
-          "2026年第四季財報公布時，若毛利率低於第三季47.4%，或存貨週轉天數繼續高於136天，將削弱獲利改善與庫存可控的論點。https://statementdog.com/analysis/2379/earnings-calls/364"
-        ],
-        "sentiment": "可見樣本有限：PTT有個別看漲留言；YouTube搜尋找到較早的估值分析，摘要偏審慎，未觀看影片或取得逐字稿，無法據此判斷整體社群熱度與方向。",
-        "sourceCoverage": [
-          {
-            "sourceType": "公告",
-            "status": "找到",
-            "note": "以「瑞昱 2026 11 月營收」搜尋，找到公司IR月營收表與第三季財報；月營收表未標示單筆發布日。"
-          },
-          {
-            "sourceType": "新聞",
-            "status": "找到",
-            "note": "以「瑞昱 2026 12 營收 網通 股價」搜尋，找到12月28日股價報導及12月30日法人預期報導。"
-          },
-          {
-            "sourceType": "YouTube",
-            "status": "找到",
-            "note": "搜尋瑞昱、2379及2026年影片，找到第三季獲利與估值影片，搜尋結果僅顯示約兩個月前及摘要；未觀看、未取得逐字稿，且未確認精確發布日與頻道，未列為催化。https://www.youtube.com/watch?v=3AndfKCfack"
-          },
-          {
-            "sourceType": "Threads",
-            "status": "查無結果",
-            "note": "以瑞昱、2379、2026及threads.com／threads.net搜尋，未找到可核實且符合截止日的相關貼文；不代表沒有討論。"
-          },
-          {
-            "sourceType": "PTT",
-            "status": "找到",
-            "note": "以「瑞昱 2026 site:ptt.cc/bbs/Stock」搜尋，找到12月30日盤中閒聊的個別留言；樣本不能代表整體投資人。"
-          },
-          {
-            "sourceType": "Dcard",
-            "status": "查無結果",
-            "note": "以「瑞昱 2026 股票 site:dcard.tw」搜尋，未找到可核實且符合截止日的相關貼文；搜尋未涵蓋未索引內容。"
-          },
-          {
-            "sourceType": "Mobile01",
-            "status": "查無結果",
-            "note": "以「瑞昱 2026 股價 site:mobile01.com」搜尋，未找到可核實且符合截止日的相關討論；搜尋未涵蓋未索引內容。"
-          }
-        ]
-      },
+      "status": "pending",
+      "analysis": null,
       "error": ""
     },
     {
@@ -283,7 +117,7 @@
         "code": "4576",
         "name": "大銀微系統",
         "side": "long",
-        "close": 303,
+        "close": 317.5,
         "industry": "電機機械",
         "score": 3,
         "signals": [
@@ -304,118 +138,22 @@
           }
         ]
       },
-      "status": "complete",
-      "analysis": {
-        "catalysts": [
-          {
-            "date": "2026-11-11",
-            "event": "媒體報導第三季毛利率為 42.4%，較第二季的 37.1% 上升；公司預期第四季及 2027 年毛利率約為 40%，實際仍受產品組合影響。這項展望也顯示第三季高毛利率未必持續上升。",
-            "sourceType": "新聞",
-            "source": "優分析",
-            "url": "https://uanalyze.com.tw/articles/6874359147"
-          },
-          {
-            "date": "2026-12-24",
-            "event": "作者觀察大銀微系統 288 至 321 元的震盪區間，並認為後續有機會走高；這是個人技術分析，並非公司預測。",
-            "sourceType": "社群",
-            "source": "Dcard／哈利玻棒",
-            "url": "https://www.dcard.tw/@harry992330/post/262637389"
-          },
-          {
-            "date": "2026-12-18",
-            "event": "PTT 轉載機器人概念股走強的新聞，留言中亦有對族群高本益比的疑慮；討論不代表公司已取得新增機器人訂單。",
-            "sourceType": "社群",
-            "source": "PTT Stock 看板",
-            "url": "https://www.ptt.cc/bbs/Stock/M.1797564186.A.31D.html"
-          },
-          {
-            "date": "",
-            "event": "影片摘要討論第三季毛利率、矽光子檢測與擴產，搜尋結果僅顯示約三週前發布，確切日期未確認；僅取得摘要，未觀看影片或取得逐字稿。",
-            "sourceType": "YouTube",
-            "source": "價值股雷達",
-            "url": "https://www.youtube.com/watch?v=clhclVeUerY"
-          }
-        ],
-        "shortTerm": "未來 1–4 週，市場可能持續對照月營收與高階定位平台出貨能否維持成長；11 月營收年增約 84% 支持需求強勁，但單月成長不保證後續獲利。股價由 11 月 30 日的 191 元升至 12 月 30 日的 303 元，短期漲幅已大，若後續營收或訂單不如期待，推論可能引發獲利了結。公司對第四季毛利率的展望約 40%，低於第三季的 42.4%，是與毛利率持續上升想像相反的證據。https://statementdog.com/analysis/4576/monthly-revenue https://stock.luvai.net/stock/4576/history https://uanalyze.com.tw/articles/6874359147",
-        "longTerm": "未來 1–4 季，高階定位平台出貨與規模經濟若持續，推論可支撐營收與獲利；但公司所述第二階段擴產預計於 2027 年 2 月底至 3 月中完成，仍受工程師人力與料件供應限制，進度或產品組合不如預期可能壓低成長與毛利率。公司約 40% 的毛利率展望是目標，並非保證。https://uanalyze.com.tw/articles/6874359147",
-        "expectedRange": {
-          "band": "資料不足，無法估算",
-          "basis": "已找到大銀微系統歷史價格來源，但本次未取得並核對截至 2026-12-30 至少 21 個連續交易日的完整收盤價，因此缺少計算至少 20 個每日報酬率標準差所需的可靠樣本。該來源價格未還原除權息；若採用跨除權息或分割期間的資料，須先調整價格再計算 σ × √20。無法以區間高低價代替統計預期。",
-          "urls": [
-            "https://stock.luvai.net/stock/4576/history"
-          ]
-        },
-        "pricedIn": [
-          "可觀察事實：股價由 2026-11-30 的 191 元升至 2026-12-30 的 303 元，上漲約 58.6%。推論：市場可能已反映部分營收成長與題材期待，但無法從漲幅量化已反映比例。https://stock.luvai.net/stock/4576/history",
-          "可觀察事實：2026-12-30 報價頁顯示本益比約 62.55 倍，估值對獲利持續成長有較高要求；這不代表能確認未來成長已完全反映。https://tw.stock.yahoo.com/quote/4576.TW/income-statement"
-        ],
-        "notPricedIn": [
-          "2027 年第二階段擴產是否如期完成、實際出貨與毛利率表現尚待驗證；缺少可量化的市場一致預期，無法判定相關結果是否已反映。https://uanalyze.com.tw/articles/6874359147",
-          "11 月營收年增約 84% 是已公開的歷史事實；未取得足以衡量市場對後續月營收預期的資料，無法判定後續成長或放緩是否已反映。https://statementdog.com/analysis/4576/monthly-revenue"
-        ],
-        "horizonFit": {
-          "kind": "長線",
-          "reason": "擴產與高階產品出貨可在未來數季持續驗證，但近期漲幅大且毛利率未必續升，短線風險較高。"
-        },
-        "positioning": "中立觀察，等待後續營收、毛利率與擴產進度驗證；營收動能及季毛利率改善有支持，但近期漲幅與公司約 40% 的毛利率展望限制追價理由。非個人化投資建議。",
-        "invalidation": [
-          "若股價收盤跌破 288 元，代表跌破 Dcard 作者於 2026-12-24 指出的近期大量區低緣，需重新評估短線強勢；這是觀察價位，不保證具有支撐效果。https://www.dcard.tw/@harry992330/post/262637389",
-          "待 2026 年第四季財報公布時，若毛利率明顯低於公司約 40% 的展望，應重新評估高階產品組合及獲利延續性；確切公布日期尚未查證。https://uanalyze.com.tw/articles/6874359147",
-          "若公司在原預計的 2027 年 3 月中旬前後公告第二階段擴產明顯延後，應重新評估產能與出貨成長假設。https://uanalyze.com.tw/articles/6874359147"
-        ],
-        "sentiment": "可取得的 YouTube 摘要與 Dcard 討論偏向成長或走勢正面，PTT 轉載題材新聞下亦有估值疑慮；樣本有限，無法判斷整體市場熱度或情緒。",
-        "sourceCoverage": [
-          {
-            "sourceType": "公告",
-            "status": "找到",
-            "note": "以「4576 大銀微系統 2026 12 法說 營收」及公司投資人專區搜尋，找到 12 月 7 日重大訊息的第三方轉載與公司法說資訊；未取得該重大訊息可直接核實的 MOPS 原文網址，故未列為催化原文。"
-          },
-          {
-            "sourceType": "新聞",
-            "status": "找到",
-            "note": "以公司代號、名稱、2026 年 12 月及營收／法說搜尋，找到優分析 11 月 11 日法說報導；12 月報導搜尋摘要可見，但部分原文無法開啟。"
-          },
-          {
-            "sourceType": "YouTube",
-            "status": "找到",
-            "note": "搜尋「4576 大銀微系統 YouTube 2026」找到近期影片；僅取得搜尋摘要，頁面無法開啟，未觀看影片或取得逐字稿，確切發布日期未確認。"
-          },
-          {
-            "sourceType": "Threads",
-            "status": "查無結果",
-            "note": "搜尋 Threads 網域搭配「大銀微系統」及「4576」未找到符合條件的可核實貼文；不代表沒有討論。"
-          },
-          {
-            "sourceType": "PTT",
-            "status": "找到",
-            "note": "搜尋 PTT 網域搭配「4576 大銀 2026」，找到 12 月 18 日 Stock 看板轉載與部分留言的搜尋摘要；原頁本次無法開啟。"
-          },
-          {
-            "sourceType": "Dcard",
-            "status": "找到",
-            "note": "搜尋 Dcard 網域搭配公司名稱及代號，找到 12 月 24 日的個股技術觀察；作者觀點不等於公司揭露。"
-          },
-          {
-            "sourceType": "Mobile01",
-            "status": "找到",
-            "note": "搜尋 Mobile01 網域搭配公司名稱及股票，找到多年以前的上銀討論串提及大銀微系統，但未找到截止日前近 30 日的相關討論；舊文不作近期催化。"
-          }
-        ]
-      },
+      "status": "pending",
+      "analysis": null,
       "error": ""
     },
     {
       "pick": {
-        "code": "5490",
-        "name": "同亨",
+        "code": "6108",
+        "name": "競國",
         "side": "long",
-        "close": 57,
-        "industry": "電腦及週邊設備業",
+        "close": 53.2,
+        "industry": "電子零組件業",
         "score": 3,
         "signals": [
           {
-            "label": "營收連三月增",
-            "detail": "11 月營收年增 57%，連續 3 個月比上月多",
+            "label": "營收核心",
+            "detail": "11 月營收年增 189%，近 24 個月最高",
             "tone": "pos"
           },
           {
@@ -427,264 +165,11 @@
             "label": "毛利率上升",
             "detail": "最新一季毛利率高於前一季。",
             "tone": "pos"
-          },
-          {
-            "label": "提醒",
-            "detail": "注意股",
-            "tone": "neg"
           }
         ]
       },
-      "status": "complete",
-      "analysis": {
-        "catalysts": [
-          {
-            "date": "2026-12-02",
-            "event": "11 月營收 2.22008 億元，月增 50.70%、年增 56.97%；媒體轉載公司營收資料。",
-            "sourceType": "新聞",
-            "source": "MoneyDJ",
-            "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=b604f545-6b72-40b8-bb5f-d812036bc68f&c=MB00"
-          },
-          {
-            "date": "2026-12-16",
-            "event": "公司法說簡報顯示，前三季營收年增 14%、營業淨利年增 31%；前三季毛利率 44.7%，低於去年同期 45.2%。稅後淨利成長包含營業外收益。",
-            "sourceType": "公告",
-            "source": "同亨科技法說簡報，公開資訊觀測站",
-            "url": "https://mopsov.twse.com.tw/nas/STR/549020261216M001.pdf"
-          },
-          {
-            "date": "2026-12-16",
-            "event": "媒體報導法說會內容：公司看好支付設備換機需求，但記憶體等零組件成本上升；PQC 產品毛利及營收貢獻難以單獨區分。",
-            "sourceType": "新聞",
-            "source": "時報資訊",
-            "url": "https://www.nstock.tw/news/article_c?id=20261216-093009300000"
-          },
-          {
-            "date": "2026-12-17",
-            "event": "公司重大訊息澄清：PQC 相關產品已具銷售條件，也有客戶詢問，但實際轉單及具體出貨時程仍待觀察；此連結為重大訊息轉載，未取得可直接連至該筆公告的官方原文網址。",
-            "sourceType": "新聞",
-            "source": "ToAlpha，轉載同亨重大訊息",
-            "url": "https://toalpha.tw/stock/5490"
-          },
-          {
-            "date": "2026-12-08",
-            "event": "節目標題將同亨列入 PQC 題材討論；僅取得標題及摘要，未觀看影片或取得逐字稿。",
-            "sourceType": "YouTube",
-            "source": "57股市同學會",
-            "url": "https://www.youtube.com/watch?v=1I150VwEynU"
-          },
-          {
-            "date": "2026-12-09",
-            "event": "PTT 注意處置股清單列出同亨，提及漲幅、週轉率及當沖；屬社群整理，並非公司營運利多。",
-            "sourceType": "社群",
-            "source": "PTT Stock 看板",
-            "url": "https://www.ptt.cc/bbs/Stock/M.1796810606.A.F2D.html"
-          }
-        ],
-        "shortTerm": "1–4 週觀察 12 月營收能否延續 11 月成長，以及高檔成交後股價反應。11 月營收年增 56.97%，但公司澄清 PQC 實際轉單及具體出貨時程仍待觀察；若市場先前把題材當成已確認訂單，修正預期可能壓抑股價。這是推論，不代表已知訂單減少。來源：https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=b604f545-6b72-40b8-bb5f-d812036bc68f&c=MB00 、https://toalpha.tw/stock/5490",
-        "longTerm": "1–4 季的關鍵是支付設備換機能否轉成持續訂單，以及零組件成本能否由客戶分攤。時報資訊轉述公司看好換機，同時指出 PQC 獨立貢獻難以區分；公司簡報顯示前三季毛利率年減，與單季毛利率較前季上升的入選理由形成反向證據。若訂單放量與成本控制成功，可能支持本業獲利；反之，營收或毛利改善可能難以延續，均屬推論。來源：https://www.nstock.tw/news/article_c?id=20261216-093009300000 、https://mopsov.twse.com.tw/nas/STR/549020261216M001.pdf",
-        "expectedRange": {
-          "band": "資料不足，無法估算",
-          "basis": "StockU 可見 2026-12-02 至 2026-12-30 共 20 筆每日收盤價，僅能直接計算 19 筆相鄰每日報酬，少於優先要求的 20 筆；另未能核實該期間價格是否完整處理除權息及股本變動，因此未以日報酬標準差乘以 √20 估算。20 筆收盤價介於 28.60 至 57.20 元，屬歷史觀察範圍，並非未來預期區間或目標價。",
-          "urls": [
-            "https://stock.uurl.ws/stock/5490?days=30"
-          ]
-        },
-        "pricedIn": [
-          "可觀察事實：12 月 2 日收盤 28.60 元，12 月 30 日收盤 57.00 元，約上漲 99.3%。推論：營收及題材利多可能已有部分反映，但無法由漲幅量化各消息的貢獻。https://stock.uurl.ws/stock/5490?days=30",
-          "可觀察事實：12 月 30 日三大法人合計賣超約 233.7 萬股。單日資金流向不足以判定利多或利空已反映多少。https://stock.uurl.ws/stock/5490?days=30"
-        ],
-        "notPricedIn": [
-          "PQC 詢問能否轉成實際訂單，以及何時出貨仍待觀察；缺乏市場預期與訂單金額資料，無法判定未來成果是否尚未反映。https://toalpha.tw/stock/5490",
-          "前三季稅後獲利含營業外收益，後續本業獲利與成本變化尚待財報驗證；無法判定相關風險是否已充分反映。https://mopsov.twse.com.tw/nas/STR/549020261216M001.pdf"
-        ],
-        "horizonFit": {
-          "kind": "都不適合",
-          "reason": "股價短期大漲且波動明顯，長期訂單轉換與獲利持續性仍不足以驗證多方論點。"
-        },
-        "positioning": "中立觀察，暫不追價或試單：營收成長有實績，但 PQC 轉單未確認，且前三季毛利率年減、獲利含營業外收益；入選訊號是歷史群體統計，不能保證個股表現。非個人化投資建議。",
-        "invalidation": [
-          "若 2026 年 12 月營收公告低於 11 月的 2.22008 億元，則連續月增的理由不再成立；應再檢視年增率與公司說明。基準：https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=b604f545-6b72-40b8-bb5f-d812036bc68f&c=MB00",
-          "若 2026 年第四季財報揭示單季毛利率低於第三季的 47.27%，最新一季毛利率季增理由不再成立。基準：https://guliu.tw/s/5490/ir/2026-12-16-1430",
-          "若後續公司公告明確顯示 PQC 客戶未轉成訂單或產品計畫取消，相關成長論點需下修；截至交易日公司表示轉單與具體時程仍在觀察。https://toalpha.tw/stock/5490"
-        ],
-        "sentiment": "有限樣本中，YouTube 節目標題偏向 PQC 題材，PTT 則有注意處置清單；僅憑搜尋結果無法判斷整體討論熱度或市場情緒，影片未觀看。",
-        "sourceCoverage": [
-          {
-            "sourceType": "公告",
-            "status": "找到",
-            "note": "查詢「5490 同亨 法說 簡報」取得 2026-12-16 公司法說簡報官方 PDF；12-17 澄清僅取得第三方重大訊息轉載，未取得該筆官方直連。"
-          },
-          {
-            "sourceType": "新聞",
-            "status": "找到",
-            "note": "查詢「同亨 5490 2026 12 PQC 營收」取得 MoneyDJ 營收報導及時報資訊法說報導。"
-          },
-          {
-            "sourceType": "YouTube",
-            "status": "找到",
-            "note": "搜尋結果取得 2026-12-08《57股市同學會》標題與摘要；影片頁未能開啟，未觀看或取得逐字稿。"
-          },
-          {
-            "sourceType": "Threads",
-            "status": "查無結果",
-            "note": "以 site:threads.com 及 site:threads.net 搭配「同亨」「5490」搜尋，未取得可核實的相關貼文；搜尋限制不代表沒有討論。"
-          },
-          {
-            "sourceType": "PTT",
-            "status": "找到",
-            "note": "以 site:ptt.cc 搭配「同亨」「5490」搜尋，找到 2026-12-09 注意處置清單；樣本不能代表全體投資人。"
-          },
-          {
-            "sourceType": "Dcard",
-            "status": "查無結果",
-            "note": "以 site:dcard.tw 搭配「同亨」「5490」搜尋，未取得可核實的相關貼文；不代表沒有討論。"
-          },
-          {
-            "sourceType": "Mobile01",
-            "status": "查無結果",
-            "note": "以 site:mobile01.com 搭配「同亨」「5490」搜尋，未取得可核實的相關貼文；不代表沒有討論。"
-          }
-        ]
-      },
-      "error": ""
-    },
-    {
-      "pick": {
-        "code": "6782",
-        "name": "視陽",
-        "side": "long",
-        "close": 348,
-        "industry": "生技醫療業",
-        "score": 4,
-        "signals": [
-          {
-            "label": "營收核心",
-            "detail": "11 月營收年增 56%，近 24 個月最高",
-            "tone": "pos"
-          },
-          {
-            "label": "營收連三月增",
-            "detail": "11 月營收年增 56%，連續 3 個月比上月多",
-            "tone": "pos"
-          },
-          {
-            "label": "接近一年高點",
-            "detail": "收盤價在近一年最高收盤價的 95% 以上（已還原除權息）。",
-            "tone": "pos"
-          },
-          {
-            "label": "營收兩項都中",
-            "detail": "同時符合「營收核心」與「營收連三月增」。",
-            "tone": "pos"
-          }
-        ]
-      },
-      "status": "complete",
-      "analysis": {
-        "catalysts": [
-          {
-            "date": "2026-12-08",
-            "event": "時報新聞報導，視陽11月營收為新台幣6.24446億元，年增55.57%。",
-            "sourceType": "新聞",
-            "source": "時報新聞",
-            "url": "https://www.nstock.tw/news/article_c?id=20261208-094909500000"
-          },
-          {
-            "date": "2026-12-21",
-            "event": "工商時報引述法人指出，部分日本及台灣客戶因庫存控管，將12月訂單延至1月；報導也稱2027年第一季月產能目標為8,000萬片。訂單遞延屬法人說法，並非已核實的公司公告。",
-            "sourceType": "新聞",
-            "source": "工商時報，工研院產業情報網轉載",
-            "url": "https://ieknet.iek.org.tw/ieknews/news_open.aspx?nsl_id=1ea0cfaedc084299a070ea590f7a3d7f"
-          },
-          {
-            "date": "2026-11-18",
-            "event": "財訊快報轉述法說內容，視陽上修2027年第一季月產能目標至8,000萬片；新產線產出到反映營收約有1至2個月時間差。這是媒體轉述，目標並非實際達成數。",
-            "sourceType": "新聞",
-            "source": "財訊快報",
-            "url": "https://ww2.money-link.com.tw/RealtimeNews/NewsContent.aspx?pu=News_0002_5&sn=2447295002"
-          },
-          {
-            "date": "2026-11-04",
-            "event": "經濟日報報導第三季稅後純益成長亦受匯兌收益及馬來西亞擴產投資抵減影響；本業成長與稅後獲利增幅不能直接畫上等號。",
-            "sourceType": "新聞",
-            "source": "經濟日報",
-            "url": "https://money.udn.com/money/story/5710/9857562?from=edn_subcatelist_cate"
-          },
-          {
-            "date": "2026-12-08",
-            "event": "PTT營收文章轉載11月數字，留言同時有看多與提醒離場的意見；屬個別網友言論。",
-            "sourceType": "社群",
-            "source": "PTT Stock板",
-            "url": "https://www.ptt.cc/bbs/Stock/M.1796714227.A.94B.html"
-          }
-        ],
-        "shortTerm": "1–4週關注2026年12月營收。11月營收年增55.57%，支撐成長動能，但工商時報引述法人稱部分12月訂單延至1月，與「營收連續月增可持續」的入選理由形成反面證據；若12月營收月減，市場可能重新評價短線成長，惟單月下滑也可能部分來自遞延，不能直接認定需求反轉。上述股價影響均為推論。https://www.nstock.tw/news/article_c?id=20261208-094909500000 https://ieknet.iek.org.tw/ieknews/news_open.aspx?nsl_id=1ea0cfaedc084299a070ea590f7a3d7f",
-        "longTerm": "1–4季關注新產能能否按計畫開出並轉化為出貨。若客戶需求與良率維持，擴產可能支持營收；若需求減弱或轉單不及預期，折舊與資金支出可能壓抑獲利，以上為推論。媒體轉述2027年第一季月產能目標8,000萬片，並稱產出到營收約有1–2個月時間差；第三季稅後獲利也受匯兌與所得稅因素助益，不能把該增幅全數外推。https://ww2.money-link.com.tw/RealtimeNews/NewsContent.aspx?pu=News_0002_5&sn=2447295002 https://money.udn.com/money/story/5710/9857562?from=edn_subcatelist_cate",
-        "expectedRange": {
-          "band": "資料不足，無法估算",
-          "basis": "未能取得截至2026-12-30至少21個連續交易日、可核對且可處理除權息的每日收盤價，因此無法計算至少20筆日報酬的標準差及其乘以√20的歷史波動尺度。參考行情頁顯示2026年12月1日至30日盤中高低為367.5元與305元，但該歷史區間不是未來20個交易日的統計預期，也不是目標價。",
-          "urls": [
-            "https://goodinfo.tw/tw/ShowK_Chart.asp?CHT_CAT=MONTH&STOCK_ID=6782"
-          ]
-        },
-        "pricedIn": [
-          "可觀察事實：2026年12月30日收盤348元，12月截至當日上漲6.42%，近一季上漲43.8%。推論：市場可能已部分反映營收與擴產樂觀預期，但漲幅無法證明各項利多各自反映多少。https://goodinfo.tw/tw/ShowK_Chart.asp?CHT_CAT=MONTH&STOCK_ID=6782",
-          "11月營收年增55.57%的數字已於2026年12月8日見諸報導，故截至12月30日已是公開資訊；其股價反映程度無法單憑公告與漲幅精確判定。https://www.nstock.tw/news/article_c?id=20261208-094909500000"
-        ],
-        "notPricedIn": [
-          "無法判定2027年新增產能的實際稼動率、良率與獲利貢獻是否已反映；8,000萬片是媒體轉述的月產能目標，不是已實現的出貨量。https://ww2.money-link.com.tw/RealtimeNews/NewsContent.aspx?pu=News_0002_5&sn=2447295002",
-          "法人所稱12月訂單遞延是否已充分反映，缺乏可歸因的交易與預期資料，無法判定。https://ieknet.iek.org.tw/ieknews/news_open.aspx?nsl_id=1ea0cfaedc084299a070ea590f7a3d7f"
-        ],
-        "horizonFit": {
-          "kind": "兩者",
-          "reason": "短線有月營收驗證，長線有產能與獲利轉換可追蹤，但訂單遞延、先前漲幅及擴產成本使兩者均存在明顯不確定性。"
-        },
-        "positioning": "中立觀察：營收成長與擴產提供正面線索，但部分訂單可能遞延、股價先前已明顯上漲，且第三季稅後獲利受到非純本業因素助益；先觀察後續營收及產能轉換。非個人化投資建議。",
-        "invalidation": [
-          "2026年12月營收公告低於11月的6.24446億元，將推翻截至11月的連續月增敘事；應再核對公司對訂單遞延的說明，不能單憑一個月判定長期需求反轉。基準數字：https://www.nstock.tw/news/article_c?id=20261208-094909500000",
-          "2027年第一季結束後，若公司公開資訊確認月產能未達媒體轉述的8,000萬片目標，或顯示新產能未能轉化出貨，須重新評估擴產成長論。目標來源：https://ww2.money-link.com.tw/RealtimeNews/NewsContent.aspx?pu=News_0002_5&sn=2447295002",
-          "後續收盤若跌破2026年12月區間盤中低點305元，將削弱近期價格強勢判斷；305元是歷史觀察位，不保證支撐。https://goodinfo.tw/tw/ShowK_Chart.asp?CHT_CAT=MONTH&STOCK_ID=6782"
-        ],
-        "sentiment": "可見的PTT營收文章有看多與提醒離場的混合意見；YouTube找到4月舊影片但未觀看或取得逐字稿，近期跨平台樣本有限，無法判斷整體熱度或市場民意。",
-        "sourceCoverage": [
-          {
-            "sourceType": "公告",
-            "status": "無法存取",
-            "note": "查詢「視陽 6782 法說 2026 11 18 簡報 公司」；第三方頁面列出MOPS登錄法說及簡報檔名，但本次未取得公司或MOPS原始簡報內容，因此沒有將媒體轉述列為公司公告。"
-          },
-          {
-            "sourceType": "新聞",
-            "status": "找到",
-            "note": "查詢「視陽 6782 2026 12月 營收 擴產 法說」及11月營收，找到時報新聞、工商時報與財訊快報；區分報導數字、法人說法及公司目標。"
-          },
-          {
-            "sourceType": "YouTube",
-            "status": "找到",
-            "note": "查詢「site:youtube.com 視陽 6782 2026 股票」，找到2026-04-25比較晶碩與視陽的影片，較截止日早約八個月；僅取得標題與摘要，未觀看亦未取得逐字稿，未找到可核實的近30日影片。"
-          },
-          {
-            "sourceType": "Threads",
-            "status": "查無結果",
-            "note": "查詢「site:threads.com 視陽 6782 股票」，未取得可核實的相關貼文；搜尋索引與公開可見內容有限，不能推論沒有討論。"
-          },
-          {
-            "sourceType": "PTT",
-            "status": "找到",
-            "note": "查詢「site:ptt.cc 視陽 6782 2026 11 營收」，找到2026-12-08營收文章及部分公開留言；單篇樣本不能代表整體投資人。"
-          },
-          {
-            "sourceType": "Dcard",
-            "status": "找到",
-            "note": "查詢「site:dcard.tw 視陽 6782 股票」，找到2024年股票板提及視陽的舊文；未找到可核實的近30日討論，搜尋結果不足以代表站內全部內容。"
-          },
-          {
-            "sourceType": "Mobile01",
-            "status": "找到",
-            "note": "查詢「site:mobile01.com 視陽 6782 股票」，找到舊討論串中的成分股名單與轉載，未找到足以判斷近期視陽投資情緒的內容；搜尋索引有限。"
-          }
-        ]
-      },
+      "status": "pending",
+      "analysis": null,
       "error": ""
     },
     {
@@ -694,8 +179,8 @@
         "side": "bear",
         "bearType": "避險",
         "close": 1180,
-        "ma20": 1185.75,
-        "ma60": 1270.4166666667,
+        "ma20": 1186.25,
+        "ma60": 1265.75,
         "industry": "半導體業",
         "score": 2,
         "signals": [
@@ -711,112 +196,8 @@
           }
         ]
       },
-      "status": "complete",
-      "analysis": {
-        "catalysts": [
-          {
-            "date": "2026-12-09",
-            "event": "媒體轉述公司自結11月營收約6.59億元，年減44.42%，但月增15.58%；月增是與持續惡化看法相反的證據。",
-            "sourceType": "新聞",
-            "source": "財訊快報／富聯網",
-            "url": "https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?PU=1002&SN=2455689002"
-          },
-          {
-            "date": "2026-11-10",
-            "event": "法說逐字稿整理顯示，第三季營收年減約33%，公司將部分原因歸於客戶轉向單價較低的AM4；公司預期新平台對2027年下半年營收有正面貢獻，實際量產仍須配合客戶計畫。",
-            "sourceType": "研究報告",
-            "source": "財報狗，祥碩法說會逐字稿整理",
-            "url": "https://statementdog.com/analysis/5269/earnings-calls/61"
-          },
-          {
-            "date": "2026-11-11",
-            "event": "媒體報導，公司預期客戶庫存要到2027年第一季逐步恢復健康；同時，公司對新平台出貨及較高單價提出正面展望，屬預期而非已實現結果。",
-            "sourceType": "新聞",
-            "source": "聯合新聞網",
-            "url": "https://udn.com/news/amp/story/7252/9870167?from=udnamp-referralnews_ch2artbottom"
-          },
-          {
-            "date": "2026-11-10",
-            "event": "影片標題及摘要報導ASIC新專案進展與另一客戶小量出貨；僅取得標題及摘要，未觀看影片或取得逐字稿。",
-            "sourceType": "YouTube",
-            "source": "非凡財經新聞",
-            "url": "https://www.youtube.com/watch?v=7aSyT0SQ72s"
-          },
-          {
-            "date": "2026-11-24",
-            "event": "網友討論新一代平台代工案及可能的量產時程，語氣偏正面；屬社群討論，不視為公司公告。",
-            "sourceType": "社群",
-            "source": "Mobile01",
-            "url": "https://www.mobile01.com/topicdetail.php?f=488&p=1&t=7318291"
-          }
-        ],
-        "shortTerm": "11月營收雖年減44.42%，但月增15.58%，顯示不能僅憑年減推斷單月持續惡化。接下來1–4週可觀察12月營收：若不及市場預期，可能延續獲利下修壓力；若明顯改善，則可能引發反彈。這是情境推論，營收實際公告日未查證。https://ww2.money-link.com.tw/realtimenews/NewsContent.aspx?PU=1002&SN=2455689002 ; https://toalpha.tw/stock/5269/revenue/forecast 。截至12月29日，融券餘額629張、借券賣出餘額2,801張，存在回補推升股價的可能，但餘額本身不代表必然軋空；12月30日數據、處置及停券狀態未核實。https://twgex.com/stock/5269",
-        "longTerm": "法說內容顯示，客戶庫存調整及產品組合轉向低單價AM4可能跨季影響營收，並非完全能解釋為單次因素；但公司預期新平台在2027年下半年帶動營收，若量產與需求如期實現，將構成偏空看法的反證。這些是公司展望，非已確定訂單收入。第三季預收訂單減少幅度及其同業排名僅見輸入訊號，未取得可獨立核實的原始資料，無法判定其持續性。https://statementdog.com/analysis/5269/earnings-calls/61",
-        "expectedRange": {
-          "band": "資料不足，無法估算",
-          "basis": "未取得截至2026-12-30連續至少21個交易日、可核對除權息及分割處理的每日收盤價，因此沒有足夠觀察值計算至少20筆每日報酬率標準差及其乘以√20的歷史波動尺度。已找到個股報價頁，但未完成連續價格與調整資料核驗；不以同業波動代替。",
-          "urls": [
-            "https://twmarketdata.com/zh-TW/stock/5269"
-          ]
-        },
-        "pricedIn": [
-          "可觀察事實：股價由2026-06-02高點1,660元降至12月30日1,180元，約跌28.9%；推論市場可能已反映部分營運逆風，但無法歸因或量化已反映多少。https://goodinfo.tw/tw/StockDetail.asp?STOCK_ID=5269",
-          "可觀察事實：截至2026-12-29，資料網站顯示第四季營收分析師共識近34日下修6.2%；這支持市場已調低部分預期，但不保證利空已反映完畢。https://toalpha.tw/stock/5269/revenue/forecast",
-          "可觀察事實：12月29日資料顯示本益比約12.22倍；歷史比較及獲利品質未充分核實，不能僅憑此認定估值已見底。https://toalpha.tw/stock/5269/estimates"
-        ],
-        "notPricedIn": [
-          "尚無法判定未反映多少利空：若12月營收或後續客戶去化庫存比市場預期更差，可能形成新的下修，但截至交易日沒有該月結果。https://toalpha.tw/stock/5269/revenue/forecast",
-          "未取得可核實的第三季預收訂單原始數額與同業排名，無法判斷這項輸入訊號是否已反映或是否預示後續營收。"
-        ],
-        "horizonFit": {
-          "kind": "短線",
-          "reason": "營收衰退及庫存調整可供短期追蹤，但月營收反彈、新平台預期與回補風險使長期單向偏空的證據不足。"
-        },
-        "positioning": "中立觀察，暫不單獨放空：這是「避險」類訊號，依輸入規則，單獨放空的歷史群組平均表現為虧損，只能考慮搭配多單避險；個股已有明顯跌幅，且營收月增與新平台展望可能引發反彈。未查得截至交易日的公司或大股東買回情況及完整處置、停券資訊，不能視為沒有相關風險。非個人化投資建議。",
-        "invalidation": [
-          "若後續收盤重新站回輸入資料截至2026-12-30的月線1,185.75元及季線1,270.42元，可檢查原本跌破兩條均線的偏空條件是否失效；均線會隨日期變動，這兩個數值不是未來固定門檻。",
-          "待2026年12月營收公告後，若明顯高於截至2026-12-29的市場共識所需單月約15億元，將削弱營收持續疲弱的短線看法；該數值是第三方依共識推算、經四捨五入的門檻，並非公司財測。https://toalpha.tw/stock/5269/revenue/forecast",
-          "檢查公司2027年第一季相關營運說明：若客戶庫存如公司所期恢復健康，將削弱庫存調整持續的論點；具體法說日期尚未查證。https://udn.com/news/amp/story/7252/9870167?from=udnamp-referralnews_ch2artbottom"
-        ],
-        "sentiment": "可取得的YouTube摘要與Mobile01討論偏向新平台及ASIC正面題材，但樣本少、影片未觀看，無法判斷整體熱度或市場民意。",
-        "sourceCoverage": [
-          {
-            "sourceType": "公告",
-            "status": "找到",
-            "note": "查詢「祥碩 5269 2026 法說 11月」找到2026-11-10法說會逐字稿的第三方整理與公司發言；未取得公司IR或MOPS原始公告全文，第三季預收訂單排名亦未核實。https://statementdog.com/analysis/5269/earnings-calls/61"
-          },
-          {
-            "sourceType": "新聞",
-            "status": "找到",
-            "note": "查詢「祥碩 5269 2026 11月 營收 年減 12月 新聞」，找到12月9日營收報導及11月法說新聞；媒體內容與公司原始公告分開看待。"
-          },
-          {
-            "sourceType": "YouTube",
-            "status": "找到",
-            "note": "查詢「祥碩 5269 site:youtube.com 2026」，找到11月10日非凡財經新聞影片；僅取得標題與摘要，未觀看或取得逐字稿，且未找到更近期可核實的影片。"
-          },
-          {
-            "sourceType": "Threads",
-            "status": "查無結果",
-            "note": "查詢「祥碩 5269 site:threads.com 2026」及「祥碩 2026 site:threads.net」，未找到可核實的相關貼文；搜尋索引與登入限制可能影響結果。"
-          },
-          {
-            "sourceType": "PTT",
-            "status": "查無結果",
-            "note": "查詢「祥碩 2026 12月 site:ptt.cc 股票」及「祥碩 5269 site:ptt.cc 2026 12 股票」，未找到可核實的近期相關貼文；不代表站上沒有討論。"
-          },
-          {
-            "sourceType": "Dcard",
-            "status": "找到",
-            "note": "查詢「祥碩 2026 site:dcard.tw 股票」找到較早的持股分享及留言，但未找到足以代表近30日情緒的樣本；部分留言可能受存取或索引限制。https://www.dcard.tw/f/stock/p/260588310"
-          },
-          {
-            "sourceType": "Mobile01",
-            "status": "找到",
-            "note": "查詢「祥碩 2026 site:mobile01.com」找到2026-11-24新平台討論；屬少量自選樣本，不能推論整體投資人看法。"
-          }
-        ]
-      },
+      "status": "pending",
+      "analysis": null,
       "error": ""
     },
     {
@@ -826,8 +207,8 @@
         "side": "bear",
         "bearType": "避險",
         "close": 95.5,
-        "ma20": 104.795,
-        "ma60": 116.40666666667,
+        "ma20": 104.17,
+        "ma60": 115.69833333333,
         "industry": "半導體業",
         "score": 2,
         "signals": [
@@ -843,232 +224,8 @@
           }
         ]
       },
-      "status": "complete",
-      "analysis": {
-        "catalysts": [
-          {
-            "date": "2026-12-30",
-            "event": "MoneyDJ 轉載公司重大訊息：董事長因商業會計法案件遭檢方起訴，案件尚待法院審理；公司表示對財務業務無影響。起訴不等於有罪判決。",
-            "sourceType": "新聞",
-            "source": "MoneyDJ／公開資訊觀測站重大訊息轉載",
-            "url": "https://m.moneydj.com/news/twStock/373d9418-6383-4f14-85ed-b53be65a9275"
-          },
-          {
-            "date": "2026-12-18",
-            "event": "新光證券研究指出，外資估計第四季營收季減 38%，並預期 2027 年第一季庫存回補；這是研究預估，不是公司財測。",
-            "sourceType": "研究報告",
-            "source": "新光證券",
-            "url": "https://www.skis.com.tw/skis/Report/industry/20261218.html"
-          },
-          {
-            "date": "2026-12-04",
-            "event": "MoneyDJ 報導義隆 11 月營收約 4.29 億元、年減 54.66%；相較公司先前公布的 10 月年減 53.7%，衰退並非只出現一個月。",
-            "sourceType": "新聞",
-            "source": "MoneyDJ",
-            "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=e67b5053-946b-435c-8aff-cd99b1108a8d"
-          },
-          {
-            "date": "2026-11-05",
-            "event": "公司公布第三季營收季減 30.7%、營業利益季減 57.5%，EPS 為 0.58 元；公司歸因於前期短急單、終端需求下降，以及成本與產品組合影響。",
-            "sourceType": "公告",
-            "source": "義隆電子第三季合併營運報告",
-            "url": "https://www.emc.com.tw/upload/2026_11_05/ELAN%203Q26%20Earnings%20Report_Chinese.pdf"
-          },
-          {
-            "date": "2026-11-03",
-            "event": "公司公布 10 月營收年減 53.7%，並指出零組件供應缺口與終端漲價使需求及訂單下滑；同時揭露 AI 產品當月營收占比達 16%，構成偏空觀點的反向證據。",
-            "sourceType": "公告",
-            "source": "義隆電子 10 月營收報告",
-            "url": "https://www.emc.com.tw/upload/2026_11_03/202610_Sales%20Report_Chinese.pdf"
-          }
-        ],
-        "shortTerm": "1–4 週偏空但反彈風險高：10、11 月營收連續大幅年減，顯示需求壓力已延續數月；若後續月營收仍低迷，推論市場可能繼續下修獲利預期。12 月營收結果截至研究日尚未公布，法定申報期限為 2027-01-11，並非公司已公告的實際發布日。董事長遭起訴是另一項治理風險，公司稱財務業務無影響，後續仍待法院審理；不能把當日跌幅全歸因於此案。股價已下跌，若營收優於預期或空方回補，可能急彈。https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=e67b5053-946b-435c-8aff-cd99b1108a8d https://m.moneydj.com/news/twStock/373d9418-6383-4f14-85ed-b53be65a9275 https://twmarketdata.com/zh-TW/stock/2458",
-        "longTerm": "1–4 季的方向取決於筆電終端需求、客戶庫存及成本轉嫁。公司所述需求疲弱與成本壓力可能持續，但第三季也受上半年急單提前拉貨影響，不能把整個獲利減幅視為永久性。反向證據是公司 10 月 AI 產品已占營收 16%，新光證券引述外資預估 2027 年第一季庫存回補；若新產品出貨與需求恢復，可能推翻持續惡化的判斷。這些成長與回補仍須實際營收及獲利驗證。https://www.emc.com.tw/upload/2026_11_05/ELAN%203Q26%20Earnings%20Report_Chinese.pdf https://www.emc.com.tw/upload/2026_11_03/202610_Sales%20Report_Chinese.pdf https://www.skis.com.tw/skis/Report/industry/20261218.html",
-        "expectedRange": {
-          "band": "約 -10.8% 至 +10.8%",
-          "basis": "以 StockU 列示之義隆收盤價，取 2026-11-27 至 2026-12-30 共 23 個收盤價，計算 22 筆相鄰交易日簡單報酬率的樣本標準差，約 2.41%；乘以 √20，得約 10.8%。此區間未跨資料所列 2026-08-21 除息日，未因該次除息調整；樣本短，且來源不同時點的頁面快取可能不同，估計值應視為近似。這是歷史約 ±1 個標準差的波動尺度，非目標價、機率保證或方向預測。",
-          "urls": [
-            "https://stock.uurl.ws/stock/2458?days=90",
-            "https://guliu.tw/s/2458"
-          ]
-        },
-        "pricedIn": [
-          "可觀察事實：2026-12-24 收 105.5 元，12-30 收 95.5 元，約跌 9.5%；12-30 單日跌 3.92%。推論：市場可能已反映部分營收疲弱及其他風險，但無法量化各事件貢獻或判定反映是否充分。https://stock.uurl.ws/stock/2458?days=90 https://money.tend.tw/Stock/Details/2458",
-          "可觀察事實：12-28 投信賣超約 1,855 張，外資買超約 846 張；法人意見並不一致，不能把單日流向當作後市保證。https://twmarketdata.com/zh-TW/stock/2458",
-          "可觀察事實：12-30 網站列示本益比約 11.18 倍、歷史現金殖利率約 7.40%。推論：較低評價可能支持反彈，但獲利和股利可能變動，無法單憑數字斷定便宜或利空已出盡。https://finance.whoops.com.tw/quote/2458.TW"
-        ],
-        "notPricedIn": [
-          "12 月營收與後續毛利率截至研究日尚未揭露；若需求或成本比市場預期差，可能形成額外壓力，但缺少可靠的即時市場共識，無法判定利空尚未反映。https://www.skis.com.tw/skis/Report/industry/20261218.html",
-          "董事長案件尚待法院審理，公司稱財務業務無影響；後續法律結果與市場定價均無法確定。https://m.moneydj.com/news/twStock/373d9418-6383-4f14-85ed-b53be65a9275",
-          "Goodinfo 顯示 12-28 融券餘額 475 張、12-24 為 497 張；此為過去資料，不能推斷 12-30 的完整空方曝險。近期借券賣出餘額、處置或停券安排，以及公司或大股東是否有新的買回計畫，未取得足以核實的資料，無法判定其風險是否已反映。https://goodinfo.tw/tw/ShowK_Chart.asp?CHT_CAT=DATE&PRICE_ADJ=T&STOCK_ID=2458"
-        ],
-        "horizonFit": {
-          "kind": "短線",
-          "reason": "營收連續衰退與跌破均線支持短期避險觀察，但股價已大跌、估值及新產品提供反彈理由，長期持續偏空的證據不足。"
-        },
-        "positioning": "中立偏空、觀察為主；這是避險類訊號，回測顯示單獨放空平均會賠錢，不宜單獨放空。若用於避險，仍須留意反彈、空券回補與借券資訊缺口。非個人化投資建議。",
-        "invalidation": [
-          "股價收盤重新站上研究日所列 20 日均線 104.795 元，代表短期弱勢需重新檢驗；若進一步站上當日 60 日均線 116.407 元，偏空技術前提明顯轉弱。這兩個是截至 2026-12-30 的固定參考值，之後均線會變動。https://money.tend.tw/Stock/Details/2458",
-          "2026 年 12 月營收於法定申報期限 2027-01-11 前公布後，若達到或高於新光證券所述約 4.86 億元、且月增約 13.4% 的研究估算門檻，應檢討短期需求持續惡化的判斷；該數字是研究推估，非公司財測。https://www.skis.com.tw/skis/Report/industry/20261218.html https://twmarketdata.com/zh-TW/stock/2458",
-          "2026 年第四季財報於法定期限 2027-03-31 前公布後，若毛利率高於第三季的 44.7%，且營業利益較第三季的 2.96 億元回升，應重新評估成本與需求持續惡化的看法。https://www.emc.com.tw/upload/2026_11_05/ELAN%203Q26%20Earnings%20Report_Chinese.pdf https://guliu.tw/s/2458"
-        ],
-        "sentiment": "本次搜尋未取得可核實的近期 YouTube 與社群討論樣本，無法判斷熱度或多空方向；搜尋結果有限，不代表沒有討論。",
-        "sourceCoverage": [
-          {
-            "sourceType": "公告",
-            "status": "找到",
-            "note": "以「2458 義隆 2026 法說 11月 營收」及公司網站查詢，取得公司第三季與 10 月營運報告；11 月數字另以公開資訊轉載交叉參考。"
-          },
-          {
-            "sourceType": "新聞",
-            "status": "找到",
-            "note": "查詢「義隆 2026 12 月 營收 年減 54.65 新聞」及董事長起訴新聞，取得 MoneyDJ 報導與重大訊息轉載。"
-          },
-          {
-            "sourceType": "YouTube",
-            "status": "查無結果",
-            "note": "查詢「site:youtube.com 義隆 2458 2026 12月 股票」及同義精簡查詢，未取得可核實的近期影片；未觀看影片或取得逐字稿。"
-          },
-          {
-            "sourceType": "Threads",
-            "status": "查無結果",
-            "note": "查詢「site:threads.com 義隆 2458 2026 12月」及 threads.net 相關字詞，未取得可核實的近期貼文；搜尋索引及公開內容有限。"
-          },
-          {
-            "sourceType": "PTT",
-            "status": "查無結果",
-            "note": "查詢「site:ptt.cc 義隆 2458 2026 12」及較寬的 2026 查詢，未取得可核實的近期討論；不代表沒有討論。"
-          },
-          {
-            "sourceType": "Dcard",
-            "status": "查無結果",
-            "note": "查詢「site:dcard.tw 義隆 2458 2026 股票」，未取得可核實的近期討論；搜尋索引與公開內容有限。"
-          },
-          {
-            "sourceType": "Mobile01",
-            "status": "查無結果",
-            "note": "查詢「site:mobile01.com 義隆 2458 股票 2026」僅出現年代久遠的期貨代號列表，未取得相關近期討論；不代表沒有討論。"
-          }
-        ]
-      },
-      "error": ""
-    },
-    {
-      "pick": {
-        "code": "2498",
-        "name": "宏達電",
-        "side": "bear",
-        "bearType": "避險",
-        "close": 32.15,
-        "ma20": 32.63,
-        "ma60": 35.689166666667,
-        "industry": "通信網路業",
-        "score": 2,
-        "signals": [
-          {
-            "label": "營收大減",
-            "detail": "11 月營收年減 24%",
-            "tone": "neg"
-          },
-          {
-            "label": "財報墊底",
-            "detail": "第三季獲利退步幅度排在最差 20%",
-            "tone": "neg"
-          }
-        ]
-      },
-      "status": "complete",
-      "analysis": {
-        "catalysts": [
-          {
-            "date": "2026-12-08",
-            "event": "公司公布11月合併營收約2.27億元、年減23.81%；1至11月累計年減4.54%。公司IR表列10月營收年增21.86%，顯示月度年增率波動，尚不能僅憑11月判定衰退將持續。",
-            "sourceType": "公告",
-            "source": "宏達電投資人關係",
-            "url": "https://investors.htc.com/en/financial-information/monthly-revenue/2026/"
-          },
-          {
-            "date": "2026-12-08",
-            "event": "媒體引述公司表示，VIVEE隨身AI裝置於12月3日在台開賣，並提及DeepQ與國防醫學大學簽署合作備忘錄；實際銷售與合作營收貢獻仍待驗證。",
-            "sourceType": "新聞",
-            "source": "經濟日報",
-            "url": "https://money.udn.com/money/story/5710/9927473?from=edn_previous_story"
-          },
-          {
-            "date": "2026-06-02",
-            "event": "較早的PTT個股文章作者看好AI眼鏡等題材，留言多空意見不一；屬個人看法，不能視為近期市場整體情緒。",
-            "sourceType": "社群",
-            "source": "PTT Stock",
-            "url": "https://www.ptt.cc/bbs/Stock/M.1780397817.A.B8F.html"
-          }
-        ],
-        "shortTerm": "1至4週偏空觀察：11月營收年減23.81%，若後續營收持續疲弱，可能壓抑市場對營運改善的預期；但10月營收年增21.86%，顯示單月衰退未必持續。這是推論，非公司預測。12月營收結果與法說安排截至交易日未查得已公告的具體發布日期，應留意公布造成的反彈或下跌風險。https://investors.htc.com/en/financial-information/monthly-revenue/2026/",
-        "longTerm": "1至4季的核心問題是本業虧損能否改善。第三季營業利益率為負，但單季EPS為正，與入選理由中的獲利退步並不矛盾，也不能把財報墊底解讀成當季必然虧損。產品與醫療合作可能帶來新需求，但實際營收及獲利貢獻未確認；若無法擴大營收或降低費用，本業虧損可能延續。以上影響均為推論。https://finlab.finance/stocks/2498 https://money.udn.com/money/story/5710/9927473?from=edn_previous_story",
-        "expectedRange": {
-          "band": "資料不足，無法估算",
-          "basis": "未取得截至2026-12-30至少20個連續交易日、可核對除權息及分割調整的每日收盤價與報酬率，因此不能計算每日報酬標準差σ及σ×√20。可取得的2026-12-07至12-29區間低點29.35元、高點34.85元，只是16日歷史高低價，並非約20交易日統計預期。",
-          "urls": [
-            "https://finance.whoops.com.tw/quote/2498.TW"
-          ]
-        },
-        "pricedIn": [
-          "可觀察事實：2026-06-03高點52.40元、2026-12-16低點29.35元，12-30收盤32.15元，較該高點低約38.6%，但已較低點反彈約9.5%。推論：部分負面預期可能已反映，無法量化其中多少來自營收或財報。價格未還原權息。https://money.tend.tw/Stock/Details/2498",
-          "可觀察事實：截至12-29三大法人近5個交易日合計買超709張，與持續單邊賣壓的說法相反；無法僅據此判定利空已充分反映。https://finlab.finance/stocks/2498",
-          "可觀察事實：12-29股價淨值比約1.02倍；低估值可能增加反彈誘因，但不能證明股價已見底或利空已完全反映。https://finance.whoops.com.tw/quote/2498.TW"
-        ],
-        "notPricedIn": [
-          "12月及後續營收、VIVEE銷售貢獻與本業改善幅度尚未確認；沒有可核對的市場一致預期與事件前後價格證據，無法判定未來利空是否尚未反映。https://investors.htc.com/en/financial-information/monthly-revenue/2026/",
-          "截至12-29融券餘額121張；12-30借券賣出餘額、處置或停券狀態、公司買回及大股東買回的最新狀態未能可靠核實，不能排除軋空或反彈風險，也無法量化市場是否已反映。https://www.moneylink.com.tw/TWStock/StockChips.aspx?SymId=2498&TWMId=Chips_STK07"
-        ],
-        "horizonFit": {
-          "kind": "短線",
-          "reason": "營收衰退與均線弱勢支持短線避險觀察，但單月營收波動、業外利益及產品貢獻的不確定性不足以支持持續數季的單邊放空。"
-        },
-        "positioning": "中立偏空、以觀察為主；此檔屬「避險」類，輸入所述回測顯示單獨放空平均會賠錢，不宜單獨放空，僅適合作為搭配多單的避險研究。近期低點反彈、法人買超及新產品消息均可能使空方承受反彈風險。非個人化投資建議。",
-        "invalidation": [
-          "若後續收盤重新站上2026-12-30的20日均線參考值32.63元，短線弱勢判斷應重新評估；該均線會隨日期變動，並非固定保證有效的壓力位。https://money.tend.tw/Stock/Details/2498",
-          "若後續收盤重新站上2026-12-30的60日均線參考值約35.69元，原先跌破季線的偏空依據轉弱；該均線會隨日期變動。https://money.tend.tw/Stock/Details/2498",
-          "待2026年12月營收及2026年第四季財報公布時，若營收恢復年增且本業虧損明顯收斂，應重新評估營運持續轉弱的假設；確切公布日期尚未核實。https://investors.htc.com/en/financial-information/monthly-revenue/2026/"
-        ],
-        "sentiment": "可取得的PTT樣本為較早的多空分歧討論；近期YouTube及其他社群搜尋樣本不足，無法判定當時整體熱度或方向。",
-        "sourceCoverage": [
-          {
-            "sourceType": "公告",
-            "status": "找到",
-            "note": "搜尋「宏達電 2026 November revenue」，取得公司IR月營收表；未核實截至交易日最新處置、停券與買回公告。"
-          },
-          {
-            "sourceType": "新聞",
-            "status": "找到",
-            "note": "搜尋「宏達電 2026 12月 營收」，找到12月8日經濟日報報導，可讀內容包括營收、產品及合作資訊。"
-          },
-          {
-            "sourceType": "YouTube",
-            "status": "找到",
-            "note": "搜尋「宏達電 2498 2026 12」，找到涉及截至8月20日價格的較早影片，但未找到足以確認為近30日的相關影片；僅取得標題及摘要，未觀看影片或取得逐字稿。https://www.youtube.com/watch?v=G3w9I8BGJf8"
-          },
-          {
-            "sourceType": "Threads",
-            "status": "查無結果",
-            "note": "以Threads網域搜尋「宏達電 2498 2026 股票」，未找到可核實的相關貼文；不代表沒有討論。"
-          },
-          {
-            "sourceType": "PTT",
-            "status": "找到",
-            "note": "搜尋「site:ptt.cc 宏達電 2026 12 股票」，找到2026年6月個股多方文章及留言，非近30日樣本。"
-          },
-          {
-            "sourceType": "Dcard",
-            "status": "找到",
-            "note": "搜尋「site:dcard.tw 宏達電 2498 股票」，找到2024年相關貼文，未找到可核實的近30日討論；舊貼文不代表近期情緒。https://www.dcard.tw/f/stock/p/257637490"
-          },
-          {
-            "sourceType": "Mobile01",
-            "status": "找到",
-            "note": "搜尋「site:mobile01.com 宏達電 2498 股價」，找到2013年舊討論，未找到可核實的近30日個股討論；舊貼文不代表近期情緒。https://www.mobile01.com/topicdetail.php?f=291&p=8&t=3480411"
-          }
-        ]
-      },
+      "status": "pending",
+      "analysis": null,
       "error": ""
     },
     {
@@ -1077,9 +234,9 @@
         "name": "潤泰全",
         "side": "bear",
         "bearType": "避險",
-        "close": 48.85,
-        "ma20": 49.2625,
-        "ma60": 53.489166666667,
+        "close": 48.55,
+        "ma20": 49.155,
+        "ma60": 53.34,
         "industry": "貿易百貨",
         "score": 2,
         "signals": [
@@ -1095,106 +252,8 @@
           }
         ]
       },
-      "status": "complete",
-      "analysis": {
-        "catalysts": [
-          {
-            "date": "2026-12-07",
-            "event": "證交所資訊揭露頁列出潤泰全當日發布的法人說明會簡報；這是公司公告的法說資料。",
-            "sourceType": "公告",
-            "source": "臺灣證券交易所投資資訊中心",
-            "url": "https://www.twse.com.tw/IIH2/zh/company/information.html?code=2915"
-          },
-          {
-            "date": "2026-12-07",
-            "event": "媒體報導，南山人壽轉投資收益挹注潤泰全，前三季每股稅後純益達12.2元；報導亦引述土地估值與帳面成本的差額。土地估值差額不等於已實現獲利，且轉投資收益可能波動。",
-            "sourceType": "新聞",
-            "source": "經濟日報",
-            "url": "https://udn.com/news/story/7252/9925777"
-          },
-          {
-            "date": "2026-12-07",
-            "event": "證交所上架潤泰全法人說明會影音。僅核對影片標題與法說日期，未觀看影片或取得逐字稿。",
-            "sourceType": "YouTube",
-            "source": "臺灣證券交易所 Taiwan Stock Exchange",
-            "url": "https://www.youtube.com/watch?v=itSQ6hYlIgM"
-          },
-          {
-            "date": "2026-12-04",
-            "event": "PTT資訊文章轉貼指數成分股定期審核，潤泰全列在台灣中型100指數候補名單；候補不等於已納入，也不能據此推定買盤。",
-            "sourceType": "社群",
-            "source": "PTT Stock板",
-            "url": "https://www.ptt.cc/bbs/Stock/M.1796384262.A.F54.html"
-          }
-        ],
-        "shortTerm": "1–4週偏空訊號存在，但單獨放空證據不足。11月營收年減36.97%，1–11月累計年減30.5%；若後續營收持續疲弱，可能壓抑本業評價，這是推論。中和店停業會改變營收規模，不能直接把營收減少全數解讀為同店需求惡化；停店亦可能降低未來虧損。相反證據是12月法說所報導的南山人壽獲利挹注與土地資產，可能促成反彈：https://udn.com/news/story/7252/9925777 。12月29日融券僅7張，但借券賣出餘額20,220張，仍有借券回補及軋空風險：https://money.tend.tw/Stock/Details/2915 。截至研究日未核實下一次法說、12月營收的公司公告日期、當時有效處置或停券，以及公司或大股東買回安排。",
-        "longTerm": "1–4季需同時追蹤本業縮減後的獲利能力與南山人壽、潤泰新等轉投資表現。若本業弱勢延續且轉投資獲利下降，可能增加評價壓力；反之，若停店節省成本、轉投資獲利維持或資產價值獲市場重估，可能推翻偏空判斷。以上均為推論，不保證發生。12月7日媒體報導的前三季每股稅後純益成長，明顯與僅憑營收衰退判斷整體獲利惡化的看法相反：https://udn.com/news/story/7252/9925777 。第三季預收訂單減幅位居比較群體前20%僅見輸入訊號，未取得計算底稿及可比性資料，無法判斷是否持續或足以預測後續營收。",
-        "expectedRange": {
-          "band": "約 -6.9% 至 +6.9%",
-          "basis": "取MyMoney所列2026年12月1日至12月30日21個交易日的每日收盤價，計算相鄰20筆簡單日報酬率；樣本標準差約1.54%，乘以√20約為6.89%，四捨五入為相對12月30日收盤價的約±6.9%。來源標示價格未還原權息；查得2026年除息在7月，早於本取樣期，未查得本期拆股事件，但不能排除資料缺漏。此為歷史波動尺度，非信賴保證或目標價，亦假設日波動可按時間平方根縮放，不能反映跳空、相關性或未來事件。",
-          "urls": [
-            "https://money.tend.tw/Stock/Details/2915",
-            "https://tw.stock.yahoo.com/quote/2915.TW/calendar"
-          ]
-        },
-        "pricedIn": [
-          "可觀察事實：2026年11月30日收盤51.00元，12月30日收48.85元，區間下跌約4.2%；11月營收在12月10日已公開。推論：市場可能已反映部分弱營收，但無法把跌幅歸因於該項利空或量化反映程度。https://money.tend.tw/Stock/Details/2915",
-          "可觀察事實：12月10日收51.10元，12月11日收48.60元，跌約4.9%。同日存在其他可能影響股價的因素，不能證明下跌全由營收消息造成。https://money.tend.tw/Stock/Details/2915",
-          "可觀察事實：12月29日資料顯示本益比約3.41倍；低估值可能限制空方空間，但獲利含轉投資貢獻且可能波動，不能據此斷言已充分反映利空或股票必然便宜。https://finance.whoops.com.tw/quote/2915.TW"
-        ],
-        "notPricedIn": [
-          "截至12月30日，後續營收、轉投資收益及預收訂單變化尚無結果；市場對這些變數的預期與實際定價無法直接觀察，因此無法判定哪些利空尚未反映。",
-          "12月29日借券賣出餘額20,220張、融券餘額7張，屬可觀察的空方相關部位；資料本身無法證明未來一定回補，也無法量化回補風險是否已反映。https://money.tend.tw/Stock/Details/2915"
-        ],
-        "horizonFit": {
-          "kind": "都不適合",
-          "reason": "營收衰退與均線弱勢可作避險觀察，但停店造成的規模變化、轉投資獲利與低估值反彈風險，使目前證據不足以支持明確的短線或長線單獨偏空。"
-        },
-        "positioning": "中立觀察，暫不單獨放空；此檔屬「避險」類，給定回測顯示單獨放空平均會賠錢，只能作搭配多單避險的研究候選。待後續營收、本業獲利與轉投資表現確認，再重新評估。非個人化投資建議。",
-        "invalidation": [
-          "收盤重新站上2026年12月30日的20日均線參考值49.26元，代表當日跌破月線的技術依據被削弱；若再站上當日60日均線參考值53.49元，偏空技術判斷進一步失效。這是固定於研究日的參考價，未來實際均線會變動。https://money.tend.tw/Stock/Details/2915",
-          "後續公告的2026年12月營收若年增率轉正，則11月大幅年減可持續的論點被削弱；公告具體日期截至研究日未核實。",
-          "下一次正式季報若顯示停店後本業獲利改善，且轉投資收益持續支撐整體獲利，須重新評估偏空論點；具體公告日期截至研究日未核實。"
-        ],
-        "sentiment": "搜尋樣本有限：近期YouTube找到證交所法說影片，PTT近期主要見指數候補資訊；其他指定社群未找到可核實的近期個股討論，無法判斷整體熱度或多空方向。",
-        "sourceCoverage": [
-          {
-            "sourceType": "公告",
-            "status": "找到",
-            "note": "以「潤泰全 2915 2026 法說 公告」及證交所查詢，找到12月7日法說簡報與12月3日召開公告；未取得第三季預收訂單排名計算底稿，也未核實截至研究日有效的公司或大股東買回安排。https://www.twse.com.tw/IIH2/zh/company/information.html?code=2915"
-          },
-          {
-            "sourceType": "新聞",
-            "status": "找到",
-            "note": "搜尋「潤泰全 2026 12 7 法說 南山 住宅 收入 新聞」，找到經濟日報法說報導；內文取自搜尋可見內容，原頁開啟失敗。https://udn.com/news/story/7252/9925777"
-          },
-          {
-            "sourceType": "YouTube",
-            "status": "找到",
-            "note": "搜尋「潤泰全 2915 2026 法說」，找到證交所12月7日法說影片；只核對標題及法說日期，未觀看、未取得逐字稿。https://www.youtube.com/watch?v=itSQ6hYlIgM"
-          },
-          {
-            "sourceType": "Threads",
-            "status": "查無結果",
-            "note": "搜尋「site:threads.com 潤泰全 2915 2026 12」及「site:threads.com 潤泰全 2915 2026」，未找到可核實的相關結果；搜尋索引不完整，不能推論沒有討論。"
-          },
-          {
-            "sourceType": "PTT",
-            "status": "找到",
-            "note": "搜尋「site:ptt.cc 潤泰全 2915 2026 12」及「site:ptt.cc 潤泰全 2026」，找到12月指數候補轉貼及較早的中和店停業貼文；依搜尋摘要核對，近期貼文原頁開啟失敗。https://www.ptt.cc/bbs/Stock/M.1796384262.A.F54.html"
-          },
-          {
-            "sourceType": "Dcard",
-            "status": "查無結果",
-            "note": "搜尋「site:dcard.tw 潤泰全 2915 2026」及「site:dcard.tw 潤泰全 2026」，未找到可核實的相關結果；不代表站內沒有討論。"
-          },
-          {
-            "sourceType": "Mobile01",
-            "status": "找到",
-            "note": "搜尋「site:mobile01.com 潤泰全 2915 2026」及「site:mobile01.com 潤泰全 2026」，找到2022年相關討論，但未找到可核實的近期討論；舊文不代表交易日當下情緒。https://www.mobile01.com/topicdetail.php?f=638&t=6629210"
-          }
-        ]
-      },
+      "status": "pending",
+      "analysis": null,
       "error": ""
     },
     {
@@ -1203,9 +262,9 @@
         "name": "台肥",
         "side": "bear",
         "bearType": "避險",
-        "close": 35.15,
-        "ma20": 35.915,
-        "ma60": 38.61,
+        "close": 35.05,
+        "ma20": 35.8675,
+        "ma60": 38.508333333333,
         "industry": "化學工業",
         "score": 2,
         "signals": [
@@ -1221,112 +280,31 @@
           }
         ]
       },
-      "status": "complete",
-      "analysis": {
-        "catalysts": [
+      "status": "pending",
+      "analysis": null,
+      "error": ""
+    },
+    {
+      "pick": {
+        "code": "3189",
+        "name": "景碩",
+        "side": "bear",
+        "bearType": "避險",
+        "close": 393.5,
+        "ma20": 437.3,
+        "ma60": 674.89166666667,
+        "industry": "半導體業",
+        "score": 1,
+        "signals": [
           {
-            "date": "2026-11",
-            "event": "公司董事會通過第三季合併財務報告；公司董事會決議頁僅列月份，未列會議日期。",
-            "sourceType": "公告",
-            "source": "台灣肥料",
-            "url": "https://www.taifer.com.tw/BigEventListC005123.aspx?appname=BigEventListC005123"
-          },
-          {
-            "date": "2026-12-09",
-            "event": "中央社轉述公司營收申報：11 月合併營收 9.16 億元，年增 0.36%；前 11 月累計年增 3.32%。營收小幅成長與全面惡化的偏空敘事相反，但不能直接代表獲利改善。",
-            "sourceType": "新聞",
-            "source": "中央社",
-            "url": "https://tw.stock.yahoo.com/news/%E5%85%AC%E5%91%8A-%E5%8F%B0%E8%82%A5-2026%E5%B9%B411%E6%9C%88%E5%90%88%E4%BD%B5%E7%87%9F%E6%94%B69-16%E5%84%84%E5%85%83-%E5%B9%B4%E5%A2%9E0-082348356.html"
-          },
-          {
-            "date": "2026-12-16",
-            "event": "經濟日報報導，台肥與日本傑康於 12 月 15 日簽署合作備忘錄，合作控釋肥料技術；商業貢獻及獲利時程仍待驗證。",
-            "sourceType": "新聞",
-            "source": "經濟日報",
-            "url": "https://money.udn.com/money/story/11799/9943544"
-          },
-          {
-            "date": "2026-12-09",
-            "event": "PTT 股市板轉貼 11 月營收，少量留言討論產品及政策壓力；這些是網友意見，不能代表整體市場。",
-            "sourceType": "社群",
-            "source": "PTT Stock",
-            "url": "https://www.ptt.cc/bbs/Stock/M.1796805913.A.D4B.html"
-          },
-          {
-            "date": "2026-12-29",
-            "event": "前進智能投顧整理財報：第三季單季營業利益年減 67.2%、稅後淨利年減 94.0%；前三季營業利益反而年增 29.4%，顯示弱點不能簡化為所有營運項目都在惡化。",
-            "sourceType": "研究報告",
-            "source": "前進智能投顧",
-            "url": "https://ifa.ai/research/1722tt/"
-          }
-        ],
-        "shortTerm": "1–4 週內，股價低於輸入資料的月線 35.915 元及季線 38.61 元，弱勢仍是偏空依據，但接近前低使追空容易遇到反彈。11 月營收年增 0.36%，與全面惡化的判斷相反；若後續營收或公司說明優於市場預期，可能帶來回補買盤，這是推論。第三季財報已於 11 月公布，不能視為全新消息。https://tw.stock.yahoo.com/news/%E5%85%AC%E5%91%8A-%E5%8F%B0%E8%82%A5-2026%E5%B9%B411%E6%9C%88%E5%90%88%E4%BD%B5%E7%87%9F%E6%94%B69-16%E5%84%84%E5%85%83-%E5%B9%B4%E5%A2%9E0-082348356.html",
-        "longTerm": "1–4 季關注肥料業務成本、轉投資收益及新產品商業化。第三季本業與淨利均明顯走弱，但前三季營業利益年增，不能確認疲弱完全屬於持續性或一次性。控釋肥合作可能改善產品組合，實際收益及時程尚未證實；若毛利與轉投資貢獻持續低迷，則可能延長獲利壓力，以上方向均屬推論。https://ifa.ai/research/1722tt/ https://money.udn.com/money/story/11799/9943544",
-        "expectedRange": {
-          "band": "資料不足，無法估算",
-          "basis": "搜尋結果未取得可完整核對的至少 21 個連續收盤價及其除權息、分割處理，因此無法計算至少 20 筆每日報酬的標準差及其乘以 √20 的尺度。可觀察的 2026-12-07 至 12-29 共 16 個交易日盤中區間為 35.05–37.30 元，這只是歷史高低區間，不是未來 20 日統計預期，也不是目標價。",
-          "urls": [
-            "https://finance.whoops.com.tw/quote/1722.TW",
-            "https://hk.finance.yahoo.com/quote/1722.TW/history/"
-          ]
-        },
-        "pricedIn": [
-          "輸入收盤價為 2026-12-30 的 35.15 元；2026-10-29 收盤為 41.75 元，兩者相比下跌約 15.8%，未還原期間可能發生的權息調整。推論市場可能已反映部分利空，但跌幅不能證明利空反映程度。https://www.twse.com.tw/pdf/ch/1722_ch.pdf#page=1",
-          "截至 2026-12-29，網站列近 20 個交易日三大法人合計買超 1,538 張，與單純持續法人賣壓的敘事相反；買超原因及後續方向無法由此判定。https://finlab.finance/stocks/1722"
-        ],
-        "notPricedIn": [
-          "第三季合約負債 6.73 億元、季減 17.32%，但年增 6.83%；季減支持輸入的預收減少訊號，年增則是相反證據。合約負債並非完整訂單，單靠此數字無法確認需求持續惡化，也無法判斷是否尚未反映。https://www.istock.tw/stock/1722/contract-liability",
-          "肥料成本、轉投資收益與新合作的未來結果尚不確定，缺少可驗證的市場預期比較，無法判定哪些利多或利空尚未反映。https://ifa.ai/research/1722tt/"
-        ],
-        "horizonFit": {
-          "kind": "短線",
-          "reason": "均線下弱勢可供短期避險觀察，但獲利改善與反彈證據並存，尚不足支持長期單邊看空。"
-        },
-        "positioning": "中立偏空、觀察為主；此股屬「避險」類，回測顯示單獨放空平均會賠錢，不宜單獨放空，僅考慮與多單搭配避險。12 月 21 日借券賣出餘額約 33,542 張、融券餘額 8 張，借券回補可能加劇反彈，但不能由餘額直接推算軋空機率；截至交易日的停券、處置、公司或大股東買回安排，以及下一次營收與法說的已公告具體日期，未能確認。非個人化投資建議。https://www.twgex.com/stock/1722",
-        "invalidation": [
-          "後續收盤重新站上輸入資料的月線 35.915 元，顯示短期弱勢可能改善；該均線為 2026-12-30 的固定觀察值，之後實際均線會變動。",
-          "後續收盤重新站上輸入資料的季線 38.61 元，削弱中期偏空趨勢判斷；該均線為 2026-12-30 的固定觀察值。",
-          "下一次季度財報公布時，若單季營業利益率及毛利率均高於第三季的 1.2% 與 9.1%，將削弱本業持續惡化的看法；財報具體公布日尚未查證。https://ifa.ai/research/1722tt/"
-        ],
-        "sentiment": "可取得的近期樣本以 PTT 營收討論為主，留言有政策壓力看法；近期 YouTube 與其他社群樣本不足，無法判定整體熱度或方向。",
-        "sourceCoverage": [
-          {
-            "sourceType": "公告",
-            "status": "找到",
-            "note": "查詢「台肥 1722 2026 法說 11月26」及公司董事會決議，找到公司 11 月通過第三季財報的原文；頁面僅標月份，未確認下一次法說日期。"
-          },
-          {
-            "sourceType": "新聞",
-            "status": "找到",
-            "note": "查詢「台肥 2026 12月 營收 第三季 新聞」，找到中央社 11 月營收轉述及經濟日報合作報導；後者以搜尋摘要核對，網頁開啟受限。"
-          },
-          {
-            "sourceType": "YouTube",
-            "status": "查無結果",
-            "note": "查詢「1722 台肥 2026 12 股票 site:youtube.com」及「台肥 1722 2026 12月 股市 site:youtube.com/watch」，未找到可確認近期聚焦台肥的影片；舊片及不確定是否討論台肥的節目未納入。未觀看影片或取得逐字稿。"
-          },
-          {
-            "sourceType": "Threads",
-            "status": "查無結果",
-            "note": "查詢「台肥 1722 2026 site:threads.com」及「台肥 1722 12月 2026 site:threads.net」，未取得可核實的近期貼文；搜尋索引與登入限制可能影響結果。"
-          },
-          {
-            "sourceType": "PTT",
-            "status": "找到",
-            "note": "查詢「台肥 1722 2026 site:ptt.cc」，找到 2026-12-09 股市板營收貼文；樣本有限。"
-          },
-          {
-            "sourceType": "Dcard",
-            "status": "找到",
-            "note": "查詢「台肥 1722 2026 site:dcard.tw」，找到 2025 年人事討論，時間較舊且並非近期投資情緒，未作近期催化；搜尋結果不代表全站討論。"
-          },
-          {
-            "sourceType": "Mobile01",
-            "status": "找到",
-            "note": "查詢「台肥 1722 2026 site:mobile01.com」，找到較舊的指數成分股與土地開發討論，未找到可核實的近期投資討論；搜尋索引有限。"
+            "label": "預收訂單大減",
+            "detail": "第三季預收訂單減少幅度排在最多 20%",
+            "tone": "neg"
           }
         ]
       },
+      "status": "pending",
+      "analysis": null,
       "error": ""
     }
   ]
