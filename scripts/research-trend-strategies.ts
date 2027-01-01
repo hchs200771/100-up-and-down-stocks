@@ -188,8 +188,38 @@ for (const id of ["supertrend", "ema", "channel", "ma60"] as TrendId[]) {
     })), rank };
   console.error(`${id} 完成`);
 }
+// 追加對照（看過主結果後才加，不改上面的通過條件）：「趨勢延續」是不是只是漲多、接近高點的股票換個名字。
+// 每天把母體依過去 120 日漲幅分 20 組、再分是否在近一年（最多 250 日）最高收盤的 95% 以上，跟同一格的平均比。
+const STATES = (["supertrend", "ema", "channel", "ma60"] as TrendId[]).map(id => all.map(x => trend(id, { high: x.h, low: x.l, close: x.c, length: x.n }).state));
+const near = all.map(x => Uint8Array.from({ length: x.n }, (_, i) => { let m = 0; for (let q = Math.max(0, i - 249); q <= i; q++) m = Math.max(m, x.c[q]); return +(x.c[i] >= m * 0.95); }));
+const CHECK = ["supertrend", "ema", "channel", "ma60", "noTrendRule", "nearHigh", "trendNear", "trendNotNear", "nearNotTrend"] as const;
+const control: Record<string, any> = Object.fromEntries(CHECK.map(c => [c, {}]));
+H.forEach((h, j) => {
+  const raw = CHECK.map(() => [] as { t: number; v: number }[]), same = CHECK.map(() => [] as { t: number; v: number }[]);
+  for (let t = 120; t + h < N; t++) {
+    const row: { k: number; i: number; mom: number; r: number; g: number }[] = [];
+    all.forEach((x, k) => { const i = t - x.from; if (i < 120 || i >= x.n || !eligible[k][i]) return; const r = fwd(x, i, h); if (r === r) row.push({ k, i, r, g: 0, mom: x.c[i] / x.c[i - 120] - 1 }); });
+    row.sort((p, q) => p.mom - q.mom);
+    const sum = new Float64Array(40), cnt = new Int32Array(40);
+    row.forEach((e, q) => { e.g = Math.floor(q * 20 / row.length) * 2 + near[e.k][e.i]; sum[e.g] += e.r; cnt[e.g]++; });
+    for (const e of row) {
+      const x = all[e.k], i = e.i, nh = !!near[e.k][i];
+      const core = x.ma20[i] > x.ma60[i] && x.ma60[i] > x.ma120[i] && x.rsi[i] >= 50 && x.rsi[i] < 70;
+      const on = STATES.map(z => core && z[e.k][i] > 0);
+      [...on, core, nh, on[3] && nh, on[3] && !nh, nh && !on[3]].forEach((hit, c) => {
+        if (!hit) return;
+        raw[c].push({ t, v: e.r - base[j][t] });
+        if (cnt[e.g] >= 5) same[c].push({ t, v: e.r - sum[e.g] / cnt[e.g] });
+      });
+    }
+  }
+  CHECK.forEach((c, q) => {
+    const years: Record<string, number[]> = {}; for (const r of raw[q]) (years[cal[r.t].slice(0, 4)] ??= []).push(r.v);
+    control[c][h] = { raw: monthly(raw[q]), matched: monthly(same[q]), median: med(raw[q].map(r => r.v)), beat: mean(raw[q].map(r => +(r.v > 0))), byYear: Object.fromEntries(Object.entries(years).map(([y, v]) => [y, mean(v)])) };
+  });
+});
 const start = Math.min(N - 1, 130);
-const result = { meta: { from: cal[0], to: cal[N - 1], sessions: N, series: all.length, evaluateFrom: cal[start], roundTripCost: ROUND, partial: PARTIAL }, benchmark: { equalWeightUniverse: curve(ew, start), taiexTotalReturn: curve(taiex, start) }, definitions: out };
+const result = { meta: { from: cal[0], to: cal[N - 1], sessions: N, series: all.length, evaluateFrom: cal[start], roundTripCost: ROUND, partial: PARTIAL }, benchmark: { equalWeightUniverse: curve(ew, start), taiexTotalReturn: curve(taiex, start) }, definitions: out, trendOnControl: control };
 const dir = PARTIAL ? "data/tmp" : "research/trend-strategies"; mkdirSync(dir, { recursive: true });
 writeFileSync(`${dir}/${PARTIAL ? "trend-strategies-partial" : "results"}.json`, JSON.stringify(result, (_k, v) => typeof v === "number" ? +v.toFixed(5) : v, 1));
 const p = (v: number) => (v * 100).toFixed(2).padStart(7);
@@ -200,3 +230,5 @@ for (const [id, r] of Object.entries(out)) {
   for (const [m, x] of Object.entries(r.methods) as any) console.log(`${m.padEnd(6)} n=${x.trades} 勝${p(x.win)} 淨均${p(x.mean)} 中位${p(x.median)} 毛均${p(x.gross)} 天${x.days.toFixed(0)} 超額${p(x.excess.mean)} [${p(x.excess.lo)},${p(x.excess.hi)}] 前${p(x.excess.early)} 後${p(x.excess.late)} | 年化${p(x.portfolio.cagr)} 回撤${p(x.portfolio.mdd)} 夏普${x.portfolio.sharpe.toFixed(2)}`);
   for (const [m, x] of Object.entries(r.rank) as any) for (const k of ["follow", "hold", "vsMomentum"]) { const q = x[k]; console.log(`排行 ${m.padEnd(6)}${k.padEnd(11)} 月${q.months} ${p(q.mean)} [${p(q.lo)},${p(q.hi)}] 前${p(q.early)} 後${p(q.late)}`); }
 }
+console.log("\n== 趨勢延續對照：原始超額／跟同漲幅、同高點位置的股票比");
+for (const c of CHECK) for (const h of H) { const q = control[c][h], f = (m: any) => `${p(m.mean)} [${p(m.lo)},${p(m.hi)}] 前${p(m.early)} 後${p(m.late)}`; console.log(`${c.padEnd(13)}${h}日 n=${q.raw.n} ${f(q.raw)} ｜ ${f(q.matched)} ｜ 中位${p(q.median)} 贏${p(q.beat)}`, h === 20 ? Object.entries(q.byYear).map(([y, v]) => y.slice(2) + ":" + p(v as number).trim()).join(" ") : ""); }
