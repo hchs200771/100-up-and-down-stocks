@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>券商觀點</title><meta name="robots" content="noindex">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--fg:#1a202c;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;--chip:#eef2f7}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1420;--card:#171e2e;--fg:#e5eaf3;--muted:#8b98ad;--line:#28334a;--accent:#7aa2ff;--chip:#222c42}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 -apple-system,"PingFang TC","Noto Sans TC",sans-serif;padding:16px;overflow-wrap:anywhere}
+.wrap{max-width:1060px;margin:0 auto}h1{font-size:22px;margin:4px 0}p{margin:2px 0}
+.sub,.src,.code,.n,.count{color:var(--muted);font-size:13px}
+a{color:var(--accent)}
+input{width:100%;min-height:46px;font:inherit;font-size:16px;padding:9px 14px;margin:12px 0 4px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--fg)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.stock{background:var(--card);border:1px solid var(--line);border-radius:14px;min-width:0}.stock[open]{grid-column:1/-1;border-color:var(--accent)}
+.stock summary{cursor:pointer;list-style:none;padding:11px 14px}.stock summary::-webkit-details-marker{display:none}
+.top{display:flex;gap:8px;align-items:baseline}.top b{font-size:17px}.n{margin-left:auto}.last{display:block;font-size:14px}
+ol{list-style:none;margin:0;padding:0 14px}li{border-top:1px solid var(--line);padding:9px 0}.d{font-weight:700}.more{padding:4px 14px 12px}
+@media(max-width:720px){.list{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><div class="wrap">
+<nav class="nav gnav"><style>
+:root{--bg:#faf7ef;--card:#fffefb;--fg:#26231c;--muted:#6d6656;--line:#e6dfcd;--accent:#855f0d;--on-accent:#fff;--chip:#f4edda}
+@media (prefers-color-scheme:dark){:root{--bg:#262521;--card:#312f2a;--fg:#eeeae0;--muted:#aaa394;--line:#48443b;--accent:#e3bd62;--on-accent:#1d1c1a;--chip:#3f3a2f}}
+</style><style>
+nav.gnav{display:block;position:sticky;top:0;z-index:40;margin:0 0 14px;padding:8px 0 6px;background:var(--bg,#fff);border-bottom:1px solid var(--line,#e5e7eb);font-family:inherit}
+.gnav .gnav-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gnav .gnav-g{position:relative}
+.gnav .gnav-btn{display:inline-block;border:1px solid var(--line,#e5e7eb);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;line-height:1.3;background:var(--card,#fff);color:var(--fg,#374151);text-decoration:none;cursor:pointer;white-space:nowrap}
+.gnav .gnav-btn:hover{border-color:var(--accent,#6366f1);color:var(--accent,#4338ca)}
+.gnav .gnav-btn.on{background:var(--accent,#4f46e5);border-color:var(--accent,#4f46e5);color:var(--on-accent,#fff)}
+.gnav .gnav-caret{font-size:12px;margin-left:4px;opacity:.7}
+.gnav .gnav-menu{display:none;position:absolute;left:0;top:100%;padding-top:6px;z-index:41;min-width:168px}
+.gnav .gnav-g:nth-last-child(-n+2) .gnav-menu{left:auto;right:0}
+.gnav .gnav-menu-in{background:var(--card,#fff);border:1px solid var(--line,#e5e7eb);border-radius:10px;box-shadow:0 8px 24px rgba(15,23,42,.14);padding:6px}
+.gnav .gnav-item{display:block;border:0;border-radius:6px;padding:8px 12px;font-size:14px;font-weight:600;line-height:1.3;background:transparent;color:var(--fg,#374151);text-decoration:none;white-space:nowrap}
+.gnav .gnav-item:hover{background:var(--chip,#f1f5f9);color:var(--accent,#4338ca)}
+.gnav .gnav-item.on{color:var(--accent,#4338ca);background:var(--chip,#eef2ff)}
+.gnav .gnav-g.open .gnav-menu{display:block}
+@media (any-hover:hover){.gnav .gnav-g:hover .gnav-menu{display:block}}
+.gnav .gnav-sub{display:none;gap:4px;margin-top:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gnav .gnav-sub::-webkit-scrollbar{display:none}
+.gnav .gnav-sub.on{display:flex}
+.gnav .gnav-subitem{flex:none;display:inline-block;border:0;border-radius:6px;padding:4px 10px;font-size:13px;font-weight:600;line-height:1.4;background:transparent;color:var(--muted,#6b7280);text-decoration:none;white-space:nowrap}
+.gnav .gnav-subitem:hover{color:var(--accent,#4338ca)}
+.gnav .gnav-subitem.on{background:var(--chip,#eef2ff);color:var(--accent,#4338ca)}
+.gnav .gnav-btn,.gnav .gnav-item,.gnav .gnav-subitem{box-sizing:border-box;min-height:40px;line-height:22px;padding-block:9px}
+.gnav .gnav-ic{display:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* 手機：五個入口固定在畫面底部，選單往上展開；同類頁面那一行留在頂端 */
+@media (max-width:640px){
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom)) !important}
+nav.gnav{padding:0;border-bottom:0}
+.gnav .gnav-top{position:fixed;left:0;right:0;bottom:0;z-index:42;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:0 4px env(safe-area-inset-bottom);background:var(--card,#fff);border-top:1px solid var(--line,#e5e7eb);box-shadow:0 -4px 18px rgba(40,30,10,.08)}
+.gnav .gnav-g{position:static}
+.gnav .gnav-btn,.gnav .gnav-btn.on{display:flex;flex-direction:column;align-items:center;gap:1px;width:100%;min-height:58px;padding:7px 0 5px;border:0;border-top:2px solid transparent;border-radius:0;background:transparent;color:var(--muted,#6b7280);font-size:12px;line-height:18px}
+.gnav .gnav-btn.on,.gnav .gnav-g.open .gnav-btn{color:var(--accent,#4338ca);border-top-color:var(--accent,#4338ca)}
+.gnav .gnav-ic{display:block}.gnav .gnav-caret{display:none}
+.gnav .gnav-menu,.gnav .gnav-g:nth-last-child(-n+2) .gnav-menu{left:8px;right:8px;top:auto;bottom:100%;padding:0 0 8px}
+.gnav .gnav-menu-in{display:grid;grid-template-columns:1fr 1fr;max-height:65vh;overflow-y:auto}
+.gnav .gnav-item{min-height:46px;padding-block:12px}
+.gnav .gnav-sub.on{margin:0;padding:6px 0;border-bottom:1px solid var(--line,#e5e7eb)}
+}
+</style><div class="gnav-top"><a class="gnav-btn gnav-home" href="index.html" data-tab="🏠 總覽" data-g="-1"><svg class="gnav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>今日</a><div class="gnav-g" data-g="0"><a class="gnav-btn" href="index.html#tab=%F0%9F%93%8A%20%E5%B8%82%E5%A0%B4%E7%B8%BD%E8%A6%BD" aria-haspopup="true"><svg class="gnav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M5 15l4-5 4 3 6-8"/></svg>大盤<span class="gnav-caret">▾</span></a><div class="gnav-menu"><div class="gnav-menu-in"><a class="gnav-item" href="index.html#tab=%F0%9F%93%8A%20%E5%B8%82%E5%A0%B4%E7%B8%BD%E8%A6%BD" data-tab="📊 市場總覽" data-g="0">📊 市場總覽</a><a class="gnav-item" href="index.html#tab=%E2%9A%96%EF%B8%8F%20%E6%8C%87%E6%95%B8%E8%B2%A2%E7%8D%BB" data-tab="⚖️ 指數貢獻" data-g="0">⚖️ 指數貢獻</a><a class="gnav-item" href="index.html#tab=%F0%9F%8E%99%EF%B8%8F%20KOL%20%E8%A7%80%E9%BB%9E" data-tab="🎙️ KOL 觀點" data-g="0">🎙️ KOL 觀點</a></div></div></div><div class="gnav-g" data-g="1"><a class="gnav-btn" href="index.html#tab=%F0%9F%94%A5%20%E4%B8%8A%E6%BC%B2%E6%97%8F%E7%BE%A4" aria-haspopup="true"><svg class="gnav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>族群<span class="gnav-caret">▾</span></a><div class="gnav-menu"><div class="gnav-menu-in"><a class="gnav-item" href="index.html#tab=%F0%9F%94%A5%20%E4%B8%8A%E6%BC%B2%E6%97%8F%E7%BE%A4" data-tab="🔥 上漲族群" data-g="1">🔥 上漲族群</a><a class="gnav-item" href="index.html#tab=%F0%9F%A7%8A%20%E4%B8%8B%E8%B7%8C%E6%97%8F%E7%BE%A4" data-tab="🧊 下跌族群" data-g="1">🧊 下跌族群</a><a class="gnav-item" href="index.html#tab=%F0%9F%94%84%20%E6%97%8F%E7%BE%A4%E8%BC%AA%E5%8B%95" data-tab="🔄 族群輪動" data-g="1">🔄 族群輪動</a><a class="gnav-item" href="themes.html">📡 題材雷達</a></div></div></div><div class="gnav-g" data-g="2"><a class="gnav-btn on" href="index.html#tab=%F0%9F%A7%AD%20%E5%A4%9A%E7%A9%BA%E5%90%8D%E5%96%AE" aria-haspopup="true"><svg class="gnav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V10M12 20V4M18 20v-7"/></svg>個股<span class="gnav-caret">▾</span></a><div class="gnav-menu"><div class="gnav-menu-in"><a class="gnav-item" href="index.html#tab=%F0%9F%A7%AD%20%E5%A4%9A%E7%A9%BA%E5%90%8D%E5%96%AE" data-tab="🧭 多空名單" data-g="2">🧭 多空名單</a><a class="gnav-item" href="focus.html">重點關注個股</a><a class="gnav-item" href="pick-deepdive.html">🔬 選股深挖</a><a class="gnav-item" href="broker-watch.html">🕵️ 贏家分點</a><a class="gnav-item" href="target-price.html">🎯 目標價</a><a class="gnav-item on" href="broker-views.html">🗞️ 券商觀點</a><a class="gnav-item" href="investor-conf.html">🎤 法說會</a><a class="gnav-item" href="earnings-scan.html">🧾 財報選股</a><a class="gnav-item" href="revenue.html">📈 月營收</a><a class="gnav-item" href="revenue-decline.html">📉 營收衰退</a></div></div></div><div class="gnav-g" data-g="3"><a class="gnav-btn" href="index.html#tab=%F0%9F%8E%AF%20%E7%94%A2%E6%A5%AD%E4%B8%BB%E7%B7%9A" aria-haspopup="true"><svg class="gnav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9M12 8a4 4 0 1 0 4 4M12 12l8-8"/></svg>策略<span class="gnav-caret">▾</span></a><div class="gnav-menu"><div class="gnav-menu-in"><a class="gnav-item" href="index.html#tab=%F0%9F%8E%AF%20%E7%94%A2%E6%A5%AD%E4%B8%BB%E7%B7%9A" data-tab="🎯 產業主線" data-g="3">🎯 產業主線</a><a class="gnav-item" href="review.html">🔒 交易檢討</a><a class="gnav-item" href="factor-lab.html">🧪 因子驗證</a></div></div></div></div><div class="gnav-sub" data-g="0"><a class="gnav-subitem" href="index.html#tab=%F0%9F%93%8A%20%E5%B8%82%E5%A0%B4%E7%B8%BD%E8%A6%BD" data-tab="📊 市場總覽" data-g="0">市場總覽</a><a class="gnav-subitem" href="index.html#tab=%E2%9A%96%EF%B8%8F%20%E6%8C%87%E6%95%B8%E8%B2%A2%E7%8D%BB" data-tab="⚖️ 指數貢獻" data-g="0">指數貢獻</a><a class="gnav-subitem" href="index.html#tab=%F0%9F%8E%99%EF%B8%8F%20KOL%20%E8%A7%80%E9%BB%9E" data-tab="🎙️ KOL 觀點" data-g="0">KOL 觀點</a></div><div class="gnav-sub" data-g="1"><a class="gnav-subitem" href="index.html#tab=%F0%9F%94%A5%20%E4%B8%8A%E6%BC%B2%E6%97%8F%E7%BE%A4" data-tab="🔥 上漲族群" data-g="1">上漲族群</a><a class="gnav-subitem" href="index.html#tab=%F0%9F%A7%8A%20%E4%B8%8B%E8%B7%8C%E6%97%8F%E7%BE%A4" data-tab="🧊 下跌族群" data-g="1">下跌族群</a><a class="gnav-subitem" href="index.html#tab=%F0%9F%94%84%20%E6%97%8F%E7%BE%A4%E8%BC%AA%E5%8B%95" data-tab="🔄 族群輪動" data-g="1">族群輪動</a><a class="gnav-subitem" href="themes.html">題材雷達</a></div><div class="gnav-sub on" data-g="2"><a class="gnav-subitem" href="index.html#tab=%F0%9F%A7%AD%20%E5%A4%9A%E7%A9%BA%E5%90%8D%E5%96%AE" data-tab="🧭 多空名單" data-g="2">多空名單</a><a class="gnav-subitem" href="focus.html">重點關注個股</a><a class="gnav-subitem" href="pick-deepdive.html">選股深挖</a><a class="gnav-subitem" href="broker-watch.html">贏家分點</a><a class="gnav-subitem" href="target-price.html">目標價</a><a class="gnav-subitem on" href="broker-views.html">券商觀點</a><a class="gnav-subitem" href="investor-conf.html">法說會</a><a class="gnav-subitem" href="earnings-scan.html">財報選股</a><a class="gnav-subitem" href="revenue.html">月營收</a><a class="gnav-subitem" href="revenue-decline.html">營收衰退</a></div><div class="gnav-sub" data-g="3"><a class="gnav-subitem" href="index.html#tab=%F0%9F%8E%AF%20%E7%94%A2%E6%A5%AD%E4%B8%BB%E7%B7%9A" data-tab="🎯 產業主線" data-g="3">產業主線</a><a class="gnav-subitem" href="review.html">交易檢討</a><a class="gnav-subitem" href="factor-lab.html">因子驗證</a></div><script>(function(){
+var nav=document.currentScript&&document.currentScript.parentNode;if(!nav)return;
+var groups=[].slice.call(nav.querySelectorAll('.gnav-g'));
+function closeAll(except){groups.forEach(function(g){if(g!==except)g.classList.remove('open');});}
+groups.forEach(function(g){var b=g.querySelector('.gnav-btn');if(!b)return;
+b.addEventListener('click',function(e){e.preventDefault();closeAll(g);g.classList.toggle('open');});});
+document.addEventListener('click',function(e){if(!nav.contains(e.target))closeAll();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
+nav.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.gnav-item,.gnav-subitem'))closeAll();});
+window.gnavMark=function(label){
+  var gi=-1;
+  [].slice.call(nav.querySelectorAll('[data-tab]')).forEach(function(a){var on=a.getAttribute('data-tab')===label;a.classList.toggle('on',on);if(on)gi=+a.getAttribute('data-g');});
+  groups.forEach(function(g){g.querySelector('.gnav-btn').classList.toggle('on',+g.getAttribute('data-g')===gi);});
+  [].slice.call(nav.querySelectorAll('.gnav-sub')).forEach(function(s){s.classList.toggle('on',+s.getAttribute('data-g')===gi);});
+  showCurrent();
+};
+// 手機上小分頁列是橫向捲動的：把目前這一項捲進畫面
+function showCurrent(){var on=nav.querySelector('.gnav-sub.on .gnav-subitem.on');if(!on)return;var row=on.parentNode;
+if(row.scrollWidth>row.clientWidth)row.scrollLeft=on.offsetLeft-row.offsetLeft-(row.clientWidth-on.offsetWidth)/2;}
+showCurrent();
+})();</script></nav>
+<h1>券商觀點</h1>
+<p class="sub">資料到 2026-12-31，共 116 檔、275 則。點股票看歷來觀點。</p>
+<p class="sub">這是新聞引述，不是本站的買賣訊號，也不影響多空名單。內容以原新聞和券商報告為準。</p>
+<input type="search" aria-label="搜尋股票或券商" placeholder="輸入代號、股名或券商">
+<p class="count" aria-live="polite"></p>
+<div class="list"><details class="stock" id="s4540" data-key="4540 全球傳動 未具名（本土法人）">
+<summary><span class="top"><b>全球傳動</b> <span class="code">4540</span><span class="n">1 則</span></span>
+<span class="last">12/31 未具名（本土法人）：評等「買進」（升評），沒寫目標價</span></summary>
+<ol><li><p class="d">2026-12-31　未具名（本土法人）</p><p>評等「買進」（升評），沒寫目標價</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261231700251-439901" target="_blank" rel="noopener nofollow">工商時報</a>、<a href="https://www.ctee.com.tw/news/20261231701027-430201" target="_blank" rel="noopener nofollow">工商時報</a>、<a href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=bd801965-7586-41d4-b779-9c92f63254cb" target="_blank" rel="noopener nofollow">MoneyDJ</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/4540.TW" target="_blank" rel="noopener">看 全球傳動 股價</a></p></details>
+<details class="stock" id="s1597" data-key="1597 直得 未具名（本土法人）">
+<summary><span class="top"><b>直得</b> <span class="code">1597</span><span class="n">1 則</span></span>
+<span class="last">12/31 未具名（本土法人）：評等「買進」（升評），沒寫目標價</span></summary>
+<ol><li><p class="d">2026-12-31　未具名（本土法人）</p><p>評等「買進」（升評），沒寫目標價</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261231700251-439901" target="_blank" rel="noopener nofollow">工商時報</a>、<a href="https://www.ctee.com.tw/news/20261231700761-430201" target="_blank" rel="noopener nofollow">工商時報</a>、<a href="https://www.ctee.com.tw/news/20261231701027-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/1597.TW" target="_blank" rel="noopener">看 直得 股價</a></p></details>
+<details class="stock" id="s2049" data-key="2049 上銀 未具名（本土法人） 未具名（投顧法人） 未具名">
+<summary><span class="top"><b>上銀</b> <span class="code">2049</span><span class="n">3 則</span></span>
+<span class="last">12/31 未具名（本土法人）：評等「買進」（升評），沒寫目標價</span></summary>
+<ol><li><p class="d">2026-12-31　未具名（本土法人）</p><p>評等「買進」（升評），沒寫目標價</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261231700251-439901" target="_blank" rel="noopener nofollow">工商時報</a>、<a href="https://www.ctee.com.tw/news/20261231700761-430201" target="_blank" rel="noopener nofollow">工商時報</a>、<a href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=bd801965-7586-41d4-b779-9c92f63254cb" target="_blank" rel="noopener nofollow">MoneyDJ</a></p></li><li><p class="d">2026-12-23　未具名（投顧法人）</p><p>評等「買進」（維持），沒寫目標價</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9957672" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-11-11　未具名</p><p>評等「加碼」（維持），目標價維持 450 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261111002046-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2049.TW" target="_blank" rel="noopener">看 上銀 股價</a></p></details>
+<details class="stock" id="s4770" data-key="4770 上品 未具名（本土投顧）">
+<summary><span class="top"><b>上品</b> <span class="code">4770</span><span class="n">1 則</span></span>
+<span class="last">12/31 未具名（本土投顧）：評等「買進」（維持），目標價 340 元</span></summary>
+<ol><li><p class="d">2026-12-31　未具名（本土投顧）</p><p>評等「買進」（維持），目標價 340 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1964058" target="_blank" rel="noopener nofollow">三立</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/4770.TW" target="_blank" rel="noopener">看 上品 股價</a></p></details>
+<details class="stock" id="s2360" data-key="2360 致茂 大和 未具名">
+<summary><span class="top"><b>致茂</b> <span class="code">2360</span><span class="n">2 則</span></span>
+<span class="last">12/30 大和：評等「買進」（首次評等），目標價 1,735 元</span></summary>
+<ol><li><p class="d">2026-12-30　大和</p><p>評等「買進」（首次評等），目標價 1,735 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9971768" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-12-07　未具名</p><p>評等「正向」（維持），目標價 3,000 → 1,750 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1950738" target="_blank" rel="noopener nofollow">三立</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2360.TW" target="_blank" rel="noopener">看 致茂 股價</a></p></details>
+<details class="stock" id="s8996" data-key="8996 高力 國泰">
+<summary><span class="top"><b>高力</b> <span class="code">8996</span><span class="n">1 則</span></span>
+<span class="last">12/30 國泰：新聞沒寫評等，目標價 1,600 元</span></summary>
+<ol><li><p class="d">2026-12-30　國泰</p><p>新聞沒寫評等，目標價 1,600 元</p><p class="src">原新聞：<a href="https://www.businesstoday.com.tw/article/category/183008/post/202612300026/" target="_blank" rel="noopener nofollow">businesstoday.com.tw</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/8996.TW" target="_blank" rel="noopener">看 高力 股價</a></p></details>
+<details class="stock" id="s3105" data-key="3105 穩懋 國泰 統一 未具名 高盛 大和 摩根士丹利">
+<summary><span class="top"><b>穩懋</b> <span class="code">3105</span><span class="n">6 則</span></span>
+<span class="last">12/30 國泰：新聞沒寫評等，目標價 650 元</span></summary>
+<ol><li><p class="d">2026-12-30　國泰</p><p>新聞沒寫評等，目標價 650 元</p><p class="src">原新聞：<a href="https://www.businesstoday.com.tw/article/category/183008/post/202612300026/" target="_blank" rel="noopener nofollow">businesstoday.com.tw</a></p></li><li><p class="d">2026-12-10　統一</p><p>評等「買進」，目標價 730 元</p><p class="src">原新聞：<a href="https://vocus.cc/article/6b1ac131fd89780001b47d00" target="_blank" rel="noopener nofollow">vocus.cc</a></p></li><li><p class="d">2026-12-08　未具名</p><p>評等「買進」，目標價 800 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261208900299-420101" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-11-01　高盛</p><p>評等「賣出」（維持），目標價 142 → 162 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9850614" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-11-01　大和</p><p>評等「優於大盤」（降評），目標價 449 → 620 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9850614" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-11-01　摩根士丹利</p><p>評等「優於大盤」（升評），目標價 600 → 700 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9850614" target="_blank" rel="noopener nofollow">經濟日報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3105.TWO" target="_blank" rel="noopener">看 穩懋 股價</a></p></details>
+<details class="stock" id="s3037" data-key="3037 欣興 國泰 未具名（法人） 未具名（本土大型投顧）">
+<summary><span class="top"><b>欣興</b> <span class="code">3037</span><span class="n">3 則</span></span>
+<span class="last">12/30 國泰：新聞沒寫評等，目標價 1,300 元</span></summary>
+<ol><li><p class="d">2026-12-30　國泰</p><p>新聞沒寫評等，目標價 1,300 元</p><p class="src">原新聞：<a href="https://www.businesstoday.com.tw/article/category/183008/post/202612300026/" target="_blank" rel="noopener nofollow">businesstoday.com.tw</a></p></li><li><p class="d">2026-12-30　未具名（法人）</p><p>評等「買進」，目標價 1,050 元</p><p class="src">原新聞：<a href="https://www.storm.mg/article/11195982" target="_blank" rel="noopener nofollow">storm.mg</a>、<a href="https://www.ftnn.com.tw/news/609573" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li><li><p class="d">2026-12-29　未具名（本土大型投顧）</p><p>評等「買進」（維持），目標價 1,000 元</p><p class="src">原新聞：<a href="https://tw.news.yahoo.com/%E5%88%A5%E5%8F%AA%E7%9B%AF%E6%AC%A3%E8%88%88%E6%BC%B2%E5%81%9C-%E5%A4%96%E8%B3%87%E9%80%A3%E6%8E%83-%E9%80%99%E6%AA%94%E9%9B%BB%E5%AD%90%E6%9D%90%E6%96%99%E8%82%A1-11%E8%90%AC%E5%BC%B5-%E7%9B%AE%E6%A8%99%E5%83%B9%E5%96%8A250%E5%85%83-105700950.html" target="_blank" rel="noopener nofollow">Yahoo</a>、<a href="https://www.ctee.com.tw/news/20261229701022-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3037.TW" target="_blank" rel="noopener">看 欣興 股價</a></p></details>
+<details class="stock" id="s2395" data-key="2395 研華 國泰">
+<summary><span class="top"><b>研華</b> <span class="code">2395</span><span class="n">1 則</span></span>
+<span class="last">12/30 國泰：新聞沒寫評等，目標價 780 元</span></summary>
+<ol><li><p class="d">2026-12-30　國泰</p><p>新聞沒寫評等，目標價 780 元</p><p class="src">原新聞：<a href="https://www.businesstoday.com.tw/article/category/183008/post/202612300026/" target="_blank" rel="noopener nofollow">businesstoday.com.tw</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2395.TW" target="_blank" rel="noopener">看 研華 股價</a></p></details>
+<details class="stock" id="s2345" data-key="2345 智邦 國泰 玉山 國票 摩根士丹利 未具名">
+<summary><span class="top"><b>智邦</b> <span class="code">2345</span><span class="n">8 則</span></span>
+<span class="last">12/30 國泰：新聞沒寫評等，目標價 2,000 元</span></summary>
+<ol><li><p class="d">2026-12-30　國泰</p><p>新聞沒寫評等，目標價 2,000 元</p><p class="src">原新聞：<a href="https://www.businesstoday.com.tw/article/category/183008/post/202612300026/" target="_blank" rel="noopener nofollow">businesstoday.com.tw</a></p></li><li><p class="d">2026-12-24　玉山</p><p>評等「買進」（維持），目標價 2,925 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261224900221-420101" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-12-24　國票</p><p>評等「買進」（維持），目標價 2,125 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261224900221-420101" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-12-22　摩根士丹利</p><p>評等「加碼」（維持），目標價維持 2,250 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261222700904-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li><li><p class="d">2026-11-13　未具名</p><p>評等「買進」（維持），目標價 3,688 → 3,200 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261113001537-260410" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-11-13　未具名</p><p>評等「加碼」（維持），目標價 3,500 → 2,250 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261113001537-260410" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-11-13　未具名</p><p>評等「買進」（維持），目標價 3,666 → 3,000 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261113001537-260410" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-11-09　未具名</p><p>評等「加碼」（維持），目標價 3,500 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261109002013-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2345.TW" target="_blank" rel="noopener">看 智邦 股價</a></p></details>
+<details class="stock" id="s2313" data-key="2313 華通 國泰 未具名">
+<summary><span class="top"><b>華通</b> <span class="code">2313</span><span class="n">2 則</span></span>
+<span class="last">12/30 國泰：新聞沒寫評等，目標價 325 元</span></summary>
+<ol><li><p class="d">2026-12-30　國泰</p><p>新聞沒寫評等，目標價 325 元</p><p class="src">原新聞：<a href="https://www.businesstoday.com.tw/article/category/183008/post/202612300026/" target="_blank" rel="noopener nofollow">businesstoday.com.tw</a></p></li><li><p class="d">2026-12-08　未具名</p><p>評等「買進」，目標價 237 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261208900299-420101" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2313.TW" target="_blank" rel="noopener">看 華通 股價</a></p></details>
+<details class="stock" id="s1560" data-key="1560 中砂 國泰">
+<summary><span class="top"><b>中砂</b> <span class="code">1560</span><span class="n">1 則</span></span>
+<span class="last">12/30 國泰：新聞沒寫評等，目標價 910 元</span></summary>
+<ol><li><p class="d">2026-12-30　國泰</p><p>新聞沒寫評等，目標價 910 元</p><p class="src">原新聞：<a href="https://www.businesstoday.com.tw/article/category/183008/post/202612300026/" target="_blank" rel="noopener nofollow">businesstoday.com.tw</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/1560.TW" target="_blank" rel="noopener">看 中砂 股價</a></p></details>
+<details class="stock" id="s2303" data-key="2303 聯電 摩根大通 高盛 未具名 野村">
+<summary><span class="top"><b>聯電</b> <span class="code">2303</span><span class="n">5 則</span></span>
+<span class="last">12/30 摩根大通：評等「中立」（維持），目標價 135 元</span></summary>
+<ol><li><p class="d">2026-12-30　摩根大通</p><p>評等「中立」（維持），目標價 135 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261230900194-420101" target="_blank" rel="noopener nofollow">中時</a>、<a href="https://www.mirrormedia.mg/external/setn_1964315" target="_blank" rel="noopener nofollow">mirrormedia.mg</a></p></li><li><p class="d">2026-12-14　高盛</p><p>評等「中立」（維持），目標價 100 → 99 元</p><p class="src">原新聞：<a href="https://tw.news.yahoo.com/%E7%87%9F%E6%94%B6%E5%A4%A7%E5%A2%9E%E7%85%A7%E6%A8%A3%E8%A2%AB%E7%A0%8D-%E9%AB%98%E7%9B%9B%E4%B8%8B%E4%BF%AE%E7%8D%B2%E5%88%A9-%E8%81%AF%E9%9B%BB-%E4%B8%96%E7%95%8C%E6%9C%80%E6%96%B0%E7%9B%AE%E6%A8%99%E5%83%B91%E6%AC%A1%E7%9C%8B-190500802.html" target="_blank" rel="noopener nofollow">Yahoo</a></p></li><li><p class="d">2026-12-14　未具名</p><p>評等「看好」，目標價 150 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/604895" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li><li><p class="d">2026-12-05　高盛</p><p>評等「中立」（首次評等），目標價 100 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/602555" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li><li><p class="d">2026-11-28　野村</p><p>評等「買進」（維持），沒寫目標價</p><p class="src">原新聞：<a href="https://news.cnyes.com/news/id/6674424" target="_blank" rel="noopener nofollow">鉅亨網</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2303.TW" target="_blank" rel="noopener">看 聯電 股價</a></p></details>
+<details class="stock" id="s4958" data-key="4958 臻鼎-ky 未具名（本土投顧） 未具名">
+<summary><span class="top"><b>臻鼎-KY</b> <span class="code">4958</span><span class="n">5 則</span></span>
+<span class="last">12/30 未具名（本土投顧）：評等「買進」（維持），目標價 330 元</span></summary>
+<ol><li><p class="d">2026-12-30　未具名（本土投顧）</p><p>評等「買進」（維持），目標價 330 元</p><p class="src">原新聞：<a href="https://inews.setn.com/news/1964147" target="_blank" rel="noopener nofollow">三立</a>、<a href="https://setn.com/news/1963894" target="_blank" rel="noopener nofollow">三立</a></p></li><li><p class="d">2026-12-15　未具名</p><p>評等「買進」（維持），目標價 1,070 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261215001856-260410" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-12-07　未具名</p><p>評等「買進」，目標價 615 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261207900110-420101" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-11-11　未具名</p><p>評等「買進」（維持），目標價 750 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261111002389-260410" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-11-11　未具名</p><p>評等「買進」，目標價 1,025 → 1,070 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261111002389-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/4958.TW" target="_blank" rel="noopener">看 臻鼎-KY 股價</a></p></details>
+<details class="stock" id="s2317" data-key="2317 鴻海 未具名（官股金控旗下投顧） 高盛 摩根士丹利 野村 瑞銀 台新 未具名">
+<summary><span class="top"><b>鴻海</b> <span class="code">2317</span><span class="n">9 則</span></span>
+<span class="last">12/30 未具名（官股金控旗下投顧）：評等「買進」，目標價 290 元</span></summary>
+<ol><li><p class="d">2026-12-30　未具名（官股金控旗下投顧）</p><p>評等「買進」，目標價 290 元</p><p class="src">原新聞：<a href="https://www.mirrormedia.mg/external/setn_1963280" target="_blank" rel="noopener nofollow">mirrormedia.mg</a>、<a href="https://www.ftnn.com.tw/news/607566" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li><li><p class="d">2026-12-24　高盛</p><p>評等「買進」（維持），目標價 400 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261224700985-430201" target="_blank" rel="noopener nofollow">工商時報</a>、<a href="https://www.businesstoday.com.tw/article/category/183008/post/202612240010/" target="_blank" rel="noopener nofollow">businesstoday.com.tw</a></p></li><li><p class="d">2026-12-03　摩根士丹利</p><p>評等「優於大盤」，目標價 310 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9916409" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-11-28　野村</p><p>評等「買進」（維持），沒寫目標價</p><p class="src">原新聞：<a href="https://news.cnyes.com/news/id/6674424" target="_blank" rel="noopener nofollow">鉅亨網</a></p></li><li><p class="d">2026-11-28　瑞銀</p><p>評等「買進」（維持），沒寫目標價</p><p class="src">原新聞：<a href="https://news.cnyes.com/news/id/6674396" target="_blank" rel="noopener nofollow">鉅亨網</a></p></li><li><p class="d">2026-11-19　台新</p><p>評等「買進」（維持），目標價 300 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261119700316-430203" target="_blank" rel="noopener nofollow">工商時報</a></p></li><li><p class="d">2026-11-13　未具名</p><p>評等「買進」（維持），目標價 337 → 320 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261113001901-260410" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-11-13　未具名</p><p>評等「加碼」（維持），目標價維持 310 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261113001901-260410" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-11-13　未具名</p><p>評等「買進」（維持），目標價維持 400 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261113001901-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2317.TW" target="_blank" rel="noopener">看 鴻海 股價</a></p></details>
+<details class="stock" id="s2454" data-key="2454 聯發科 未具名（民營金控龍頭旗下證期） 伯恩斯坦 野村 高盛 未具名 瑞銀 摩根士丹利 大和">
+<summary><span class="top"><b>聯發科</b> <span class="code">2454</span><span class="n">11 則</span></span>
+<span class="last">12/30 未具名（民營金控龍頭旗下證期）：新聞沒寫評等，目標價 4,800 元</span></summary>
+<ol><li><p class="d">2026-12-30　未具名（民營金控龍頭旗下證期）</p><p>新聞沒寫評等，目標價 4,800 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261230900043-420101" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-12-21　伯恩斯坦</p><p>評等「優於大盤」（維持），目標價 6,520 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5710/9953770" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-12-21　野村</p><p>新聞沒寫評等，目標價 5,800 → 5,000 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261221701286-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li><li><p class="d">2026-12-10　高盛</p><p>評等「買進」，目標價 7,100 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/604016" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li><li><p class="d">2026-12-08　未具名</p><p>評等「買進」，目標價 6,000 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261208900299-420101" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-11-28　野村</p><p>評等「買進」（維持），沒寫目標價</p><p class="src">原新聞：<a href="https://news.cnyes.com/news/id/6674424" target="_blank" rel="noopener nofollow">鉅亨網</a></p></li><li><p class="d">2026-11-28　瑞銀</p><p>評等「買進」（維持），沒寫目標價</p><p class="src">原新聞：<a href="https://news.cnyes.com/news/id/6674396" target="_blank" rel="noopener nofollow">鉅亨網</a></p></li><li><p class="d">2026-11-23　摩根士丹利</p><p>評等「優於大盤」（維持），目標價維持 6,188 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9895114" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-11-03　大和</p><p>評等「買進」（維持），目標價 5,500 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261103700081-439901" target="_blank" rel="noopener nofollow">工商時報</a></p></li><li><p class="d">2026-11-02　高盛</p><p>評等「買進」（維持），目標價 7,000 → 7,100 元</p><p class="src">原新聞：<a href="https://news.nextapple.com/finance/20261102/D1BE2B9E3B3BCB2EF7043ED6F6AC989B" target="_blank" rel="noopener nofollow">news.nextapple.com</a></p></li><li><p class="d">2026-11-02　瑞銀</p><p>評等「買進」，目標價 7,300 元</p><p class="src">原新聞：<a href="https://news.nextapple.com/finance/20261102/D1BE2B9E3B3BCB2EF7043ED6F6AC989B" target="_blank" rel="noopener nofollow">news.nextapple.com</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2454.TW" target="_blank" rel="noopener">看 聯發科 股價</a></p></details>
+<details class="stock" id="s3008" data-key="3008 大立光 未具名（民營金控龍頭旗下證期） 未具名（券商旗下投顧）">
+<summary><span class="top"><b>大立光</b> <span class="code">3008</span><span class="n">2 則</span></span>
+<span class="last">12/30 未具名（民營金控龍頭旗下證期）：新聞沒寫評等，目標價 7,950 元</span></summary>
+<ol><li><p class="d">2026-12-30　未具名（民營金控龍頭旗下證期）</p><p>新聞沒寫評等，目標價 7,950 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261230900043-420101" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-12-24　未具名（券商旗下投顧）</p><p>評等「買進」，目標價 8,200 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261224900175-420101" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3008.TW" target="_blank" rel="noopener">看 大立光 股價</a></p></details>
+<details class="stock" id="s5483" data-key="5483 中美晶 未具名（法人）">
+<summary><span class="top"><b>中美晶</b> <span class="code">5483</span><span class="n">1 則</span></span>
+<span class="last">12/30 未具名（法人）：評等「買進」，目標價 235 元</span></summary>
+<ol><li><p class="d">2026-12-30　未具名（法人）</p><p>評等「買進」，目標價 235 元</p><p class="src">原新聞：<a href="https://ec.ltn.com.tw/article/breakingnews/5687537" target="_blank" rel="noopener nofollow">自由財經</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/5483.TWO" target="_blank" rel="noopener">看 中美晶 股價</a></p></details>
+<details class="stock" id="s2884" data-key="2884 玉山金 未具名（民營金控旗下投顧）">
+<summary><span class="top"><b>玉山金</b> <span class="code">2884</span><span class="n">1 則</span></span>
+<span class="last">12/30 未具名（民營金控旗下投顧）：評等「中立」（維持），目標價 35 → 38 元</span></summary>
+<ol><li><p class="d">2026-12-30　未具名（民營金控旗下投顧）</p><p>評等「中立」（維持），目標價 35 → 38 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261230900005-420101" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2884.TW" target="_blank" rel="noopener">看 玉山金 股價</a></p></details>
+<details class="stock" id="s2330" data-key="2330 台積電 摩根士丹利 摩根大通 高盛 未具名 野村 瑞銀 美銀 未具名（工商時報權證版法人） 伯恩斯坦">
+<summary><span class="top"><b>台積電</b> <span class="code">2330</span><span class="n">12 則</span></span>
+<span class="last">12/30 摩根士丹利：評等「優於大盤」（維持），目標價維持 3,088 元</span></summary>
+<ol><li><p class="d">2026-12-30　摩根士丹利</p><p>評等「優於大盤」（維持），目標價維持 3,088 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261230900092-420101" target="_blank" rel="noopener nofollow">中時</a>、<a href="https://vocus.cc/article/6b3473ecfd897800013dc78f" target="_blank" rel="noopener nofollow">vocus.cc</a></p></li><li><p class="d">2026-12-21　摩根大通</p><p>評等「優於大盤」（維持），目標價維持 3,300 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9954083" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-12-16　高盛</p><p>評等「買進」（維持），目標價 3,300 → 3,500 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/123398/9943029" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-12-14　未具名</p><p>評等「看好」，目標價 3,320 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/604895" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li><li><p class="d">2026-11-28　野村</p><p>評等「買進」（維持），沒寫目標價</p><p class="src">原新聞：<a href="https://news.cnyes.com/news/id/6674424" target="_blank" rel="noopener nofollow">鉅亨網</a></p></li><li><p class="d">2026-11-28　瑞銀</p><p>評等「買進」（維持），沒寫目標價</p><p class="src">原新聞：<a href="https://news.cnyes.com/news/id/6674396" target="_blank" rel="noopener nofollow">鉅亨網</a></p></li><li><p class="d">2026-11-27　美銀</p><p>評等「買進」（維持），目標價 3,260 元</p><p class="src">原新聞：<a href="https://news.cnyes.com/news/id/6673758" target="_blank" rel="noopener nofollow">鉅亨網</a></p></li><li><p class="d">2026-11-20　未具名（工商時報權證版法人）</p><p>評等「買進」（維持），目標價 2,945 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261120700304-439901" target="_blank" rel="noopener nofollow">工商時報</a></p></li><li><p class="d">2026-11-19　摩根士丹利</p><p>維持，目標價維持 3,088 元</p><p class="src">原新聞：<a href="https://news.cnyes.com/news/id/6666883" target="_blank" rel="noopener nofollow">鉅亨網</a></p></li><li><p class="d">2026-11-17　美銀</p><p>維持，目標價維持 3,260 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9885029" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-11-11　摩根大通</p><p>評等「優於大盤」（維持），目標價 3,300 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261111002073-260410" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-11-09　伯恩斯坦</p><p>評等「優於大盤」（維持），目標價 3,828 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261109700180-439901" target="_blank" rel="noopener nofollow">工商時報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2330.TW" target="_blank" rel="noopener">看 台積電 股價</a></p></details>
+<details class="stock" id="s2449" data-key="2449 京元電子 未具名（本土民營金控旗下投顧） 未具名 高盛">
+<summary><span class="top"><b>京元電子</b> <span class="code">2449</span><span class="n">3 則</span></span>
+<span class="last">12/30 未具名（本土民營金控旗下投顧）：評等「買進」（維持），目標價 284 → 225 元</span></summary>
+<ol><li><p class="d">2026-12-30　未具名（本土民營金控旗下投顧）</p><p>評等「買進」（維持），目標價 284 → 225 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261230900112-420101" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-12-10　未具名</p><p>新聞沒寫評等，目標價維持 278 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261210700963-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li><li><p class="d">2026-12-05　高盛</p><p>評等「買進」（首次評等），目標價 278 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/602555" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2449.TW" target="_blank" rel="noopener">看 京元電子 股價</a></p></details>
+<details class="stock" id="s3376" data-key="3376 新日興 富邦">
+<summary><span class="top"><b>新日興</b> <span class="code">3376</span><span class="n">1 則</span></span>
+<span class="last">12/30 富邦：評等「中立」（降評），目標價 300 → 90 元</span></summary>
+<ol><li><p class="d">2026-12-30　富邦</p><p>評等「中立」（降評），目標價 300 → 90 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261230900002-420101" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3376.TW" target="_blank" rel="noopener">看 新日興 股價</a></p></details>
+<details class="stock" id="s3443" data-key="3443 創意 摩根士丹利 高盛 未具名">
+<summary><span class="top"><b>創意</b> <span class="code">3443</span><span class="n">3 則</span></span>
+<span class="last">12/29 摩根士丹利：新聞沒寫評等，目標價 6,288 → 8,600 元</span></summary>
+<ol><li><p class="d">2026-12-29　摩根士丹利</p><p>新聞沒寫評等，目標價 6,288 → 8,600 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9969406" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-12-05　高盛</p><p>評等「買進」（首次評等），目標價 8,420 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/602555" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li><li><p class="d">2026-11-05　未具名</p><p>評等「買進」（維持），目標價 5,125 → 7,800 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261105001864-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3443.TW" target="_blank" rel="noopener">看 創意 股價</a></p></details>
+<details class="stock" id="s6805" data-key="6805 富世達 國泰">
+<summary><span class="top"><b>富世達</b> <span class="code">6805</span><span class="n">1 則</span></span>
+<span class="last">12/29 國泰：評等「買進」（首次評等），目標價 1,450 元</span></summary>
+<ol><li><p class="d">2026-12-29　國泰</p><p>評等「買進」（首次評等），目標價 1,450 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261230900002-420101" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/6805.TW" target="_blank" rel="noopener">看 富世達 股價</a></p></details>
+<details class="stock" id="s2383" data-key="2383 台光電 未具名（本土大型投顧） 美銀 未具名 摩根士丹利 未具名（美系外資）">
+<summary><span class="top"><b>台光電</b> <span class="code">2383</span><span class="n">7 則</span></span>
+<span class="last">12/29 未具名（本土大型投顧）：新聞沒寫評等，目標價 6,000 元</span></summary>
+<ol><li><p class="d">2026-12-29　未具名（本土大型投顧）</p><p>新聞沒寫評等，目標價 6,000 元</p><p class="src">原新聞：<a href="https://tw.news.yahoo.com/%E5%88%A5%E5%8F%AA%E7%9B%AF%E6%AC%A3%E8%88%88%E6%BC%B2%E5%81%9C-%E5%A4%96%E8%B3%87%E9%80%A3%E6%8E%83-%E9%80%99%E6%AA%94%E9%9B%BB%E5%AD%90%E6%9D%90%E6%96%99%E8%82%A1-11%E8%90%AC%E5%BC%B5-%E7%9B%AE%E6%A8%99%E5%83%B9%E5%96%8A250%E5%85%83-105700950.html" target="_blank" rel="noopener nofollow">Yahoo</a></p></li><li><p class="d">2026-12-23　美銀</p><p>新聞沒寫評等，沒寫目標價</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9958513" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-12-07　未具名</p><p>評等「買進」，目標價 8,525 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261207900110-420101" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-12-07　未具名</p><p>評等「正向」（維持），目標價 11,100 → 6,400 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1950738" target="_blank" rel="noopener nofollow">三立</a></p></li><li><p class="d">2026-12-03　摩根士丹利</p><p>評等「優於大盤」，目標價 8,800 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9916409" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-11-28　摩根士丹利</p><p>評等「優於大盤」（維持），目標價維持 8,800 元</p><p class="src">原新聞：<a href="https://news.tvbs.com.tw/money/4057555" target="_blank" rel="noopener nofollow">news.tvbs.com.tw</a></p></li><li><p class="d">2026-11-25　未具名（美系外資）</p><p>評等「加碼」，目標價 8,800 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261125001809-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2383.TW" target="_blank" rel="noopener">看 台光電 股價</a></p></details>
+<details class="stock" id="s3189" data-key="3189 景碩 未具名（本土大型投顧） 美銀 凱基 花旗">
+<summary><span class="top"><b>景碩</b> <span class="code">3189</span><span class="n">5 則</span></span>
+<span class="last">12/29 未具名（本土大型投顧）：新聞沒寫評等，目標價 630 元</span></summary>
+<ol><li><p class="d">2026-12-29　未具名（本土大型投顧）</p><p>新聞沒寫評等，目標價 630 元</p><p class="src">原新聞：<a href="https://tw.news.yahoo.com/%E5%88%A5%E5%8F%AA%E7%9B%AF%E6%AC%A3%E8%88%88%E6%BC%B2%E5%81%9C-%E5%A4%96%E8%B3%87%E9%80%A3%E6%8E%83-%E9%80%99%E6%AA%94%E9%9B%BB%E5%AD%90%E6%9D%90%E6%96%99%E8%82%A1-11%E8%90%AC%E5%BC%B5-%E7%9B%AE%E6%A8%99%E5%83%B9%E5%96%8A250%E5%85%83-105700950.html" target="_blank" rel="noopener nofollow">Yahoo</a></p></li><li><p class="d">2026-12-23　美銀</p><p>評等「買進」（維持），目標價 1,000 → 800 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261223700761-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li><li><p class="d">2026-12-10　凱基</p><p>評等「增加持股」，目標價維持 1,340 元</p><p class="src">原新聞：<a href="https://vocus.cc/article/6b1ac131fd89780001b47d00" target="_blank" rel="noopener nofollow">vocus.cc</a></p></li><li><p class="d">2026-11-27　花旗</p><p>評等「買進」（維持），目標價維持 950 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261127900001-420101" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-11-03　凱基</p><p>評等「增加持股」（維持），目標價 935 → 1,340 元</p><p class="src">原新聞：<a href="https://www.businesstoday.com.tw/article/category/183008/post/202611030011/" target="_blank" rel="noopener nofollow">businesstoday.com.tw</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3189.TW" target="_blank" rel="noopener">看 景碩 股價</a></p></details>
+<details class="stock" id="s1303" data-key="1303 南亞 未具名（本土投顧） 麥格理 未具名">
+<summary><span class="top"><b>南亞</b> <span class="code">1303</span><span class="n">4 則</span></span>
+<span class="last">12/29 未具名（本土投顧）：評等「買進」（首次評等），目標價 250 元</span></summary>
+<ol><li><p class="d">2026-12-29　未具名（本土投顧）</p><p>評等「買進」（首次評等），目標價 250 元</p><p class="src">原新聞：<a href="https://tw.news.yahoo.com/%E5%88%A5%E5%8F%AA%E7%9B%AF%E6%AC%A3%E8%88%88%E6%BC%B2%E5%81%9C-%E5%A4%96%E8%B3%87%E9%80%A3%E6%8E%83-%E9%80%99%E6%AA%94%E9%9B%BB%E5%AD%90%E6%9D%90%E6%96%99%E8%82%A1-11%E8%90%AC%E5%BC%B5-%E7%9B%AE%E6%A8%99%E5%83%B9%E5%96%8A250%E5%85%83-105700950.html" target="_blank" rel="noopener nofollow">Yahoo</a></p></li><li><p class="d">2026-11-24　未具名（本土投顧）</p><p>新聞沒寫評等，目標價 286 → 300 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/599125" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li><li><p class="d">2026-11-23　麥格理</p><p>評等「看好」，目標價 506 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261123701174-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li><li><p class="d">2026-11-12　未具名</p><p>評等「買進」（維持），目標價 390 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261112001801-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/1303.TW" target="_blank" rel="noopener">看 南亞 股價</a></p></details>
+<details class="stock" id="s2059" data-key="2059 川湖 高盛 美銀">
+<summary><span class="top"><b>川湖</b> <span class="code">2059</span><span class="n">2 則</span></span>
+<span class="last">12/29 高盛：評等「買進」（維持），目標價 10,730 元</span></summary>
+<ol><li><p class="d">2026-12-29　高盛</p><p>評等「買進」（維持），目標價 10,730 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261229701393-430201" target="_blank" rel="noopener nofollow">工商時報</a>、<a href="https://www.storm.mg/article/11195439" target="_blank" rel="noopener nofollow">storm.mg</a></p></li><li><p class="d">2026-11-17　美銀</p><p>評等「買進」（維持），目標價 12,988 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1939473" target="_blank" rel="noopener nofollow">三立</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2059.TW" target="_blank" rel="noopener">看 川湖 股價</a></p></details>
+<details class="stock" id="s5274" data-key="5274 信驊 未具名（美系外資） 瑞銀 高盛 摩根士丹利 未具名 大和">
+<summary><span class="top"><b>信驊</b> <span class="code">5274</span><span class="n">7 則</span></span>
+<span class="last">12/28 未具名（美系外資）：評等「中立」（維持），目標價 14,417 元</span></summary>
+<ol><li><p class="d">2026-12-28　未具名（美系外資）</p><p>評等「中立」（維持），目標價 14,417 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261228700788-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li><li><p class="d">2026-12-24　瑞銀</p><p>評等「中立」（維持），目標價 10,000 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261224900121-420101" target="_blank" rel="noopener nofollow">中時</a>、<a href="https://finance.ettoday.net/news/3294007" target="_blank" rel="noopener nofollow">ETtoday</a></p></li><li><p class="d">2026-12-24　高盛</p><p>評等「買進」（維持），目標價 22,000 → 18,900 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261224900121-420101" target="_blank" rel="noopener nofollow">中時</a>、<a href="https://vocus.cc/article/6b2c790dfd89780001e7621c" target="_blank" rel="noopener nofollow">vocus.cc</a></p></li><li><p class="d">2026-12-10　高盛</p><p>評等「買進」，目標價 22,000 元</p><p class="src">原新聞：<a href="https://vocus.cc/article/6b1ac131fd89780001b47d00" target="_blank" rel="noopener nofollow">vocus.cc</a></p></li><li><p class="d">2026-11-11　摩根士丹利</p><p>評等「中立」（降評），沒寫目標價</p><p class="src">原新聞：<a href="https://www.chinatimes.com/newspapers/20261111000378-260206" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-11-09　未具名</p><p>評等「買進」（維持），目標價維持 22,000 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261109001742-260410" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-11-07　大和</p><p>評等「買進」（維持），目標價 26,660 → 21,800 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9862918" target="_blank" rel="noopener nofollow">經濟日報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/5274.TWO" target="_blank" rel="noopener">看 信驊 股價</a></p></details>
+<details class="stock" id="s3653" data-key="3653 健策 摩根大通 未具名 大和">
+<summary><span class="top"><b>健策</b> <span class="code">3653</span><span class="n">3 則</span></span>
+<span class="last">12/28 摩根大通：評等「優於大盤」（維持），目標價維持 9,500 元</span></summary>
+<ol><li><p class="d">2026-12-28　摩根大通</p><p>評等「優於大盤」（維持），目標價維持 9,500 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261228700943-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li><li><p class="d">2026-11-30　未具名</p><p>新聞沒寫評等，目標價 9,400 元</p><p class="src">原新聞：<a href="https://tw.stock.yahoo.com/news/%E5%A4%96%E8%B3%87%E5%96%8A%E6%95%A3%E7%86%B1%E5%85%A9%E6%A8%A3%E6%83%85-%E5%81%A5%E7%AD%96%E8%A1%9D%E5%88%BA%E8%90%AC%E5%85%83%E7%9B%AE%E6%A8%99%E5%83%B9-%E9%80%99%E6%AA%94%E5%8D%BB%E5%8F%AA%E5%89%A9815%E5%85%83-%E7%87%9F%E9%81%8B%E5%99%B4%E7%99%BC%E5%8D%BB%E9%99%8D%E8%A9%95%E4%B8%AD%E7%AB%8B%E5%8E%9F%E5%9B%A0%E6%9B%9D%E5%85%89-104500582.html" target="_blank" rel="noopener nofollow">Yahoo</a></p></li><li><p class="d">2026-11-29　大和</p><p>評等「買進」（維持），目標價維持 10,000 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9909486" target="_blank" rel="noopener nofollow">經濟日報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3653.TW" target="_blank" rel="noopener">看 健策 股價</a></p></details>
+<details class="stock" id="s6488" data-key="6488 環球晶 高盛 未具名（本土投顧） 未具名">
+<summary><span class="top"><b>環球晶</b> <span class="code">6488</span><span class="n">4 則</span></span>
+<span class="last">12/28 高盛：評等「中立」（維持），目標價 637 元</span></summary>
+<ol><li><p class="d">2026-12-28　高盛</p><p>評等「中立」（維持），目標價 637 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261228701294-430201" target="_blank" rel="noopener nofollow">工商時報</a>、<a href="https://www.storm.mg/article/11195437" target="_blank" rel="noopener nofollow">storm.mg</a></p></li><li><p class="d">2026-12-22　未具名（本土投顧）</p><p>評等「買進」，沒寫目標價</p><p class="src">原新聞：<a href="https://www.setn.com/news/1959726" target="_blank" rel="noopener nofollow">三立</a></p></li><li><p class="d">2026-12-05　高盛</p><p>評等「中立」（首次評等），目標價 644 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/602555" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li><li><p class="d">2026-11-08　未具名</p><p>評等「買進」（維持），目標價 1,350 → 1,170 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261108700496-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/6488.TWO" target="_blank" rel="noopener">看 環球晶 股價</a></p></details>
+<details class="stock" id="s3019" data-key="3019 亞光 未具名（券商旗下投顧）">
+<summary><span class="top"><b>亞光</b> <span class="code">3019</span><span class="n">1 則</span></span>
+<span class="last">12/24 未具名（券商旗下投顧）：評等「持有」，目標價 155 元</span></summary>
+<ol><li><p class="d">2026-12-24　未具名（券商旗下投顧）</p><p>評等「持有」，目標價 155 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261224900175-420101" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3019.TW" target="_blank" rel="noopener">看 亞光 股價</a></p></details>
+<details class="stock" id="s2455" data-key="2455 全新 未具名（金控旗下投顧）">
+<summary><span class="top"><b>全新</b> <span class="code">2455</span><span class="n">1 則</span></span>
+<span class="last">12/24 未具名（金控旗下投顧）：評等「買進」（維持），目標價 687 → 399 元</span></summary>
+<ol><li><p class="d">2026-12-24　未具名（金控旗下投顧）</p><p>評等「買進」（維持），目標價 687 → 399 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261224900003-420101" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2455.TW" target="_blank" rel="noopener">看 全新 股價</a></p></details>
+<details class="stock" id="s3167" data-key="3167 大量 台新">
+<summary><span class="top"><b>大量</b> <span class="code">3167</span><span class="n">1 則</span></span>
+<span class="last">12/24 台新：評等「買進」（維持），目標價 1,000 → 900 元</span></summary>
+<ol><li><p class="d">2026-12-24　台新</p><p>評等「買進」（維持），目標價 1,000 → 900 元</p><p class="src">原新聞：<a href="https://tw.stock.yahoo.com/news/%E8%A8%82%E5%96%AE%E6%BB%BF%E5%88%B02028%E5%B9%B4-%E5%A4%A7%E9%87%8F%E7%9B%AE%E6%A8%99%E5%83%B9%E7%82%BA%E4%BD%95%E5%8F%8D%E8%80%8C%E8%AA%BF%E9%99%8D-070649513.html" target="_blank" rel="noopener nofollow">Yahoo</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3167.TW" target="_blank" rel="noopener">看 大量 股價</a></p></details>
+<details class="stock" id="s5388" data-key="5388 中磊 統一">
+<summary><span class="top"><b>中磊</b> <span class="code">5388</span><span class="n">1 則</span></span>
+<span class="last">12/24 統一：評等「買進」，目標價 127 元</span></summary>
+<ol><li><p class="d">2026-12-24　統一</p><p>評等「買進」，目標價 127 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261224900221-420101" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/5388.TW" target="_blank" rel="noopener">看 中磊 股價</a></p></details>
+<details class="stock" id="s7795" data-key="7795 長廣 未具名（金控旗下期貨商）">
+<summary><span class="top"><b>長廣</b> <span class="code">7795</span><span class="n">1 則</span></span>
+<span class="last">12/24 未具名（金控旗下期貨商）：評等「買進」（維持），目標價 540 → 266 元</span></summary>
+<ol><li><p class="d">2026-12-24　未具名（金控旗下期貨商）</p><p>評等「買進」（維持），目標價 540 → 266 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261224900005-420101" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/7795.TW" target="_blank" rel="noopener">看 長廣 股價</a></p></details>
+<details class="stock" id="s3231" data-key="3231 緯創 國票 未具名 野村 大和 高盛">
+<summary><span class="top"><b>緯創</b> <span class="code">3231</span><span class="n">7 則</span></span>
+<span class="last">12/24 國票：評等「買進」，目標價 260 元</span></summary>
+<ol><li><p class="d">2026-12-24　國票</p><p>評等「買進」，目標價 260 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261224900148-420101" target="_blank" rel="noopener nofollow">中時</a>、<a href="https://www.businesstoday.com.tw/article/category/183008/post/202612240010/" target="_blank" rel="noopener nofollow">businesstoday.com.tw</a></p></li><li><p class="d">2026-12-08　未具名</p><p>評等「買進」，目標價 315 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261208900299-420101" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-12-07　未具名</p><p>評等「正向」（維持），目標價 291 → 267 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1950738" target="_blank" rel="noopener nofollow">三立</a></p></li><li><p class="d">2026-11-28　野村</p><p>評等「買進」（維持），沒寫目標價</p><p class="src">原新聞：<a href="https://news.cnyes.com/news/id/6674424" target="_blank" rel="noopener nofollow">鉅亨網</a></p></li><li><p class="d">2026-11-15　大和</p><p>新聞沒寫評等，目標價 300 元</p><p class="src">原新聞：<a href="https://udn.com/news/story/7252/9880441" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-11-15　高盛</p><p>新聞沒寫評等，目標價 291 元</p><p class="src">原新聞：<a href="https://udn.com/news/story/7252/9880441" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-11-13　未具名</p><p>評等「買進」（維持），目標價 265 → 250 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261113002198-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3231.TW" target="_blank" rel="noopener">看 緯創 股價</a></p></details>
+<details class="stock" id="s2382" data-key="2382 廣達 國票 未具名 摩根士丹利">
+<summary><span class="top"><b>廣達</b> <span class="code">2382</span><span class="n">5 則</span></span>
+<span class="last">12/24 國票：評等「買進」，目標價 405 元</span></summary>
+<ol><li><p class="d">2026-12-24　國票</p><p>評等「買進」，目標價 405 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261224900148-420101" target="_blank" rel="noopener nofollow">中時</a>、<a href="https://www.businesstoday.com.tw/article/category/183008/post/202612240010/" target="_blank" rel="noopener nofollow">businesstoday.com.tw</a></p></li><li><p class="d">2026-11-18　未具名</p><p>評等「中立」（維持），目標價 300 → 280 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261118900249-420101" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-11-15　摩根士丹利</p><p>評等「優於大盤」（維持），目標價維持 385 元</p><p class="src">原新聞：<a href="https://udn.com/news/story/7252/9880441" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-11-12　未具名</p><p>評等「買進」（維持），目標價 480 → 400 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261112002629-260410" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-11-12　未具名</p><p>評等「買進」（維持），目標價 500 → 450 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261112002629-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2382.TW" target="_blank" rel="noopener">看 廣達 股價</a></p></details>
+<details class="stock" id="s2376" data-key="2376 技嘉 統一 花旗">
+<summary><span class="top"><b>技嘉</b> <span class="code">2376</span><span class="n">2 則</span></span>
+<span class="last">12/24 統一：評等「中立」（降評），目標價 390 → 250 元</span></summary>
+<ol><li><p class="d">2026-12-24　統一</p><p>評等「中立」（降評），目標價 390 → 250 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261224900148-420101" target="_blank" rel="noopener nofollow">中時</a>、<a href="https://www.businesstoday.com.tw/article/category/183008/post/202612240010/" target="_blank" rel="noopener nofollow">businesstoday.com.tw</a></p></li><li><p class="d">2026-12-14　花旗</p><p>評等「中立」（降評），目標價 385 → 230 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9939949" target="_blank" rel="noopener nofollow">經濟日報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2376.TW" target="_blank" rel="noopener">看 技嘉 股價</a></p></details>
+<details class="stock" id="s2409" data-key="2409 友達 摩根士丹利">
+<summary><span class="top"><b>友達</b> <span class="code">2409</span><span class="n">1 則</span></span>
+<span class="last">12/23 摩根士丹利：評等「減碼」（降評），目標價 27 → 17.5 元</span></summary>
+<ol><li><p class="d">2026-12-23　摩根士丹利</p><p>評等「減碼」（降評），目標價 27 → 17.5 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261223701509-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2409.TW" target="_blank" rel="noopener">看 友達 股價</a></p></details>
+<details class="stock" id="s3481" data-key="3481 群創 摩根士丹利">
+<summary><span class="top"><b>群創</b> <span class="code">3481</span><span class="n">1 則</span></span>
+<span class="last">12/23 摩根士丹利：評等「中立」（維持），目標價 60 → 30 元</span></summary>
+<ol><li><p class="d">2026-12-23　摩根士丹利</p><p>評等「中立」（維持），目標價 60 → 30 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261223701509-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3481.TW" target="_blank" rel="noopener">看 群創 股價</a></p></details>
+<details class="stock" id="s6274" data-key="6274 台燿 美銀 摩根士丹利 未具名 高盛">
+<summary><span class="top"><b>台燿</b> <span class="code">6274</span><span class="n">4 則</span></span>
+<span class="last">12/23 美銀：評等「買進」（維持），目標價 1,700 → 1,400 元</span></summary>
+<ol><li><p class="d">2026-12-23　美銀</p><p>評等「買進」（維持），目標價 1,700 → 1,400 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9958513" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-12-17　摩根士丹利</p><p>評等「優於大盤」（維持），目標價 2,550 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9947052" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-12-07　未具名</p><p>評等「買進」，目標價 2,030 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261207900110-420101" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-12-01　高盛</p><p>新聞沒寫評等，目標價 3,460 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261201700234-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/6274.TWO" target="_blank" rel="noopener">看 台燿 股價</a></p></details>
+<details class="stock" id="s4571" data-key="4571 鈞興-ky 未具名（投顧法人）">
+<summary><span class="top"><b>鈞興-KY</b> <span class="code">4571</span><span class="n">1 則</span></span>
+<span class="last">12/23 未具名（投顧法人）：評等「買進」（維持），沒寫目標價</span></summary>
+<ol><li><p class="d">2026-12-23　未具名（投顧法人）</p><p>評等「買進」（維持），沒寫目標價</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9957672" target="_blank" rel="noopener nofollow">經濟日報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/4571.TW" target="_blank" rel="noopener">看 鈞興-KY 股價</a></p></details>
+<details class="stock" id="s6196" data-key="6196 帆宣 未具名（本土投顧）">
+<summary><span class="top"><b>帆宣</b> <span class="code">6196</span><span class="n">1 則</span></span>
+<span class="last">12/23 未具名（本土投顧）：評等「買進」（維持），目標價 400 元</span></summary>
+<ol><li><p class="d">2026-12-23　未具名（本土投顧）</p><p>評等「買進」（維持），目標價 400 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1959799" target="_blank" rel="noopener nofollow">三立</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/6196.TW" target="_blank" rel="noopener">看 帆宣 股價</a></p></details>
+<details class="stock" id="s8046" data-key="8046 南電 美銀 摩根士丹利">
+<summary><span class="top"><b>南電</b> <span class="code">8046</span><span class="n">2 則</span></span>
+<span class="last">12/23 美銀：評等「買進」（維持），目標價 1,300 → 1,050 元</span></summary>
+<ol><li><p class="d">2026-12-23　美銀</p><p>評等「買進」（維持），目標價 1,300 → 1,050 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261223700761-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li><li><p class="d">2026-11-24　摩根士丹利</p><p>維持，目標價維持 2,000 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9897216" target="_blank" rel="noopener nofollow">經濟日報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/8046.TW" target="_blank" rel="noopener">看 南電 股價</a></p></details>
+<details class="stock" id="s6446" data-key="6446 藥華藥 未具名（本土法人）">
+<summary><span class="top"><b>藥華藥</b> <span class="code">6446</span><span class="n">1 則</span></span>
+<span class="last">12/23 未具名（本土法人）：評等「增加持股」（維持），目標價 1,575 → 1,925 元</span></summary>
+<ol><li><p class="d">2026-12-23　未具名（本土法人）</p><p>評等「增加持股」（維持），目標價 1,575 → 1,925 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1960087" target="_blank" rel="noopener nofollow">三立</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/6446.TW" target="_blank" rel="noopener">看 藥華藥 股價</a></p></details>
+<details class="stock" id="s4919" data-key="4919 新唐 摩根士丹利">
+<summary><span class="top"><b>新唐</b> <span class="code">4919</span><span class="n">1 則</span></span>
+<span class="last">12/22 摩根士丹利：評等「劣於大盤」，目標價 95 元</span></summary>
+<ol><li><p class="d">2026-12-22　摩根士丹利</p><p>評等「劣於大盤」，目標價 95 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5710/9956250" target="_blank" rel="noopener nofollow">經濟日報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/4919.TW" target="_blank" rel="noopener">看 新唐 股價</a></p></details>
+<details class="stock" id="s3529" data-key="3529 力旺 摩根士丹利">
+<summary><span class="top"><b>力旺</b> <span class="code">3529</span><span class="n">1 則</span></span>
+<span class="last">12/18 摩根士丹利：評等「優於大盤」（維持），目標價 3,330 → 4,100 元</span></summary>
+<ol><li><p class="d">2026-12-18　摩根士丹利</p><p>評等「優於大盤」（維持），目標價 3,330 → 4,100 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261218700796-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3529.TWO" target="_blank" rel="noopener">看 力旺 股價</a></p></details>
+<details class="stock" id="s1519" data-key="1519 華城 花旗">
+<summary><span class="top"><b>華城</b> <span class="code">1519</span><span class="n">1 則</span></span>
+<span class="last">12/17 花旗：評等「買進」（維持），目標價 970 → 780 元</span></summary>
+<ol><li><p class="d">2026-12-17　花旗</p><p>評等「買進」（維持），目標價 970 → 780 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9947138" target="_blank" rel="noopener nofollow">經濟日報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/1519.TW" target="_blank" rel="noopener">看 華城 股價</a></p></details>
+<details class="stock" id="s2327" data-key="2327 國巨 花旗 未具名（美系外資）">
+<summary><span class="top"><b>國巨</b> <span class="code">2327</span><span class="n">3 則</span></span>
+<span class="last">12/17 花旗：評等「買進」（維持），目標價 1,000 → 400 元</span></summary>
+<ol><li><p class="d">2026-12-17　花旗</p><p>評等「買進」（維持），目標價 1,000 → 400 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5710/9946710" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-11-26　花旗</p><p>評等「買進」（維持），目標價 1,000 元</p><p class="src">原新聞：<a href="https://tw.stock.yahoo.com/news/339%E5%85%83%E8%B2%B7%E9%80%B2%E5%9C%8B%E5%B7%A8%E4%B8%8D%E5%86%8D%E6%82%B2%E5%8A%87-ai%E7%87%9F%E6%94%B6%E5%8D%A0%E6%AF%94%E8%A1%9D20-%E5%A4%96%E8%B3%87%E6%9C%80%E6%96%B0%E7%9B%AE%E6%A8%99%E5%83%B9-%E5%90%8C%E6%A5%AD%E6%B0%B4%E6%BA%96-%E9%82%84%E6%9C%89195-223730483.html" target="_blank" rel="noopener nofollow">Yahoo</a></p></li><li><p class="d">2026-11-20　未具名（美系外資）</p><p>評等「優於大盤」，沒寫目標價</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261120002571-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2327.TW" target="_blank" rel="noopener">看 國巨 股價</a></p></details>
+<details class="stock" id="s6187" data-key="6187 萬潤 花旗 高盛">
+<summary><span class="top"><b>萬潤</b> <span class="code">6187</span><span class="n">3 則</span></span>
+<span class="last">12/14 花旗：評等「買進」（首次評等），目標價 1,100 元</span></summary>
+<ol><li><p class="d">2026-12-14　花旗</p><p>評等「買進」（首次評等），目標價 1,100 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261214700173-439901" target="_blank" rel="noopener nofollow">工商時報</a></p></li><li><p class="d">2026-12-10　高盛</p><p>評等「買進」，目標價 1,450 元</p><p class="src">原新聞：<a href="https://vocus.cc/article/6b1ac131fd89780001b47d00" target="_blank" rel="noopener nofollow">vocus.cc</a></p></li><li><p class="d">2026-11-17　高盛</p><p>評等「買進」，目標價 1,450 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1939473" target="_blank" rel="noopener nofollow">三立</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/6187.TWO" target="_blank" rel="noopener">看 萬潤 股價</a></p></details>
+<details class="stock" id="s5347" data-key="5347 世界 高盛 未具名">
+<summary><span class="top"><b>世界</b> <span class="code">5347</span><span class="n">3 則</span></span>
+<span class="last">12/14 高盛：評等「中立」（維持），目標價 128 → 127 元</span></summary>
+<ol><li><p class="d">2026-12-14　高盛</p><p>評等「中立」（維持），目標價 128 → 127 元</p><p class="src">原新聞：<a href="https://tw.news.yahoo.com/%E7%87%9F%E6%94%B6%E5%A4%A7%E5%A2%9E%E7%85%A7%E6%A8%A3%E8%A2%AB%E7%A0%8D-%E9%AB%98%E7%9B%9B%E4%B8%8B%E4%BF%AE%E7%8D%B2%E5%88%A9-%E8%81%AF%E9%9B%BB-%E4%B8%96%E7%95%8C%E6%9C%80%E6%96%B0%E7%9B%AE%E6%A8%99%E5%83%B91%E6%AC%A1%E7%9C%8B-190500802.html" target="_blank" rel="noopener nofollow">Yahoo</a></p></li><li><p class="d">2026-12-14　未具名</p><p>評等「看好」，目標價 156 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/604895" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li><li><p class="d">2026-12-05　高盛</p><p>評等「中立」（首次評等），目標價 128 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/602555" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/5347.TWO" target="_blank" rel="noopener">看 世界 股價</a></p></details>
+<details class="stock" id="s3264" data-key="3264 欣銓 未具名">
+<summary><span class="top"><b>欣銓</b> <span class="code">3264</span><span class="n">1 則</span></span>
+<span class="last">12/14 未具名：評等「看好」，目標價 210 元</span></summary>
+<ol><li><p class="d">2026-12-14　未具名</p><p>評等「看好」，目標價 210 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/604895" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3264.TWO" target="_blank" rel="noopener">看 欣銓 股價</a></p></details>
+<details class="stock" id="s6147" data-key="6147 頎邦 未具名">
+<summary><span class="top"><b>頎邦</b> <span class="code">6147</span><span class="n">2 則</span></span>
+<span class="last">12/14 未具名：評等「看好」，目標價 315 元</span></summary>
+<ol><li><p class="d">2026-12-14　未具名</p><p>評等「看好」，目標價 315 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/604895" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li><li><p class="d">2026-11-03　未具名</p><p>評等「買進」（維持），目標價 230 → 270 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/592592" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/6147.TWO" target="_blank" rel="noopener">看 頎邦 股價</a></p></details>
+<details class="stock" id="s3711" data-key="3711 日月光投控 未具名 高盛 瑞銀 摩根士丹利 大和 花旗">
+<summary><span class="top"><b>日月光投控</b> <span class="code">3711</span><span class="n">7 則</span></span>
+<span class="last">12/14 未具名：評等「看好」，目標價 950 元</span></summary>
+<ol><li><p class="d">2026-12-14　未具名</p><p>評等「看好」，目標價 950 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/604895" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li><li><p class="d">2026-12-07　未具名</p><p>評等「正向」（維持），目標價 933 → 640 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1950738" target="_blank" rel="noopener nofollow">三立</a></p></li><li><p class="d">2026-12-05　高盛</p><p>評等「買進」（首次評等），目標價 706 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/602555" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li><li><p class="d">2026-11-28　瑞銀</p><p>評等「買進」（維持），沒寫目標價</p><p class="src">原新聞：<a href="https://news.cnyes.com/news/id/6674396" target="_blank" rel="noopener nofollow">鉅亨網</a></p></li><li><p class="d">2026-11-02　摩根士丹利</p><p>評等「優於大盤」（維持），目標價 858 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9850509" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-11-02　大和</p><p>評等「優於大盤」（維持），目標價 550 → 710 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9850509" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-11-02　花旗</p><p>評等「買進」（維持），目標價 750 → 908 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9850509" target="_blank" rel="noopener nofollow">經濟日報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3711.TW" target="_blank" rel="noopener">看 日月光投控 股價</a></p></details>
+<details class="stock" id="s3017" data-key="3017 奇鋐 高盛 未具名">
+<summary><span class="top"><b>奇鋐</b> <span class="code">3017</span><span class="n">3 則</span></span>
+<span class="last">12/10 高盛：評等「買進」，目標價 4,820 元</span></summary>
+<ol><li><p class="d">2026-12-10　高盛</p><p>評等「買進」，目標價 4,820 元</p><p class="src">原新聞：<a href="https://vocus.cc/article/6b1ac131fd89780001b47d00" target="_blank" rel="noopener nofollow">vocus.cc</a></p></li><li><p class="d">2026-12-07　未具名</p><p>評等「正向」（維持），目標價 4,600 → 3,600 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1950738" target="_blank" rel="noopener nofollow">三立</a></p></li><li><p class="d">2026-11-03　未具名</p><p>評等「買進」，目標價 4,465 → 4,815 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261103003004-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3017.TW" target="_blank" rel="noopener">看 奇鋐 股價</a></p></details>
+<details class="stock" id="s2308" data-key="2308 台達電 摩根士丹利 未具名 摩根大通 瑞銀 未具名（美系外資）">
+<summary><span class="top"><b>台達電</b> <span class="code">2308</span><span class="n">7 則</span></span>
+<span class="last">12/10 摩根士丹利：評等「增加持股」，目標價維持 2,300 元</span></summary>
+<ol><li><p class="d">2026-12-10　摩根士丹利</p><p>評等「增加持股」，目標價維持 2,300 元</p><p class="src">原新聞：<a href="https://vocus.cc/article/6b1ac131fd89780001b47d00" target="_blank" rel="noopener nofollow">vocus.cc</a></p></li><li><p class="d">2026-12-07　未具名</p><p>評等「正向」（維持），目標價 2,200 → 1,370 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1950738" target="_blank" rel="noopener nofollow">三立</a></p></li><li><p class="d">2026-12-03　未具名</p><p>評等「買進」（維持），目標價 1,870 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261203700989-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li><li><p class="d">2026-12-03　摩根大通</p><p>評等「加碼」（維持），目標價 2,150 元</p><p class="src">原新聞：<a href="https://tw.stock.yahoo.com/news/%E5%8F%B0%E9%81%94%E9%9B%BB%E6%BC%B2%E5%81%9C%E5%8E%9F%E5%9B%A0%E6%89%BE%E5%88%B0%E4%BA%86-%E5%B0%8F%E6%91%A9-1%E7%90%86%E7%94%B1-%E5%96%8A%E5%8A%A0%E7%A2%BC-%E6%9C%80%E6%96%B0%E7%9B%AE%E6%A8%99%E5%83%B9%E6%9B%9D%E5%85%89-031212859.html" target="_blank" rel="noopener nofollow">Yahoo</a></p></li><li><p class="d">2026-11-28　瑞銀</p><p>評等「買進」（維持），沒寫目標價</p><p class="src">原新聞：<a href="https://news.cnyes.com/news/id/6674396" target="_blank" rel="noopener nofollow">鉅亨網</a></p></li><li><p class="d">2026-11-24　未具名（美系外資）</p><p>評等「加碼」（維持），目標價 2,300 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261124001926-260410" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-11-10　未具名</p><p>評等「加碼」，目標價 2,300 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261110701036-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2308.TW" target="_blank" rel="noopener">看 台達電 股價</a></p></details>
+<details class="stock" id="s8210" data-key="8210 勤誠 摩根士丹利 未具名（本土投顧） 美銀 大和 未具名">
+<summary><span class="top"><b>勤誠</b> <span class="code">8210</span><span class="n">6 則</span></span>
+<span class="last">12/10 摩根士丹利：評等「增加持股」，目標價維持 1,600 元</span></summary>
+<ol><li><p class="d">2026-12-10　摩根士丹利</p><p>評等「增加持股」，目標價維持 1,600 元</p><p class="src">原新聞：<a href="https://vocus.cc/article/6b1ac131fd89780001b47d00" target="_blank" rel="noopener nofollow">vocus.cc</a></p></li><li><p class="d">2026-11-18　未具名（本土投顧）</p><p>評等「買進」（升評），沒寫目標價</p><p class="src">原新聞：<a href="https://news.cnyes.com/news/id/6666028" target="_blank" rel="noopener nofollow">鉅亨網</a></p></li><li><p class="d">2026-11-11　美銀</p><p>評等「中立」（降評），沒寫目標價</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261111700229-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li><li><p class="d">2026-11-11　摩根士丹利</p><p>評等「中立」（降評），沒寫目標價</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261111700229-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li><li><p class="d">2026-11-11　大和</p><p>評等「中立」（降評），沒寫目標價</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261111700229-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li><li><p class="d">2026-11-10　未具名</p><p>評等「中立」（降評），目標價 1,600 → 630 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261110900233-420101" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/8210.TW" target="_blank" rel="noopener">看 勤誠 股價</a></p></details>
+<details class="stock" id="s7769" data-key="7769 鴻勁 高盛 未具名">
+<summary><span class="top"><b>鴻勁</b> <span class="code">7769</span><span class="n">2 則</span></span>
+<span class="last">12/10 高盛：評等「買進」，目標價 12,600 元</span></summary>
+<ol><li><p class="d">2026-12-10　高盛</p><p>評等「買進」，目標價 12,600 元</p><p class="src">原新聞：<a href="https://vocus.cc/article/6b1ac131fd89780001b47d00" target="_blank" rel="noopener nofollow">vocus.cc</a></p></li><li><p class="d">2026-12-07　未具名</p><p>評等「正向」（維持），目標價 11,050 → 5,000 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1950738" target="_blank" rel="noopener nofollow">三立</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/7769.TW" target="_blank" rel="noopener">看 鴻勁 股價</a></p></details>
+<details class="stock" id="s2408" data-key="2408 南亞科 台新 高盛 未具名">
+<summary><span class="top"><b>南亞科</b> <span class="code">2408</span><span class="n">5 則</span></span>
+<span class="last">12/10 台新：新聞沒寫評等，目標價 470 元</span></summary>
+<ol><li><p class="d">2026-12-10　台新</p><p>新聞沒寫評等，目標價 470 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/603998" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li><li><p class="d">2026-12-10　高盛</p><p>新聞沒寫評等，目標價 398 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/603998" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li><li><p class="d">2026-12-07　未具名</p><p>評等「優於大盤」（維持），目標價 681.4 → 636 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1950738" target="_blank" rel="noopener nofollow">三立</a></p></li><li><p class="d">2026-12-05　高盛</p><p>評等「中立」（首次評等），目標價 399 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/602555" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li><li><p class="d">2026-11-11　未具名</p><p>評等「優於大盤」（維持），目標價 600 → 550 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261111004075-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2408.TW" target="_blank" rel="noopener">看 南亞科 股價</a></p></details>
+<details class="stock" id="s3035" data-key="3035 智原 未具名 高盛">
+<summary><span class="top"><b>智原</b> <span class="code">3035</span><span class="n">2 則</span></span>
+<span class="last">12/10 未具名：新聞沒寫評等，目標價 235 元</span></summary>
+<ol><li><p class="d">2026-12-10　未具名</p><p>新聞沒寫評等，目標價 235 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261210700963-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li><li><p class="d">2026-12-05　高盛</p><p>評等「買進」（首次評等），目標價 235 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/602555" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3035.TW" target="_blank" rel="noopener">看 智原 股價</a></p></details>
+<details class="stock" id="s3023" data-key="3023 信邦 未具名">
+<summary><span class="top"><b>信邦</b> <span class="code">3023</span><span class="n">2 則</span></span>
+<span class="last">12/10 未具名：評等「買進」，目標價 330 → 340 元</span></summary>
+<ol><li><p class="d">2026-12-10　未具名</p><p>評等「買進」，目標價 330 → 340 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261210700963-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li><li><p class="d">2026-12-10　未具名</p><p>評等「買進」，目標價 350 → 365 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261210700963-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3023.TW" target="_blank" rel="noopener">看 信邦 股價</a></p></details>
+<details class="stock" id="s3665" data-key="3665 貿聯-ky 未具名">
+<summary><span class="top"><b>貿聯-KY</b> <span class="code">3665</span><span class="n">2 則</span></span>
+<span class="last">12/07 未具名：評等「買進」（維持），目標價 2,755 元</span></summary>
+<ol><li><p class="d">2026-12-07　未具名</p><p>評等「買進」（維持），目標價 2,755 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1948742" target="_blank" rel="noopener nofollow">三立</a></p></li><li><p class="d">2026-12-07　未具名</p><p>評等「正向」（維持），目標價 3,623 → 2,498 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1950738" target="_blank" rel="noopener nofollow">三立</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3665.TW" target="_blank" rel="noopener">看 貿聯-KY 股價</a></p></details>
+<details class="stock" id="s6213" data-key="6213 聯茂 未具名">
+<summary><span class="top"><b>聯茂</b> <span class="code">6213</span><span class="n">1 則</span></span>
+<span class="last">12/07 未具名：評等「買進」，目標價 860 元</span></summary>
+<ol><li><p class="d">2026-12-07　未具名</p><p>評等「買進」，目標價 860 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261207900110-420101" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/6213.TW" target="_blank" rel="noopener">看 聯茂 股價</a></p></details>
+<details class="stock" id="s6584" data-key="6584 南俊國際 未具名">
+<summary><span class="top"><b>南俊國際</b> <span class="code">6584</span><span class="n">1 則</span></span>
+<span class="last">12/07 未具名：評等「買進」（維持），目標價 629 → 390 元</span></summary>
+<ol><li><p class="d">2026-12-07　未具名</p><p>評等「買進」（維持），目標價 629 → 390 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1949502" target="_blank" rel="noopener nofollow">三立</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/6584.TWO" target="_blank" rel="noopener">看 南俊國際 股價</a></p></details>
+<details class="stock" id="s6223" data-key="6223 旺矽 未具名 花旗 大和 摩根士丹利">
+<summary><span class="top"><b>旺矽</b> <span class="code">6223</span><span class="n">4 則</span></span>
+<span class="last">12/07 未具名：評等「正向」（維持），目標價 7,850 → 6,225 元</span></summary>
+<ol><li><p class="d">2026-12-07　未具名</p><p>評等「正向」（維持），目標價 7,850 → 6,225 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1950738" target="_blank" rel="noopener nofollow">三立</a></p></li><li><p class="d">2026-12-01　花旗</p><p>新聞沒寫評等，目標價 7,200 → 5,500 元</p><p class="src">原新聞：<a href="https://www.mirrormedia.mg/external/setn_1948030" target="_blank" rel="noopener nofollow">mirrormedia.mg</a></p></li><li><p class="d">2026-11-18　大和</p><p>評等「買進」（維持），目標價 8,414 → 5,625 元</p><p class="src">原新聞：<a href="https://udn.com/news/story/7252/9887407" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-11-18　摩根士丹利</p><p>評等「優於大盤」（維持），目標價維持 8,000 元</p><p class="src">原新聞：<a href="https://udn.com/news/story/7252/9887407" target="_blank" rel="noopener nofollow">經濟日報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/6223.TWO" target="_blank" rel="noopener">看 旺矽 股價</a></p></details>
+<details class="stock" id="s3131" data-key="3131 弘塑 未具名">
+<summary><span class="top"><b>弘塑</b> <span class="code">3131</span><span class="n">1 則</span></span>
+<span class="last">12/07 未具名：評等「正向」（維持），目標價 3,420 → 1,900 元</span></summary>
+<ol><li><p class="d">2026-12-07　未具名</p><p>評等「正向」（維持），目標價 3,420 → 1,900 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1950738" target="_blank" rel="noopener nofollow">三立</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3131.TWO" target="_blank" rel="noopener">看 弘塑 股價</a></p></details>
+<details class="stock" id="s3324" data-key="3324 雙鴻 未具名 瑞銀">
+<summary><span class="top"><b>雙鴻</b> <span class="code">3324</span><span class="n">3 則</span></span>
+<span class="last">12/07 未具名：評等「優於大盤」（維持），目標價 1,950 → 1,500 元</span></summary>
+<ol><li><p class="d">2026-12-07　未具名</p><p>評等「優於大盤」（維持），目標價 1,950 → 1,500 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1950738" target="_blank" rel="noopener nofollow">三立</a></p></li><li><p class="d">2026-11-30　未具名</p><p>新聞沒寫評等，目標價 1,325 元</p><p class="src">原新聞：<a href="https://tw.stock.yahoo.com/news/%E5%A4%96%E8%B3%87%E5%96%8A%E6%95%A3%E7%86%B1%E5%85%A9%E6%A8%A3%E6%83%85-%E5%81%A5%E7%AD%96%E8%A1%9D%E5%88%BA%E8%90%AC%E5%85%83%E7%9B%AE%E6%A8%99%E5%83%B9-%E9%80%99%E6%AA%94%E5%8D%BB%E5%8F%AA%E5%89%A9815%E5%85%83-%E7%87%9F%E9%81%8B%E5%99%B4%E7%99%BC%E5%8D%BB%E9%99%8D%E8%A9%95%E4%B8%AD%E7%AB%8B%E5%8E%9F%E5%9B%A0%E6%9B%9D%E5%85%89-104500582.html" target="_blank" rel="noopener nofollow">Yahoo</a></p></li><li><p class="d">2026-11-30　瑞銀</p><p>評等「中立」（降評），目標價 815 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261130700190-439901" target="_blank" rel="noopener nofollow">工商時報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3324.TWO" target="_blank" rel="noopener">看 雙鴻 股價</a></p></details>
+<details class="stock" id="s6510" data-key="6510 精測 未具名">
+<summary><span class="top"><b>精測</b> <span class="code">6510</span><span class="n">1 則</span></span>
+<span class="last">12/07 未具名：評等「優於大盤」，目標價 4,380 → 4,500 元</span></summary>
+<ol><li><p class="d">2026-12-07　未具名</p><p>評等「優於大盤」，目標價 4,380 → 4,500 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1950738" target="_blank" rel="noopener nofollow">三立</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/6510.TWO" target="_blank" rel="noopener">看 精測 股價</a></p></details>
+<details class="stock" id="s4966" data-key="4966 譜瑞-ky 高盛">
+<summary><span class="top"><b>譜瑞-KY</b> <span class="code">4966</span><span class="n">1 則</span></span>
+<span class="last">12/05 高盛：評等「中立」（首次評等），目標價 410 元</span></summary>
+<ol><li><p class="d">2026-12-05　高盛</p><p>評等「中立」（首次評等），目標價 410 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/602555" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/4966.TW" target="_blank" rel="noopener">看 譜瑞-KY 股價</a></p></details>
+<details class="stock" id="s3034" data-key="3034 聯詠 高盛 未具名">
+<summary><span class="top"><b>聯詠</b> <span class="code">3034</span><span class="n">2 則</span></span>
+<span class="last">12/05 高盛：評等「中立」（首次評等），目標價 485 元</span></summary>
+<ol><li><p class="d">2026-12-05　高盛</p><p>評等「中立」（首次評等），目標價 485 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/602555" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li><li><p class="d">2026-11-09　未具名</p><p>評等「減碼」，目標價 414 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261109001804-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3034.TW" target="_blank" rel="noopener">看 聯詠 股價</a></p></details>
+<details class="stock" id="s6719" data-key="6719 力智 高盛">
+<summary><span class="top"><b>力智</b> <span class="code">6719</span><span class="n">1 則</span></span>
+<span class="last">12/05 高盛：評等「中立」（首次評等），目標價 191 元</span></summary>
+<ol><li><p class="d">2026-12-05　高盛</p><p>評等「中立」（首次評等），目標價 191 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/602555" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/6719.TW" target="_blank" rel="noopener">看 力智 股價</a></p></details>
+<details class="stock" id="s2379" data-key="2379 瑞昱 高盛 未具名（美系外資）">
+<summary><span class="top"><b>瑞昱</b> <span class="code">2379</span><span class="n">2 則</span></span>
+<span class="last">12/05 高盛：評等「中立」（首次評等），目標價 812 元</span></summary>
+<ol><li><p class="d">2026-12-05　高盛</p><p>評等「中立」（首次評等），目標價 812 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/602555" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li><li><p class="d">2026-11-20　未具名（美系外資）</p><p>評等「中立」（維持），目標價 800 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261120002329-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2379.TW" target="_blank" rel="noopener">看 瑞昱 股價</a></p></details>
+<details class="stock" id="s6415" data-key="6415 矽力*-ky 高盛">
+<summary><span class="top"><b>矽力*-KY</b> <span class="code">6415</span><span class="n">1 則</span></span>
+<span class="last">12/05 高盛：評等「中立」（首次評等），目標價 379 元</span></summary>
+<ol><li><p class="d">2026-12-05　高盛</p><p>評等「中立」（首次評等），目標價 379 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/602555" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/6415.TW" target="_blank" rel="noopener">看 矽力*-KY 股價</a></p></details>
+<details class="stock" id="s7856" data-key="7856 漢測 高盛">
+<summary><span class="top"><b>漢測</b> <span class="code">7856</span><span class="n">1 則</span></span>
+<span class="last">12/05 高盛：評等「買進」（首次評等），目標價 2,530 元</span></summary>
+<ol><li><p class="d">2026-12-05　高盛</p><p>評等「買進」（首次評等），目標價 2,530 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/602555" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/7856.TWO" target="_blank" rel="noopener">看 漢測 股價</a></p></details>
+<details class="stock" id="s3661" data-key="3661 世芯-ky 高盛 未具名 摩根士丹利 花旗">
+<summary><span class="top"><b>世芯-KY</b> <span class="code">3661</span><span class="n">6 則</span></span>
+<span class="last">12/05 高盛：評等「買進」（首次評等），目標價 5,774 元</span></summary>
+<ol><li><p class="d">2026-12-05　高盛</p><p>評等「買進」（首次評等），目標價 5,774 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/602555" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li><li><p class="d">2026-12-04　未具名</p><p>評等「買進」（首次評等），目標價 5,774 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/602469" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li><li><p class="d">2026-11-10　摩根士丹利</p><p>評等「優於大盤」（維持），目標價維持 5,888 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9867549" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-11-10　花旗</p><p>評等「買進」（維持），目標價 6,800 → 6,000 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9867549" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-11-09　未具名</p><p>評等「買進」（維持），目標價 6,000 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261109001576-260410" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-11-09　未具名</p><p>評等「加碼」（維持），目標價維持 5,888 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261109001576-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3661.TW" target="_blank" rel="noopener">看 世芯-KY 股價</a></p></details>
+<details class="stock" id="s6690" data-key="6690 安碁資訊 未具名">
+<summary><span class="top"><b>安碁資訊</b> <span class="code">6690</span><span class="n">1 則</span></span>
+<span class="last">12/04 未具名：評等「買進」（維持），目標價 215 → 305 元</span></summary>
+<ol><li><p class="d">2026-12-04　未具名</p><p>評等「買進」（維持），目標價 215 → 305 元</p><p class="src">原新聞：<a href="https://tw.stock.yahoo.com/news/%E6%AF%94%E7%89%B9%E5%B9%A3%E6%85%98%E5%B4%A9-%E8%B3%87%E5%AE%89%E8%82%A1%E5%8D%BB%E5%99%B4%E5%87%BA-%E5%AE%89%E7%A2%81%E8%B3%87%E8%A8%8A-%E4%B8%AD%E8%8F%AF%E8%B3%87%E5%AE%89-%E9%A9%8A%E5%AE%8F%E8%B3%87-040254792.html" target="_blank" rel="noopener nofollow">Yahoo</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/6690.TWO" target="_blank" rel="noopener">看 安碁資訊 股價</a></p></details>
+<details class="stock" id="s1815" data-key="1815 富喬 未具名">
+<summary><span class="top"><b>富喬</b> <span class="code">1815</span><span class="n">1 則</span></span>
+<span class="last">12/03 未具名：評等「買進」（維持），目標價 160 元</span></summary>
+<ol><li><p class="d">2026-12-03　未具名</p><p>評等「買進」（維持），目標價 160 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261203700989-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/1815.TWO" target="_blank" rel="noopener">看 富喬 股價</a></p></details>
+<details class="stock" id="s3081" data-key="3081 聯亞 麥格理">
+<summary><span class="top"><b>聯亞</b> <span class="code">3081</span><span class="n">1 則</span></span>
+<span class="last">12/03 麥格理：新聞沒寫評等，目標價 3,370 元</span></summary>
+<ol><li><p class="d">2026-12-03　麥格理</p><p>新聞沒寫評等，目標價 3,370 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261203700989-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3081.TWO" target="_blank" rel="noopener">看 聯亞 股價</a></p></details>
+<details class="stock" id="s5889" data-key="5889 宜鼎 未具名">
+<summary><span class="top"><b>宜鼎</b> <span class="code">5889</span><span class="n">1 則</span></span>
+<span class="last">12/03 未具名：新聞沒寫評等，目標價 1,600 → 1,290 元</span></summary>
+<ol><li><p class="d">2026-12-03　未具名</p><p>新聞沒寫評等，目標價 1,600 → 1,290 元</p><p class="src">原新聞：<a href="https://tw.stock.yahoo.com/news/eps%E4%BC%B0322-59%E5%89%A9284-45%E5%85%83-%E9%BE%8D%E9%A0%AD%E6%B3%95%E4%BA%BA%E6%90%96%E9%A0%AD-%E9%80%99%E5%A4%A7%E5%BB%A0-092600835.html" target="_blank" rel="noopener nofollow">Yahoo</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/5889.TW" target="_blank" rel="noopener">看 宜鼎 股價</a></p></details>
+<details class="stock" id="s3533" data-key="3533 嘉澤 摩根士丹利 未具名（美系外資）">
+<summary><span class="top"><b>嘉澤</b> <span class="code">3533</span><span class="n">3 則</span></span>
+<span class="last">12/03 摩根士丹利：評等「優於大盤」，目標價 2,500 元</span></summary>
+<ol><li><p class="d">2026-12-03　摩根士丹利</p><p>評等「優於大盤」，目標價 2,500 元</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9916409" target="_blank" rel="noopener nofollow">經濟日報</a></p></li><li><p class="d">2026-11-25　未具名（美系外資）</p><p>評等「加碼」，目標價 2,500 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261125002796-260410" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-11-17　摩根士丹利</p><p>評等「加碼」，目標價 2,350 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1939473" target="_blank" rel="noopener nofollow">三立</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3533.TW" target="_blank" rel="noopener">看 嘉澤 股價</a></p></details>
+<details class="stock" id="s6472" data-key="6472 保瑞 摩根大通">
+<summary><span class="top"><b>保瑞</b> <span class="code">6472</span><span class="n">1 則</span></span>
+<span class="last">12/01 摩根大通：新聞沒寫評等，目標價 540 → 462 元</span></summary>
+<ol><li><p class="d">2026-12-01　摩根大通</p><p>新聞沒寫評等，目標價 540 → 462 元</p><p class="src">原新聞：<a href="https://www.mirrormedia.mg/external/setn_1948030" target="_blank" rel="noopener nofollow">mirrormedia.mg</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/6472.TW" target="_blank" rel="noopener">看 保瑞 股價</a></p></details>
+<details class="stock" id="s3706" data-key="3706 神達 高盛">
+<summary><span class="top"><b>神達</b> <span class="code">3706</span><span class="n">1 則</span></span>
+<span class="last">12/01 高盛：新聞沒寫評等，目標價 105.48 元</span></summary>
+<ol><li><p class="d">2026-12-01　高盛</p><p>新聞沒寫評等，目標價 105.48 元</p><p class="src">原新聞：<a href="https://www.mirrormedia.mg/external/setn_1948030" target="_blank" rel="noopener nofollow">mirrormedia.mg</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3706.TW" target="_blank" rel="noopener">看 神達 股價</a></p></details>
+<details class="stock" id="s2412" data-key="2412 中華電 匯豐">
+<summary><span class="top"><b>中華電</b> <span class="code">2412</span><span class="n">1 則</span></span>
+<span class="last">12/01 匯豐：新聞沒寫評等，目標價 146 元</span></summary>
+<ol><li><p class="d">2026-12-01　匯豐</p><p>新聞沒寫評等，目標價 146 元</p><p class="src">原新聞：<a href="https://www.mirrormedia.mg/external/setn_1948030" target="_blank" rel="noopener nofollow">mirrormedia.mg</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2412.TW" target="_blank" rel="noopener">看 中華電 股價</a></p></details>
+<details class="stock" id="s2880" data-key="2880 華南金 摩根大通">
+<summary><span class="top"><b>華南金</b> <span class="code">2880</span><span class="n">1 則</span></span>
+<span class="last">12/01 摩根大通：新聞沒寫評等，目標價 33.9 元</span></summary>
+<ol><li><p class="d">2026-12-01　摩根大通</p><p>新聞沒寫評等，目標價 33.9 元</p><p class="src">原新聞：<a href="https://www.mirrormedia.mg/external/setn_1948030" target="_blank" rel="noopener nofollow">mirrormedia.mg</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2880.TW" target="_blank" rel="noopener">看 華南金 股價</a></p></details>
+<details class="stock" id="s2892" data-key="2892 第一金 摩根大通">
+<summary><span class="top"><b>第一金</b> <span class="code">2892</span><span class="n">1 則</span></span>
+<span class="last">12/01 摩根大通：新聞沒寫評等，目標價 34.7 元</span></summary>
+<ol><li><p class="d">2026-12-01　摩根大通</p><p>新聞沒寫評等，目標價 34.7 元</p><p class="src">原新聞：<a href="https://www.mirrormedia.mg/external/setn_1948030" target="_blank" rel="noopener nofollow">mirrormedia.mg</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2892.TW" target="_blank" rel="noopener">看 第一金 股價</a></p></details>
+<details class="stock" id="s2887" data-key="2887 台新新光金 高盛">
+<summary><span class="top"><b>台新新光金</b> <span class="code">2887</span><span class="n">1 則</span></span>
+<span class="last">12/01 高盛：新聞沒寫評等，目標價 24.9 元</span></summary>
+<ol><li><p class="d">2026-12-01　高盛</p><p>新聞沒寫評等，目標價 24.9 元</p><p class="src">原新聞：<a href="https://www.mirrormedia.mg/external/setn_1948030" target="_blank" rel="noopener nofollow">mirrormedia.mg</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2887.TW" target="_blank" rel="noopener">看 台新新光金 股價</a></p></details>
+<details class="stock" id="s2882" data-key="2882 國泰金 高盛">
+<summary><span class="top"><b>國泰金</b> <span class="code">2882</span><span class="n">1 則</span></span>
+<span class="last">12/01 高盛：新聞沒寫評等，目標價 92 元</span></summary>
+<ol><li><p class="d">2026-12-01　高盛</p><p>新聞沒寫評等，目標價 92 元</p><p class="src">原新聞：<a href="https://www.mirrormedia.mg/external/setn_1948030" target="_blank" rel="noopener nofollow">mirrormedia.mg</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2882.TW" target="_blank" rel="noopener">看 國泰金 股價</a></p></details>
+<details class="stock" id="s2891" data-key="2891 中信金 花旗 摩根大通 高盛">
+<summary><span class="top"><b>中信金</b> <span class="code">2891</span><span class="n">3 則</span></span>
+<span class="last">12/01 花旗：新聞沒寫評等，目標價 79.3 元</span></summary>
+<ol><li><p class="d">2026-12-01　花旗</p><p>新聞沒寫評等，目標價 79.3 元</p><p class="src">原新聞：<a href="https://www.mirrormedia.mg/external/setn_1948030" target="_blank" rel="noopener nofollow">mirrormedia.mg</a></p></li><li><p class="d">2026-12-01　摩根大通</p><p>新聞沒寫評等，目標價 78.1 元</p><p class="src">原新聞：<a href="https://www.mirrormedia.mg/external/setn_1948030" target="_blank" rel="noopener nofollow">mirrormedia.mg</a></p></li><li><p class="d">2026-12-01　高盛</p><p>新聞沒寫評等，目標價 63.5 → 67.5 元</p><p class="src">原新聞：<a href="https://www.mirrormedia.mg/external/setn_1948030" target="_blank" rel="noopener nofollow">mirrormedia.mg</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2891.TW" target="_blank" rel="noopener">看 中信金 股價</a></p></details>
+<details class="stock" id="s6669" data-key="6669 緯穎 瑞銀 未具名">
+<summary><span class="top"><b>緯穎</b> <span class="code">6669</span><span class="n">2 則</span></span>
+<span class="last">11/28 瑞銀：評等「買進」（維持），沒寫目標價</span></summary>
+<ol><li><p class="d">2026-11-28　瑞銀</p><p>評等「買進」（維持），沒寫目標價</p><p class="src">原新聞：<a href="https://news.cnyes.com/news/id/6674396" target="_blank" rel="noopener nofollow">鉅亨網</a></p></li><li><p class="d">2026-11-09　未具名</p><p>評等「買進」（維持），目標價 2,387 → 2,310 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261109002241-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/6669.TW" target="_blank" rel="noopener">看 緯穎 股價</a></p></details>
+<details class="stock" id="s3406" data-key="3406 玉晶光 未具名（本土投顧）">
+<summary><span class="top"><b>玉晶光</b> <span class="code">3406</span><span class="n">1 則</span></span>
+<span class="last">11/22 未具名（本土投顧）：評等「買進」（維持），目標價 1,090 元</span></summary>
+<ol><li><p class="d">2026-11-22　未具名（本土投顧）</p><p>評等「買進」（維持），目標價 1,090 元</p><p class="src">原新聞：<a href="https://www.ftnn.com.tw/news/598423" target="_blank" rel="noopener nofollow">ftnn.com.tw</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3406.TW" target="_blank" rel="noopener">看 玉晶光 股價</a></p></details>
+<details class="stock" id="s1102" data-key="1102 亞泥 未具名（本土投顧）">
+<summary><span class="top"><b>亞泥</b> <span class="code">1102</span><span class="n">1 則</span></span>
+<span class="last">11/21 未具名（本土投顧）：新聞沒寫評等，目標價 41.3 元</span></summary>
+<ol><li><p class="d">2026-11-21　未具名（本土投顧）</p><p>新聞沒寫評等，目標價 41.3 元</p><p class="src">原新聞：<a href="https://tw.stock.yahoo.com/news/%E7%9B%AE%E6%A8%99%E5%83%B9%E5%A5%94%E5%88%B030%E5%85%83-41-3%E5%85%83-%E5%8F%B0%E8%82%A1%E6%AE%BA7%E5%8D%83%E9%BB%9E-2%E6%AA%94%E9%98%B2%E7%A6%A6%E8%82%A1-030000979.html" target="_blank" rel="noopener nofollow">Yahoo</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/1102.TW" target="_blank" rel="noopener">看 亞泥 股價</a></p></details>
+<details class="stock" id="s1101" data-key="1101 台泥 未具名（本土投顧）">
+<summary><span class="top"><b>台泥</b> <span class="code">1101</span><span class="n">1 則</span></span>
+<span class="last">11/21 未具名（本土投顧）：新聞沒寫評等，目標價 30 元</span></summary>
+<ol><li><p class="d">2026-11-21　未具名（本土投顧）</p><p>新聞沒寫評等，目標價 30 元</p><p class="src">原新聞：<a href="https://tw.stock.yahoo.com/news/%E7%9B%AE%E6%A8%99%E5%83%B9%E5%A5%94%E5%88%B030%E5%85%83-41-3%E5%85%83-%E5%8F%B0%E8%82%A1%E6%AE%BA7%E5%8D%83%E9%BB%9E-2%E6%AA%94%E9%98%B2%E7%A6%A6%E8%82%A1-030000979.html" target="_blank" rel="noopener nofollow">Yahoo</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/1101.TW" target="_blank" rel="noopener">看 台泥 股價</a></p></details>
+<details class="stock" id="s3491" data-key="3491 昇達科 未具名（工商時報權證版法人）">
+<summary><span class="top"><b>昇達科</b> <span class="code">3491</span><span class="n">1 則</span></span>
+<span class="last">11/20 未具名（工商時報權證版法人）：評等「買進」（維持），目標價 1,780 元</span></summary>
+<ol><li><p class="d">2026-11-20　未具名（工商時報權證版法人）</p><p>評等「買進」（維持），目標價 1,780 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261120700301-439901" target="_blank" rel="noopener nofollow">工商時報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3491.TWO" target="_blank" rel="noopener">看 昇達科 股價</a></p></details>
+<details class="stock" id="s2610" data-key="2610 華航 凱基 未具名（金控旗下投顧）">
+<summary><span class="top"><b>華航</b> <span class="code">2610</span><span class="n">2 則</span></span>
+<span class="last">11/20 凱基：新聞沒寫評等，目標價 26 元</span></summary>
+<ol><li><p class="d">2026-11-20　凱基</p><p>新聞沒寫評等，目標價 26 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261120700227-439901" target="_blank" rel="noopener nofollow">工商時報</a></p></li><li><p class="d">2026-11-20　未具名（金控旗下投顧）</p><p>評等「買進」（維持），目標價維持 28 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261120700227-439901" target="_blank" rel="noopener nofollow">工商時報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2610.TW" target="_blank" rel="noopener">看 華航 股價</a></p></details>
+<details class="stock" id="s2618" data-key="2618 長榮航 未具名（金控旗下投顧） 摩根士丹利">
+<summary><span class="top"><b>長榮航</b> <span class="code">2618</span><span class="n">2 則</span></span>
+<span class="last">11/20 未具名（金控旗下投顧）：評等「買進」，目標價 54 元</span></summary>
+<ol><li><p class="d">2026-11-20　未具名（金控旗下投顧）</p><p>評等「買進」，目標價 54 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261120700227-439901" target="_blank" rel="noopener nofollow">工商時報</a></p></li><li><p class="d">2026-11-20　摩根士丹利</p><p>評等「優於大盤」（維持），目標價維持 47.5 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261120700227-439901" target="_blank" rel="noopener nofollow">工商時報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2618.TW" target="_blank" rel="noopener">看 長榮航 股價</a></p></details>
+<details class="stock" id="s1476" data-key="1476 儒鴻 未具名（本土投顧）">
+<summary><span class="top"><b>儒鴻</b> <span class="code">1476</span><span class="n">1 則</span></span>
+<span class="last">11/19 未具名（本土投顧）：新聞沒寫評等，沒寫目標價</span></summary>
+<ol><li><p class="d">2026-11-19　未具名（本土投顧）</p><p>新聞沒寫評等，沒寫目標價</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9888719" target="_blank" rel="noopener nofollow">經濟日報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/1476.TW" target="_blank" rel="noopener">看 儒鴻 股價</a></p></details>
+<details class="stock" id="s4938" data-key="4938 和碩 未具名">
+<summary><span class="top"><b>和碩</b> <span class="code">4938</span><span class="n">1 則</span></span>
+<span class="last">11/18 未具名：評等「賣出」（維持），目標價 73.3 → 71 元</span></summary>
+<ol><li><p class="d">2026-11-18　未具名</p><p>評等「賣出」（維持），目標價 73.3 → 71 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261118900249-420101" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/4938.TW" target="_blank" rel="noopener">看 和碩 股價</a></p></details>
+<details class="stock" id="s2324" data-key="2324 仁寶 未具名">
+<summary><span class="top"><b>仁寶</b> <span class="code">2324</span><span class="n">2 則</span></span>
+<span class="last">11/18 未具名：評等「中立」（維持），目標價 46.1 → 45 元</span></summary>
+<ol><li><p class="d">2026-11-18　未具名</p><p>評等「中立」（維持），目標價 46.1 → 45 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261118900249-420101" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-11-13　未具名</p><p>評等「減碼」（維持），目標價維持 23 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261113002403-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2324.TW" target="_blank" rel="noopener">看 仁寶 股價</a></p></details>
+<details class="stock" id="s2357" data-key="2357 華碩 未具名">
+<summary><span class="top"><b>華碩</b> <span class="code">2357</span><span class="n">1 則</span></span>
+<span class="last">11/18 未具名：評等「中立」（維持），目標價 1,115 → 1,000 元</span></summary>
+<ol><li><p class="d">2026-11-18　未具名</p><p>評等「中立」（維持），目標價 1,115 → 1,000 元</p><p class="src">原新聞：<a href="https://wantrich.chinatimes.com/news/20261118900249-420101" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2357.TW" target="_blank" rel="noopener">看 華碩 股價</a></p></details>
+<details class="stock" id="s2377" data-key="2377 微星 花旗">
+<summary><span class="top"><b>微星</b> <span class="code">2377</span><span class="n">1 則</span></span>
+<span class="last">11/17 花旗：評等「中立」（維持），目標價 145 元</span></summary>
+<ol><li><p class="d">2026-11-17　花旗</p><p>評等「中立」（維持），目標價 145 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1939473" target="_blank" rel="noopener nofollow">三立</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2377.TW" target="_blank" rel="noopener">看 微星 股價</a></p></details>
+<details class="stock" id="s8069" data-key="8069 元太 美銀 大和 未具名">
+<summary><span class="top"><b>元太</b> <span class="code">8069</span><span class="n">4 則</span></span>
+<span class="last">11/17 美銀：評等「中立」，目標價 148 元</span></summary>
+<ol><li><p class="d">2026-11-17　美銀</p><p>評等「中立」，目標價 148 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1939473" target="_blank" rel="noopener nofollow">三立</a></p></li><li><p class="d">2026-11-17　大和</p><p>評等「持有」，目標價 165 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1939473" target="_blank" rel="noopener nofollow">三立</a></p></li><li><p class="d">2026-11-13　未具名</p><p>評等「強力買進」（升評），目標價 210 → 196 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261113002406-260410" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-11-13　未具名</p><p>評等「買進」（升評），目標價 206 → 209 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261113002406-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/8069.TWO" target="_blank" rel="noopener">看 元太 股價</a></p></details>
+<details class="stock" id="s5871" data-key="5871 中租-ky 花旗">
+<summary><span class="top"><b>中租-KY</b> <span class="code">5871</span><span class="n">1 則</span></span>
+<span class="last">11/17 花旗：評等「買進」，目標價 130 元</span></summary>
+<ol><li><p class="d">2026-11-17　花旗</p><p>評等「買進」，目標價 130 元</p><p class="src">原新聞：<a href="https://www.setn.com/news/1939473" target="_blank" rel="noopener nofollow">三立</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/5871.TW" target="_blank" rel="noopener">看 中租-KY 股價</a></p></details>
+<details class="stock" id="s2881" data-key="2881 富邦金 未具名">
+<summary><span class="top"><b>富邦金</b> <span class="code">2881</span><span class="n">1 則</span></span>
+<span class="last">11/17 未具名：新聞沒寫評等，沒寫目標價</span></summary>
+<ol><li><p class="d">2026-11-17　未具名</p><p>新聞沒寫評等，沒寫目標價</p><p class="src">原新聞：<a href="https://money.udn.com/money/story/5607/9883445" target="_blank" rel="noopener nofollow">經濟日報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2881.TW" target="_blank" rel="noopener">看 富邦金 股價</a></p></details>
+<details class="stock" id="s8358" data-key="8358 金居 未具名 摩根士丹利">
+<summary><span class="top"><b>金居</b> <span class="code">8358</span><span class="n">2 則</span></span>
+<span class="last">11/16 未具名：評等「加碼」（維持），目標價 745 元</span></summary>
+<ol><li><p class="d">2026-11-16　未具名</p><p>評等「加碼」（維持），目標價 745 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261116002144-260410" target="_blank" rel="noopener nofollow">中時</a></p></li><li><p class="d">2026-11-05　摩根士丹利</p><p>評等「優於大盤」（維持），目標價 730 → 745 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261105002554-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/8358.TWO" target="_blank" rel="noopener">看 金居 股價</a></p></details>
+<details class="stock" id="s6531" data-key="6531 愛普 未具名">
+<summary><span class="top"><b>愛普</b> <span class="code">6531</span><span class="n">1 則</span></span>
+<span class="last">11/11 未具名：評等「優於大盤」（維持），目標價 1,666 → 1,465 元</span></summary>
+<ol><li><p class="d">2026-11-11　未具名</p><p>評等「優於大盤」（維持），目標價 1,666 → 1,465 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261111004075-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/6531.TW" target="_blank" rel="noopener">看 愛普 股價</a></p></details>
+<details class="stock" id="s6770" data-key="6770 力積電 未具名">
+<summary><span class="top"><b>力積電</b> <span class="code">6770</span><span class="n">1 則</span></span>
+<span class="last">11/11 未具名：評等「中立」（降評），目標價 111 → 54 元</span></summary>
+<ol><li><p class="d">2026-11-11　未具名</p><p>評等「中立」（降評），目標價 111 → 54 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261111004075-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/6770.TW" target="_blank" rel="noopener">看 力積電 股價</a></p></details>
+<details class="stock" id="s2337" data-key="2337 旺宏 未具名">
+<summary><span class="top"><b>旺宏</b> <span class="code">2337</span><span class="n">1 則</span></span>
+<span class="last">11/11 未具名：評等「中立」（降評），目標價 220 → 90 元</span></summary>
+<ol><li><p class="d">2026-11-11　未具名</p><p>評等「中立」（降評），目標價 220 → 90 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261111004075-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2337.TW" target="_blank" rel="noopener">看 旺宏 股價</a></p></details>
+<details class="stock" id="s2344" data-key="2344 華邦電 未具名">
+<summary><span class="top"><b>華邦電</b> <span class="code">2344</span><span class="n">1 則</span></span>
+<span class="last">11/11 未具名：評等「中立」（降評），目標價 288 → 120 元</span></summary>
+<ol><li><p class="d">2026-11-11　未具名</p><p>評等「中立」（降評），目標價 288 → 120 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261111004075-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2344.TW" target="_blank" rel="noopener">看 華邦電 股價</a></p></details>
+<details class="stock" id="s8150" data-key="8150 南茂 瑞銀">
+<summary><span class="top"><b>南茂</b> <span class="code">8150</span><span class="n">1 則</span></span>
+<span class="last">11/11 瑞銀：評等「買進」（維持），目標價 166 → 155 元</span></summary>
+<ol><li><p class="d">2026-11-11　瑞銀</p><p>評等「買進」（維持），目標價 166 → 155 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261111004164-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/8150.TW" target="_blank" rel="noopener">看 南茂 股價</a></p></details>
+<details class="stock" id="s6643" data-key="6643 m31 未具名">
+<summary><span class="top"><b>M31</b> <span class="code">6643</span><span class="n">1 則</span></span>
+<span class="last">11/11 未具名：評等「買進」（維持），目標價 645 → 550 元</span></summary>
+<ol><li><p class="d">2026-11-11　未具名</p><p>評等「買進」（維持），目標價 645 → 550 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261111002828-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/6643.TWO" target="_blank" rel="noopener">看 M31 股價</a></p></details>
+<details class="stock" id="s2368" data-key="2368 金像電 高盛">
+<summary><span class="top"><b>金像電</b> <span class="code">2368</span><span class="n">1 則</span></span>
+<span class="last">11/11 高盛：評等「買進」，目標價 1,660 元</span></summary>
+<ol><li><p class="d">2026-11-11　高盛</p><p>評等「買進」，目標價 1,660 元</p><p class="src">原新聞：<a href="https://news.ebc.net.tw/news/business/580111" target="_blank" rel="noopener nofollow">news.ebc.net.tw</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2368.TW" target="_blank" rel="noopener">看 金像電 股價</a></p></details>
+<details class="stock" id="s8299" data-key="8299 群聯 未具名">
+<summary><span class="top"><b>群聯</b> <span class="code">8299</span><span class="n">1 則</span></span>
+<span class="last">11/11 未具名：評等「減碼」（降評），目標價 2,588 → 1,357 元</span></summary>
+<ol><li><p class="d">2026-11-11　未具名</p><p>評等「減碼」（降評），目標價 2,588 → 1,357 元</p><p class="src">原新聞：<a href="https://www.chinatimes.com/realtimenews/20261111001650-260410" target="_blank" rel="noopener nofollow">中時</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/8299.TWO" target="_blank" rel="noopener">看 群聯 股價</a></p></details>
+<details class="stock" id="s6121" data-key="6121 新普 凱基 花旗">
+<summary><span class="top"><b>新普</b> <span class="code">6121</span><span class="n">2 則</span></span>
+<span class="last">11/11 凱基：評等「中立」（降評），沒寫目標價</span></summary>
+<ol><li><p class="d">2026-11-11　凱基</p><p>評等「中立」（降評），沒寫目標價</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261111700229-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li><li><p class="d">2026-11-11　花旗</p><p>新聞沒寫評等，目標價 400 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261111700229-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/6121.TWO" target="_blank" rel="noopener">看 新普 股價</a></p></details>
+<details class="stock" id="s2301" data-key="2301 光寶科 未具名">
+<summary><span class="top"><b>光寶科</b> <span class="code">2301</span><span class="n">1 則</span></span>
+<span class="last">11/10 未具名：新聞沒寫評等，目標價 285 元</span></summary>
+<ol><li><p class="d">2026-11-10　未具名</p><p>新聞沒寫評等，目標價 285 元</p><p class="src">原新聞：<a href="https://www.ctee.com.tw/news/20261110701036-430201" target="_blank" rel="noopener nofollow">工商時報</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/2301.TW" target="_blank" rel="noopener">看 光寶科 股價</a></p></details>
+<details class="stock" id="s3044" data-key="3044 健鼎 富邦">
+<summary><span class="top"><b>健鼎</b> <span class="code">3044</span><span class="n">1 則</span></span>
+<span class="last">11/03 富邦：評等「買進」，目標價 680 元</span></summary>
+<ol><li><p class="d">2026-11-03　富邦</p><p>評等「買進」，目標價 680 元</p><p class="src">原新聞：<a href="https://www.businesstoday.com.tw/article/category/183008/post/202611030011/" target="_blank" rel="noopener nofollow">businesstoday.com.tw</a></p></li></ol>
+<p class="more"><a href="https://tw.stock.yahoo.com/quote/3044.TW" target="_blank" rel="noopener">看 健鼎 股價</a></p></details></div>
+<p class="sub" style="margin-top:18px">線索來自<a href="https://daily-tw.up.railway.app/stocks.html" target="_blank" rel="noopener">旺來台股情報站</a>整理的公開新聞，本站只列日期、券商、評等、目標價和原新聞連結。</p>
+</div><script>
+(function(){
+  var input=document.querySelector('input[type=search]'),cards=[].slice.call(document.querySelectorAll('.stock')),count=document.querySelector('.count');
+  function run(){var q=input.value.trim().toLowerCase(),n=0;
+    cards.forEach(function(c){c.hidden=c.dataset.key.indexOf(q)<0;if(!c.hidden)n++;});
+    count.textContent=q?(n?'找到 '+n+' 檔':'沒有符合的股票，換個代號、股名或券商試試'):'';}
+  input.addEventListener('input',run);
+  var code=new URLSearchParams(location.search).get('code'),card=code&&document.getElementById('s'+code);
+  if(code){input.value=code;run();if(card)card.open=true;}
+})();
+</script></body></html>
