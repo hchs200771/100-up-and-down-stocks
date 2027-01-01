@@ -181,6 +181,12 @@ npm test         # 單元測試（node:test）
 npm run lint     # TypeScript 型別檢查
 ```
 
+提交前檢查金鑰：先安裝 [gitleaks](https://github.com/gitleaks/gitleaks)，再於每台電腦執行一次下面的指令。之後每次提交（包含每日報告的自動發布）都會先掃描，發現疑似金鑰就擋下。
+
+```bash
+git config core.hooksPath .githooks
+```
+
 相關文件：
 
 - `AGENTS.md`：給 AI 代理的任務對照（改分類、改 prompt、改報告格式要先看哪些檔）
