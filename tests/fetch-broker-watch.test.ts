@@ -217,7 +217,7 @@ test("main report broker summary uses recent5 instead of today's trigger and lin
   const render = runInNewContext(`${js}\nrenderHome`, {
     triggeredPairs, withRecent5,
     renderMarketRegime: () => "", renderHoldingLevel: () => "",
-    renderFocus: () => "", renderToday: (_b: unknown, _c: unknown, story = "") => story, decisionFlow: () => "", decisionRegime: () => "", renderMoneyFlow: () => "",
+    renderFocus: () => "", renderRecentViews: () => "", renderToday: (_b: unknown, c: { more?: string }, story = "") => story + (c.more ?? ""), decisionFlow: () => "", decisionRegime: () => "", renderMoneyFlow: () => "",
     readDataJson: (path: string) => path === "data/broker-watch-latest.json"
       ? { tradingDate: "2026-10-22", notion: false, items: [pastHit, quiet] } : null,
   });

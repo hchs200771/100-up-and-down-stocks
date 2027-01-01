@@ -13,6 +13,12 @@ interface Context {
     tradingDate: string; aboveMA20: boolean; ma20AboveMA60: boolean;
     ma60Rising: boolean; strongSeason: boolean;
   } | null;
+  /** 融資維持率（%） */
+  maintenance?: number | null;
+  sox?: Index;
+  /** 首頁後段：券商觀點與收合的細節 */
+  views?: string;
+  more?: string;
 }
 
 const esc = (s: string) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
@@ -21,31 +27,37 @@ const stockLink = (code: string, text: string) => `<a href="${esc(yahooUrl(code)
 const signed = (n: number) => (n > 0 ? "+" : "") + n;
 const missing = "今天沒有名單資料";
 const style = `<style>
-.fb-wrap,.fb-fold{font-size:14px;line-height:1.55;overflow-wrap:anywhere;color:#213449}
+.fb-wrap,.fb-fold{font-size:15px;line-height:1.6;overflow-wrap:anywhere;color:#26231c}
 .fb-wrap h2,.fb-wrap h3,.fb-wrap p{margin:4px 0}
 .fb-wrap h2{font-size:19px}.fb-wrap h3{font-size:16px}
-.fb-card,.fb-fold{background:white;border:1px solid #dce4ed;border-radius:13px;padding:10px 13px;margin:10px 0;min-width:0}
+.fb-card,.fb-fold{background:#fffefb;border:1px solid #e6dfcd;border-radius:14px;padding:12px 16px;margin:10px 0;min-width:0}
+.fb-sec{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:28px 0 8px}
+.fb-wrap .fb-sec h2{font-size:20px;margin:0}.fb-sec i{font-style:normal;font-weight:800;color:#855f0d;margin-right:8px}
+.fb-sec span{font-size:13px;color:#6d6656}
+.fb-view{border-top:1px solid #ece5d4;padding:8px 0}.fb-view:first-child{border-top:0}.fb-view small{color:#6d6656;font-size:13px}
 .fb-wrap summary,.fb-fold>summary{cursor:pointer;min-height:40px;box-sizing:border-box;padding:9px 0}
-.fb-fold>summary{font-size:16px;font-weight:700}.fb-fold>summary span{font-size:14px;font-weight:400;color:#50627a;margin-left:10px}
-.fb-wrap summary:hover,.fb-fold>summary:hover{background:#f2f7fb}
-.fb-wrap a{color:#14588b}.fb-wrap>a{display:inline-flex;align-items:center;min-height:40px}
-.fb-hero{background:#edf5ff}.fb-hero strong{font-size:clamp(17px,5vw,24px);color:#123964}
+.fb-fold>summary{font-size:16px;font-weight:700}.fb-fold>summary span{font-size:14px;font-weight:400;color:#6d6656;margin-left:10px}
+.fb-wrap summary:hover,.fb-fold>summary:hover{background:#f8f2e3}
+.fb-wrap a{color:#7a560a}.fb-wrap>a{display:inline-flex;align-items:center;min-height:40px}
+.fb-hero{background:#f6ecd0;border-color:#dcc78f}.fb-hero strong{font-size:clamp(20px,6vw,27px);line-height:1.35;color:#3d2c05}
 .fb-grid,.fb-numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.fb-grid>.fb-card{margin:0}.fb-numbers{grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0}
-.fb-numbers>div{background:#f5f7fa;padding:7px 9px;border-radius:9px;font-size:12px}
-.fb-numbers b{display:block;font-size:16px}.fb-up{color:#bc2537}.fb-down{color:#08704d}
-.fb-row{border-top:1px solid #e5ebf0}.fb-row summary{line-height:1.45;font-size:13px;padding:6px 0}
+.fb-grid>.fb-card{margin:0}.fb-numbers{grid-template-columns:repeat(6,minmax(0,1fr));margin:10px 0}
+.fb-numbers>div{background:#fffefb;border:1px solid #e6dfcd;border-left:3px solid #b9ad92;padding:8px 9px;border-radius:11px;font-size:12px;color:#6d6656;min-width:0}
+.fb-numbers>.up{border-left-color:#bc2537}.fb-numbers>.down{border-left-color:#08704d}
+.fb-numbers b{display:block;font-size:18px;color:#26231c;white-space:nowrap}.fb-up{color:#bc2537}.fb-down{color:#08704d}
+.fb-row{border-top:1px solid #ece5d4}.fb-row summary{line-height:1.45;font-size:13px;padding:6px 0}
 .fb-row b{font-size:15px}.fb-row summary a{display:inline-block;padding:5px 8px 5px 2px}.fb-row small,.fb-numbers small{font-size:12px}
-.fb-mark{background:#e9f1fa;border-radius:5px;padding:2px 4px;font-size:12px;color:#24527a}
-.fb-tags{display:flex;gap:5px;justify-content:space-between;font-size:12px;color:#52667c}
+.fb-mark{background:#f4edda;border-radius:5px;padding:2px 4px;font-size:12px;color:#6b4c09}
+.fb-tags{display:flex;gap:5px;justify-content:space-between;font-size:13px;color:#6d6656}
 .fb-tags span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fb-tags strong{white-space:nowrap;color:#824012}
-.fb-info{padding:8px;background:#f6f9fc;border-radius:8px;margin-bottom:8px}
-.fb-wrap input{width:100%;min-height:42px;font:inherit;border:1px solid #b3c4d7;border-radius:8px;padding:8px;box-sizing:border-box;margin:8px 0}
+.fb-info{padding:8px;background:#faf5e8;border-radius:8px;margin-bottom:8px}
+.fb-wrap input{width:100%;min-height:42px;font:inherit;border:1px solid #cdbf9c;border-radius:8px;padding:8px;box-sizing:border-box;margin:8px 0}
 .fb-scroll{overflow-x:auto}.fb-scroll table{min-width:820px;border-collapse:collapse;font-size:13px}
 .fb-scroll th,.fb-scroll td{padding:8px;text-align:left;border-bottom:1px solid #dce4ed;vertical-align:top}
-.fb-scroll th{white-space:nowrap;background:#edf5ff}
-@media(max-width:720px){.fb-grid{grid-template-columns:minmax(0,1fr)}.fb-numbers{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.fb-card{padding:8px}.fb-numbers b{font-size:14px}}
+.fb-scroll th{white-space:nowrap;background:#f4edda}
+@media(max-width:720px){.fb-grid{grid-template-columns:minmax(0,1fr)}.fb-numbers{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.fb-card,.fb-fold{padding:10px 12px}.fb-numbers b{font-size:16px}}
+@media(max-width:359px){.fb-numbers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>`;
 
 // 先用整數分計價，避免浮點誤差把剛好落在跳動單位上的價格多推一檔。
@@ -119,17 +131,25 @@ function shorts(b: FactorBoard, full = false) {
     <details><summary>可避險名單 · ${b.hedge.length} 檔</summary>${b.avoid.filter(r => b.hedge.includes(r.code)).map(r => row(r)).join("") || "無"}</details>` : ""}</section>`;
 }
 
-function numbers(m: Context["market"]) {
-  const color = (n: number) => n > 0 ? "fb-up" : n < 0 ? "fb-down" : "";
-  const index = (x?: Index) => {
-    if (!x || !(x.close - x.change)) return "—";
+const section = (no: string, title: string, note: string) =>
+  `<div class="fb-sec"><h2><i>${no}</i>${title}</h2><span>${esc(note)}</span></div>`;
+
+/** 六格市場脈動：紅漲綠跌，第三行寫漲跌或怎麼判讀 */
+function numbers(ctx: Context) {
+  const m = ctx.market;
+  const tile = (label: string, value: string, note: string, sign = 0) =>
+    `<div class="${sign > 0 ? "up" : sign < 0 ? "down" : ""}">${label}<b>${value}</b><small class="${sign > 0 ? "fb-up" : sign < 0 ? "fb-down" : ""}">${note}</small></div>`;
+  const index = (label: string, x?: Index) => {
+    if (!x || !(x.close - x.change)) return tile(label, "—", "沒有資料");
     const pct = +(100 * x.change / (x.close - x.change)).toFixed(2);
-    return `${x.close.toLocaleString("zh-TW")} <small class="${color(pct)}">${signed(pct)}%</small>`;
+    return tile(label, x.close.toLocaleString("zh-TW", { maximumFractionDigits: x.close < 1000 ? 2 : 0 }), `${pct > 0 ? "▲" : pct < 0 ? "▼" : ""} ${Math.abs(pct)}%`, pct);
   };
-  const net = m?.institutional?.totalNet;
-  return `<div class="fb-numbers"><div>加權指數<b>${index(m?.taiex)}</b></div><div>櫃買指數<b>${index(m?.tpex)}</b></div>
-    <div>上漲／下跌家數<b>${m?.breadth ? `<span class="fb-up">${m.breadth.up}</span> ／ <span class="fb-down">${m.breadth.down}</span>` : "—"}</b></div>
-    <div>三大法人（上市）<b>${net == null ? "—" : `<span class="${color(net)}">${signed(+net.toFixed(1))} 億</span>`}</b></div></div>`;
+  const net = m?.institutional?.totalNet, w = m?.breadth, keep = ctx.maintenance;
+  return `<div class="fb-numbers">${index("加權指數", m?.taiex)}${index("櫃買指數", m?.tpex)}
+    ${w ? tile("上漲家數", String(w.up), `下跌 ${w.down} 家`, w.up - w.down) : tile("上漲家數", "—", "沒有資料")}
+    ${net == null ? tile("三大法人", "—", "沒有資料") : tile("三大法人", `${Math.abs(net).toFixed(0)} 億`, net > 0 ? "▲ 買超，上市" : net < 0 ? "▼ 賣超，上市" : "持平", net)}
+    ${tile("融資維持率", keep == null ? "—" : `${keep.toFixed(0)}%`, keep == null ? "沒有資料" : "130% 是追繳線")}
+    ${index("費城半導體", ctx.sox)}</div>`;
 }
 
 function conclusion(b: FactorBoard) {
@@ -141,7 +161,7 @@ function conclusion(b: FactorBoard) {
 /** `story` 是放在指數下面的收合區塊（盤後總結、資金往哪走） */
 export function renderToday(b: FactorBoard | null | undefined, ctx: Context, story = "") {
   const start = style + '<div class="fb-wrap">';
-  if (!b || b.date !== ctx.date) return start + missing + numbers(ctx.market) + story + "</div>";
+  if (!b || b.date !== ctx.date) return start + section("01", "今天重點", `${ctx.date} 收盤`) + missing + numbers(ctx) + story + (ctx.views ?? "") + (ctx.more ? section("03", "更多資料", "點標題展開") + ctx.more : "") + "</div>";
   const t = ctx.taiexTrend;
   const title = conclusion(b);
   const lights = t && t.tradingDate === b.date && b.level != null ?
@@ -149,12 +169,13 @@ export function renderToday(b: FactorBoard | null | undefined, ctx: Context, sto
   const events = [...b.calendar, ...b.long.slice(0,10).flatMap(r => r.events.map(e => ({date:e.date,label:r.name+" "+e.label})))]
     .filter(e => e.date >= b.date && Date.parse(e.date)-Date.parse(b.date) <= 14*86400000)
     .sort((a,b) => a.date.localeCompare(b.date));
-  return `${start}<section class="fb-card fb-hero"><strong>${title}</strong><p>水位是上限，不是目標。${lights}</p>
+  return `${start}${section("01", "今天重點", `${ctx.date} 收盤`)}<section class="fb-card fb-hero"><strong>${title}</strong><p>水位是上限，不是目標。${lights}</p>
     做多候選 ${b.long.length} 檔${b.prevDate ? `，比昨天新增 ${b.changes.longIn.length} 檔、移出 ${b.changes.longOut.length} 檔` : ""}。</section>
-    ${numbers(ctx.market)}${story}<div class="fb-grid"><section class="fb-card"><h3>可以買 · 做多前 5</h3>${longs(b.long.slice(0,5)).join("") || "無"}</section>
+    ${numbers(ctx)}${story}${section("02", "名單", "依營收、財報規則篩選，點股票看理由")}<div class="fb-grid"><section class="fb-card"><h3>可以買 · 做多前 5</h3>${longs(b.long.slice(0,5)).join("") || "無"}</section>
     <section class="fb-card"><h3>不要買 · 避開前 5</h3>${b.avoid.slice(0,5).map(r => row(r)).join("") || "無"}</section></div>
-    <a href="#tab=🧭 多空名單">查看完整多空名單 →</a>${shorts(b)}${changes(b,6)}
-    <section class="fb-card"><h3>接下來 · 14 天內</h3>${events.map(e => `<p>${esc(e.date)}　${esc(e.label)}</p>`).join("") || "沒有已知行程"}</section></div>`;
+    <a href="#tab=🧭 多空名單">查看完整多空名單 →</a>${shorts(b)}${changes(b,6)}${ctx.views ?? ""}
+    ${section(ctx.views ? "04" : "03", "接下來", "14 天內的重要日期")}<section class="fb-card">${events.map(e => `<p>${esc(e.date)}　${esc(e.label)}</p>`).join("") || "沒有已知行程"}</section>
+    ${ctx.more ? section(ctx.views ? "05" : "04", "更多資料", "點標題展開") + ctx.more : ""}</div>`;
 }
 
 function avoid(rows: BoardRow[]) {

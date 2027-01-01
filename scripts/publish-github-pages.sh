@@ -79,6 +79,8 @@ fi
 [ -f "$PROJECT_DIR/data/theme-radar.html" ] && cp "$PROJECT_DIR/data/theme-radar.html" "$SITE_DIR/themes.html"
 # 法人目標價子頁（scripts/fetch-target-prices.ts 產出，每日更新）
 [ -f "$PROJECT_DIR/data/target-price.html" ] && cp "$PROJECT_DIR/data/target-price.html" "$SITE_DIR/target-price.html"
+# 券商觀點子頁（scripts/fetch-broker-views.ts 產出，每日更新）
+[ -f "$PROJECT_DIR/data/broker-views.html" ] && cp "$PROJECT_DIR/data/broker-views.html" "$SITE_DIR/broker-views.html"
 # 法說會判讀子頁（scripts/fetch-investor-conferences.ts 在背景產出，跑到哪發佈到哪，沒跑完的下次補）
 [ -f "$PROJECT_DIR/data/investor-conf.html" ] && cp "$PROJECT_DIR/data/investor-conf.html" "$SITE_DIR/investor-conf.html"
 # 財報選股子頁（scripts/build-earnings-scan.ts 產出，財報季每天更新）
@@ -128,6 +130,9 @@ HISTORY_PATHS=(
   data/tx-intraday-history
   data/otc-intraday-history
   data/target-price-history
+  data/broker-views-history
+  data/broker-views-latest.json
+  data/broker-views.html
   data/investor-conf-history
   data/investor-conf-overview
   data/revenue-history

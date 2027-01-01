@@ -47,7 +47,7 @@ function home() {
   const links = ast.statements.filter((n) => ts.isVariableStatement(n) && /^const (YAHOO_QUOTE|CHART_LINKS)\b/.test(n.getText(ast)));
   const summary = ast.statements.find((n) => ts.isFunctionDeclaration(n) && n.name?.text === "renderSummaryParagraphs")!;
   const js = ts.transpileModule([...links, summary, node].map((n) => n.getText(ast)).join("\n"), { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
-  const render = runInNewContext(`${js}\nrenderHome`, { escHtml: (s: string) => s, readDataJson: () => null, renderMarketRegime: () => "", renderHoldingLevel: () => "", renderToday: (_b: unknown, _c: unknown, story = "") => story, decisionFlow: () => "", decisionRegime: () => "", renderMoneyFlow: () => "", renderFocus: () => "" });
+  const render = runInNewContext(`${js}\nrenderHome`, { escHtml: (s: string) => s, readDataJson: () => null, renderMarketRegime: () => "", renderHoldingLevel: () => "", renderRecentViews: () => "", renderToday: (_b: unknown, c: { more?: string }, story = "") => story + (c.more ?? ""), decisionFlow: () => "", decisionRegime: () => "", renderMoneyFlow: () => "", renderFocus: () => "" });
   return render({ a: { date: "2026-11-03", summary: "摘要" }, tabs: [] });
 }
 

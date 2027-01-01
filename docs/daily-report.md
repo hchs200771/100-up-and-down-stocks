@@ -20,6 +20,7 @@ Read this in full before every `npm run report`. Standing rules (privacy, holdin
   - TX 1-minute bars: missed days are backfilled within the TAIFEX 30-day window.
   - OTC and TAIEX 1-minute closes from MIS: a missed day is lost, so report it.
   - Full-market daily data (`scripts/update-wide-market-daily.sh`): missed days are filled in on the next run.
+  - Broker views (`scripts/fetch-broker-views.ts`): facts from a third-party news index, kept in `data/broker-views-history/`. The source sometimes pauses for days; the homepage hides the section when nothing is newer than 7 days. Publish only date, broker, rating, target and source links, never its summary text, and never use it for the long/avoid lists.
   - Contract liabilities (`scripts/start-contract-liabilities.sh`): nothing to do by hand.
 - A 級贏家分點 scan (`scripts/scan-winner-actions.ts`, run by `scripts/run-broker-watch.sh` before `fetch-broker-watch.ts`) covers both lists every run; a failure only warns. If a day is missing, backfill with `--date YYYY-MM-DD`, then rerun the scan for the trading date.
 - 分點明細先看日誌和已有資料。來源正常回應但未列該股當日進出，可能是該分點當天沒有交易這檔股票，標示「當日未列明細」，不當成抓取失敗、不補零，也不為此重抓。只有換站後仍抓取失敗、整批資料日期落後或另有成交紀錄與明細矛盾時，才用 `npm run broker:watch -- --date YYYY-MM-DD` 重抓一次並比對。若有新增明細，依分點發布流程更新網站。

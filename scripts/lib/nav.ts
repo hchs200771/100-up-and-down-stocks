@@ -30,6 +30,7 @@ export const SUBPAGES: { file: string; label: string }[] = [
   { file: "broker-watch.html", label: "🕵️ 贏家分點" },
   { file: "revenue-decline.html", label: "📉 營收衰退" },
   { file: "target-price.html", label: "🎯 目標價" },
+  { file: "broker-views.html", label: "🗞️ 券商觀點" },
   { file: "investor-conf.html", label: "🎤 法說會" },
   { file: "earnings-scan.html", label: "🧾 財報選股" },
   { file: "focus.html", label: "重點關注個股" },
@@ -93,6 +94,7 @@ export const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
       { file: "pick-deepdive.html" },
       { file: "broker-watch.html" },
       { file: "target-price.html" },
+      { file: "broker-views.html" },
       { file: "investor-conf.html" },
       { file: "earnings-scan.html" },
       { file: "revenue.html" },
@@ -110,6 +112,16 @@ function groupsWithLeftovers(): typeof NAV_GROUPS {
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+/** 手機底部導覽的圖示（線條圖，跟著文字顏色） */
+const ICONS: Record<string, string> = {
+  今日: "M4 11l8-7 8 7v9h-5v-6H9v6H4z",
+  大盤: "M4 19h16M5 15l4-5 4 3 6-8",
+  族群: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  個股: "M6 20V10M12 20V4M18 20v-7",
+  策略: "M12 3a9 9 0 1 0 9 9M12 8a4 4 0 1 0 4 4M12 12l8-8",
+};
+const icon = (title: string) => `<svg class="gnav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[title] ?? ICONS.今日}"/></svg>`;
 
 /**
  * 導覽樣式。主頁與子頁共用，跟著 <nav> 一起輸出，子頁不用各自維護一份。
@@ -129,7 +141,7 @@ nav.gnav{display:block;position:sticky;top:0;z-index:40;margin:0 0 14px;padding:
 .gnav .gnav-g{position:relative}
 .gnav .gnav-btn{display:inline-block;border:1px solid var(--line,#e5e7eb);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;line-height:1.3;background:var(--card,#fff);color:var(--fg,#374151);text-decoration:none;cursor:pointer;white-space:nowrap}
 .gnav .gnav-btn:hover{border-color:var(--accent,#6366f1);color:var(--accent,#4338ca)}
-.gnav .gnav-btn.on{background:var(--accent,#4f46e5);border-color:var(--accent,#4f46e5);color:#fff}
+.gnav .gnav-btn.on{background:var(--accent,#4f46e5);border-color:var(--accent,#4f46e5);color:var(--on-accent,#fff)}
 .gnav .gnav-caret{font-size:12px;margin-left:4px;opacity:.7}
 .gnav .gnav-menu{display:none;position:absolute;left:0;top:100%;padding-top:6px;z-index:41;min-width:168px}
 .gnav .gnav-g:nth-last-child(-n+2) .gnav-menu{left:auto;right:0}
@@ -146,16 +158,32 @@ nav.gnav{display:block;position:sticky;top:0;z-index:40;margin:0 0 14px;padding:
 .gnav .gnav-subitem:hover{color:var(--accent,#4338ca)}
 .gnav .gnav-subitem.on{background:var(--chip,#eef2ff);color:var(--accent,#4338ca)}
 .gnav .gnav-btn,.gnav .gnav-item,.gnav .gnav-subitem{box-sizing:border-box;min-height:40px;line-height:22px;padding-block:9px}
-@media (max-width:640px){.gnav .gnav-btn{padding:8px 7px;font-size:13px}.gnav .gnav-top{gap:4px}}
+.gnav .gnav-ic{display:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* 手機：五個入口固定在畫面底部，選單往上展開；同類頁面那一行留在頂端 */
+@media (max-width:640px){
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom)) !important}
+nav.gnav{padding:0;border-bottom:0}
+.gnav .gnav-top{position:fixed;left:0;right:0;bottom:0;z-index:42;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:0 4px env(safe-area-inset-bottom);background:var(--card,#fff);border-top:1px solid var(--line,#e5e7eb);box-shadow:0 -4px 18px rgba(40,30,10,.08)}
+.gnav .gnav-g{position:static}
+.gnav .gnav-btn,.gnav .gnav-btn.on{display:flex;flex-direction:column;align-items:center;gap:1px;width:100%;min-height:58px;padding:7px 0 5px;border:0;border-top:2px solid transparent;border-radius:0;background:transparent;color:var(--muted,#6b7280);font-size:12px;line-height:18px}
+.gnav .gnav-btn.on,.gnav .gnav-g.open .gnav-btn{color:var(--accent,#4338ca);border-top-color:var(--accent,#4338ca)}
+.gnav .gnav-ic{display:block}.gnav .gnav-caret{display:none}
+.gnav .gnav-menu,.gnav .gnav-g:nth-last-child(-n+2) .gnav-menu{left:8px;right:8px;top:auto;bottom:100%;padding:0 0 8px}
+.gnav .gnav-menu-in{display:grid;grid-template-columns:1fr 1fr;max-height:65vh;overflow-y:auto}
+.gnav .gnav-item{min-height:46px;padding-block:12px}
+.gnav .gnav-sub.on{margin:0;padding:6px 0;border-bottom:1px solid var(--line,#e5e7eb)}
+}
 </style>`;
 
 /**
- * 子頁深色模式的底色。各子頁各自在 <head> 定義了同一組深色 token（--bg #0f1420 等），
- * 實際看起來太暗；這裡統一調亮一階，跟著導覽列輸出，因為導覽 <style> 在 <head> 之後，
- * 同特異度會蓋過去，不用改七支產生器。
- * 只給子頁：主頁的深色模式是整頁反相，在主頁定義這些變數會讓導覽列被反相成淺色。
+ * 全站配色：淺色米白底、深色炭黑底，重點都用金色。各子頁在 <head> 定義了同一組變數，
+ * 這裡跟著導覽列輸出，因為導覽 <style> 在 <head> 之後，同特異度會蓋過去，不用逐支改產生器。
+ * 主頁只有導覽列用這些變數；內容的深色模式由 send-report.ts 的 WEB_CSS 反相處理。
  */
-const SUBPAGE_DARK_CSS = `<style>@media (prefers-color-scheme:dark){:root{--bg:#1b2232;--card:#242d40;--line:#36425b;--chip:#2e3a52}}</style>`;
+const THEME_CSS = `<style>
+:root{--bg:#faf7ef;--card:#fffefb;--fg:#26231c;--muted:#6d6656;--line:#e6dfcd;--accent:#855f0d;--on-accent:#fff;--chip:#f4edda}
+@media (prefers-color-scheme:dark){:root{--bg:#262521;--card:#312f2a;--fg:#eeeae0;--muted:#aaa394;--line:#48443b;--accent:#e3bd62;--on-accent:#1d1c1a;--chip:#3f3a2f}}
+</style>`;
 
 /**
  * 點擊開合下拉（手機靠這個），以及主頁切分頁時的標記。
@@ -211,7 +239,7 @@ export function renderSiteNav(currentFile: string, currentTab?: string): string 
       const menu = items
         .map((i) => `<a class="gnav-item${i.on ? " on" : ""}" href="${esc(i.href)}"${dataTab(i, gi)}>${esc(i.label)}</a>`)
         .join("");
-      return `<div class="gnav-g" data-g="${gi}"><a class="gnav-btn${gi === activeGroup ? " on" : ""}" href="${esc(items[0].href)}" aria-haspopup="true">${g.title}<span class="gnav-caret">▾</span></a><div class="gnav-menu"><div class="gnav-menu-in">${menu}</div></div></div>`;
+      return `<div class="gnav-g" data-g="${gi}"><a class="gnav-btn${gi === activeGroup ? " on" : ""}" href="${esc(items[0].href)}" aria-haspopup="true">${icon(g.title)}${g.title}<span class="gnav-caret">▾</span></a><div class="gnav-menu"><div class="gnav-menu-in">${menu}</div></div></div>`;
     })
     .join("");
   const subs = groups
@@ -223,7 +251,7 @@ export function renderSiteNav(currentFile: string, currentTab?: string): string 
     })
     .join("");
   const homeHref = onIndex ? tabHref(HOME_LABEL) : "index.html";
-  return `<nav class="nav gnav">${NAV_CSS}${onIndex ? "" : SUBPAGE_DARK_CSS}<div class="gnav-top"><a class="gnav-btn gnav-home${homeOn ? " on" : ""}" href="${homeHref}" data-tab="${esc(HOME_LABEL)}" data-g="-1">今日</a>${top}</div>${subs}${NAV_JS}</nav>`;
+  return `<nav class="nav gnav">${THEME_CSS}${NAV_CSS}<div class="gnav-top"><a class="gnav-btn gnav-home${homeOn ? " on" : ""}" href="${homeHref}" data-tab="${esc(HOME_LABEL)}" data-g="-1">${icon("今日")}今日</a>${top}</div>${subs}${NAV_JS}</nav>`;
 }
 
 /** 子頁用的導覽列（舊名保留給各子頁產生器呼叫）。 */

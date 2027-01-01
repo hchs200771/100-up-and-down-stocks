@@ -3,6 +3,7 @@ import { renderFuturesBadge } from "./lib/futures-badge";
 import { renderFocus, type Focus } from "./lib/trade-focus";
 import { decisionRegime, decisionFlow } from "./lib/decision-board";
 import { renderToday, renderBoardPage } from "./lib/factor-board-view";
+import { renderRecentViews, type BrokerViewsLatest } from "./lib/broker-views";
 import type { FactorBoard } from "./lib/factor-registry";
 import { renderForeignSpotSignal } from "./lib/foreign-spot-card";
 import type { ForeignSpotReport } from "./fetch-foreign-spot-signal";
@@ -2109,7 +2110,7 @@ function renderStrengthTable(rows: SectorStrengthRow[] | undefined): string {
  *   把 <html data-theme="light"> 鎖住 RRG 的淺色 token，讓它跟報告其他部分一起被反相。
  */
 const WEB_CSS = `<style>
-  body{margin:0;background:#fff;}
+  body{margin:0;background:#faf7ef;}
   a.stk{color:inherit;text-decoration:underline dotted #a5b4fc;text-underline-offset:3px;}
   a.stk:hover{color:#4338ca;text-decoration-color:#4338ca;}
   @media (max-width:640px){
@@ -2120,8 +2121,9 @@ const WEB_CSS = `<style>
   @media (prefers-color-scheme:dark){
     /* 反相 .86 而不是滿格：白底翻成 #242424 的深灰，不是接近純黑（使用者覺得太暗）。
        html 底色要跟反相後的白底一致，否則內容區兩側會出現色差。 */
-    html,body{background:#242424;}
-    .rpt{filter:invert(.86) hue-rotate(180deg);background:#fff;}
+    html,body{background:#262521;}
+    /* 導覽列不反相：它有自己的深色配色，而且 filter 會讓手機底部的固定導覽失效 */
+    .rpt>:not(.gnav){filter:invert(.86) hue-rotate(180deg);}
     .rpt img{filter:invert(1) hue-rotate(180deg);}
   }
 </style>`;
@@ -2484,14 +2486,16 @@ function renderHome(h: HomeInput): string {
   const story = fold("盤後總結", brief(a.marketSummary || a.summary), summary)
     + fold("資金往哪走", leaders ? "主流族群有" + leaders : flow === "今天沒有資料" ? flow : "看各族群成交比重",
       renderMoneyFlow(a.rrg, more(tabHref("🔄 族群輪動"), "族群輪動")) + flow);
-  return `${audioPlayer}${renderToday(b, { date:a.date, market:m, taiexTrend:h.taiexTrend }, story)}
-    ${items.length && focus ? fold("今日交易重點", items.map(i => i.name+" · "+i.level).join("、"),
+  const views = renderRecentViews(readDataJson<BrokerViewsLatest>("data/broker-views-latest.json"), a.date);
+  const details = `${items.length && focus ? fold("今日交易重點", items.map(i => i.name+" · "+i.level).join("、"),
       renderFocus(a.date,{...focus,items,reason:items.length === focus.items.length ? focus.reason : "只列出今天仍在多空名單的股票。"})) : ""}
     ${fold("大盤水位細節", b?.level == null ? "大盤水位未確認" : `亮 ${b.level} 燈，水位上限 ${b.level*25}%`,
       renderHoldingLevel(h.taiexTrend,h.mo) + decisionRegime(a.date) + renderMarketRegime(a.intl))}
     ${fold("市場溫度計", m?.breadth ? `上漲 ${m.breadth.up} 家，下跌 ${m.breadth.down} 家` : "台股與國際市場", gauges + "<!--WORLD_MARKETS-->")}
     ${fold("其他名單", "月營收、財報選股、目標價、贏家分點、法說會", lists)}
     ${fold("國際與 KOL",brief(a.intl?.summary || a.kol?.overview),context)}`;
+  return audioPlayer + renderToday(b, { date: a.date, market: m, taiexTrend: h.taiexTrend, maintenance: mg?.maintenance,
+    sox: intlIdx?.find(x => x.key === "sox"), views, more: details }, story);
 }
 
 function sortGroupsByMemberCount(groups: CategoryGroup[]): CategoryGroup[] {
@@ -2590,8 +2594,8 @@ function renderHtml(a: Analysis, stockMap: Record<string, StockMeta>, codeByName
   sections.sort((x, y) => rank(x.label) - rank(y.label));
 
   const header = `<div style="padding:20px 0 14px; border-bottom:1px solid #e5e7eb; margin-bottom:4px;">
-      <div style="font-size:12px; font-weight:bold; color:#6366f1; letter-spacing:1px; margin-bottom:4px;">台股盤後報告 · 漲跌幅前 100 名資金流向</div>
-      <h1 style="margin:0; font-size:24px; line-height:1.35; color:#111827; font-weight:800;">📈 台股盤後資金流向與 AI 總結 <span style="display:inline-block; vertical-align:middle; font-size:14px; font-weight:bold; color:#4338ca; background:#eef2ff; border:1px solid #c7d2fe; border-radius:999px; padding:2px 10px; white-space:nowrap;">${a.timestamp}</span></h1>
+      <div style="font-size:12px; font-weight:bold; color:#855f0d; margin-bottom:4px;">台股盤後報告</div>
+      <h1 style="margin:0; font-size:24px; line-height:1.35; color:#111827; font-weight:800;">台股盤後資金流向與 AI 總結 <span style="display:inline-block; vertical-align:middle; font-size:14px; font-weight:bold; color:#6b4c09; background:#f4edda; border:1px solid #dcc78f; border-radius:999px; padding:2px 10px; white-space:nowrap;">${a.timestamp}</span></h1>
     </div>`;
 
   sections.unshift({ label: HOME_LABEL, html: renderHome({ a, market, mo, board, taiexTrend, tabs: sections.map((s) => s.label) }) });
