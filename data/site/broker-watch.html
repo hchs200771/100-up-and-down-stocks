@@ -53,6 +53,12 @@ a{color:var(--accent);text-decoration:none}
 .watch-lists:not(.show-all) .stock-group[data-ma="0"]{display:none}
 .watch-lists.fut-only .stock-group[data-fut="0"],.watch-lists.fut-only tr[data-fut="0"]{display:none}
 .chip.nil{color:var(--muted)}
+/* 多空切換：滑動時固定在導覽列下方（--tabs-top 由下方 script 量導覽高度） */
+.side-tabs{position:sticky;top:var(--tabs-top,0);z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0;padding:8px 0;background:var(--bg)}
+.side-tabs button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.side-tabs button[aria-pressed="true"]{background:var(--chip);border:2px solid currentColor}
+.side-tabs button[data-side="pos"][aria-pressed="true"]{color:var(--up)}.side-tabs button[data-side="neg"][aria-pressed="true"]{color:var(--down)}
+.side-tabs+input+.side .side-title,.side+.side .side-title{margin-top:8px}
 .watch-lists.small-only .stock-group[data-small="0"],.watch-lists.small-only tr[data-small="0"]{display:none}.geo-local{color:var(--up);border:1px solid var(--up)}
 .pos{color:var(--up)}.neg{color:var(--down)}
 .nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
@@ -107,7 +113,7 @@ nav.gnav{padding:0;border-bottom:0}
 .gnav .gnav-item{min-height:46px;padding-block:12px}
 .gnav .gnav-sub.on{margin:0;padding:6px 0;border-bottom:1px solid var(--line,#e5e7eb)}
 }
-</style><div class="gnav-top"><a class="gnav-btn gnav-home" href="index.html" data-tab="🏠 總覽" data-g="-1"><svg class="gnav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>今日</a><div class="gnav-g" data-g="0"><a class="gnav-btn" href="index.html#tab=%F0%9F%93%8A%20%E5%B8%82%E5%A0%B4%E7%B8%BD%E8%A6%BD" aria-haspopup="true"><svg class="gnav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M5 15l4-5 4 3 6-8"/></svg>大盤<span class="gnav-caret">▾</span></a><div class="gnav-menu"><div class="gnav-menu-in"><a class="gnav-item" href="index.html#tab=%F0%9F%93%8A%20%E5%B8%82%E5%A0%B4%E7%B8%BD%E8%A6%BD" data-tab="📊 市場總覽" data-g="0">📊 市場總覽</a><a class="gnav-item" href="index.html#tab=%E2%9A%96%EF%B8%8F%20%E6%8C%87%E6%95%B8%E8%B2%A2%E7%8D%BB" data-tab="⚖️ 指數貢獻" data-g="0">⚖️ 指數貢獻</a><a class="gnav-item" href="index.html#tab=%F0%9F%8E%99%EF%B8%8F%20KOL%20%E8%A7%80%E9%BB%9E" data-tab="🎙️ KOL 觀點" data-g="0">🎙️ KOL 觀點</a></div></div></div><div class="gnav-g" data-g="1"><a class="gnav-btn" href="index.html#tab=%F0%9F%94%A5%20%E4%B8%8A%E6%BC%B2%E6%97%8F%E7%BE%A4" aria-haspopup="true"><svg class="gnav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>族群<span class="gnav-caret">▾</span></a><div class="gnav-menu"><div class="gnav-menu-in"><a class="gnav-item" href="index.html#tab=%F0%9F%94%A5%20%E4%B8%8A%E6%BC%B2%E6%97%8F%E7%BE%A4" data-tab="🔥 上漲族群" data-g="1">🔥 上漲族群</a><a class="gnav-item" href="index.html#tab=%F0%9F%A7%8A%20%E4%B8%8B%E8%B7%8C%E6%97%8F%E7%BE%A4" data-tab="🧊 下跌族群" data-g="1">🧊 下跌族群</a><a class="gnav-item" href="index.html#tab=%F0%9F%94%84%20%E6%97%8F%E7%BE%A4%E8%BC%AA%E5%8B%95" data-tab="🔄 族群輪動" data-g="1">🔄 族群輪動</a><a class="gnav-item" href="themes.html">📡 題材雷達</a></div></div></div><div class="gnav-g" data-g="2"><a class="gnav-btn on" href="index.html#tab=%F0%9F%A7%AD%20%E5%A4%9A%E7%A9%BA%E5%90%8D%E5%96%AE" aria-haspopup="true"><svg class="gnav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V10M12 20V4M18 20v-7"/></svg>個股<span class="gnav-caret">▾</span></a><div class="gnav-menu"><div class="gnav-menu-in"><a class="gnav-item" href="index.html#tab=%F0%9F%A7%AD%20%E5%A4%9A%E7%A9%BA%E5%90%8D%E5%96%AE" data-tab="🧭 多空名單" data-g="2">🧭 多空名單</a><a class="gnav-item" href="focus.html">重點關注個股</a><a class="gnav-item" href="pick-deepdive.html">🔬 選股深挖</a><a class="gnav-item on" href="broker-watch.html">🕵️ 贏家分點</a><a class="gnav-item" href="target-price.html">🎯 目標價</a><a class="gnav-item" href="broker-views.html">🗞️ 券商觀點</a><a class="gnav-item" href="investor-conf.html">🎤 法說會</a><a class="gnav-item" href="earnings-scan.html">🧾 財報選股</a><a class="gnav-item" href="revenue.html">📈 月營收</a><a class="gnav-item" href="revenue-decline.html">📉 營收衰退</a></div></div></div><div class="gnav-g" data-g="3"><a class="gnav-btn" href="index.html#tab=%F0%9F%8E%AF%20%E7%94%A2%E6%A5%AD%E4%B8%BB%E7%B7%9A" aria-haspopup="true"><svg class="gnav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9M12 8a4 4 0 1 0 4 4M12 12l8-8"/></svg>策略<span class="gnav-caret">▾</span></a><div class="gnav-menu"><div class="gnav-menu-in"><a class="gnav-item" href="index.html#tab=%F0%9F%8E%AF%20%E7%94%A2%E6%A5%AD%E4%B8%BB%E7%B7%9A" data-tab="🎯 產業主線" data-g="3">🎯 產業主線</a><a class="gnav-item" href="review.html">🔒 交易檢討</a><a class="gnav-item" href="factor-lab.html">🧪 因子驗證</a></div></div></div></div><div class="gnav-sub" data-g="0"><a class="gnav-subitem" href="index.html#tab=%F0%9F%93%8A%20%E5%B8%82%E5%A0%B4%E7%B8%BD%E8%A6%BD" data-tab="📊 市場總覽" data-g="0">市場總覽</a><a class="gnav-subitem" href="index.html#tab=%E2%9A%96%EF%B8%8F%20%E6%8C%87%E6%95%B8%E8%B2%A2%E7%8D%BB" data-tab="⚖️ 指數貢獻" data-g="0">指數貢獻</a><a class="gnav-subitem" href="index.html#tab=%F0%9F%8E%99%EF%B8%8F%20KOL%20%E8%A7%80%E9%BB%9E" data-tab="🎙️ KOL 觀點" data-g="0">KOL 觀點</a></div><div class="gnav-sub" data-g="1"><a class="gnav-subitem" href="index.html#tab=%F0%9F%94%A5%20%E4%B8%8A%E6%BC%B2%E6%97%8F%E7%BE%A4" data-tab="🔥 上漲族群" data-g="1">上漲族群</a><a class="gnav-subitem" href="index.html#tab=%F0%9F%A7%8A%20%E4%B8%8B%E8%B7%8C%E6%97%8F%E7%BE%A4" data-tab="🧊 下跌族群" data-g="1">下跌族群</a><a class="gnav-subitem" href="index.html#tab=%F0%9F%94%84%20%E6%97%8F%E7%BE%A4%E8%BC%AA%E5%8B%95" data-tab="🔄 族群輪動" data-g="1">族群輪動</a><a class="gnav-subitem" href="themes.html">題材雷達</a></div><div class="gnav-sub on" data-g="2"><a class="gnav-subitem" href="index.html#tab=%F0%9F%A7%AD%20%E5%A4%9A%E7%A9%BA%E5%90%8D%E5%96%AE" data-tab="🧭 多空名單" data-g="2">多空名單</a><a class="gnav-subitem" href="focus.html">重點關注個股</a><a class="gnav-subitem" href="pick-deepdive.html">選股深挖</a><a class="gnav-subitem on" href="broker-watch.html">贏家分點</a><a class="gnav-subitem" href="target-price.html">目標價</a><a class="gnav-subitem" href="broker-views.html">券商觀點</a><a class="gnav-subitem" href="investor-conf.html">法說會</a><a class="gnav-subitem" href="earnings-scan.html">財報選股</a><a class="gnav-subitem" href="revenue.html">月營收</a><a class="gnav-subitem" href="revenue-decline.html">營收衰退</a></div><div class="gnav-sub" data-g="3"><a class="gnav-subitem" href="index.html#tab=%F0%9F%8E%AF%20%E7%94%A2%E6%A5%AD%E4%B8%BB%E7%B7%9A" data-tab="🎯 產業主線" data-g="3">產業主線</a><a class="gnav-subitem" href="review.html">交易檢討</a><a class="gnav-subitem" href="factor-lab.html">因子驗證</a></div><script>(function(){
+</style><div class="gnav-top"><a class="gnav-btn gnav-home" href="index.html" data-tab="🏠 總覽" data-g="-1"><svg class="gnav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>今日</a><div class="gnav-g" data-g="0"><a class="gnav-btn" href="index.html#tab=%F0%9F%93%8A%20%E5%B8%82%E5%A0%B4%E7%B8%BD%E8%A6%BD" aria-haspopup="true"><svg class="gnav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M5 15l4-5 4 3 6-8"/></svg>大盤<span class="gnav-caret">▾</span></a><div class="gnav-menu"><div class="gnav-menu-in"><a class="gnav-item" href="index.html#tab=%F0%9F%93%8A%20%E5%B8%82%E5%A0%B4%E7%B8%BD%E8%A6%BD" data-tab="📊 市場總覽" data-g="0">📊 市場總覽</a><a class="gnav-item" href="index.html#tab=%E2%9A%96%EF%B8%8F%20%E6%8C%87%E6%95%B8%E8%B2%A2%E7%8D%BB" data-tab="⚖️ 指數貢獻" data-g="0">⚖️ 指數貢獻</a><a class="gnav-item" href="index.html#tab=%F0%9F%8E%99%EF%B8%8F%20KOL%20%E8%A7%80%E9%BB%9E" data-tab="🎙️ KOL 觀點" data-g="0">🎙️ KOL 觀點</a></div></div></div><div class="gnav-g" data-g="1"><a class="gnav-btn" href="index.html#tab=%F0%9F%94%A5%20%E4%B8%8A%E6%BC%B2%E6%97%8F%E7%BE%A4" aria-haspopup="true"><svg class="gnav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>族群<span class="gnav-caret">▾</span></a><div class="gnav-menu"><div class="gnav-menu-in"><a class="gnav-item" href="index.html#tab=%F0%9F%94%A5%20%E4%B8%8A%E6%BC%B2%E6%97%8F%E7%BE%A4" data-tab="🔥 上漲族群" data-g="1">🔥 上漲族群</a><a class="gnav-item" href="index.html#tab=%F0%9F%A7%8A%20%E4%B8%8B%E8%B7%8C%E6%97%8F%E7%BE%A4" data-tab="🧊 下跌族群" data-g="1">🧊 下跌族群</a><a class="gnav-item" href="index.html#tab=%F0%9F%94%84%20%E6%97%8F%E7%BE%A4%E8%BC%AA%E5%8B%95" data-tab="🔄 族群輪動" data-g="1">🔄 族群輪動</a><a class="gnav-item" href="themes.html">📡 題材雷達</a></div></div></div><div class="gnav-g" data-g="2"><a class="gnav-btn on" href="index.html#tab=%F0%9F%A7%AD%20%E5%A4%9A%E7%A9%BA%E5%90%8D%E5%96%AE" aria-haspopup="true"><svg class="gnav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V10M12 20V4M18 20v-7"/></svg>個股<span class="gnav-caret">▾</span></a><div class="gnav-menu"><div class="gnav-menu-in"><a class="gnav-item" href="index.html#tab=%F0%9F%A7%AD%20%E5%A4%9A%E7%A9%BA%E5%90%8D%E5%96%AE" data-tab="🧭 多空名單" data-g="2">🧭 多空名單</a><a class="gnav-item" href="focus.html">重點關注個股</a><a class="gnav-item" href="pick-deepdive.html">🔬 選股深挖</a><a class="gnav-item on" href="broker-watch.html">🕵️ 贏家分點</a><a class="gnav-item" href="target-price.html">🎯 目標價</a><a class="gnav-item" href="broker-views.html">🗞️ 券商觀點</a><a class="gnav-item" href="investor-conf.html">🎤 法說會</a><a class="gnav-item" href="revenue-outlook.html">📆 營收展望</a><a class="gnav-item" href="earnings-scan.html">🧾 財報選股</a><a class="gnav-item" href="revenue.html">📈 月營收</a><a class="gnav-item" href="revenue-decline.html">📉 營收衰退</a></div></div></div><div class="gnav-g" data-g="3"><a class="gnav-btn" href="index.html#tab=%F0%9F%8E%AF%20%E7%94%A2%E6%A5%AD%E4%B8%BB%E7%B7%9A" aria-haspopup="true"><svg class="gnav-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9M12 8a4 4 0 1 0 4 4M12 12l8-8"/></svg>策略<span class="gnav-caret">▾</span></a><div class="gnav-menu"><div class="gnav-menu-in"><a class="gnav-item" href="index.html#tab=%F0%9F%8E%AF%20%E7%94%A2%E6%A5%AD%E4%B8%BB%E7%B7%9A" data-tab="🎯 產業主線" data-g="3">🎯 產業主線</a><a class="gnav-item" href="review.html">🔒 交易檢討</a><a class="gnav-item" href="factor-lab.html">🧪 因子驗證</a></div></div></div></div><div class="gnav-sub" data-g="0"><a class="gnav-subitem" href="index.html#tab=%F0%9F%93%8A%20%E5%B8%82%E5%A0%B4%E7%B8%BD%E8%A6%BD" data-tab="📊 市場總覽" data-g="0">市場總覽</a><a class="gnav-subitem" href="index.html#tab=%E2%9A%96%EF%B8%8F%20%E6%8C%87%E6%95%B8%E8%B2%A2%E7%8D%BB" data-tab="⚖️ 指數貢獻" data-g="0">指數貢獻</a><a class="gnav-subitem" href="index.html#tab=%F0%9F%8E%99%EF%B8%8F%20KOL%20%E8%A7%80%E9%BB%9E" data-tab="🎙️ KOL 觀點" data-g="0">KOL 觀點</a></div><div class="gnav-sub" data-g="1"><a class="gnav-subitem" href="index.html#tab=%F0%9F%94%A5%20%E4%B8%8A%E6%BC%B2%E6%97%8F%E7%BE%A4" data-tab="🔥 上漲族群" data-g="1">上漲族群</a><a class="gnav-subitem" href="index.html#tab=%F0%9F%A7%8A%20%E4%B8%8B%E8%B7%8C%E6%97%8F%E7%BE%A4" data-tab="🧊 下跌族群" data-g="1">下跌族群</a><a class="gnav-subitem" href="index.html#tab=%F0%9F%94%84%20%E6%97%8F%E7%BE%A4%E8%BC%AA%E5%8B%95" data-tab="🔄 族群輪動" data-g="1">族群輪動</a><a class="gnav-subitem" href="themes.html">題材雷達</a></div><div class="gnav-sub on" data-g="2"><a class="gnav-subitem" href="index.html#tab=%F0%9F%A7%AD%20%E5%A4%9A%E7%A9%BA%E5%90%8D%E5%96%AE" data-tab="🧭 多空名單" data-g="2">多空名單</a><a class="gnav-subitem" href="focus.html">重點關注個股</a><a class="gnav-subitem" href="pick-deepdive.html">選股深挖</a><a class="gnav-subitem on" href="broker-watch.html">贏家分點</a><a class="gnav-subitem" href="target-price.html">目標價</a><a class="gnav-subitem" href="broker-views.html">券商觀點</a><a class="gnav-subitem" href="investor-conf.html">法說會</a><a class="gnav-subitem" href="revenue-outlook.html">營收展望</a><a class="gnav-subitem" href="earnings-scan.html">財報選股</a><a class="gnav-subitem" href="revenue.html">月營收</a><a class="gnav-subitem" href="revenue-decline.html">營收衰退</a></div><div class="gnav-sub" data-g="3"><a class="gnav-subitem" href="index.html#tab=%F0%9F%8E%AF%20%E7%94%A2%E6%A5%AD%E4%B8%BB%E7%B7%9A" data-tab="🎯 產業主線" data-g="3">產業主線</a><a class="gnav-subitem" href="review.html">交易檢討</a><a class="gnav-subitem" href="factor-lab.html">因子驗證</a></div><script>(function(){
 var nav=document.currentScript&&document.currentScript.parentNode;if(!nav)return;
 var groups=[].slice.call(nav.querySelectorAll('.gnav-g'));
 function closeAll(except){groups.forEach(function(g){if(g!==except)g.classList.remove('open');});}
@@ -149,7 +155,9 @@ showCurrent();
 <div class="filters"><label class="ma-toggle"><input type="checkbox" id="show-all-groups"> 顯示全部分點（關閉時只看：多方且收盤在 20 日線上、空方且收盤在 20 日線下）</label>
 <label class="ma-toggle"><input type="checkbox" id="futures-only"> 只看有個股期貨</label><label class="ma-toggle"><input type="checkbox" id="small-only"> 只看有小型期貨</label></div>
 <p class="sub">圖例：<span class="pos">紅</span>／<span class="neg">綠</span>長條＝買超／賣超張數（左軸），折線＝收盤價（右軸，上下緣為近 10 日最高／最低），藍虛線＝門檻｜最近觸發日相同時，佔當日成交比例大的排前面</p>
-<h2 class="side-title pos">多方：最近觸發為買超（<span class="cnt">56</span> 組）</h2>
+<div class="side-tabs" role="group" aria-label="切換多方與空方"><button type="button" data-side="pos" aria-pressed="true">多方 <span></span></button><button type="button" data-side="neg" aria-pressed="false">空方 <span></span></button></div>
+<input type="checkbox" id="short-side" hidden>
+<div class="side" data-side="pos"><h2 class="side-title pos">多方：最近觸發為買超（<span class="cnt">56</span> 組）</h2>
 <p class="muted empty" hidden>目前篩選條件下沒有多方分點</p>
 <section class="stock-groups side-pos" aria-label="近五日多方：最近觸發為買超"><article class="stock-group" data-ma="1" data-fut="0" data-small="0" data-n="1">
 <header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/5213.TWO" target="_blank" rel="noopener">亞昕 5213</a></h2><span class="chip ma10 neg" title="收盤 19.15／10 日均 19.39">10日線下 -1.2%</span><span class="chip ma20 pos" title="收盤 19.15／20 日均 18.95（未還原）">20日線上 +1.1%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=5213" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=5213&amp;BHID=9600&amp;b=9676" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
@@ -7379,8 +7387,8 @@ showCurrent();
 收盤 166"/>
 </svg>
 </div>
-</article></section>
-<h2 class="side-title neg">空方：最近觸發為賣超（<span class="cnt">31</span> 組）</h2>
+</article></section></div>
+<div class="side" data-side="neg"><h2 class="side-title neg">空方：最近觸發為賣超（<span class="cnt">31</span> 組）</h2>
 <p class="muted empty" hidden>目前篩選條件下沒有空方分點</p>
 <section class="stock-groups side-neg" aria-label="近五日空方：最近觸發為賣超"><article class="stock-group" data-ma="0" data-fut="1" data-small="0" data-n="1">
 <header class="stock-header"><h2><a href="https://tw.stock.yahoo.com/quote/2347.TW" target="_blank" rel="noopener">聯強 2347</a></h2><span class="chip fut" title="期交所個股期貨">個股期貨</span><span class="chip ma10 neg" title="收盤 73.3／10 日均 74.05">10日線下 -1.0%</span><span class="chip ma20 pos" title="收盤 73.3／20 日均 72.9（未還原）">20日線上 +0.5%</span><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco.djhtm?a=2347" target="_blank" rel="noopener">個股主力進出 ↗</a><a class="ext-link" href="https://fubon-ebrokerdj.fbs.com.tw/z/zc/zco/zco0/zco0.djhtm?a=2347&amp;BHID=9200&amp;b=9200" target="_blank" rel="noopener">分點進出明細 ↗</a></header>
@@ -14361,7 +14369,7 @@ showCurrent();
 收盤 1,180"/>
 </svg>
 </div>
-</article></section>
+</article></section></div>
 </div>
 <details class="others"><summary>其餘 248 組（近 5 日未達門檻）</summary>
 <div class="tablebox"><table>
@@ -17880,7 +17888,35 @@ showCurrent();
   const showAll = document.getElementById('show-all-groups');
   const futOnly = document.getElementById('futures-only');
   const smallOnly = document.getElementById('small-only');
-  if (!lists || !showAll || !futOnly || !smallOnly) return;
+  const shortSide = document.getElementById('short-side');
+  if (!lists || !showAll || !futOnly || !smallOnly || !shortSide) return;
+  const tabs = lists.querySelector('.side-tabs');
+  const tab = (side) => tabs.querySelector('[data-side="' + side + '"]');
+  const showSide = () => ['pos', 'neg'].forEach((side) => {
+    const on = (side === 'neg') === shortSide.checked;
+    tab(side).setAttribute('aria-pressed', String(on));
+    lists.querySelector('.side[data-side="' + side + '"]').hidden = !on;
+  });
+  tabs.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const top = fit();
+    shortSide.checked = button.dataset.side === 'neg';
+    shortSide.dispatchEvent(new Event('change'));
+    // 已經滑進名單時，切換後回到另一邊的第一檔
+    const first = lists.querySelector('.side:not([hidden])').getBoundingClientRect().top;
+    if (first < top + tabs.offsetHeight) window.scrollBy(0, first - top - tabs.offsetHeight);
+  });
+  const fit = () => {
+    const nav = document.querySelector('.gnav');
+    const height = nav ? nav.offsetHeight : 0;
+    tabs.style.setProperty('--tabs-top', height + 'px');
+    return height;
+  };
+  window.addEventListener('resize', fit);
+  shortSide.addEventListener('change', showSide);
+  fit();
+  showSide();
   const apply = () => {
     lists.classList.toggle('show-all', showAll.checked);
     lists.classList.toggle('fut-only', futOnly.checked);
@@ -17892,6 +17928,7 @@ showCurrent();
       });
       box.previousElementSibling.hidden = n > 0;
       box.previousElementSibling.previousElementSibling.querySelector('.cnt').textContent = String(n);
+      tab(box.parentElement.dataset.side).querySelector('span').textContent = String(n);
     });
   };
   showAll.addEventListener('change', apply);
