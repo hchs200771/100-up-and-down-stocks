@@ -83,6 +83,8 @@ fi
 [ -f "$PROJECT_DIR/data/broker-views.html" ] && cp "$PROJECT_DIR/data/broker-views.html" "$SITE_DIR/broker-views.html"
 # 法說會判讀子頁（scripts/fetch-investor-conferences.ts 在背景產出，跑到哪發佈到哪，沒跑完的下次補）
 [ -f "$PROJECT_DIR/data/investor-conf.html" ] && cp "$PROJECT_DIR/data/investor-conf.html" "$SITE_DIR/investor-conf.html"
+# 季營收展望子頁（scripts/build-revenue-outlook.ts 產出，每天對帳、每週整理法說）
+[ -f "$PROJECT_DIR/data/revenue-outlook.html" ] && cp "$PROJECT_DIR/data/revenue-outlook.html" "$SITE_DIR/revenue-outlook.html"
 # 財報選股子頁（scripts/build-earnings-scan.ts 產出，財報季每天更新）
 [ -f "$PROJECT_DIR/data/earnings-scan.html" ] && cp "$PROJECT_DIR/data/earnings-scan.html" "$SITE_DIR/earnings-scan.html"
 # 多空名單做多、偏空各前 5 檔深挖子頁（scripts/start-pick-deepdive.sh 背景產出，跑到哪發佈到哪）
@@ -136,6 +138,8 @@ HISTORY_PATHS=(
   data/investor-conf-history
   data/investor-conf-overview
   data/revenue-history
+  data/revenue-outlook-history
+  data/revenue-outlook.html
   data/financials-history
   data/revenue-decline-history
   data/stock-picks-history

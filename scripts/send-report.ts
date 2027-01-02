@@ -3,6 +3,8 @@ import { renderFuturesBadge } from "./lib/futures-badge";
 import { renderFocus, type Focus } from "./lib/trade-focus";
 import { decisionRegime, decisionFlow } from "./lib/decision-board";
 import { renderToday, renderBoardPage } from "./lib/factor-board-view";
+import { stockRefs } from "./lib/stock-refs";
+import { outlookQuarter, type OutlookFile } from "./lib/revenue-outlook";
 import { renderRecentViews, type BrokerViewsLatest } from "./lib/broker-views";
 import type { FactorBoard } from "./lib/factor-registry";
 import { renderForeignSpotSignal } from "./lib/foreign-spot-card";
@@ -2495,7 +2497,12 @@ function renderHome(h: HomeInput): string {
     ${fold("其他名單", "月營收、財報選股、目標價、贏家分點、法說會", lists)}
     ${fold("國際與 KOL",brief(a.intl?.summary || a.kol?.overview),context)}`;
   return audioPlayer + renderToday(b, { date: a.date, market: m, taiexTrend: h.taiexTrend, maintenance: mg?.maintenance,
-    sox: intlIdx?.find(x => x.key === "sox"), views, more: details }, story);
+    sox: intlIdx?.find(x => x.key === "sox"), views, refs: refsOf(a.date), more: details }, story);
+}
+
+function refsOf(date: string) {
+  return stockRefs(readDataJson<OutlookFile>(`data/revenue-outlook-history/${outlookQuarter(date)}.json`),
+    readDataJson<BrokerViewsLatest>("data/broker-views-latest.json"), date);
 }
 
 function sortGroupsByMemberCount(groups: CategoryGroup[]): CategoryGroup[] {
@@ -2582,7 +2589,7 @@ function renderHtml(a: Analysis, stockMap: Record<string, StockMeta>, codeByName
     { label: "⚖️ 指數貢獻", html: contribHtml },
     // 族群輪動：中期資金流向，放在市場總覽之後
     { label: "🔄 族群輪動", html: rrgHtml },
-    { label: "🧭 多空名單", html: renderBoardPage(board?.date === a.date ? board : null) },
+    { label: "🧭 多空名單", html: renderBoardPage(board?.date === a.date ? board : null, refsOf(a.date)) },
     { label: "🎙️ KOL 觀點", html: kolHtml },
   ].filter((s) => s.html && s.html.trim());
 

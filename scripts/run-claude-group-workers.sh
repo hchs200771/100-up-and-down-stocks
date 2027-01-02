@@ -160,6 +160,7 @@ run_worker() {
     out_file="$(mktemp "$TMP_DIR/claude-json-XXXXXX")"
     echo "進度 3/5：${base_name} worker attempt ${attempt}/${WORKER_MAX_ATTEMPTS}，timeout ${WORKER_TIMEOUT_SECONDS}s"
     claude -p \
+      --strict-mcp-config --disable-slash-commands --tools 'Bash,Read,Write,Edit,WebSearch,WebFetch' \
       --model "$WORKER_MODEL" \
       --output-format json \
       --allowedTools 'Bash(*)' 'Read(*)' 'Write(*)' 'Edit(*)' 'WebSearch(*)' 'WebFetch(*)' \

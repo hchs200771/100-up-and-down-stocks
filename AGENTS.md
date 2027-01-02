@@ -14,6 +14,7 @@ Node/TypeScript automation flow for Taiwan stock-market reports.
 ## Factor board (long / avoid lists)
 
 - `scripts/lib/factor-registry.ts` is the only place that says which signals may appear on the site: `FACTORS` (rule, role, backtest numbers), `PLAN` (entry, sizing, exits), `RETIRED` (signals that failed and why). `scripts/lib/factor-board.ts` computes the lists, `scripts/build-factor-board.ts` writes `data/factor-board-latest.json` and `data/factor-board-history/`, and `scripts/lib/factor-board-view.ts` renders the homepage and the 多空名單 tab.
+- Company statements and broker targets on the lists (`scripts/lib/stock-refs.ts`) are reference text labelled 「參考，不影響排名」; they never change selection or order, and may become a factor only after a backtest.
 - Never show a buy/sell signal, score or badge that is not in `FACTORS`. A new factor needs a backtest and a factor-lab entry first; when a validation changes a verdict, update the registry in the same change. Factor-lab entries with verdict 不成立 stay in `experiments.json` but are hidden from the site.
 - AI text (summary, group stories, 產業主線) explains why sectors moved. It must not give entry, sizing or exit advice.
 - Retired pages keep their URL and show a short explanation (`RETIRED_PAGES` in `scripts/lib/nav.ts`): 設質與可轉債, 強勢追蹤, 回檔買進, 創新高, 避險基金警示. The pullback and new-high builders still run in the background to finish their paper tracking; `build-stock-picks.ts` (v1 and v2) still records history. None of them feed the site.

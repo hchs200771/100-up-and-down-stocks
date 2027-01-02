@@ -1,5 +1,6 @@
 import { FACTORS, PLAN, factorById, type BoardRow, type FactorBoard } from "./factor-registry";
 import { yahooUrl } from "./stock-links";
+import type { StockRefs } from "./stock-refs";
 
 type Index = { close: number; change: number };
 interface Context {
@@ -18,6 +19,8 @@ interface Context {
   sox?: Index;
   /** 首頁後段：券商觀點與收合的細節 */
   views?: string;
+  /** 公司說法與券商目標價，只當參考、不影響名單 */
+  refs?: StockRefs;
   more?: string;
 }
 
@@ -48,6 +51,8 @@ const style = `<style>
 .fb-row{border-top:1px solid #ece5d4}.fb-row summary{line-height:1.45;font-size:13px;padding:6px 0}
 .fb-row b{font-size:15px}.fb-row summary a{display:inline-block;padding:5px 8px 5px 2px}.fb-row small,.fb-numbers small{font-size:12px}
 .fb-mark{background:#f4edda;border-radius:5px;padding:2px 4px;font-size:12px;color:#6b4c09}
+.fb-against{border:1px dashed #b9ad92;border-radius:5px;padding:1px 5px;font-size:12px;color:#6d6656}
+.fb-near{min-height:44px;padding:0 14px;font:inherit;font-size:14px;border:1px solid #cdbf9c;border-radius:22px;background:#fffefb;color:#6b4c09;cursor:pointer}.fb-near[aria-pressed=true]{background:#855f0d;border-color:#855f0d;color:#fff;font-weight:700}
 .fb-tags{display:flex;gap:5px;justify-content:space-between;font-size:13px;color:#6d6656}
 .fb-tags span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fb-tags strong{white-space:nowrap;color:#824012}
@@ -85,30 +90,37 @@ function futures(f: BoardRow["futures"]) {
   return f ? lot("個股期", f.lot) + (f.lotSmall ? lot("小型個股期", f.lotSmall) : "") : "";
 }
 
-function row(r: BoardRow, long = false, capped = false) {
+/** 公司說法和名單方向相反時才提醒，方向一致不加註，免得看起來像加分 */
+const conflict = (call: string | undefined, long: boolean) => long && call === "down" ? { mark: "公司說會變差", note: "公司的說法和入選理由相反，買之前多看一眼。" }
+  : !long && call === "up" ? { mark: "公司說會變好", note: "公司的說法和避開訊號相反，可能是轉機，也可能只是公司樂觀。不會因此移出名單。" } : null;
+
+function row(r: BoardRow, long = false, capped = false, refs?: StockRefs) {
+  const ref = refs?.byCode[r.code], against = conflict(ref?.call, long);
   const tags = [...r.reasons.map(x => x.id), ...r.confirms].map(id => factorById(id)?.name).filter(Boolean).join(" · ");
   const shortTags = tags.split(" · ").slice(0, 3).join(" · ");
   const brokers = r.brokers.map(x => `${x.date} ${x.broker}${x.side} ${Math.abs(x.net)} 張`);
-  return `<details class="fb-row" data-stock="${esc(r.code + " " + r.name)}">
+  return `<details class="fb-row" data-stock="${esc(r.code + " " + r.name)}"${r.confirms.includes("near_high") ? " data-near" : ""}>
     <summary><b>${stockLink(r.code, `${r.name} ${r.code}`)}</b> · ${esc(r.industry)} · 收 ${r.close}
     ${r.futures ? '<span class="fb-mark">個股期</span>' : ""}
+    ${against ? `<span class="fb-against">${against.mark}</span>` : ""}
     <span class="fb-tags"><span>${esc(shortTags)}</span>${long ? `<strong>停損 ${stopPrice(r.close)}</strong>` : ""}</span>
     ${capped ? `<strong>同產業已有 ${PLAN.perIndustry} 檔，先不加</strong>` : ""}</summary>
     <div class="fb-info"><b>${long ? "為什麼入選" : "避開訊號"}</b>
     ${r.reasons.map(x => `<p>${esc(x.text)}</p>`).join("")}
     ${long ? `<p>${esc(tags)}</p><p><b>怎麼買</b> ${rules.join("")}</p>${futures(r.futures)}` : "<p>手上有就檢查要不要出場。</p>"}
     ${r.alerts.map(x => `<p>提醒 · ${esc(x)}</p>`).join("")}
+    ${ref ? `<p><b>參考，不影響排名</b></p>${ref.html.map(x => `<p>${x}</p>`).join("")}${against ? `<p>${against.note}</p>` : ""}` : ""}
     ${brokers.length ? `<p>你的分點規則，未驗證、不計分</p>${brokers.map(x => `<p>${esc(x)}</p>`).join("")}` : ""}
     ${r.events.map(x => `<p>${esc(x.date)} · ${esc(x.label)}</p>`).join("")}
     <p>連續在榜 ${r.days} 個交易日</p></div></details>`;
 }
 
-function longs(rows: BoardRow[]) {
+function longs(rows: BoardRow[], refs?: StockRefs) {
   const counts = new Map<string, number>();
   return rows.map(r => {
     const n = counts.get(r.industry) ?? 0;
     counts.set(r.industry, n + 1);
-    return row(r, true, n >= PLAN.perIndustry);
+    return row(r, true, n >= PLAN.perIndustry, refs);
   });
 }
 
@@ -158,6 +170,12 @@ function conclusion(b: FactorBoard) {
   return `水位 ${b.level * 25}%，最多抱 ${b.maxPositions} 檔`;
 }
 
+function outlookLine(b: FactorBoard, refs?: StockRefs) {
+  if (!refs?.up.length) return "";
+  const both = b.long.filter(r => refs.up.includes(r.code));
+  return `<p class="fb-outlook"><a href="revenue-outlook.html">${refs.up.length} 家公司說${refs.short}有動能</a>，其中 ${both.length} 檔也在做多名單${both.length ? `：${both.map(r => esc(r.name)).join("、")}` : ""}。這是公司說法，不影響排名。</p>`;
+}
+
 /** `story` 是放在指數下面的收合區塊（盤後總結、資金往哪走） */
 export function renderToday(b: FactorBoard | null | undefined, ctx: Context, story = "") {
   const start = style + '<div class="fb-wrap">';
@@ -171,14 +189,14 @@ export function renderToday(b: FactorBoard | null | undefined, ctx: Context, sto
     .sort((a,b) => a.date.localeCompare(b.date));
   return `${start}${section("01", "今天重點", `${ctx.date} 收盤`)}<section class="fb-card fb-hero"><strong>${title}</strong><p>水位是上限，不是目標。${lights}</p>
     做多候選 ${b.long.length} 檔${b.prevDate ? `，比昨天新增 ${b.changes.longIn.length} 檔、移出 ${b.changes.longOut.length} 檔` : ""}。</section>
-    ${numbers(ctx)}${story}${section("02", "名單", "依營收、財報規則篩選，點股票看理由")}<div class="fb-grid"><section class="fb-card"><h3>可以買 · 做多前 5</h3>${longs(b.long.slice(0,5)).join("") || "無"}</section>
-    <section class="fb-card"><h3>不要買 · 避開前 5</h3>${b.avoid.slice(0,5).map(r => row(r)).join("") || "無"}</section></div>
-    <a href="#tab=🧭 多空名單">查看完整多空名單 →</a>${shorts(b)}${changes(b,6)}${ctx.views ?? ""}
+    ${numbers(ctx)}${story}${section("02", "名單", "依營收、財報規則篩選，點股票看理由")}<div class="fb-grid"><section class="fb-card"><h3>可以買 · 做多前 5</h3>${longs(b.long.slice(0,5), ctx.refs).join("") || "無"}</section>
+    <section class="fb-card"><h3>不要買 · 避開前 5</h3>${b.avoid.slice(0,5).map(r => row(r, false, false, ctx.refs)).join("") || "無"}</section></div>
+    <a href="#tab=🧭 多空名單">查看完整多空名單 →</a>${outlookLine(b, ctx.refs)}${shorts(b)}${changes(b,6)}${ctx.views ?? ""}
     ${section(ctx.views ? "04" : "03", "接下來", "14 天內的重要日期")}<section class="fb-card">${events.map(e => `<p>${esc(e.date)}　${esc(e.label)}</p>`).join("") || "沒有已知行程"}</section>
     ${ctx.more ? section(ctx.views ? "05" : "04", "更多資料", "點標題展開") + ctx.more : ""}</div>`;
 }
 
-function avoid(rows: BoardRow[]) {
+function avoid(rows: BoardRow[], refs?: StockRefs) {
   const groups = new Map<string, BoardRow[]>([["至少兩個訊號", []]]);
   for (const r of rows) {
     const name = r.reasons.length >= 2 ? "至少兩個訊號" : factorById(r.reasons[0]?.id)?.name ?? "其他";
@@ -188,7 +206,7 @@ function avoid(rows: BoardRow[]) {
   if (!groups.get("至少兩個訊號")!.length) groups.delete("至少兩個訊號");
   return `<section class="fb-card"><h2>不要買 · ${rows.length} 檔</h2>
     <input type="search" aria-label="搜尋不要買名單" placeholder="輸入代號或名稱">
-    ${Array.from(groups, ([name, list]) => `<details data-group ${name === "至少兩個訊號" ? "open data-default" : ""}><summary>${esc(name)} · ${list.length} 檔</summary>${list.map(r => row(r)).join("")}</details>`).join("")}
+    ${Array.from(groups, ([name, list]) => `<details data-group ${name === "至少兩個訊號" ? "open data-default" : ""}><summary>${esc(name)} · ${list.length} 檔</summary>${list.map(r => row(r, false, false, refs)).join("")}</details>`).join("")}
     <p data-empty hidden>沒有符合的股票</p>
     <script>
     (function(root){
@@ -217,18 +235,31 @@ function track(t: FactorBoard["track"]) {
     t[k].map(x => `<p>${names[k]} · ${x.lists} 份名單，${x.days} 日平均報酬 ${x.avgPct}%，與市場相差 ${signed(x.excessPct)} 個百分點，勝率 ${x.winPct}%。</p>`).join("")).join("");
 }
 
-export function renderBoardPage(b?: FactorBoard | null) {
+/** 只藏不排序：名單順序和同產業提醒都照完整名單算 */
+const nearButton = (n: number) => !n ? "" : `<button type="button" class="fb-near" aria-pressed="false">只看接近一年高點（${n} 檔）</button>
+    <script>
+    (function(button){
+      button.addEventListener('click',function(){
+        const on=button.getAttribute('aria-pressed')!=='true', box=button.parentElement, rest=box.querySelector('[data-rest]');
+        button.setAttribute('aria-pressed',String(on));
+        box.querySelectorAll('[data-stock]').forEach(function(item){ item.hidden=on && !item.hasAttribute('data-near'); });
+        if(rest){ rest.hidden=on && !rest.querySelector('[data-near]'); rest.open=on; rest.firstElementChild.style.display=on ? 'none' : ''; }
+      });
+    })(document.currentScript.previousElementSibling);
+    </script>`;
+
+export function renderBoardPage(b?: FactorBoard | null, refs?: StockRefs) {
   if (!b) return missing;
-  const list = longs(b.long);
+  const list = longs(b.long, refs);
   const diff = (n: number | null) => n == null ? "—" : (n < 0 ? "少 " : "多 ") + Math.abs(n);
   return `<div class="fb-wrap"><section class="fb-card"><h2>多空名單 · ${esc(b.date)}</h2>
     <p>從近 20 日平均成交至少 ${PLAN.minMoney / 10000} 萬元的股票中，找營收成長或近 ${PLAN.freshDays} 個交易日公布好財報的公司。</p>
     <p>排除有避開訊號的股票。接近一年高點的排前面，其次比符合的排序條件數，最後比成交金額。</p>
     <p>點開個股看理由。「不要買」不能直接當成放空建議。</p></section>
     <section class="fb-card"><h3>操作規則</h3><p><b>${conclusion(b)}</b>。水位是上限，不是目標。</p>${rules.map(x => `<p>${x}</p>`).join("")}</section>
-    <section class="fb-card"><h2>做多 · ${list.length} 檔</h2>${list.slice(0,10).join("")}
-    ${list.length > 10 ? `<details><summary>其餘 ${list.length-10} 檔</summary>${list.slice(10).join("")}</details>` : ""}</section>
-    ${avoid(b.avoid)}${shorts(b,true)}${changes(b)}
+    <section class="fb-card"><h2>做多 · ${list.length} 檔</h2>${nearButton(b.long.filter(r => r.confirms.includes("near_high")).length)}${list.slice(0,10).join("")}
+    ${list.length > 10 ? `<details data-rest><summary>其餘 ${list.length-10} 檔</summary>${list.slice(10).join("")}</details>` : ""}</section>
+    ${avoid(b.avoid, refs)}${shorts(b,true)}${changes(b)}
     <section class="fb-card"><h2>上線後成績</h2>${track(b.track)}</section>
     <section class="fb-card"><h2>歷史參考</h2><p>2014 年 6 月到 2026 年 11 月，每個交易日都算一次：做多名單之後 20 日平均比全市場多 1.7 個百分點、60 日多 4.5 個百分點；「不要買」少 0.6 與 1.4 個百分點。</p>
     <p>排前 10 檔扣掉買賣成本後，60 日平均贏加權指數 4.9 個百分點，100 個月份約有 67 個贏。</p>

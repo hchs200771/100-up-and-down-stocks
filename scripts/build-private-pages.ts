@@ -1,6 +1,6 @@
 /**
  * 產生加密的私人子頁到網站目錄（預設 data/site）：
- * - review.html：交易檢討（data/trade-review-latest.json，每日功課寫入）
+ * - review.html：交易檢討（data/trade-review-latest.json，每日功課寫入；公司與產業近況來自 data/holdings-news-latest.json）
  *
  * 資料檔不進版控。密碼讀 .env.local 的 SITE_PASSWORD；沒設就只發布說明頁，不發布內容。
  * 用法：tsx scripts/build-private-pages.ts [siteDir]
@@ -9,6 +9,7 @@ import dotenv from "dotenv";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { heldNews, holdingsNewsHtml, thesisAlertHtml, type HoldingsNewsFile } from "./lib/holdings-news";
 import { renderPrivatePage } from "./lib/private-page";
 import { stopAlertHtml, stopLevel } from "./lib/stop-alert";
 import { stockCode, yahooUrl } from "./lib/stock-links";
@@ -154,7 +155,7 @@ function holdingsTable(list: TradeReviewItem[]): string {
   return `<div class="tablebox"><table class="holdings"><thead><tr><th>股票</th><th>買法</th><th class="n">數量</th><th class="n">成本均價</th><th class="n">損益（台幣）</th><th class="n">原定停損</th><th>現在情況（法人、分點、技術面）</th><th>買進理由</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
 }
 
-export function reviewHtml(r: TradeReview | null, d: TradeDiscipline | null): string {
+export function reviewHtml(r: TradeReview | null, d: TradeDiscipline | null, n: HoldingsNewsFile | null = null): string {
   const pinned = disciplineHtml(d);
   if (!r || (!r.trades?.length && !r.holdings?.length && !r.summary)) {
     return `${RELOCK}<h1>📒 交易檢討</h1>${pinned}<p class="note">目前沒有檢討資料。</p>`;
@@ -169,13 +170,16 @@ export function reviewHtml(r: TradeReview | null, d: TradeDiscipline | null): st
     const tags = [it.kind, it.side, it.status, futuresMonth && `合約月份 ${futuresMonth}`, ma20Text, it.exitWarning && `出場警示 ${it.exitWarning}`].filter(Boolean).map((t, i) => `<span class="${i >= 3 ? "chip emph-chip" : "chip"}">${esc(t!)}</span>`).join("");
     return `<div class="card stopcard-${stopLevel(it)}"><div class="t">${stopBadge(it)}${esc(it.name)}${tags}</div><div class="body">${noteHtml(it)}</div></div>`;
   };
-  // 區塊順序：停損警示 → 置頂紀律 → 持倉表（含健檢）→ 摘要 → 本期進出場。
+  const held = heldNews(n, r.holdings);
+  // 區塊順序：停損警示 → 理由變化 → 置頂紀律 → 持倉表（含健檢）→ 公司與產業近況 → 摘要 → 本期進出場。
   const block = (title: string, list?: TradeReviewItem[]) => (list?.length ? `<h2>${title}</h2>${list.map(card).join("")}` : "");
   return `${RELOCK}<h1>📒 交易檢討</h1>
 <p class="sub">${esc(r.date)}</p>
 ${stopAlertHtml(r.holdings)}
+${thesisAlertHtml(held)}
 ${pinned}
 ${holdingsHtml(r.holdings)}
+${holdingsNewsHtml(held, r.date)}
 ${r.summary ? `<div class="card"><div class="body">${para(r.summary)}</div></div>` : ""}
 ${block("本期進出場", r.trades)}
 `;
@@ -188,7 +192,7 @@ async function main() {
   if (!password) console.warn("build-private-pages: [warn] 沒有 SITE_PASSWORD，私人頁只發布說明、不含內容");
 
   const pages = [
-    { file: "review.html", title: "交易檢討", icon: "📒", contentHtml: reviewHtml(readJson<TradeReview>("data/trade-review-latest.json"), readJson<TradeDiscipline>("data/trade-discipline.json")) },
+    { file: "review.html", title: "交易檢討", icon: "📒", contentHtml: reviewHtml(readJson<TradeReview>("data/trade-review-latest.json"), readJson<TradeDiscipline>("data/trade-discipline.json"), readJson<HoldingsNewsFile>("data/holdings-news-latest.json")) },
   ];
   for (const p of pages) {
     writeFileSync(resolve(siteDir, p.file), await renderPrivatePage({ ...p, password }), "utf8");

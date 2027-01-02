@@ -217,7 +217,7 @@ test("main report broker summary uses recent5 instead of today's trigger and lin
   const render = runInNewContext(`${js}\nrenderHome`, {
     triggeredPairs, withRecent5,
     renderMarketRegime: () => "", renderHoldingLevel: () => "",
-    renderFocus: () => "", renderRecentViews: () => "", renderToday: (_b: unknown, c: { more?: string }, story = "") => story + (c.more ?? ""), decisionFlow: () => "", decisionRegime: () => "", renderMoneyFlow: () => "",
+    renderFocus: () => "", renderRecentViews: () => "", refsOf: () => undefined, renderToday: (_b: unknown, c: { more?: string }, story = "") => story + (c.more ?? ""), decisionFlow: () => "", decisionRegime: () => "", renderMoneyFlow: () => "",
     readDataJson: (path: string) => path === "data/broker-watch-latest.json"
       ? { tradingDate: "2026-10-22", notion: false, items: [pastHit, quiet] } : null,
   });
@@ -400,6 +400,19 @@ test("當日分點 × 月線: side lists, conflicts, unique counts, toggle, empt
   toggle.checked = true;
   toggle.dispatchEvent(new dom.window.Event("change"));
   assert.equal(longCnt.textContent, "1");
+
+  // 多空切換：預設多方，點空方只留空方，並記在網址用的 checkbox
+  const sides = [...lists.querySelectorAll<HTMLElement>(".side")];
+  const [longTab, shortTab] = [...lists.querySelectorAll<HTMLButtonElement>(".side-tabs button")];
+  assert.deepEqual(sides.map((x) => x.hidden), [false, true]);
+  assert.equal(longTab.textContent, "多方 1");
+  assert.equal(shortTab.textContent, "空方 1");
+  shortTab.click();
+  assert.deepEqual(sides.map((x) => x.hidden), [true, false]);
+  assert.equal(shortTab.getAttribute("aria-pressed"), "true");
+  assert.equal(doc.querySelector<HTMLInputElement>("#short-side")!.checked, true);
+  longTab.click();
+  assert.deepEqual(sides.map((x) => x.hidden), [false, true]);
 
   const onlyBelow = new JSDOM(renderHtml({ tradingDate: "2027-01-04", notion: false, items: [watch[1]] })).window.document;
   const empty = onlyBelow.querySelector<HTMLElement>(".watch-lists .empty")!;

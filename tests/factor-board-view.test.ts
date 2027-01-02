@@ -6,6 +6,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { JSDOM } from "jsdom";
 import { renderToday, renderBoardPage, stopPrice } from "../scripts/lib/factor-board-view";
+import { stockRefs } from "../scripts/lib/stock-refs";
+import type { OutlookItem } from "../scripts/lib/revenue-outlook";
 import type { BoardRow, FactorBoard } from "../scripts/lib/factor-registry";
 import { RETIRED_PAGES, SUBPAGES, TAB_ALIASES, renderSiteNav } from "../scripts/lib/nav";
 import { renderFactorLabPage } from "../scripts/lib/factor-lab-page";
@@ -53,6 +55,28 @@ test("第三檔提醒、逸出內容與搜尋",()=>{
     assert.equal(group.hidden,q==="9999");
     assert.equal(group.open,q==="2049" || q==="上銀");
   }
+  dom.window.close();
+});
+test("參考資訊只補充說明，不改名單與順序；方向相反才提醒",()=>{
+  const item=(code:string,call:OutlookItem["call"])=>({key:code,code,name:code,date:"2026-12-10",industry:"",evidence:"",fugle:null,of:"",seen:"",call,driver:"其他",claim:"<i>說法",timing:"",caveat:""}) as OutlookItem;
+  const view=(code:string,d:string)=>({key:"",date:d,broker:"高盛",brokerHint:"",code,name:"",rating:"買進",action:null,target:500,prevTarget:450,links:[]});
+  const refs=stockRefs({quarter:"2027Q1",classifiedAt:"",items:[item("2049","down"),item("1111","up"),item("3333","up")]},
+    {generatedAt:"",source:"",through:"",skipped:0,items:[view("2049","2026-12-20"),view("1111","2026-10-01"),view("3333","2026-12-31")]},date);
+  const b={...board,long:[row,{...row,code:"2222",name:"乙",confirms:[]}],avoid:[{...row,code:"1111",name:"丙",confirms:[]}]};
+  const order=(h:string)=>[...h.matchAll(/data-stock="([^ "]+)/g)].map(m=>m[1]);
+  for(const [a,z] of [[renderToday(b,{date}),renderToday(b,{date,refs})],[renderBoardPage(b),renderBoardPage(b,refs)]]){
+    assert.deepEqual(order(z),order(a));
+    assert.match(z,/公司說會變差/); assert.match(z,/公司說會變好/); assert.match(z,/參考，不影響排名/);
+    assert.match(z,/高盛 12\/20，評等「買進」，目標價 450 → 500 元/); assert.match(z,/&lt;i&gt;說法/);
+    assert.equal(z.match(/券商觀點：/g)?.length,1,"超過 30 天與未來的觀點不放");
+    assert.doesNotMatch(a,/參考，不影響排名/);
+  }
+  assert.match(renderToday(b,{date,refs}),/2 家公司說第 1 季有動能<\/a>，其中 0 檔/);
+  assert.deepEqual(stockRefs({quarter:"2026Q4",classifiedAt:"",items:[item("2049","up")]},null,date).byCode,{},"過期的季不放");
+  const dom=new JSDOM(renderBoardPage(b,refs),{runScripts:"dangerously"}), doc=dom.window.document, button=doc.querySelector<HTMLElement>(".fb-near")!;
+  const hidden=()=>[...doc.querySelectorAll<HTMLElement>("[data-stock]")].map(x=>x.hidden);
+  button.click(); assert.deepEqual(hidden(),[false,true,false],"只篩做多名單");
+  button.click(); assert.deepEqual(hidden(),[false,false,false]);
   dom.window.close();
 });
 test("下架頁不在導覽，舊分頁轉入多空名單",()=>{

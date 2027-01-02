@@ -29,8 +29,12 @@ test("錯位、未來日期、非個股不收；改版就停", () => {
   assert.throws(() => parseBrokerViews("date,x\n1,2", "2027-01-01"), /改版/);
 });
 test("頁面逸出外部文字、不放摘要，搜尋與 ?code= 可用", () => {
-  const { items } = parseBrokerViews(head + good + "2026-12-31,★未具名（本土投顧）,內資,<b>壞</b>(1234),x,未載,未載,javascript:alert(1)\n", "2027-01-01");
-  const html = renderBrokerViewsPage({ generatedAt: "", source: "", through: "2026-12-31", skipped: 0, items });
+  const { items, notes } = parseBrokerViews(head + good + "2026-12-31,★未具名（本土投顧）,內資,<b>壞</b>(1234),x,未載,未載,javascript:alert(1)\n", "2027-01-01");
+  assert.match(notes.get(items[0].key)!, /說明/);
+  items[0].digest = { of: "x", points: ["訂單<i>增加"], risk: "", eps: [{ year: 2027, value: 69.4 }], pe: 25 };
+  const html = renderBrokerViewsPage({ generatedAt: "", source: "", through: "2026-12-31", skipped: 0, items }, { 2360: 867.5 }, "2026-12-31");
+  assert.match(html, /訂單&lt;i&gt;增加/);
+  assert.match(html, /\+100%<small>比收盤 867\.5/);
   assert.doesNotMatch(html, /<b>壞|javascript:alert|說明|結尾/);
   const dom = new JSDOM(html, { url: "https://example.org/broker-views.html?code=2360", runScripts: "dangerously" });
   const doc = dom.window.document, input = doc.querySelector("input")!;
@@ -38,6 +42,11 @@ test("頁面逸出外部文字、不放摘要，搜尋與 ?code= 可用", () => 
   assert.equal(doc.querySelector<HTMLElement>("#s1234")!.hidden, true);
   input.value = "大和"; input.dispatchEvent(new dom.window.Event("input"));
   assert.match(doc.querySelector(".count")!.textContent!, /找到 1 檔/);
+  input.value = ""; input.dispatchEvent(new dom.window.Event("input"));
+  const hidden = () => ["#s2360", "#s1234"].map(s => doc.querySelector<HTMLElement>(s)!.hidden);
+  assert.deepEqual(hidden(), [false, true], "預設只看有目標價的");
+  doc.querySelector<HTMLElement>('[data-f="rating"]')!.click();
+  assert.deepEqual(hidden(), [true, false]);
   dom.window.close();
   assert.equal(viewText(items[0]), "評等「買進」（首次評等），目標價 1,735 元");
 });

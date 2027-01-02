@@ -106,7 +106,7 @@ npm run positions        # 分析凱基期貨持倉（見下方）
 
 ## 執行方式：手動限定
 
-目前不使用 launchd 或其他排程。請在互動式工作階段要求代理「執行每日任務」；代理會執行 `npm run report`、持續顯示各階段 log，並用 Notion connector 完成持有中部位的最新健檢。
+目前不使用 launchd 或其他排程。請在互動式工作階段要求代理「執行每日任務」；代理會執行 `npm run report`、持續顯示各階段 log，並用 Notion connector 完成未出場部位（持有中與待補資料）的最新健檢。
 舊的 launchd plist 留在 `scripts/launchd/` 僅供參考。執行 log 在 `data/logs/`。
 
 ## 資料檔

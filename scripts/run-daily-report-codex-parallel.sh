@@ -281,6 +281,7 @@ run_claude_prompt_with_timeout() {
   out_file="$(mktemp "$TMP_DIR/claude-json-XXXXXX")"
 
   claude -p \
+    --strict-mcp-config --disable-slash-commands --tools 'Bash,Read,Write,Edit,WebSearch,WebFetch' \
     --model "$model_arg" \
     --output-format json \
     --allowedTools 'Bash(*)' 'Read(*)' 'Write(*)' 'Edit(*)' 'WebSearch(*)' 'WebFetch(*)' \
@@ -330,6 +331,7 @@ run_claude_structured_with_timeout() {
 
   cd "$work" || return 1
   claude -p \
+    --strict-mcp-config \
     --model "$model_arg" \
     --effort "$CLAUDE_CONTROLLER_EFFORT" \
     --no-session-persistence \
@@ -710,7 +712,7 @@ if stage_enabled fetch || ! aux_done_today; then
     || log "[warn] fetch-target-prices.ts failed; 目標價子頁沿用上次結果" &
   AUX_PIDS="$AUX_PIDS $!"
 
-  # 券商觀點：公開新聞索引 CSV，只取評等、目標價和原新聞連結，每天累積進 data/broker-views-history/。
+  # 券商觀點：公開新聞索引 CSV，取評等、目標價和原新聞連結，新增的論點用 Claude 改寫成短重點，每天累積進 data/broker-views-history/。
   timed broker-views run_tsx scripts/fetch-broker-views.ts \
     || log "[warn] fetch-broker-views.ts failed; 券商觀點子頁沿用上次結果" &
   AUX_PIDS="$AUX_PIDS $!"
@@ -731,6 +733,9 @@ if stage_enabled fetch || ! aux_done_today; then
       || log "[warn] build-revenue-momentum.ts failed; 月營收動能沿用上次結果"
     timed revenue-decline run_tsx scripts/build-revenue-decline.ts \
       || log "[warn] build-revenue-decline.ts failed; 營收衰退名單沿用上次結果"
+    # 季營收展望：每天用新的月營收對帳；法說會說法每 7 天才用 Claude 整理一次，只做新的場次。
+    timed revenue-outlook run_tsx scripts/build-revenue-outlook.ts \
+      || log "[warn] build-revenue-outlook.ts failed; 營收展望子頁沿用上次結果"
   ) &
   AUX_PIDS="$AUX_PIDS $!"
 

@@ -301,7 +301,7 @@ async function actualHomeRenderer() {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
   }).outputText;
   return runInNewContext(`${js}\nrenderHome`, {
-    computeMarketRegime, renderFocus, renderHoldingLevel: () => "", renderRecentViews: () => "", renderToday: (_b: unknown, c: { more?: string }, story = "") => story + (c.more ?? ""), decisionFlow: () => "", decisionRegime: (date: string) => date ? `盤勢測試-${date}` : "",
+    computeMarketRegime, renderFocus, renderHoldingLevel: () => "", renderRecentViews: () => "", refsOf: () => undefined, renderToday: (_b: unknown, c: { more?: string }, story = "") => story + (c.more ?? ""), decisionFlow: () => "", decisionRegime: (date: string) => date ? `盤勢測試-${date}` : "",
     readDataJson: () => null,
   });
 }
@@ -528,7 +528,7 @@ async function actualSummaryReport(boardHtml = "") {
     renderIntl: (intl: { summary: string }) => intl ? `<h3>🌐 國際情勢</h3><p>${intl.summary}</p>` : "",
     renderKol: blank, renderRrg: blank, renderIndexContribution: blank,
     renderLegend: blank, renderScoringRubric: blank, renderBoardPage: () => boardHtml,
-    renderMarketRegime: blank, renderHoldingLevel: blank, renderMoneyFlow: blank, renderRecentViews: () => "", renderToday: (_b: unknown, c: { more?: string }, story = "") => story + (c.more ?? ""), decisionFlow: () => "", decisionRegime: blank, renderFocus: blank, readDataJson: () => null,
+    renderMarketRegime: blank, renderHoldingLevel: blank, renderMoneyFlow: blank, renderRecentViews: () => "", refsOf: () => undefined, renderToday: (_b: unknown, c: { more?: string }, story = "") => story + (c.more ?? ""), decisionFlow: () => "", decisionRegime: blank, renderFocus: blank, readDataJson: () => null,
   });
 }
 

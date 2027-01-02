@@ -9,7 +9,7 @@ import { logUsage } from "./lib/token-usage.mjs";
 
 export function workerArgs(model: string, schema: string, search: boolean) {
   const tools = search ? "WebSearch,WebFetch" : "";
-  return ["-p", "--model", model, "--no-session-persistence", "--disable-slash-commands",
+  return ["-p", "--model", model, "--no-session-persistence", "--disable-slash-commands", "--strict-mcp-config", // 不載外掛：限定 --tools 時外掛說明會整包載入，每次多 15 萬 token
     "--tools", tools, ...(search ? ["--allowedTools", tools] : []),
     "--output-format", "json", ...(schema ? ["--json-schema", schema] : [])];
 }

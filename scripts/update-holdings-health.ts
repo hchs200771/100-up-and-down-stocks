@@ -65,7 +65,7 @@ async function loadHoldings(): Promise<Holding[]> {
       stop: text(page.properties?.["停損／失效條件"]),
       exitPlan: text(page.properties?.["出場計畫"]),
     }))
-    .filter((holding: Holding) => holding.name && holding.status === "持有中");
+    .filter((holding: Holding) => holding.name && ["持有中", "待補資料"].includes(holding.status));
 }
 
 function newsQueryName(name: string) {

@@ -41,10 +41,10 @@ export function themeTagPrompt(articles: ThemeArticle[], knownThemes: string[]):
 文章：${JSON.stringify(articles.map(({ id, title, body }) => ({ id, title, body: body.slice(0, 300) })))}`;
 }
 
-function claudeStructured(prompt: string, outputSchema: object, field: string): Promise<unknown[]> {
+export function claudeStructured(prompt: string, outputSchema: object, field: string, model = "haiku"): Promise<unknown[]> {
   return new Promise((resolve, reject) => {
-    const child = spawn("claude", ["-p", "--model", "haiku", "--no-session-persistence",
-      "--disable-slash-commands", "--output-format", "json", "--json-schema", JSON.stringify(outputSchema), "--tools", ""],
+    const child = spawn("claude", ["-p", "--model", model, "--no-session-persistence",
+      "--disable-slash-commands", "--strict-mcp-config", "--output-format", "json", "--json-schema", JSON.stringify(outputSchema), "--tools", ""],
     { stdio: ["pipe", "pipe", "pipe"] });
     let stdout = "";
     let stderr = "";

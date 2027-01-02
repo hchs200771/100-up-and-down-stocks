@@ -125,6 +125,7 @@ run_batch() {
     log "進度 2/6：批次 $batch_id attempt ${attempt}/${BATCH_MAX_ATTEMPTS}"
 
     claude -p \
+      --strict-mcp-config --disable-slash-commands --tools 'Bash,Read,Write,Edit,WebSearch,WebFetch' \
       --model "$MODEL" \
       --output-format json \
       --allowedTools 'Bash(*)' 'Read(*)' 'Write(*)' 'Edit(*)' 'WebSearch(*)' 'WebFetch(*)' \

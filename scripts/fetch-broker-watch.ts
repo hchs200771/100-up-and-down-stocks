@@ -719,12 +719,11 @@ ${brokerRows}
   }).join("\n");
   };
   const section = (title: string, cls: string, list: ReportItem[]) => {
-    if (!list.length) return "";
     const want = cls === "pos" ? "above" : "below";
     const maCount = list.filter((i) => ma20Position(i) === want).length;
-    return `<h2 class="side-title ${cls}">${title}（<span class="cnt">${maCount}</span> 組）</h2>
+    return `<div class="side" data-side="${cls}"><h2 class="side-title ${cls}">${title}（<span class="cnt">${maCount}</span> 組）</h2>
 <p class="muted empty"${maCount ? " hidden" : ""}>目前篩選條件下沒有${cls === "pos" ? "多方" : "空方"}分點</p>
-<section class="stock-groups side-${cls}" aria-label="近五日${title}">${renderGroups(list, want)}</section>`;
+<section class="stock-groups side-${cls}" aria-label="近五日${title}">${renderGroups(list, want)}</section></div>`;
   };
   const others = items.filter((i) => !i.triggered5).sort((a, b) => a.stockCode.localeCompare(b.stockCode));
   const rows = others.map((i) => {
@@ -804,6 +803,12 @@ a{color:var(--accent);text-decoration:none}
 .watch-lists:not(.show-all) .stock-group[data-ma="0"]{display:none}
 .watch-lists.fut-only .stock-group[data-fut="0"],.watch-lists.fut-only tr[data-fut="0"]{display:none}
 .chip.nil{color:var(--muted)}
+/* 多空切換：滑動時固定在導覽列下方（--tabs-top 由下方 script 量導覽高度） */
+.side-tabs{position:sticky;top:var(--tabs-top,0);z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0;padding:8px 0;background:var(--bg)}
+.side-tabs button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.side-tabs button[aria-pressed="true"]{background:var(--chip);border:2px solid currentColor}
+.side-tabs button[data-side="pos"][aria-pressed="true"]{color:var(--up)}.side-tabs button[data-side="neg"][aria-pressed="true"]{color:var(--down)}
+.side-tabs+input+.side .side-title,.side+.side .side-title{margin-top:8px}
 .watch-lists.small-only .stock-group[data-small="0"],.watch-lists.small-only tr[data-small="0"]{display:none}.geo-local{color:var(--up);border:1px solid var(--up)}
 .pos{color:var(--up)}.neg{color:var(--down)}
 .nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
@@ -839,6 +844,8 @@ ${hits ? `<div class="watch-lists">
 <div class="filters"><label class="ma-toggle"><input type="checkbox" id="show-all-groups"> 顯示全部分點（關閉時只看：多方且收盤在 20 日線上、空方且收盤在 20 日線下）</label>
 <label class="ma-toggle"><input type="checkbox" id="futures-only"> 只看有個股期貨</label><label class="ma-toggle"><input type="checkbox" id="small-only"> 只看有小型期貨</label></div>
 ${report.bars ? '<p class="sub">圖例：<span class="pos">紅</span>／<span class="neg">綠</span>長條＝買超／賣超張數（左軸），折線＝收盤價（右軸，上下緣為近 10 日最高／最低），藍虛線＝門檻｜最近觸發日相同時，佔當日成交比例大的排前面</p>' : ""}
+<div class="side-tabs" role="group" aria-label="切換多方與空方"><button type="button" data-side="pos" aria-pressed="true">多方 <span></span></button><button type="button" data-side="neg" aria-pressed="false">空方 <span></span></button></div>
+<input type="checkbox" id="short-side" hidden>
 ${section("多方：最近觸發為買超", "pos", longs)}
 ${section("空方：最近觸發為賣超", "neg", shorts)}
 </div>` :'<p class="muted">近 5 個交易日沒有達門檻的分點。</p>'}
@@ -888,7 +895,35 @@ ${rows}
   const showAll = document.getElementById('show-all-groups');
   const futOnly = document.getElementById('futures-only');
   const smallOnly = document.getElementById('small-only');
-  if (!lists || !showAll || !futOnly || !smallOnly) return;
+  const shortSide = document.getElementById('short-side');
+  if (!lists || !showAll || !futOnly || !smallOnly || !shortSide) return;
+  const tabs = lists.querySelector('.side-tabs');
+  const tab = (side) => tabs.querySelector('[data-side="' + side + '"]');
+  const showSide = () => ['pos', 'neg'].forEach((side) => {
+    const on = (side === 'neg') === shortSide.checked;
+    tab(side).setAttribute('aria-pressed', String(on));
+    lists.querySelector('.side[data-side="' + side + '"]').hidden = !on;
+  });
+  tabs.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const top = fit();
+    shortSide.checked = button.dataset.side === 'neg';
+    shortSide.dispatchEvent(new Event('change'));
+    // 已經滑進名單時，切換後回到另一邊的第一檔
+    const first = lists.querySelector('.side:not([hidden])').getBoundingClientRect().top;
+    if (first < top + tabs.offsetHeight) window.scrollBy(0, first - top - tabs.offsetHeight);
+  });
+  const fit = () => {
+    const nav = document.querySelector('.gnav');
+    const height = nav ? nav.offsetHeight : 0;
+    tabs.style.setProperty('--tabs-top', height + 'px');
+    return height;
+  };
+  window.addEventListener('resize', fit);
+  shortSide.addEventListener('change', showSide);
+  fit();
+  showSide();
   const apply = () => {
     lists.classList.toggle('show-all', showAll.checked);
     lists.classList.toggle('fut-only', futOnly.checked);
@@ -900,6 +935,7 @@ ${rows}
       });
       box.previousElementSibling.hidden = n > 0;
       box.previousElementSibling.previousElementSibling.querySelector('.cnt').textContent = String(n);
+      tab(box.parentElement.dataset.side).querySelector('span').textContent = String(n);
     });
   };
   showAll.addEventListener('change', apply);
