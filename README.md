@@ -195,3 +195,9 @@ git config core.hooksPath .githooks
 - `.claude/skills/`：Claude Code 手動流程（`daily-stock-report`）與維護說明（`stock-report-maintenance`）
 - `docs/wide-market-scan-conclusion.md`：全台股因子掃描的結論（17 條規則、81 個窗口）
 - [新因子研究判讀](docs/novel-factor-backtest-review.md)：包含沒有改善的結果、限制、尚未測的項目與重跑方式
+
+## 版權與聯絡
+
+本站與本專案原創之文字、圖表與編排，未經同意禁止轉載、公開傳輸，歡迎分享連結。引用之新聞標題、公司公告及第三方觀點，權利屬原權利人所有。權利人如有疑慮，請來信 maxdoit@muse.ai，將儘速處理。內容僅供參考，不構成投資建議。
+
+網站頁尾的同一段聲明在 `scripts/lib/site-notice.ts`，發布時自動放進每一頁。
